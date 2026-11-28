@@ -10,7 +10,7 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3425,
+    "pending": 3426,
     "code-read": 1133,
     "partial": 326
   },
@@ -21,7 +21,7 @@
       "code-read": 660
     },
     "documentation": {
-      "pending": 755,
+      "pending": 756,
       "code-read": 73,
       "partial": 22
     },
@@ -4979,9 +4979,9 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "7267ca5b7ddbbb85a866808c3ce6ef9c0d424736",
+      "gitBlobId": "b04e89cd7d4a8f00139876ff47298d0c8865c631",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/282-android-196-validacion-de-produccion.md",
+      "evidence": "docs/oficial/287-android-197-validacion.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23138,6 +23138,12 @@
       "file": "docs/oficial/286-android-reconexion-de-voz-nativa.md",
       "phase": "documentation",
       "gitBlobId": "bcee61a1741942dfbde92dbd7063b567f536f452",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/287-android-197-validacion.md",
+      "phase": "documentation",
+      "gitBlobId": "d081144855f2e00b0bc92671274fc7f47d20a1de",
       "reviewStatus": "pending"
     },
     {
