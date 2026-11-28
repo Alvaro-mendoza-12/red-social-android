@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-28T17:16:23.217429+00:00",
-  "baseCommit": "10277326e4bb8007a46ecc37e750cdc31b57473a",
+  "generatedAtUtc": "2026-11-28T17:58:56.445184+00:00",
+  "baseCommit": "bccd4e40f3c88398e953c8947fdfbf0a16f42159",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,20 +10,20 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3442,
-    "code-read": 1127,
-    "partial": 319
+    "pending": 3440,
+    "code-read": 1126,
+    "partial": 325
   },
   "countsByPhase": {
     "android": {
-      "pending": 1367,
-      "partial": 141,
-      "code-read": 655
+      "pending": 1365,
+      "partial": 146,
+      "code-read": 653
     },
     "documentation": {
       "pending": 757,
-      "code-read": 74,
-      "partial": 23
+      "code-read": 75,
+      "partial": 24
     },
     "server": {
       "pending": 717,
@@ -6368,8 +6368,8 @@
       "file": "app/src/main/AndroidManifest.xml",
       "phase": "android",
       "gitBlobId": "fd1bb18b62412d038493defe17b526f4dab82f8f",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/221-223-fortalecimiento-seguridad-rehidratacion-live-rendimiento-soak-release-2026-11-20.md",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7577,7 +7577,7 @@
       "phase": "android",
       "gitBlobId": "01152c005bd7c782a49ef857e6b4d90ef5940198",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7605,7 +7605,7 @@
       "phase": "android",
       "gitBlobId": "6fef8d416204dba519eba12ade42280f78e91a80",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7662,8 +7662,8 @@
       "file": "app/src/main/java/conectate/com/data/localfallback/GuestModeApi.kt",
       "phase": "android",
       "gitBlobId": "3119929b732fc96c67ac9291b62e29a23f571934",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -8890,7 +8890,9 @@
       "file": "app/src/main/java/conectate/com/data/repository/SavedAccountsRepository.kt",
       "phase": "android",
       "gitBlobId": "4cf213bf0c79fc8f8810ac8b7eced496e064e5f6",
-      "reviewStatus": "pending"
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/SessionWriteGuard.kt",
@@ -9568,7 +9570,9 @@
       "file": "app/src/main/java/conectate/com/data/supabase/AuthService.kt",
       "phase": "android",
       "gitBlobId": "27841610cf1d2af4709873cb1a213cafcdf9194d",
-      "reviewStatus": "pending"
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/supabase/AuthSessionMutationGuard.kt",
@@ -10207,7 +10211,7 @@
       "phase": "android",
       "gitBlobId": "0b687c7ec5882266c1b06e1e8ee80e7d4a64e08e",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/256-actualizacion-google-play-2026-11-26.md",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10245,7 +10249,7 @@
       "phase": "android",
       "gitBlobId": "10fed8dd807fbd82dc8485f6c1121760657f7068",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/273-avisos-android-2026-11-27.md",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10253,7 +10257,7 @@
       "phase": "android",
       "gitBlobId": "beae9b3750e269a125d70cd52ccfbada9a2fd6c9",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/273-avisos-android-2026-11-27.md",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10269,15 +10273,15 @@
       "phase": "android",
       "gitBlobId": "13b75e25db3015013537b7b622b710206dc91219",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/273-avisos-android-2026-11-27.md",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/common/SystemAnnouncementHost.kt",
       "phase": "android",
       "gitBlobId": "29ac46c77843d8c81e2b4866d04528009dcb0956",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/273-avisos-android-2026-11-27.md",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -15249,17 +15253,17 @@
     {
       "file": "app/src/main/res/xml/backup_rules.xml",
       "phase": "android",
-      "gitBlobId": "46f064e7792fad5352c0f6772f1b07d660cc3e30",
+      "gitBlobId": "7108822eaa24d93d2e139b3f9d8530ebf4959045",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/221-223-fortalecimiento-seguridad-rehidratacion-live-rendimiento-soak-release-2026-11-20.md",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/res/xml/data_extraction_rules.xml",
       "phase": "android",
-      "gitBlobId": "4444bd4bc816d1fe7e3a60570d7135a0edecb218",
+      "gitBlobId": "a4f7e99336ba75f6f880c598e032a4ad07f4b404",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/221-223-fortalecimiento-seguridad-rehidratacion-live-rendimiento-soak-release-2026-11-20.md",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -17429,7 +17433,7 @@
       "phase": "android",
       "gitBlobId": "83fae882f1603d42d74dfc2c8a6306a8ab15773f",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/273-avisos-android-2026-11-27.md",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -19060,6 +19064,14 @@
       "gitBlobId": "0a435f1450f91ed4df0d5c9338ae28a6ce3b025a",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/188-refresco-sesion-y-disponibilidad-confirmada-2026-11-18.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "app/src/test/java/conectate/com/security/BackupRulesSafetyTest.kt",
+      "phase": "android",
+      "gitBlobId": "211dbd8802fa43fe225fcfcc017c8a9a755c7131",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -21946,7 +21958,9 @@
       "file": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
       "phase": "documentation",
       "gitBlobId": "e9e6a04043d43a73ea9e4d5bd860e2dc99a9cab1",
-      "reviewStatus": "pending"
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/102-r2-replica-y-entrega-multimedia.md",
@@ -23151,6 +23165,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "phase": "documentation",
+      "gitBlobId": "db426244c575f3e7a0b5f047f4731a108355a6ac",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/30-identidades-offline-por-cuenta-2026-09-17.md",
       "phase": "documentation",
       "gitBlobId": "f0194694aa19d6fc155992b48eb17e9a73cfba6d",
@@ -23577,9 +23599,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "f6061fc856a98cab171bea57100f60eef347c81f",
+      "gitBlobId": "613234be1d33174d415ed35339bd946a81279c1b",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/290-chat-web-subidas-indisponibles.md",
+      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -24066,6 +24088,12 @@
       "file": "docs/oficial/evidencias/cierre-11-2026-10-04.json",
       "phase": "documentation",
       "gitBlobId": "0c68e6ca40869f1e26a64dafcb19eb4ba157ad51",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/review-coverage.json",
+      "phase": "documentation",
+      "gitBlobId": "b36fd986689921436a1f10af7778d2db7c61e1dd",
       "reviewStatus": "pending"
     },
     {
