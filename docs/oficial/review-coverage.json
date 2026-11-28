@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3426,
-    "code-read": 1131,
-    "partial": 325
+    "pending": 3425,
+    "code-read": 1133,
+    "partial": 326
   },
   "countsByPhase": {
     "android": {
-      "pending": 1357,
-      "partial": 147,
-      "code-read": 658
+      "pending": 1355,
+      "partial": 148,
+      "code-read": 660
     },
     "documentation": {
-      "pending": 754,
+      "pending": 755,
       "code-read": 73,
       "partial": 22
     },
@@ -6095,8 +6095,10 @@
     {
       "file": "app/src/communicationValidationTest/java/conectate/com/LiveInvitationRealtimeAuditTest.kt",
       "phase": "android",
-      "gitBlobId": "511169ac8345b32c175244b64dc9b2af9ba980b3",
-      "reviewStatus": "pending"
+      "gitBlobId": "b3b86bdab5bcea92529449b974f5f267132ada7c",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/286-android-reconexion-de-voz-nativa.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/communicationValidationTest/java/conectate/com/LiveKitCancellationDeviceAuditTest.kt",
@@ -6201,6 +6203,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "app/src/communicationValidationTest/java/conectate/com/data/webrtc/VoiceSocketReplacementDeviceTest.kt",
+      "phase": "android",
+      "gitBlobId": "eec116aba3bf34a8cff45333c65e6c68570fa619",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/286-android-reconexion-de-voz-nativa.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/communicationValidationTest/java/conectate/com/presentation/components/AdminBadgeCompactUiTest.kt",
       "phase": "android",
       "gitBlobId": "851ef2ed35899b87a709717fe390cad1e448293a",
@@ -6257,8 +6267,10 @@
     {
       "file": "app/src/communicationValidationTest/java/conectate/com/presentation/profile/ProfileCompactHeaderDeviceAuditTest.kt",
       "phase": "android",
-      "gitBlobId": "4ad11aba874f79c2e2dbc891105ed8ece2d162e6",
-      "reviewStatus": "pending"
+      "gitBlobId": "806a4046c990d3b31e3e5834a52ee1473a6b0623",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/286-android-reconexion-de-voz-nativa.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/communicationValidationTest/java/conectate/com/presentation/profile/ProfileVisitorsContentTest.kt",
@@ -8983,9 +8995,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/VoiceRoomRepository.kt",
       "phase": "android",
-      "gitBlobId": "3fda17c6ac292424d9a0ece6565d835eaeb18fcd",
+      "gitBlobId": "2eade0d05efdcc7ebfc493f79a8d31f14b0b7495",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md",
+      "evidence": "docs/oficial/286-android-reconexion-de-voz-nativa.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -9773,9 +9785,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/webrtc/WebRTCManager.kt",
       "phase": "android",
-      "gitBlobId": "76583ad8b12ea620e71ae2b31fb183cdf6617b2e",
+      "gitBlobId": "841fab7a3a6a145de3f5755bdcf09b075dc4d0ae",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md",
+      "evidence": "docs/oficial/286-android-reconexion-de-voz-nativa.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23120,6 +23132,12 @@
       "file": "docs/oficial/285-voz-y-llamadas-validacion.md",
       "phase": "documentation",
       "gitBlobId": "41e2b959c9a2fa4e8ab1a205c3b51b252163fa38",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/286-android-reconexion-de-voz-nativa.md",
+      "phase": "documentation",
+      "gitBlobId": "bcee61a1741942dfbde92dbd7063b567f536f452",
       "reviewStatus": "pending"
     },
     {

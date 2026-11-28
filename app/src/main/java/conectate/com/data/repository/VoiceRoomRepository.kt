@@ -124,6 +124,8 @@ class VoiceRoomRepository @Inject constructor(
     private var roomChannel: RealtimeChannel? = null
     @Volatile
     private var socket: Socket? = null
+    @Volatile
+    private var admittedMediaSocketId: String? = null
     private var audioFocusRequest: AudioFocusRequest? = null
     @Volatile
     private var desiredSpeakerOn: Boolean = true
@@ -1523,12 +1525,15 @@ class VoiceRoomRepository @Inject constructor(
             val signalingEndpoint = SIGNALING_URL
             android.util.Log.i("VoiceRoomRepository", "🔌 Initializing Socket.io for: $signalingEndpoint")
             val createdSocket = IO.socket(signalingEndpoint, options)
+            admittedMediaSocketId = null
             socket = createdSocket
             fun isCurrentAttempt() = socket === createdSocket && isCurrentSession()
+            fun canExchangeMedia() = isCurrentAttempt() && isAdmittedMediaSocket(createdSocket)
 
             createdSocket.on(Socket.EVENT_CONNECT) {
                 if (!isCurrentAttempt()) return@on
-                var sid = createdSocket.id() ?: ""
+                val sid = createdSocket.id()?.takeIf(String::isNotBlank) ?: return@on
+                admittedMediaSocketId = null
                 android.util.Log.w("VoiceRoomRepository", "✅ SIGNALING CONNECTED: $sid. Joining room: $roomId")
                 reconnectFailureCount = 0
                 updateConnectionState(VoiceConnectionState.CONNECTING)
@@ -1544,30 +1549,31 @@ class VoiceRoomRepository @Inject constructor(
                     android.util.Log.e("IDENTITY", "⚠️ VOICE MISMATCH! claimedUserId != authCurrentId. Possible stale session. Clear app data and re-login!")
                 }
 
-                // *** CRITICAL: Emit join-room FIRST before any WebRTC/audio setup ***
-                // If WebRTC setup throws, join-room must have already been sent,
-                // otherwise the server rejects ALL subsequent events (media-status, chat, etc.)
-                createdSocket.emit("join-room", org.json.JSONObject().apply {
-                    put("roomId", roomId.trim())
-                    put("userId", userId.trim())
-                    put("name", name)
-                    put("avatarUrl", avatarUrl ?: "")
-                    put("isMuted", isSelfMuted())
-                    activeRoomPassword?.let { put("password", it) }
-                })
-                android.util.Log.i("VoiceRoomRepository", "📤 join-room EMITTED for room=$roomId sid=$sid")
+                val manager = webRTCManager
+                val joinRoom: () -> Unit = join@{
+                    if (!isCurrentAttempt() || !createdSocket.connected() || createdSocket.id() != sid) return@join
+                    // The server sends the participant snapshot after this request.
+                    createdSocket.emit("join-room", org.json.JSONObject().apply {
+                        put("roomId", roomId.trim())
+                        put("userId", userId.trim())
+                        put("name", name)
+                        put("avatarUrl", avatarUrl ?: "")
+                        put("isMuted", isSelfMuted())
+                        activeRoomPassword?.let { put("password", it) }
+                    })
+                    android.util.Log.i("VoiceRoomRepository", "📤 join-room EMITTED for room=$roomId sid=$sid")
+                }
+                if (manager == null) joinRoom() else manager.bindVoiceSignalingSocket(userId, sid, joinRoom)
 
-                // Now do WebRTC/audio setup in a protected block
                 try {
-                    webRTCManager?.setCurrentUser(userId, sid)
-                    webRTCManager?.refreshManagedIceServers(force = true)
-                    webRTCManager?.ensureLocalTracks()
-                    webRTCManager?.setRemoteAudioPlaybackEnabled(true)
+                    manager?.refreshManagedIceServers(force = true)
+                    manager?.ensureLocalTracks()
+                    manager?.setRemoteAudioPlaybackEnabled(true)
                     val muted = isSelfMuted()
                     prepareVoiceAudioSession(forceMicUnmute = !muted && canCurrentUserPublishMedia())
-                    webRTCManager?.setAudioEnabled(!muted && canCurrentUserPublishMedia())
+                    manager?.setAudioEnabled(!muted && canCurrentUserPublishMedia())
                 } catch (e: Exception) {
-                    android.util.Log.e("VoiceRoomRepository", "❌ WebRTC/audio setup failed AFTER join-room was sent", e)
+                    android.util.Log.e("VoiceRoomRepository", "❌ WebRTC/audio setup failed during room connection", e)
                     crashReporter.recordException(
                         throwable = e,
                         extra = currentMetricAttributes(roomId = roomId)
@@ -1618,6 +1624,9 @@ class VoiceRoomRepository @Inject constructor(
                 if (!isCurrentAttempt()) return@on
                 val data = extractJsonPayload(args) ?: return@on
                 if (!data.optString("roomId").trim().equals(roomId, ignoreCase = true)) return@on
+                val admittedId = createdSocket.id()?.takeIf(String::isNotBlank) ?: return@on
+                if (!createdSocket.connected() || data.optString("socketId") != admittedId) return@on
+                admittedMediaSocketId = admittedId
                 pendingConnectStartedAtMs?.let { startedAt ->
                     appMetrics.recordLatency(
                         metric = pendingConnectMetricName ?: "voice_room_connect",
@@ -1684,6 +1693,7 @@ class VoiceRoomRepository @Inject constructor(
 
             createdSocket.on(Socket.EVENT_DISCONNECT) {
                 if (!isCurrentAttempt()) return@on
+                admittedMediaSocketId = null
                 android.util.Log.e("VoiceRoomRepository", "🔌 SIGNALING DISCONNECTED")
                 if (!activeRoomId.isNullOrBlank()) {
                     updateConnectionState(VoiceConnectionState.RECONNECTING)
@@ -1695,7 +1705,7 @@ class VoiceRoomRepository @Inject constructor(
             }
 
             socket?.on("user-joined") { args ->
-                if (!isCurrentAttempt()) return@on
+                if (!canExchangeMedia()) return@on
                 var data = extractJsonPayload(args) ?: return@on
                 var sid = data.optString("socketId").trim()
                 var uid = data.optString("userId").trim()
@@ -1735,7 +1745,7 @@ class VoiceRoomRepository @Inject constructor(
             }
             
             socket?.on("user-left") { args ->
-                if (!isCurrentAttempt()) return@on
+                if (!canExchangeMedia()) return@on
                 var socketId = extractSocketIdPayload(args)
                 if (socketId.isBlank()) return@on
                 android.util.Log.d("VoiceRoomRepository", "Socket user-left: $socketId")
@@ -1764,7 +1774,7 @@ class VoiceRoomRepository @Inject constructor(
             }
 
             socket?.on("current-participants") { args ->
-                if (!isCurrentAttempt()) return@on
+                if (!canExchangeMedia()) return@on
                 val participantsJson = args.firstOrNull() as? org.json.JSONArray ?: return@on
                 android.util.Log.i("VoiceRoomRepository", "📋 Received Participant List: ${participantsJson.length()} users in room $roomId")
                 
@@ -1898,6 +1908,7 @@ class VoiceRoomRepository @Inject constructor(
             }
 
             socket?.on("offer") { args ->
+                if (!canExchangeMedia()) return@on
                 var data = extractJsonPayload(args) ?: return@on
                 val senderSocketId = data.optString("sender").trim()
                 if (senderSocketId.isBlank()) return@on
@@ -1911,6 +1922,7 @@ class VoiceRoomRepository @Inject constructor(
             }
 
             socket?.on("answer") { args ->
+                if (!canExchangeMedia()) return@on
                 var data = extractJsonPayload(args) ?: return@on
                 var sender = data.optString("sender").trim()
                 if (sender.isBlank()) return@on
@@ -1923,6 +1935,7 @@ class VoiceRoomRepository @Inject constructor(
             }
 
             socket?.on("ice-candidate") { args ->
+                if (!canExchangeMedia()) return@on
                 var data = extractJsonPayload(args) ?: return@on
                 var sender = data.optString("sender").trim()
                 if (sender.isBlank()) return@on
@@ -2255,6 +2268,11 @@ class VoiceRoomRepository @Inject constructor(
         }
     }
 
+    private fun isAdmittedMediaSocket(current: Socket): Boolean {
+        val admittedId = admittedMediaSocketId
+        return admittedId != null && current.connected() && current.id() == admittedId
+    }
+
     // Signaling Hooks called by Repository
     private fun initializeWebRTC(userId: String) {
         var events = object : conectate.com.data.webrtc.SignalingEvents {
@@ -2264,7 +2282,7 @@ class VoiceRoomRepository @Inject constructor(
                     put("offer", offer)
                     put("userId", userId) // CRITICAL: Send ID for polite check
                 }
-                socket?.emit("offer", data)
+                socket?.takeIf(::isAdmittedMediaSocket)?.emit("offer", data)
             }
 
             override fun onSendAnswer(targetSocketId: String, answer: org.json.JSONObject) {
@@ -2273,7 +2291,7 @@ class VoiceRoomRepository @Inject constructor(
                     put("answer", answer)
                     put("userId", userId)
                 }
-                socket?.emit("answer", data)
+                socket?.takeIf(::isAdmittedMediaSocket)?.emit("answer", data)
             }
 
             override fun onSendIceCandidate(targetSocketId: String, candidate: org.json.JSONObject) {
@@ -2282,7 +2300,7 @@ class VoiceRoomRepository @Inject constructor(
                     put("candidate", candidate)
                     put("userId", userId)
                 }
-                socket?.emit("ice-candidate", data)
+                socket?.takeIf(::isAdmittedMediaSocket)?.emit("ice-candidate", data)
             }
         }
         
@@ -2505,6 +2523,7 @@ class VoiceRoomRepository @Inject constructor(
                 activeRoomId = null
                 val closingSocket = socket
                 socket = null
+                admittedMediaSocketId = null
                 closingSocket?.off()
                 closingSocket?.disconnect()
             }

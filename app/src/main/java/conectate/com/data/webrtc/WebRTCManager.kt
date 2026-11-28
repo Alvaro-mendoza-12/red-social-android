@@ -393,6 +393,24 @@ class WebRTCManager(
         this.localSocketId = socketId
     }
 
+    fun bindVoiceSignalingSocket(userId: String, socketId: String, onBound: () -> Unit) {
+        executor.execute {
+            if (localSocketId.isNotBlank() && localSocketId != socketId) {
+                // A new signaling identity replaces every peer session but keeps local capture.
+                mediaCallbackGeneration.incrementAndGet()
+                networkRecoveryGeneration.incrementAndGet()
+                networkRecoveryJob?.cancel()
+                networkRecoveryJob = null
+                peerConnections.keys.toList().forEach { peerId ->
+                    detachPeerInternal(peerId)?.let(::disposePeerAfterRendererDetach)
+                }
+                iceCandidateQueue.clear()
+            }
+            setCurrentUser(userId, socketId)
+            onBound()
+        }
+    }
+
     fun setSignalingEvents(events: SignalingEvents) { signalingEvents = events }
 
     /**
@@ -1789,14 +1807,18 @@ class WebRTCManager(
             if (collision) {
                 // POLITE PEER: Rollback then process remote offer
                 Log.i("WebRTC", "🤝 GLARE: Collision! POLITE peer rolling back for $peerKey")
+                val generation = mediaCallbackGeneration.get()
+                fun resumeOffer() = executor.execute {
+                    if (generation == mediaCallbackGeneration.get()) processOffer(peerKey, pc, offerSdp)
+                }
                 pc.setLocalDescription(object : SdpObserverAdapter() {
                     override fun onSetSuccess() {
                         Log.d("WebRTC", "Rollback SUCCESS for $peerKey. Processing remote offer...")
-                        executor.execute { processOffer(peerKey, pc, offerSdp) }
+                        resumeOffer()
                     }
                     override fun onSetFailure(s: String?) {
                         Log.e("WebRTC", "Rollback FAILED for $peerKey: $s. Trying to proceed anyway...")
-                        executor.execute { processOffer(peerKey, pc, offerSdp) }
+                        resumeOffer()
                     }
                 }, SessionDescription(SessionDescription.Type.ROLLBACK, ""))
                 return@execute
@@ -1807,10 +1829,12 @@ class WebRTCManager(
     }
 
     private fun processOffer(socketId: String, pc: PeerConnection, sdp: String) {
+        val generation = mediaCallbackGeneration.get()
         isSettingRemoteOfferPending[socketId] = true
         Log.d("WebRTC", "Setting Remote Description (OFFER) for $socketId")
         pc.setRemoteDescription(object : SdpObserverAdapter() {
             override fun onSetSuccess() {
+                if (generation != mediaCallbackGeneration.get()) return
                 Log.d("WebRTC", "Remote Description (OFFER) SET successfully for $socketId")
                 cancelGlareRecovery(socketId)
                 ignoreOffer[socketId] = false
@@ -1824,9 +1848,10 @@ class WebRTCManager(
                     direction = RtpTransceiver.RtpTransceiverDirection.SEND_RECV
                 }
                 drainIceQueue(socketId, pc)
-                createAnswer(socketId, pc)
+                createAnswer(socketId, pc, generation)
             }
             override fun onSetFailure(s: String?) {
+                if (generation != mediaCallbackGeneration.get()) return
                 cancelGlareRecovery(socketId)
                 ignoreOffer[socketId] = false
                 isSettingRemoteOfferPending[socketId] = false
@@ -1861,10 +1886,12 @@ class WebRTCManager(
                 return@execute
             }
             Log.d("WebRTC", "Setting Remote Description (ANSWER) for $peerKey")
+            val generation = mediaCallbackGeneration.get()
             isSettingRemoteAnswerPending[peerKey] = true
             offerRetryJobs.remove(peerKey)?.cancel()
             pc.setRemoteDescription(object : SdpObserverAdapter() {
                 override fun onSetSuccess() {
+                    if (generation != mediaCallbackGeneration.get()) return
                     localOfferTimeoutJobs.remove(peerKey)?.cancel()
                     Log.d("WebRTC", "Remote Description (ANSWER) SET successfully for $peerKey")
                     isSettingRemoteAnswerPending[peerKey] = false
@@ -1874,6 +1901,7 @@ class WebRTCManager(
                     makingOffer[peerKey] = false 
                 }
                 override fun onSetFailure(s: String?) { 
+                    if (generation != mediaCallbackGeneration.get()) return
                     Log.e("WebRTC", "Remote Description (ANSWER) FAILED: $s ($peerKey)")
                     isSettingRemoteAnswerPending[peerKey] = false
                     cancelGlareRecovery(peerKey)
@@ -1985,12 +2013,14 @@ class WebRTCManager(
     }
 
     private fun createOffer(socketId: String, pc: PeerConnection, iceRestart: Boolean = false) {
+        val generation = mediaCallbackGeneration.get()
         var constraints = MediaConstraints()
         if (iceRestart) {
             constraints.mandatory.add(MediaConstraints.KeyValuePair("IceRestart", "true"))
         }
         pc.createOffer(object : SdpObserverAdapter() {
             override fun onCreateSuccess(d: SessionDescription?) {
+                if (generation != mediaCallbackGeneration.get()) return
                 var desc = d
                 if (desc == null) {
                     makingOffer[socketId] = false
@@ -2001,9 +2031,11 @@ class WebRTCManager(
                 Log.d("WebRTC", "Local Offer CREATED for $socketId")
                 pc.setLocalDescription(object : SdpObserverAdapter() {
                     override fun onSetSuccess() {
+                        if (generation != mediaCallbackGeneration.get()) return
                         Log.d("WebRTC", "Local Offer SET for $socketId")
                         // v24.3: Apply Bitrate control after setting local description
                         setMaxBitrate(pc, socketId)
+                        if (generation != mediaCallbackGeneration.get()) return
                         signalingEvents.onSendOffer(socketId, JSONObject().apply { 
                             put("type", "offer")
                             put("sdp", preferredDesc.description)
@@ -2017,6 +2049,7 @@ class WebRTCManager(
                             // still fetching credentials and preparing its answer.
                             delay(20_000L)
                             executor.execute {
+                                if (generation != mediaCallbackGeneration.get()) return@execute
                                 localOfferTimeoutJobs.remove(socketId)
                                 val activePc = peerConnections[socketId] ?: return@execute
                                 if (activePc.signalingState() != PeerConnection.SignalingState.HAVE_LOCAL_OFFER) {
@@ -2025,6 +2058,7 @@ class WebRTCManager(
                                 Log.w("WebRTC", "Offer answer timeout for $socketId; rolling back")
                                 activePc.setLocalDescription(object : SdpObserverAdapter() {
                                     override fun onSetSuccess() {
+                                        if (generation != mediaCallbackGeneration.get()) return
                                         makingOffer[socketId] = false
                                     }
 
@@ -2036,22 +2070,26 @@ class WebRTCManager(
                         }
                     }
                     override fun onSetFailure(s: String?) {
+                        if (generation != mediaCallbackGeneration.get()) return
                         makingOffer[socketId] = false
                         Log.e("WebRTC", "Local Offer SET FAILED: $s ($socketId)")
                     }
                 }, preferredDesc)
             }
             override fun onCreateFailure(s: String?) {
+                if (generation != mediaCallbackGeneration.get()) return
                 makingOffer[socketId] = false
                 Log.e("WebRTC", "Local Offer CREATE FAILED: $s ($socketId)")
             }
         }, constraints)
     }
 
-    private fun createAnswer(socketId: String, pc: PeerConnection) {
+    private fun createAnswer(socketId: String, pc: PeerConnection, generation: Long) {
+        if (generation != mediaCallbackGeneration.get()) return
         var constraints = MediaConstraints()
         pc.createAnswer(object : SdpObserverAdapter() {
             override fun onCreateSuccess(d: SessionDescription?) {
+                if (generation != mediaCallbackGeneration.get()) return
                 var desc = d
                 if (desc == null) {
                     isSettingRemoteOfferPending[socketId] = false
@@ -2062,10 +2100,12 @@ class WebRTCManager(
                 Log.d("WebRTC", "Local Answer CREATED for $socketId")
                 pc.setLocalDescription(object : SdpObserverAdapter() {
                     override fun onSetSuccess() {
+                        if (generation != mediaCallbackGeneration.get()) return
                         isSettingRemoteOfferPending[socketId] = false
                         Log.d("WebRTC", "Local Answer SET for $socketId")
                         // v24.3: Apply Bitrate control after setting local description
                         setMaxBitrate(pc, socketId)
+                        if (generation != mediaCallbackGeneration.get()) return
                         signalingEvents.onSendAnswer(socketId, JSONObject().apply { 
                             put("type", "answer")
                             put("sdp", preferredDesc.description)
@@ -2073,12 +2113,14 @@ class WebRTCManager(
                         })
                     }
                     override fun onSetFailure(s: String?) {
+                        if (generation != mediaCallbackGeneration.get()) return
                         isSettingRemoteOfferPending[socketId] = false
                         Log.e("WebRTC", "Local Answer SET FAILED: $s ($socketId)")
                     }
                 }, preferredDesc)
             }
             override fun onCreateFailure(s: String?) {
+                if (generation != mediaCallbackGeneration.get()) return
                 isSettingRemoteOfferPending[socketId] = false
                 Log.e("WebRTC", "Local Answer CREATE FAILED: $s ($socketId)")
             }
