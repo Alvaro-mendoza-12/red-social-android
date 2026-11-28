@@ -1,8 +1,10 @@
 # Novvin — Documentación oficial del proyecto
 
-Estado documental al 15 de noviembre de 2026. Esta es la entrada para desarrollo, operación y traspaso técnico.
+Estado documental al 28 de noviembre de 2026. Esta es la entrada para desarrollo, operación y traspaso técnico.
 
 ## Estado vigente
+
+La [continuación 290](290-chat-web-subidas-indisponibles.md) explica el HTTP 503 al subir adjuntos en el chat web, conserva el mismo archivo tras recargar y mantiene el reintento manual. En un laboratorio con cuentas ficticias comprobó dos respuestas 503 y la entrega independiente de texto; pasaron 27 pruebas dirigidas, 1.363 pruebas web, ESLint y el build. El API activo de Ubuntu sigue en `/ready 503` por ClamAV. Esto no valida la APK ni cierra la revisión integral.
 
 La [continuación 161 retomada](161-stickers-visibilidad-y-recuperacion-2026-11-15.md) corrige callbacks de visibilidad obsoletos y añade recuperación acotada de fallos transitorios de medios, conservando identidad, permisos y capacidades de un uso. Aprueba 1.304 pruebas web, build y selector con 24/24 imágenes en tres anchos con datos ficticios. Despliegue y sesión real del propietario, un rechazo de catálogo, APK actualizada y revisión integral siguen pendientes.
 

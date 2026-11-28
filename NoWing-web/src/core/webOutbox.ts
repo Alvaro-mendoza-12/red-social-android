@@ -199,7 +199,15 @@ async function deliver(item: Pending) {
       const blob = normalizeDocumentBlob(file.blob, file.name)
       const body = new FormData(); body.set('bucket', file.bucket); body.set('path', file.path); body.set('file', blob, file.name)
       // Upload time includes the server's antivirus scan, as well as transferring bytes.
-      const result = await fallbackApiJson<{ object: { publicUrl: string } }>('/v1/storage/upload', { method: 'POST', body, expectedAccountId: item.owner, signal: AbortSignal.timeout(1200000),onUploadProgress:value=>setOutboxProgress({owner:item.owner,id:item.id,...value}) })
+      const result = await fallbackApiJson<{ object: { publicUrl: string } }>('/v1/storage/upload', {
+        method: 'POST', body, expectedAccountId: item.owner, signal: AbortSignal.timeout(1200000),
+        onUploadProgress: value => setOutboxProgress({ owner: item.owner, id: item.id, ...value }),
+      }).catch((error: unknown) => {
+        if ((error as { status?: number })?.status === 503) {
+          throw new Error('OUTBOX_UPLOAD_TEMPORARILY_UNAVAILABLE', { cause: error })
+        }
+        throw error
+      })
       requireOwner(item.owner); file.uploadedUrl = result.object.publicUrl; await put('files', file)
     }
     if (file.favoriteSticker && !file.favoriteSaved) {

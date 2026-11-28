@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-28T16:44:23.909680+00:00",
-  "baseCommit": "dcbbfe0bf36b3f9fc98553b008c6632eef52d565",
+  "generatedAtUtc": "2026-11-28T17:16:23.217429+00:00",
+  "baseCommit": "10277326e4bb8007a46ecc37e750cdc31b57473a",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,25 +10,25 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3428,
-    "code-read": 1133,
-    "partial": 326
+    "pending": 3442,
+    "code-read": 1127,
+    "partial": 319
   },
   "countsByPhase": {
     "android": {
-      "pending": 1355,
-      "partial": 148,
-      "code-read": 660
+      "pending": 1367,
+      "partial": 141,
+      "code-read": 655
     },
     "documentation": {
-      "pending": 758,
-      "code-read": 73,
-      "partial": 22
+      "pending": 757,
+      "code-read": 74,
+      "partial": 23
     },
     "server": {
-      "pending": 713,
-      "code-read": 222,
-      "partial": 57
+      "pending": 717,
+      "code-read": 220,
+      "partial": 55
     },
     "tooling-and-other": {
       "code-read": 44,
@@ -36,8 +36,8 @@
       "partial": 11
     },
     "web": {
-      "partial": 88,
-      "pending": 468,
+      "partial": 89,
+      "pending": 467,
       "code-read": 134
     }
   },
@@ -1701,8 +1701,10 @@
     {
       "file": "NoWing-web/src/__tests__/core/outboxFailureMessage.test.ts",
       "phase": "web",
-      "gitBlobId": "e39086be141542fe38f25a180d1d9494e2c4808b",
-      "reviewStatus": "pending"
+      "gitBlobId": "925405c49b0b4ca5443c40f34b744e3d7bc4b4e0",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/290-chat-web-subidas-indisponibles.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/src/__tests__/core/outboxPreviewRegistry.test.ts",
@@ -3411,9 +3413,9 @@
     {
       "file": "NoWing-web/src/core/outboxFailureMessage.ts",
       "phase": "web",
-      "gitBlobId": "cc3bf5bc3fb5e071e97dd6a3cd89d8ab980e71f8",
+      "gitBlobId": "d80f872d0f76708037d14facbd0acdf3ce95e158",
       "reviewStatus": "code-read",
-      "evidence": "NoWing-web/src/__tests__/features/messages/chatPageInteractions.test.tsx",
+      "evidence": "docs/oficial/290-chat-web-subidas-indisponibles.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -3637,9 +3639,9 @@
     {
       "file": "NoWing-web/src/core/webOutbox.ts",
       "phase": "web",
-      "gitBlobId": "545f2a329016a8b91bd6b35026bfbb389cb9fa2a",
-      "reviewStatus": "code-read",
-      "evidence": "NoWing-web/src/__tests__/features/messages/chatPageInteractions.test.tsx",
+      "gitBlobId": "9dd1d107bf24caa8c4f5efe82ed79331e9de9267",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/290-chat-web-subidas-indisponibles.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -3869,7 +3871,7 @@
       "phase": "web",
       "gitBlobId": "ee5ad8e561094aee429cd8d42a6d53198bc6f198",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/268-solicitudes-web-y-validacion-2026-11-27.md",
+      "evidence": "docs/oficial/290-chat-web-subidas-indisponibles.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -6822,9 +6824,7 @@
       "file": "app/src/main/java/conectate/com/core/messaging/MessageForwardingPolicy.kt",
       "phase": "android",
       "gitBlobId": "bbd6fa6cdd975ebb1f5b9ba27001bc206fd9e333",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/core/messaging/MessageLocalDate.kt",
@@ -7692,9 +7692,7 @@
       "file": "app/src/main/java/conectate/com/data/localfallback/LocalFallbackApiClient.kt",
       "phase": "android",
       "gitBlobId": "24e32b6a14429ce6947f63bcc124443056f1002c",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/MessageMarkers.kt",
@@ -8120,9 +8118,7 @@
       "file": "app/src/main/java/conectate/com/data/model/SharedMessageContent.kt",
       "phase": "android",
       "gitBlobId": "4c81b07aa3153fb3fe50ad5a16ef53f49a283394",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/SharedVideoReference.kt",
@@ -8914,9 +8910,7 @@
       "file": "app/src/main/java/conectate/com/data/repository/SharedMessageRepository.kt",
       "phase": "android",
       "gitBlobId": "93cf3c8bb35816b220d58462fdc47403999f0506",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/SocializationRepository.kt",
@@ -10566,9 +10560,7 @@
       "file": "app/src/main/java/conectate/com/presentation/components/MessageBubble.kt",
       "phase": "android",
       "gitBlobId": "d64032aed6e4284ad49aea3006c0e9235f5bd25d",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/components/MessageMediaClusterGrid.kt",
@@ -10698,9 +10690,7 @@
       "file": "app/src/main/java/conectate/com/presentation/components/SharedPostMessageCard.kt",
       "phase": "android",
       "gitBlobId": "d1c75abed197f6082b8a42e7a7af2e22aebf456f",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/components/SharedVideoCard.kt",
@@ -11390,9 +11380,7 @@
       "file": "app/src/main/java/conectate/com/presentation/messages/ChatScreen.kt",
       "phase": "android",
       "gitBlobId": "6ffe839b0bf05e8e631f441ad107a34b9d599005",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/ChatViewModel.kt",
@@ -11514,9 +11502,7 @@
       "file": "app/src/main/java/conectate/com/presentation/messages/CommunityChatScreen.kt",
       "phase": "android",
       "gitBlobId": "b95955d0edf6b1a372c22f28c1eec9279bf19f39",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/CommunityChatViewModel.kt",
@@ -11696,9 +11682,7 @@
       "file": "app/src/main/java/conectate/com/presentation/messages/GroupChatScreen.kt",
       "phase": "android",
       "gitBlobId": "427ee0df3be0bdb08955dd49ffd65f09c311c902",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/GroupChatViewModel.kt",
@@ -12062,9 +12046,7 @@
       "file": "app/src/main/java/conectate/com/presentation/messages/ShareDestinationViewModel.kt",
       "phase": "android",
       "gitBlobId": "4fb9e8353a256989b31913f8f7e5c94b91f72a67",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/SharePayloadUtils.kt",
@@ -12112,9 +12094,7 @@
       "file": "app/src/main/java/conectate/com/presentation/messages/UniversalShareHost.kt",
       "phase": "android",
       "gitBlobId": "297bae6d5faee99fc2b9e2e96a2f07e2f78515e4",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/UniversalShareModels.kt",
@@ -15990,9 +15970,7 @@
       "file": "app/src/test/java/conectate/com/data/localfallback/SharedPostTransportTest.kt",
       "phase": "android",
       "gitBlobId": "77a1ff5ebfbb7f184ebaf58923012ce69112e7d8",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/test/java/conectate/com/data/localfallback/StorageUploadPolicyTest.kt",
@@ -23165,6 +23143,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "docs/oficial/290-chat-web-subidas-indisponibles.md",
+      "phase": "documentation",
+      "gitBlobId": "6a2609979105f5cc723c327ab54e33174d402f4c",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/290-chat-web-subidas-indisponibles.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/30-identidades-offline-por-cuenta-2026-09-17.md",
       "phase": "documentation",
       "gitBlobId": "f0194694aa19d6fc155992b48eb17e9a73cfba6d",
@@ -23591,8 +23577,10 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "dbe97e02c53b68f5d149d6857d6142a9bc9c5a3e",
-      "reviewStatus": "pending"
+      "gitBlobId": "f6061fc856a98cab171bea57100f60eef347c81f",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/290-chat-web-subidas-indisponibles.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/VALIDACION_ANDROID_E729365.json",
@@ -25758,9 +25746,7 @@
       "file": "infrastructure/local-fallback/api/src/contracts/message-shared-content.schema.json",
       "phase": "server",
       "gitBlobId": "c259e31fe42dc3160d6e933bf9afa56a9b1502d1",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "infrastructure/local-fallback/api/src/conversation-activity-routes.js",
@@ -25806,9 +25792,7 @@
       "file": "infrastructure/local-fallback/api/src/data-routes.js",
       "phase": "server",
       "gitBlobId": "3036f2a1a5f06bdbee55eb7ab1ce2670940a9592",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/244-juegos-de-mesa-perfil-rondas-2026-11-25.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "infrastructure/local-fallback/api/src/database-pool-errors.js",
@@ -26144,9 +26128,7 @@
       "file": "infrastructure/local-fallback/api/src/message-shared-content.js",
       "phase": "server",
       "gitBlobId": "de1231e2b98c32ddb87c1a787bbb2e3fb5e765d6",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "infrastructure/local-fallback/api/src/messaging-upload-policy.js",
@@ -27696,9 +27678,7 @@
       "file": "infrastructure/local-fallback/api/tests/message-shared-content.test.js",
       "phase": "server",
       "gitBlobId": "6f1abe2ad11552691c1414698d02a7558635159c",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/238-fase-1-compartir-publicaciones-android-2026-11-22.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "reviewStatus": "pending"
     },
     {
       "file": "infrastructure/local-fallback/api/tests/messaging-upload-policy.test.js",

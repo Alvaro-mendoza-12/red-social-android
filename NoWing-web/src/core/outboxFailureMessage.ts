@@ -6,6 +6,7 @@ export function outboxFailureMessage(error: unknown) {
  if(code==='CHAT_MEDIA_REFERENCE_FORBIDDEN'||code==='COLLECTION_MEDIA_REFERENCE_FORBIDDEN') return 'Este archivo ya no está disponible para enviar. Adjunta otra copia o elige otro sticker.'
  if(code==='AUTH_REQUIRED'||code==='INVALID_TOKEN') return 'Vuelve a iniciar sesión para enviar el mensaje. Tu mensaje sigue guardado aquí.'
  if(code==='CHAT_ACCESS_DENIED'||code==='COLLECTION_ACCESS_DENIED') return 'Ya no tienes acceso a esta conversación.'
+ if(code==='OUTBOX_UPLOAD_TEMPORARILY_UNAVAILABLE') return 'Las subidas no están disponibles en este momento. Tu archivo sigue guardado. Reintenta más tarde.'
  if(code==='STORAGE_SCAN_LIMIT_EXCEEDED'||code==='STORAGE_SCAN_TIMEOUT') return 'No se completó la verificación del archivo. Puedes reintentar sin volver a adjuntarlo.'
  if(code==='UNSUPPORTED_OR_MISMATCHED_MEDIA_TYPE') return 'El formato del archivo no coincide con su extensión. Reintenta con la web actualizada; si continúa, guarda otra copia del documento y adjúntala.'
  if(code==='EXECUTABLE_UPLOAD_BLOCKED') return 'No se permite enviar archivos ejecutables. Adjunta un documento o un archivo de datos.'
