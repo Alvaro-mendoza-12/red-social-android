@@ -9,11 +9,11 @@ import conectate.com.data.repository.isLiveInvitationUpdate
 import conectate.com.data.repository.isLiveInvitationChannelReady
 import conectate.com.data.repository.mergeLiveInvitations
 import conectate.com.data.signaling.SignalingConfig
+import conectate.com.data.supabase.AuthSessionMutationGuard
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.onSubscription
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromJsonElement
@@ -29,6 +29,7 @@ import org.junit.runner.RunWith
 import java.io.File
 import java.util.UUID
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 
 /** No login, logout, or changes to the handset owner's account. */
 @RunWith(AndroidJUnit4::class)
@@ -54,7 +55,14 @@ class LiveInvitationRealtimeAuditTest {
         val liveId = request("/v1/data/live", host, body = JSONObject()
             .put("title", "Invitaciones QA temporal").put("source", "audio"))
             .getJSONObject("stream").getString("id")
-        val realtime = UbuntuRealtimeClient()
+        val owner = AuthSessionMutationGuard()
+        val socketToken = AtomicReference(guest.getString("token"))
+        val realtime = UbuntuRealtimeClient(
+            { owner.captureAccountLease { userId } },
+            socketToken::get,
+            owner::commitForLease,
+            http::newWebSocket,
+        )
         val invitations = MutableStateFlow<List<LiveGuestInvitation>>(emptyList())
         var collector: Job? = null
         try {
@@ -68,9 +76,9 @@ class LiveInvitationRealtimeAuditTest {
                 .getJSONObject("invitation").getString("id")
             val coldStart = System.nanoTime()
             collector = launch(Dispatchers.Default, start = CoroutineStart.UNDISPATCHED) {
-                realtime.events.onSubscription {
-                    realtime.updateAccessToken(guest.getString("token"))
-                    realtime.subscribe("user:$userId")
+                realtime.eventsOnSubscription {
+                    realtime.replaceUserSubscription(userId)
+                    realtime.updateAccessToken(socketToken.get())
                 }.collect { envelope ->
                     if (isLiveInvitationChannelReady(envelope, userId, userId)) {
                         val snapshot = request("/v1/data/live/$liveId/guests/invitations", guest, "GET")
@@ -105,6 +113,7 @@ class LiveInvitationRealtimeAuditTest {
                     .put("pollingUsed", false).put("lateSnapshotPreservedAcceptance", true)
                     .put("ownerLoginUnchanged", true).toString(2))
         } finally {
+            socketToken.set("")
             realtime.updateAccessToken("")
             collector?.cancelAndJoin()
             request("/v1/data/live/$liveId/state", host, "PATCH", JSONObject().put("isActive", false))

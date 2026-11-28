@@ -190,7 +190,6 @@ class ProfileCompactHeaderDeviceAuditTest {
                                 ProfilePublicIdentity("alvaro", "N12345", Color(0xFF6200EE), {}, isAdmin = true)
                                 Row {
                                     BadgeRow(
-                                        userName = null,
                                         badges = listOf(Badge("founder", "Fundador", null, "★", "#6200EE", "manual")),
                                         includeAdmin = false,
                                         modifier = Modifier.weight(1f),
