@@ -4,6 +4,8 @@ Estado documental al 28 de noviembre de 2026. Esta es la entrada para desarrollo
 
 ## Estado vigente
 
+La [continuación 296](296-borradores-independientes-live-2026-11-28.md) conserva los borradores de encuestas y preguntas y limpia cada formulario tras su propia confirmación. Pasaron siete casos de LIVE en Android 16 y 70 pruebas JVM. Quedan pendientes los recorridos autenticados en dos teléfonos y la entrega firmada con estas correcciones.
+
 La [continuación 297](297-reloj-de-rondas-en-el-controlador-2026-11-28.md) pasa las pruebas al reloj real de Rondas y corrige un desbordamiento de fechas extremas. El caso falló con la referencia y pasaron 29 casos Kotlin/JUnit con el ajuste. Pasaron también 19 casos Node del contrato del ciclo. Quedan pendientes el build completo de Android y el recorrido autenticado de la ronda.
 
 La [continuación 295](295-reloj-torneo-en-android-2026-11-28.md) valida en Android 16 el reloj visible del torneo, el ranking y el podio después de jugar ajedrez local y en línea con transporte de prueba. También pasan dos casos de multimedia de invitado. El ensayo usa paquetes de depuración precompilados con ART.

@@ -85,7 +85,7 @@ class LiveAudienceSessionTest {
             token.complete(Result.success("token-of-new-visit")); runCurrent()
             assertTrue(f.writes.isEmpty())
             assertFalse(f.model.busy.value)
-            assertEquals(0, f.model.createdVersion.value)
+            assertEquals(0, f.model.creationVersions.value.question)
         } finally { f.model.stop(); runCurrent(); Dispatchers.resetMain() }
     }
 
@@ -104,11 +104,24 @@ class LiveAudienceSessionTest {
             }
             f.model.ask("Same question"); runCurrent()
             assertNotNull(f.model.error.value)
-            assertEquals(0, f.model.createdVersion.value)
+            assertEquals(0, f.model.creationVersions.value.question)
             f.model.ask("Same question"); runCurrent()
             assertEquals(f.writes[0]["requestNonce"], f.writes[1]["requestNonce"])
-            assertEquals(1, f.model.createdVersion.value)
+            assertEquals(1, f.model.creationVersions.value.question)
             assertNull(f.model.error.value)
+        } finally { f.model.stop(); runCurrent(); Dispatchers.resetMain() }
+    }
+
+    @Test fun aConfirmationAdvancesOnlyTheVersionOfItsForm() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        val f = Fixture(dispatcher)
+        try {
+            f.model.bind(f.live); runCurrent()
+            f.model.createPoll("Next activity?", listOf("Draw", "Talk"), 300); runCurrent()
+            assertEquals(LiveAudienceCreationVersions(poll = 1), f.model.creationVersions.value)
+            f.model.ask("What should we bring?"); runCurrent()
+            assertEquals(LiveAudienceCreationVersions(poll = 1, question = 1), f.model.creationVersions.value)
         } finally { f.model.stop(); runCurrent(); Dispatchers.resetMain() }
     }
 
@@ -168,7 +181,7 @@ class LiveAudienceSessionTest {
             f.model.ask("Original question"); runCurrent()
             assertEquals(2, f.writes.size)
             assertEquals(f.writes.first()["requestNonce"], f.writes.last()["requestNonce"])
-            assertEquals(1, f.model.createdVersion.value)
+            assertEquals(1, f.model.creationVersions.value.question)
         } finally { f.model.stop(); runCurrent(); Dispatchers.resetMain() }
     }
 
@@ -198,7 +211,7 @@ class LiveAudienceSessionTest {
             f.model.stop()
             token.complete(Result.success("fixture-token")); runCurrent()
             assertTrue(f.writes.isEmpty())
-            assertEquals(0, f.model.createdVersion.value)
+            assertEquals(0, f.model.creationVersions.value.question)
             assertFalse(f.model.busy.value)
         } finally { f.model.stop(); runCurrent(); Dispatchers.resetMain() }
     }
@@ -232,12 +245,12 @@ class LiveAudienceSessionTest {
             val nonce = f.writes.single().getValue("requestNonce")
             f.model.stop()
             response.complete(f.state("Late confirmation")); runCurrent()
-            assertEquals(0, f.model.createdVersion.value)
+            assertEquals(0, f.model.creationVersions.value.question)
             f.request = { _, _ -> Result.success(f.state("Confirmed on resume")) }
             f.model.bind(f.live); runCurrent()
             f.model.ask("Same question"); runCurrent()
             assertEquals(nonce, f.writes.last().getValue("requestNonce"))
-            assertEquals(1, f.model.createdVersion.value)
+            assertEquals(1, f.model.creationVersions.value.question)
         } finally { f.model.stop(); runCurrent(); Dispatchers.resetMain() }
     }
 }

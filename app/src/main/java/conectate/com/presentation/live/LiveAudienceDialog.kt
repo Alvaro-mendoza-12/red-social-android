@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.QuestionAnswer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -32,7 +33,7 @@ fun LiveAudienceDialog(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
-    val created by viewModel.createdVersion.collectAsStateWithLifecycle()
+    val creationVersions by viewModel.creationVersions.collectAsStateWithLifecycle()
     LifecycleResumeEffect(liveId, currentUserId) {
         viewModel.bind(liveId)
         onPauseOrDispose { viewModel.stop() }
@@ -44,7 +45,7 @@ fun LiveAudienceDialog(
                 modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().heightIn(max = maxHeight * 0.88f),
             ) {
                 key(liveId, currentUserId) {
-                    LiveAudienceContent(state, error, busy, created, currentUserId, onDismiss,
+                    LiveAudienceContent(state, error, busy, creationVersions, currentUserId, onDismiss,
                         viewModel::retry, viewModel::createPoll, viewModel::ask, viewModel::vote,
                         { item, status, answer, pin -> viewModel.update(item, status, answer, pin) })
                 }
@@ -66,7 +67,7 @@ internal fun LiveAudienceContent(
     state: LiveAudienceState?,
     error: String?,
     busy: Boolean,
-    createdVersion: Int,
+    creationVersions: LiveAudienceCreationVersions,
     currentUserId: String,
     onDismiss: () -> Unit,
     onRetry: () -> Unit,
@@ -78,13 +79,19 @@ internal fun LiveAudienceContent(
     var tab by rememberSaveable { mutableStateOf("poll") }
     var create by rememberSaveable { mutableStateOf(false) }
     var question by rememberSaveable { mutableStateOf("") }
-    var submissionVersion by remember { mutableIntStateOf(createdVersion) }
-    LaunchedEffect(createdVersion) {
-        if (createdVersion != submissionVersion) {
-            question = ""
+    val drafts = rememberSaveableStateHolder()
+    var handledQuestion by rememberSaveable { mutableIntStateOf(creationVersions.question) }
+    var handledPoll by rememberSaveable { mutableIntStateOf(creationVersions.poll) }
+    LaunchedEffect(creationVersions.question) {
+        if (creationVersions.question > handledQuestion) question = ""
+        handledQuestion = creationVersions.question
+    }
+    LaunchedEffect(creationVersions.poll) {
+        if (creationVersions.poll > handledPoll) {
             create = false
-            submissionVersion = createdVersion
+            drafts.removeState("poll")
         }
+        handledPoll = creationVersions.poll
     }
     Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -109,7 +116,7 @@ internal fun LiveAudienceContent(
                 val polls = state.items.filter { it.kind == "poll" && it.status != "dismissed" }
                 if (polls.isEmpty()) Text("Todavía no hay encuesta.")
                 if (state.canModerate && polls.none { it.status == "open" }) {
-                    if (create) PollComposer(busy, onCreatePoll)
+                    if (create) drafts.SaveableStateProvider("poll") { PollComposer(busy, onCreatePoll) }
                     else FilledTonalButton(onClick = { create = true }) { Text("Crear encuesta") }
                 }
                 polls.forEach { poll ->

@@ -30,7 +30,7 @@ class LiveAudienceInteractionDeviceTest {
             MaterialTheme {
                 CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 1.5f)) {
                     Box(Modifier.size(width = 170.dp, height = 300.dp)) {
-                        LiveAudienceContent(LiveAudienceState(canModerate = true), null, false, 0, "host",
+                        LiveAudienceContent(LiveAudienceState(canModerate = true), null, false, LiveAudienceCreationVersions(), "host",
                             {}, {}, { _, _, _ -> }, {}, { _, _ -> }, { _, _, _, _ -> })
                     }
                 }
@@ -53,7 +53,7 @@ class LiveAudienceInteractionDeviceTest {
         val submissions = mutableListOf<String>()
         restoration.setContent {
             MaterialTheme {
-                LiveAudienceContent(LiveAudienceState(), null, false, 0, "viewer",
+                LiveAudienceContent(LiveAudienceState(), null, false, LiveAudienceCreationVersions(), "viewer",
                     {}, {}, { _, _, _ -> }, { submissions.add(it) }, { _, _ -> }, { _, _, _, _ -> })
             }
         }
@@ -64,12 +64,47 @@ class LiveAudienceInteractionDeviceTest {
         compose.runOnIdle { assertEquals(listOf("¿Seguimos después de girar la pantalla?"), submissions) }
     }
 
+    @Test fun confirmingOneFormPreservesTheOtherDraftAcrossTabs() {
+        val versions = mutableStateOf(LiveAudienceCreationVersions())
+        var publishedPoll: String? = null
+        val questions = mutableListOf<String>()
+        compose.setContent {
+            MaterialTheme {
+                LiveAudienceContent(LiveAudienceState(canModerate = true), null, false, versions.value, "host",
+                    {}, {}, { title, _, _ -> publishedPoll = title }, { questions.add(it) },
+                    { _, _ -> }, { _, _, _, _ -> })
+            }
+        }
+        compose.onNodeWithText("Crear encuesta").performScrollTo().performClick()
+        compose.onNodeWithText("Pregunta de la encuesta").performScrollTo().performTextInput("Siguiente actividad")
+        compose.onNodeWithText("Respuesta 1").performScrollTo().performTextInput("Dibujar")
+        compose.onNodeWithText("Respuesta 2").performScrollTo().performTextInput("Conversar")
+        compose.onNodeWithText("Preguntas").performScrollTo().performClick()
+        compose.onNodeWithText("Tu pregunta").performScrollTo().performTextInput("¿A qué hora?")
+        compose.onNodeWithText("Enviar pregunta").performScrollTo().performClick()
+        compose.runOnIdle { versions.value = LiveAudienceCreationVersions(question = 1) }
+        compose.onNodeWithText("Enviar pregunta").assertIsNotEnabled()
+
+        compose.onNodeWithText("Tu pregunta").performScrollTo().performTextInput("¿Qué llevamos?")
+        compose.onNodeWithText("Encuesta").performScrollTo().performClick()
+        compose.onNodeWithText("Publicar encuesta").performScrollTo().assertIsEnabled().performClick()
+        compose.runOnIdle {
+            assertEquals("Siguiente actividad", publishedPoll)
+            versions.value = LiveAudienceCreationVersions(poll = 1, question = 1)
+        }
+        compose.onNodeWithText("Crear encuesta").performScrollTo().performClick()
+        compose.onNodeWithText("Publicar encuesta").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithText("Preguntas").performScrollTo().performClick()
+        compose.onNodeWithText("Enviar pregunta").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf("¿A qué hora?", "¿Qué llevamos?"), questions) }
+    }
+
     @Test fun pollDraftSurvivesSavedStateRestoration() {
         val restoration = StateRestorationTester(compose)
         var recorded: Triple<String, List<String>, Int>? = null
         restoration.setContent {
             MaterialTheme {
-                LiveAudienceContent(LiveAudienceState(canModerate = true), null, false, 0, "host",
+                LiveAudienceContent(LiveAudienceState(canModerate = true), null, false, LiveAudienceCreationVersions(), "host",
                     {}, {}, { content, options, seconds -> recorded = Triple(content, options, seconds) },
                     {}, { _, _ -> }, { _, _, _, _ -> })
             }
@@ -92,7 +127,7 @@ class LiveAudienceInteractionDeviceTest {
         var recorded: String? = null
         restoration.setContent {
             MaterialTheme {
-                LiveAudienceContent(state, null, false, 0, "host",
+                LiveAudienceContent(state, null, false, LiveAudienceCreationVersions(), "host",
                     {}, {}, { _, _, _ -> }, {}, { _, _ -> }, { _, _, answer, _ -> recorded = answer })
             }
         }
@@ -109,7 +144,7 @@ class LiveAudienceInteractionDeviceTest {
         compose.setContent {
             MaterialTheme {
                 Box(Modifier.fillMaxSize()) {
-                    LiveAudienceContent(LiveAudienceState(canModerate = true), null, false, 0, "host",
+                    LiveAudienceContent(LiveAudienceState(canModerate = true), null, false, LiveAudienceCreationVersions(), "host",
                         {}, {}, { content, options, seconds -> recorded = Triple(content, options, seconds) },
                         {}, { _, _ -> }, { _, _, _, _ -> })
                 }
@@ -130,7 +165,7 @@ class LiveAudienceInteractionDeviceTest {
         compose.setContent {
             MaterialTheme {
                 Box(Modifier.fillMaxSize()) {
-                    LiveAudienceContent(LiveAudienceState(), error.value, false, created.intValue, "viewer",
+                    LiveAudienceContent(LiveAudienceState(), error.value, false, LiveAudienceCreationVersions(question = created.intValue), "viewer",
                         {}, {}, { _, _, _ -> }, { submissions.add(it) }, { _, _ -> }, { _, _, _, _ -> })
                 }
             }

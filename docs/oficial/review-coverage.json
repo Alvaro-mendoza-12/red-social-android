@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-29T03:43:16.189220+00:00",
-  "baseCommit": "cde774dbcd76920d6cdc46864f271d98d2da6c1f",
+  "generatedAtUtc": "2026-11-29T03:49:29.230300+00:00",
+  "baseCommit": "901887f01fd19d663e1a4f28e40e78a798955369",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,18 +11,18 @@
   },
   "counts": {
     "pending": 3432,
-    "code-read": 1138,
-    "partial": 325
+    "code-read": 1140,
+    "partial": 324
   },
   "countsByPhase": {
     "android": {
       "pending": 1358,
-      "partial": 146,
-      "code-read": 660
+      "partial": 145,
+      "code-read": 661
     },
     "documentation": {
       "pending": 756,
-      "code-read": 80,
+      "code-read": 81,
       "partial": 24
     },
     "server": {
@@ -5439,9 +5439,9 @@
     {
       "file": "app/src/androidTest/java/conectate/com/presentation/live/LiveAudienceInteractionDeviceTest.kt",
       "phase": "android",
-      "gitBlobId": "75e1ae71162f13134d9540797d78d7a9a69a3b14",
+      "gitBlobId": "cd4aeee9e8181748058c674ca31761dfd85ab5b1",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "evidence": "docs/oficial/296-borradores-independientes-live-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11045,17 +11045,17 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/live/LiveAudienceDialog.kt",
       "phase": "android",
-      "gitBlobId": "e75f3d40076bbadcb12b2559f4d6ad95da186761",
+      "gitBlobId": "6f0d9a129e72b727bda46593f4d037ac7916efdf",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "evidence": "docs/oficial/296-borradores-independientes-live-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/live/LiveAudienceViewModel.kt",
       "phase": "android",
-      "gitBlobId": "65b31e71f406430df5b7fe0290389e57b9609da2",
+      "gitBlobId": "a4ce9e46620639329a41b2c7164f19ee757e4d59",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "evidence": "docs/oficial/296-borradores-independientes-live-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -17679,9 +17679,9 @@
     {
       "file": "app/src/test/java/conectate/com/presentation/live/LiveAudienceSessionTest.kt",
       "phase": "android",
-      "gitBlobId": "625f47728c305859399e83f67079df5e61ab4ac7",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "gitBlobId": "7acc254785a0c5000f94279e9f52481986983b8c",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/296-borradores-independientes-live-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23219,6 +23219,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/296-borradores-independientes-live-2026-11-28.md",
+      "phase": "documentation",
+      "gitBlobId": "48b9b904d7a3cb1ead8ff6e6e08dfa423233bbe4",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/296-borradores-independientes-live-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/297-reloj-de-rondas-en-el-controlador-2026-11-28.md",
       "phase": "documentation",
       "gitBlobId": "cfbd36595c112edf5711746871db0d1b971c4c3b",
@@ -23653,9 +23661,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "15c0e6a2615707590cac155f6f23ccb5341bd640",
+      "gitBlobId": "d30c33b5284526a946a1d2666dd05594ce24135e",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/297-reloj-de-rondas-en-el-controlador-2026-11-28.md",
+      "evidence": "docs/oficial/296-borradores-independientes-live-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

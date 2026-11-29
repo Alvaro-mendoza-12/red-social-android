@@ -36,6 +36,8 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
+internal data class LiveAudienceCreationVersions(val poll: Int = 0, val question: Int = 0)
+
 @HiltViewModel
 class LiveAudienceViewModel internal constructor(
     private val requestApi: suspend (String, String, String, HttpMethod, JsonObject?) -> Result<LiveAudienceState>,
@@ -56,8 +58,8 @@ class LiveAudienceViewModel internal constructor(
     val error = _error.asStateFlow()
     private val _busy = MutableStateFlow(false)
     val busy = _busy.asStateFlow()
-    private val _createdVersion = MutableStateFlow(0)
-    val createdVersion = _createdVersion.asStateFlow()
+    private val _creationVersions = MutableStateFlow(LiveAudienceCreationVersions())
+    internal val creationVersions = _creationVersions.asStateFlow()
     private val requests = Mutex()
     private val sessionLock = Any()
     private var sessionJob: Job? = null
@@ -67,7 +69,11 @@ class LiveAudienceViewModel internal constructor(
     @Volatile private var accountOwner: AuthSessionLease? = null
     @Volatile private var activeOwner: AuthSessionLease? = null
     private var actionVersion = 0L
-    private val pendingCreates = mutableMapOf<String, Pair<String, String>>()
+    private enum class CreationKind(val path: String) {
+        POLL("/polls"), QUESTION("/questions"),
+    }
+
+    private val pendingCreates = mutableMapOf<CreationKind, Pair<String, String>>()
 
     fun bind(id: String) {
         val normalized = normalizeLiveSessionId(id) ?: return
@@ -161,22 +167,26 @@ class LiveAudienceViewModel internal constructor(
         }
     }
 
-    fun createPoll(content: String, options: List<String>, seconds: Int) = create("polls", buildJsonObject {
+    fun createPoll(content: String, options: List<String>, seconds: Int) = create(CreationKind.POLL, buildJsonObject {
         put("content", content.trim())
         put("options", JsonArray(options.map { JsonPrimitive(it.trim()) }))
         put("durationSeconds", seconds)
     })
 
-    fun ask(content: String) = create("questions", buildJsonObject { put("content", content.trim()) })
+    fun ask(content: String) = create(CreationKind.QUESTION, buildJsonObject { put("content", content.trim()) })
 
-    private fun create(kind: String, body: JsonObject) {
+    private fun create(kind: CreationKind, body: JsonObject) {
         if (_busy.value || activeOwner == null) return
         val payload = body.toString()
         val nonce = pendingCreates[kind]?.takeIf { it.first == payload }?.second ?: UUID.randomUUID().toString()
         pendingCreates[kind] = payload to nonce
-        mutate("/$kind", HttpMethod.Post, JsonObject(body + ("requestNonce" to JsonPrimitive(nonce)))) {
+        mutate(kind.path, HttpMethod.Post, JsonObject(body + ("requestNonce" to JsonPrimitive(nonce)))) {
             pendingCreates.remove(kind)
-            _createdVersion.value++
+            val versions = _creationVersions.value
+            _creationVersions.value = when (kind) {
+                CreationKind.POLL -> versions.copy(poll = versions.poll + 1)
+                CreationKind.QUESTION -> versions.copy(question = versions.question + 1)
+            }
         }
     }
 
