@@ -9,9 +9,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import conectate.com.core.concurrency.newSafeScope
+import java.util.LinkedHashMap
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
+
+private data class FeedSeenRecordKey(val account: String, val surface: String, val id: String)
 
 /** Visible IDs and their recency are isolated by account and surface. */
 @Singleton
@@ -26,8 +29,12 @@ class FeedSeenHistory @Inject constructor(@ApplicationContext context: Context) 
     }
     private val scope = newSafeScope("FeedSeenHistory", Dispatchers.IO)
     private val pending = mutableMapOf<Pair<String, String>, MutableMap<String, Long>>()
-    private val recorded = mutableMapOf<Pair<String, String>, MutableMap<String, Long>>()
+    private val recorded = LinkedHashMap<FeedSeenRecordKey, Long>(16, 0.75f, true)
     private val lock = Any()
+
+    private companion object {
+        const val MAX_RECORDED_CACHE_ENTRIES = 512
+    }
 
     suspend fun snapshot(accountId: String?, surface: String): Set<String> = withContext(Dispatchers.IO) {
         val account = canonicalFeedId(accountId) ?: return@withContext emptySet()
@@ -68,11 +75,18 @@ class FeedSeenHistory @Inject constructor(@ApplicationContext context: Context) 
         if (seenAtMs < 0L) return null
         require(surface == "video" || surface == "social")
         val key = account to surface
+        val recordKey = FeedSeenRecordKey(account, surface, id)
         synchronized(lock) {
-            val last = recorded[key]?.get(id)
+            val last = recorded[recordKey]
             // Playback samples must not write SQLite for every rendered frame.
             if (last != null && seenAtMs - last in 0L until 30_000L) return null
-            recorded.getOrPut(key) { mutableMapOf() }[id] = seenAtMs
+            recorded[recordKey] = seenAtMs
+            while (recorded.size > MAX_RECORDED_CACHE_ENTRIES) {
+                val oldest = recorded.entries.iterator()
+                if (!oldest.hasNext()) break
+                oldest.next()
+                oldest.remove()
+            }
             pending.getOrPut(key) { mutableMapOf() }[id] = seenAtMs
         }
         return scope.launch {
@@ -81,12 +95,12 @@ class FeedSeenHistory @Inject constructor(@ApplicationContext context: Context) 
                 // INSERT OR REPLACE also works on the SQLite shipped with API 24.
                 database.writableDatabase.execSQL(
                     "INSERT OR REPLACE INTO seen(account,surface,id,last_seen_at) VALUES(?,?,?,MAX(?,COALESCE((SELECT last_seen_at FROM seen WHERE account=? AND surface=? AND id=?),0)))",
-                    arrayOf(account, surface, id, seenAtMs, account, surface, id),
+                    arrayOf<Any>(account, surface, id, seenAtMs, account, surface, id),
                 )
                 persisted = true
             } catch (_: android.database.sqlite.SQLiteException) {
                 synchronized(lock) {
-                    if (recorded[key]?.get(id) == seenAtMs) recorded[key]?.remove(id)
+                    if (recorded[recordKey] == seenAtMs) recorded.remove(recordKey)
                 }
             } finally {
                 if (persisted) synchronized(lock) {

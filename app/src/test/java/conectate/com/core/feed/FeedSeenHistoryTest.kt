@@ -56,6 +56,18 @@ class FeedSeenHistoryTest {
         assertEquals(setOf("v"), history.snapshot("a", "video"))
     }
 
+    @Test fun `recent duplicate cache is bounded without dropping persisted seen IDs`() = runBlocking {
+        val history = store()
+        repeat(600) { index ->
+            history.recordAt("a", "video", "v$index", 100_000L + index)!!.join()
+        }
+
+        val revisited = history.recordAt("a", "video", "v0", 101_000L)
+        assertNotNull("Old duplicate-suppression entries must be evicted", revisited)
+        revisited!!.join()
+        assertEquals(600, history.snapshot("a", "video").size)
+    }
+
     @Test fun `recency persists independently for each account and surface`() = runBlocking {
         val history = store()
         history.recordAt("a", "video", "old", 100_000L)!!.join()

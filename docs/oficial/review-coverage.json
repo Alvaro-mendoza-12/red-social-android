@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-28T17:58:56.445184+00:00",
-  "baseCommit": "bccd4e40f3c88398e953c8947fdfbf0a16f42159",
+  "generatedAtUtc": "2026-11-29T00:37:02.906815+00:00",
+  "baseCommit": "f7cc84bde3093b4ae08f2b8a1f40f901f2e30a14",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,19 +10,19 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3440,
-    "code-read": 1126,
+    "pending": 3438,
+    "code-read": 1129,
     "partial": 325
   },
   "countsByPhase": {
     "android": {
-      "pending": 1365,
+      "pending": 1363,
       "partial": 146,
-      "code-read": 653
+      "code-read": 655
     },
     "documentation": {
       "pending": 757,
-      "code-read": 75,
+      "code-read": 76,
       "partial": 24
     },
     "server": {
@@ -6565,8 +6565,10 @@
     {
       "file": "app/src/main/java/conectate/com/core/feed/FeedSeenHistory.kt",
       "phase": "android",
-      "gitBlobId": "39f8794555aa717d0f1cfdc0c09d4d0b4d663e76",
-      "reviewStatus": "pending"
+      "gitBlobId": "9aa13b1aa36bd1a430aa0d9f47795601d04b6913",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/292-feed-cache-lru-bounded-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/core/feed/FeedSignalTracker.kt",
@@ -13277,7 +13279,7 @@
       "phase": "android",
       "gitBlobId": "b885c9b3a1b8b9b202d9f2fb1495fd120aff641d",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/292-feed-cache-lru-bounded-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -13547,7 +13549,7 @@
       "phase": "android",
       "gitBlobId": "2408e3c70f60f94a2f10b56bcb946d55b3daee1c",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/174-comentarios-busqueda-y-medios-android-2026-11-17.md",
+      "evidence": "docs/oficial/292-feed-cache-lru-bounded-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -15381,8 +15383,10 @@
     {
       "file": "app/src/test/java/conectate/com/core/feed/FeedSeenHistoryTest.kt",
       "phase": "android",
-      "gitBlobId": "dadd973780d7dadd8290b23ef72006193abe698b",
-      "reviewStatus": "pending"
+      "gitBlobId": "ceb1853e14af0d26080dc8cd68b10a8d997dae03",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/292-feed-cache-lru-bounded-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/test/java/conectate/com/core/feed/FeedSignalAccountIsolationTest.kt",
@@ -23173,6 +23177,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/292-feed-cache-lru-bounded-2026-11-28.md",
+      "phase": "documentation",
+      "gitBlobId": "d909a5997b402394b58ee2488899923a50901106",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/292-feed-cache-lru-bounded-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/30-identidades-offline-por-cuenta-2026-09-17.md",
       "phase": "documentation",
       "gitBlobId": "f0194694aa19d6fc155992b48eb17e9a73cfba6d",
@@ -23599,9 +23611,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "613234be1d33174d415ed35339bd946a81279c1b",
+      "gitBlobId": "3a0864baa414241f7ac25cb3eaa86e2c1e54b96a",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "evidence": "docs/oficial/292-feed-cache-lru-bounded-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -24093,7 +24105,7 @@
     {
       "file": "docs/oficial/review-coverage.json",
       "phase": "documentation",
-      "gitBlobId": "b36fd986689921436a1f10af7778d2db7c61e1dd",
+      "gitBlobId": "12e1cbb041f148a9180d0841f70280fa73457b3c",
       "reviewStatus": "pending"
     },
     {
