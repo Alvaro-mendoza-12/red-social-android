@@ -12,7 +12,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -39,13 +38,16 @@ fun LiveAudienceDialog(
         onPauseOrDispose { viewModel.stop() }
     }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(shape = MaterialTheme.shapes.extraLarge, modifier = Modifier
-            .padding(12.dp).widthIn(max = 560.dp).fillMaxWidth()
-            .heightIn(max = (LocalConfiguration.current.screenHeightDp * .88f).dp)) {
-            key(liveId, currentUserId) {
-                LiveAudienceContent(state, error, busy, created, currentUserId, onDismiss,
-                    viewModel::retry, viewModel::createPoll, viewModel::ask, viewModel::vote,
-                    { item, status, answer, pin -> viewModel.update(item, status, answer, pin) })
+        BoxWithConstraints(Modifier.padding(12.dp)) {
+            Surface(
+                shape = MaterialTheme.shapes.extraLarge,
+                modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().heightIn(max = maxHeight * 0.88f),
+            ) {
+                key(liveId, currentUserId) {
+                    LiveAudienceContent(state, error, busy, created, currentUserId, onDismiss,
+                        viewModel::retry, viewModel::createPoll, viewModel::ask, viewModel::vote,
+                        { item, status, answer, pin -> viewModel.update(item, status, answer, pin) })
+                }
             }
         }
     }
@@ -58,6 +60,7 @@ internal fun liveAudienceTool(liveId: String, accountId: String, enabled: Boolea
     return if (enabled) ({ show = true }) else null
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun LiveAudienceContent(
     state: LiveAudienceState?,
@@ -88,14 +91,14 @@ internal fun LiveAudienceContent(
             Text("Participa en el directo", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, "Cerrar participación") }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = tab == "poll", onClick = { tab = "poll" },
-                label = { Text("Encuesta") }, leadingIcon = { Icon(Icons.Default.Poll, null) })
-            FilterChip(selected = tab == "question", onClick = { tab = "question" },
-                label = { Text("Preguntas") }, leadingIcon = { Icon(Icons.Default.QuestionAnswer, null) })
-        }
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(selected = tab == "poll", onClick = { tab = "poll" },
+                    label = { Text("Encuesta") }, leadingIcon = { Icon(Icons.Default.Poll, null) })
+                FilterChip(selected = tab == "question", onClick = { tab = "question" },
+                    label = { Text("Preguntas") }, leadingIcon = { Icon(Icons.Default.QuestionAnswer, null) })
+            }
             if (error != null) {
                 Text(error, color = MaterialTheme.colorScheme.error)
                 TextButton(onClick = onRetry, enabled = !busy) { Text("Actualizar") }
@@ -136,6 +139,7 @@ internal fun LiveAudienceContent(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PollComposer(busy: Boolean, onCreate: (String, List<String>, Int) -> Unit) {
     var content by rememberSaveable { mutableStateOf("") }
@@ -150,7 +154,7 @@ private fun PollComposer(busy: Boolean, onCreate: (String, List<String>, Int) ->
     }
     if (options.size < 6) TextButton(onClick = { options = options + "" }, enabled = !busy) { Text("Añadir respuesta") }
     Text("Duración", style = MaterialTheme.typography.labelMedium)
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(60, 300, 600).forEach { value ->
             FilterChip(selected = seconds == value, onClick = { seconds = value }, enabled = !busy,
                 label = { Text("${value / 60} min") })
@@ -188,6 +192,7 @@ private fun PollCard(item: LiveAudienceItem, canModerate: Boolean, busy: Boolean
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuestionCard(item: LiveAudienceItem, canModerate: Boolean, own: Boolean, busy: Boolean,
     onVote: () -> Unit, onUpdate: (String?, String?, Boolean?) -> Unit) {
@@ -207,7 +212,7 @@ private fun QuestionCard(item: LiveAudienceItem, canModerate: Boolean, own: Bool
                 Text("${if (item.myChoice != null) "Pregunta apoyada" else "Me interesa"} · ${item.totalVotes}")
             }
             if (canModerate) {
-                Row {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(onClick = { replying = !replying }, enabled = !busy) { Text("Responder") }
                     TextButton(onClick = { onUpdate(null, null, !item.highlighted) }, enabled = !busy) {
                         Text(if (item.highlighted) "Quitar destacado" else "Destacar")

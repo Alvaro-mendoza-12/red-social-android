@@ -4,13 +4,15 @@ Estado documental al 28 de noviembre de 2026. Esta es la entrada para desarrollo
 
 ## Estado vigente
 
+La [continuación 294](294-live-participacion-ventanas-estrechas-2026-11-28.md) adapta las encuestas y preguntas de LIVE a ventanas estrechas. Pasaron seis casos de LIVE y tres de administración en Android 16 con precompilación ART. El arranque en frío y el recorrido completo de adjuntos quedan pendientes. Los endpoints públicos de salud y preparación devolvieron HTTP 200 en esta revisión.
+
 La [continuación 293](293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md) simplifica el registro del observador del aviso de Google Play. Pasaron sus cinco pruebas JVM. El lint anterior al cambio registró cero errores y 354 advertencias. La validación desde Google Play y la entrega firmada siguen pendientes.
 
 La [continuación 292](292-feed-cache-lru-bounded-2026-11-28.md) limita a 512 entradas la caché temporal para deduplicar impresiones del feed; SQLite sigue conservando el historial completo. Pasaron las 10 pruebas de `FeedSeenHistoryTest`. No se generó APK/AAB firmada ni se completó la revisión integral.
 
 La [continuación 291](291-respaldo-portable-y-avisos-android-2026-11-28.md) evita restaurar en otro teléfono las marcas locales que controlan si se vuelven a explicar permisos de notificaciones y llamadas. La allowlist ahora contiene solo preferencias portables; pasaron 2 pruebas JVM de respaldo. El ensayo de restauración físico, la APK firmada y la revisión Android completa siguen pendientes.
 
-La [continuación 290](290-chat-web-subidas-indisponibles.md) explica el HTTP 503 al subir adjuntos en el chat web, conserva el mismo archivo tras recargar y mantiene el reintento manual. En un laboratorio con cuentas ficticias comprobó dos respuestas 503 y la entrega independiente de texto; pasaron 27 pruebas dirigidas, 1.363 pruebas web, ESLint y el build. El API activo de Ubuntu sigue en `/ready 503` por ClamAV. Esto no valida la APK ni cierra la revisión integral.
+La [continuación 290](290-chat-web-subidas-indisponibles.md) explica el HTTP 503 al subir adjuntos en el chat web, conserva el mismo archivo tras recargar y mantiene el reintento manual. En un laboratorio con cuentas ficticias comprobó dos respuestas 503 y la entrega independiente de texto; pasaron 27 pruebas dirigidas, 1.363 pruebas web, ESLint y el build. En ese ensayo el API de Ubuntu respondió `/ready 503` por ClamAV. Esto no valida la APK ni cierra la revisión integral.
 
 La [continuación 161 retomada](161-stickers-visibilidad-y-recuperacion-2026-11-15.md) corrige callbacks de visibilidad obsoletos y añade recuperación acotada de fallos transitorios de medios, conservando identidad, permisos y capacidades de un uso. Aprueba 1.304 pruebas web, build y selector con 24/24 imágenes en tres anchos con datos ficticios. Despliegue y sesión real del propietario, un rechazo de catálogo, APK actualizada y revisión integral siguen pendientes.
 

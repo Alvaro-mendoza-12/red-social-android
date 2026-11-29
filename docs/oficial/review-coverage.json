@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-29T02:33:10.073267+00:00",
-  "baseCommit": "3fb525f29ac939c79f974f3a33ea2690c9c139fc",
+  "generatedAtUtc": "2026-11-29T03:14:45.572869+00:00",
+  "baseCommit": "06d902d38bc46df3877ad440ef057d175daa0db7",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,19 +10,19 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3434,
-    "code-read": 1132,
-    "partial": 326
+    "pending": 3433,
+    "code-read": 1135,
+    "partial": 325
   },
   "countsByPhase": {
     "android": {
-      "pending": 1360,
-      "partial": 147,
-      "code-read": 657
+      "pending": 1359,
+      "partial": 146,
+      "code-read": 659
     },
     "documentation": {
       "pending": 756,
-      "code-read": 77,
+      "code-read": 78,
       "partial": 24
     },
     "server": {
@@ -4983,7 +4983,7 @@
       "phase": "android",
       "gitBlobId": "b04e89cd7d4a8f00139876ff47298d0c8865c631",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/287-android-197-validacion.md",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -5424,8 +5424,8 @@
       "file": "app/src/androidTest/java/conectate/com/presentation/gaming/BoardGamesDeviceTest.kt",
       "phase": "android",
       "gitBlobId": "01b9f8e27b0a9c6ef1f034fc2e27b29096a76c4c",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/244-juegos-de-mesa-perfil-rondas-2026-11-25.md",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -5439,9 +5439,9 @@
     {
       "file": "app/src/androidTest/java/conectate/com/presentation/live/LiveAudienceInteractionDeviceTest.kt",
       "phase": "android",
-      "gitBlobId": "0f138be1c9a99700263285d633963f7fe811836f",
+      "gitBlobId": "75e1ae71162f13134d9540797d78d7a9a69a3b14",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/127-android-participacion-pausa-y-trazabilidad-2026-11-13.md",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -5694,7 +5694,9 @@
       "file": "app/src/androidTest/java/conectate/com/presentation/profile/SystemAnnouncementAdminFormTest.kt",
       "phase": "android",
       "gitBlobId": "94e2124bd9b100194e10cbd8b0dc30f36d12aed9",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/androidTest/java/conectate/com/presentation/profile/SystemAnnouncementDialogTest.kt",
@@ -6426,8 +6428,8 @@
       "file": "app/src/main/java/conectate/com/SocialApp.kt",
       "phase": "android",
       "gitBlobId": "bd9734b3df6a28c3272427d2dffdbf7c3ffcf8f1",
-      "reviewStatus": "partial",
-      "evidence": "app/src/main/java/conectate/com/presentation/live/LiveExperienceScaffold.kt",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7732,8 +7734,8 @@
       "file": "app/src/main/java/conectate/com/data/localfallback/RuntimeBackendEndpoint.kt",
       "phase": "android",
       "gitBlobId": "59299bab041817bb23a9160d582e72a1ef96e814",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/144-qa-medios-y-sincronizacion-2026-11-14.md",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11043,9 +11045,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/live/LiveAudienceDialog.kt",
       "phase": "android",
-      "gitBlobId": "503fd26e01a3b37b43253027691fac0a7f6cd8ab",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "gitBlobId": "e75f3d40076bbadcb12b2559f4d6ad95da186761",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11053,7 +11055,7 @@
       "phase": "android",
       "gitBlobId": "65b31e71f406430df5b7fe0290389e57b9609da2",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/127-android-participacion-pausa-y-trazabilidad-2026-11-13.md",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -17678,8 +17680,8 @@
       "file": "app/src/test/java/conectate/com/presentation/live/LiveAudienceSessionTest.kt",
       "phase": "android",
       "gitBlobId": "625f47728c305859399e83f67079df5e61ab4ac7",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/127-android-participacion-pausa-y-trazabilidad-2026-11-13.md",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23199,6 +23201,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "phase": "documentation",
+      "gitBlobId": "267f0ece6cd96a7a45c4f411922123f9038d863f",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/30-identidades-offline-por-cuenta-2026-09-17.md",
       "phase": "documentation",
       "gitBlobId": "f0194694aa19d6fc155992b48eb17e9a73cfba6d",
@@ -23625,9 +23635,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "05c236eb99d97cf5925b8e40420ad5b7beebf76e",
+      "gitBlobId": "c5f1ed009831100c4f1de89f871738300682c983",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

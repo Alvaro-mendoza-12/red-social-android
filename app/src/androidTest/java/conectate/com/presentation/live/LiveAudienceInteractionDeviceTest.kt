@@ -2,22 +2,51 @@ package conectate.com.presentation.live
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import conectate.com.data.model.LiveAudienceItem
 import conectate.com.data.model.LiveAudienceState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
 class LiveAudienceInteractionDeviceTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun narrowWindowWithLargeTextWrapsDurationsAndKeepsActionsReachable() {
+        compose.setContent {
+            MaterialTheme {
+                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 1.5f)) {
+                    Box(Modifier.size(width = 170.dp, height = 300.dp)) {
+                        LiveAudienceContent(LiveAudienceState(canModerate = true), null, false, 0, "host",
+                            {}, {}, { _, _, _ -> }, {}, { _, _ -> }, { _, _, _, _ -> })
+                    }
+                }
+            }
+        }
+        compose.onNodeWithText("Preguntas").performScrollTo().performClick()
+        compose.onNodeWithText("Tu pregunta").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Encuesta").performScrollTo().performClick()
+        compose.onNodeWithText("Crear encuesta").performScrollTo().performClick()
+
+        val longDuration = compose.onNodeWithText("10 min")
+        longDuration.performScrollTo().performClick().assertIsSelected()
+        val shortDurationTop = compose.onNodeWithText("1 min").fetchSemanticsNode().positionInRoot.y
+        assertTrue(longDuration.fetchSemanticsNode().positionInRoot.y > shortDurationTop)
+        compose.onNodeWithContentDescription("Cerrar participación").assertIsDisplayed()
+    }
 
     @Test fun questionDraftSurvivesSavedStateRestoration() {
         val restoration = StateRestorationTester(compose)
