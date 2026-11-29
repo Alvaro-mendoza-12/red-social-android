@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-29T00:37:02.906815+00:00",
-  "baseCommit": "f7cc84bde3093b4ae08f2b8a1f40f901f2e30a14",
+  "generatedAtUtc": "2026-11-29T02:33:10.073267+00:00",
+  "baseCommit": "3fb525f29ac939c79f974f3a33ea2690c9c139fc",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,19 +10,19 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3438,
-    "code-read": 1129,
-    "partial": 325
+    "pending": 3434,
+    "code-read": 1132,
+    "partial": 326
   },
   "countsByPhase": {
     "android": {
-      "pending": 1363,
-      "partial": 146,
-      "code-read": 655
+      "pending": 1360,
+      "partial": 147,
+      "code-read": 657
     },
     "documentation": {
-      "pending": 757,
-      "code-read": 76,
+      "pending": 756,
+      "code-read": 77,
       "partial": 24
     },
     "server": {
@@ -6369,7 +6369,7 @@
       "phase": "android",
       "gitBlobId": "fd1bb18b62412d038493defe17b526f4dab82f8f",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -6819,7 +6819,7 @@
       "phase": "android",
       "gitBlobId": "124161ff4be8486a2bb1cab88a205008491ba83d",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7189,7 +7189,7 @@
       "phase": "android",
       "gitBlobId": "086ddacbae64e63b7cd01d53e0b434fabff19042",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/180-salas-de-voz-en-grupos-2026-11-17.md",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7634,7 +7634,9 @@
       "file": "app/src/main/java/conectate/com/data/localfallback/CollectionHistoryAccessStore.kt",
       "phase": "android",
       "gitBlobId": "a83040e74062184d262711679aaf0d3f4db3da78",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/CollectionInviteQuery.kt",
@@ -10249,9 +10251,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/common/PlayStoreUpdate.kt",
       "phase": "android",
-      "gitBlobId": "10fed8dd807fbd82dc8485f6c1121760657f7068",
+      "gitBlobId": "a6ae2a813ac02765f01fb91c4051886779cd1323",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10259,7 +10261,7 @@
       "phase": "android",
       "gitBlobId": "beae9b3750e269a125d70cd52ccfbada9a2fd6c9",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11042,8 +11044,8 @@
       "file": "app/src/main/java/conectate/com/presentation/live/LiveAudienceDialog.kt",
       "phase": "android",
       "gitBlobId": "503fd26e01a3b37b43253027691fac0a7f6cd8ab",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/127-android-participacion-pausa-y-trazabilidad-2026-11-13.md",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -13843,7 +13845,7 @@
       "phase": "android",
       "gitBlobId": "70ac0ba10e5f5079920eca67b0150f264d9cf341",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -13858,7 +13860,9 @@
       "file": "app/src/main/java/conectate/com/presentation/voicerooms/VoiceRoomLinkDialog.kt",
       "phase": "android",
       "gitBlobId": "d072791d06b0135772bdef0fa03559e11b3c9f8f",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/voicerooms/VoiceRoomSearchScreen.kt",
@@ -17437,7 +17441,7 @@
       "phase": "android",
       "gitBlobId": "83fae882f1603d42d74dfc2c8a6306a8ab15773f",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -18964,7 +18968,9 @@
       "file": "app/src/test/java/conectate/com/presentation/voicerooms/VoiceRoomWebLinkTest.kt",
       "phase": "android",
       "gitBlobId": "e58a360fc6a07786b851b8ab66dd095827cabeaf",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/test/java/conectate/com/presentation/wallet/CreatorPayoutOperationsTest.kt",
@@ -23185,6 +23191,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "phase": "documentation",
+      "gitBlobId": "d9e2d274f054478dfb95887563b7d199d5be2ec1",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/30-identidades-offline-por-cuenta-2026-09-17.md",
       "phase": "documentation",
       "gitBlobId": "f0194694aa19d6fc155992b48eb17e9a73cfba6d",
@@ -23611,9 +23625,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "3a0864baa414241f7ac25cb3eaa86e2c1e54b96a",
+      "gitBlobId": "05c236eb99d97cf5925b8e40420ad5b7beebf76e",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/292-feed-cache-lru-bounded-2026-11-28.md",
+      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -24100,12 +24114,6 @@
       "file": "docs/oficial/evidencias/cierre-11-2026-10-04.json",
       "phase": "documentation",
       "gitBlobId": "0c68e6ca40869f1e26a64dafcb19eb4ba157ad51",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "docs/oficial/review-coverage.json",
-      "phase": "documentation",
-      "gitBlobId": "12e1cbb041f148a9180d0841f70280fa73457b3c",
       "reviewStatus": "pending"
     },
     {

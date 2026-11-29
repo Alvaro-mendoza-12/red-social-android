@@ -56,9 +56,7 @@ internal class PlayStoreUpdateViewModel @Inject constructor(
     }
 
     val availableVersion = reminder.availableVersion
-    private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
-
-    init { processLifecycle.addObserver(this) }
+    init { ProcessLifecycleOwner.get().lifecycle.addObserver(this) }
 
     override fun onStart(owner: LifecycleOwner) = reminder.enterForeground()
     override fun onStop(owner: LifecycleOwner) = reminder.leaveForeground()
@@ -66,7 +64,7 @@ internal class PlayStoreUpdateViewModel @Inject constructor(
     fun dismiss() = reminder.dismiss()
 
     override fun onCleared() {
-        processLifecycle.removeObserver(this)
+        ProcessLifecycleOwner.get().lifecycle.removeObserver(this)
         reminder.leaveForeground()
     }
 }

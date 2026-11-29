@@ -4,6 +4,8 @@ Estado documental al 28 de noviembre de 2026. Esta es la entrada para desarrollo
 
 ## Estado vigente
 
+La [continuación 293](293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md) simplifica el registro del observador del aviso de Google Play. Pasaron sus cinco pruebas JVM. El lint anterior al cambio registró cero errores y 354 advertencias. La validación desde Google Play y la entrega firmada siguen pendientes.
+
 La [continuación 292](292-feed-cache-lru-bounded-2026-11-28.md) limita a 512 entradas la caché temporal para deduplicar impresiones del feed; SQLite sigue conservando el historial completo. Pasaron las 10 pruebas de `FeedSeenHistoryTest`. No se generó APK/AAB firmada ni se completó la revisión integral.
 
 La [continuación 291](291-respaldo-portable-y-avisos-android-2026-11-28.md) evita restaurar en otro teléfono las marcas locales que controlan si se vuelven a explicar permisos de notificaciones y llamadas. La allowlist ahora contiene solo preferencias portables; pasaron 2 pruebas JVM de respaldo. El ensayo de restauración físico, la APK firmada y la revisión Android completa siguen pendientes.
