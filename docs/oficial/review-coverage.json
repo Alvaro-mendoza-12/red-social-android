@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-29T03:14:45.572869+00:00",
-  "baseCommit": "06d902d38bc46df3877ad440ef057d175daa0db7",
+  "generatedAtUtc": "2026-11-29T03:21:34.259141+00:00",
+  "baseCommit": "9b8b39d9c2fb483f0c477998421ccd25186f7cb2",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,7 +11,7 @@
   },
   "counts": {
     "pending": 3433,
-    "code-read": 1135,
+    "code-read": 1136,
     "partial": 325
   },
   "countsByPhase": {
@@ -22,7 +22,7 @@
     },
     "documentation": {
       "pending": 756,
-      "code-read": 78,
+      "code-read": 79,
       "partial": 24
     },
     "server": {
@@ -5297,7 +5297,7 @@
       "phase": "android",
       "gitBlobId": "97a9a54136055de2d052de1d9446895c4a336d39",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/103-rendimiento-social-y-videos.md",
+      "evidence": "docs/oficial/295-reloj-torneo-en-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -5423,9 +5423,9 @@
     {
       "file": "app/src/androidTest/java/conectate/com/presentation/gaming/BoardGamesDeviceTest.kt",
       "phase": "android",
-      "gitBlobId": "01b9f8e27b0a9c6ef1f034fc2e27b29096a76c4c",
+      "gitBlobId": "e32374989c1332235de6d052ca6fa2fbdce8bf8b",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "evidence": "docs/oficial/295-reloj-torneo-en-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23209,6 +23209,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/295-reloj-torneo-en-android-2026-11-28.md",
+      "phase": "documentation",
+      "gitBlobId": "e80f8603b72bc2bef5a4f37914f9110d0a13803a",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/295-reloj-torneo-en-android-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/30-identidades-offline-por-cuenta-2026-09-17.md",
       "phase": "documentation",
       "gitBlobId": "f0194694aa19d6fc155992b48eb17e9a73cfba6d",
@@ -23635,9 +23643,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "c5f1ed009831100c4f1de89f871738300682c983",
+      "gitBlobId": "9749e261fb67f2636e4effacec781c549cdac9b9",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "evidence": "docs/oficial/295-reloj-torneo-en-android-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

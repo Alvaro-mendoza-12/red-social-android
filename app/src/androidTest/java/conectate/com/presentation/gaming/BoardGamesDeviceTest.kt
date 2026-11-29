@@ -102,6 +102,8 @@ class BoardGamesDeviceTest {
         evaluate("document.getElementById('open-ranking').click()")
         await("document.getElementById('weekly-top').textContent.includes('Ana · 5 victorias')")
         await("document.getElementById('previous-podium').textContent.includes('Bruno · 8 victorias')")
-        await("document.getElementById('ranking-period').textContent.includes('La semana termina en 4:')")
+        await("document.getElementById('ranking-period').textContent.trim() === 'La semana termina en'")
+        await("!document.getElementById('ranking-countdown').hidden && " +
+            "/^[0-4]:[0-5][0-9]$/.test(document.getElementById('ranking-countdown').textContent.trim())")
     }
 }
