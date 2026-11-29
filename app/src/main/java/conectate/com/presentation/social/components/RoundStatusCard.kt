@@ -11,18 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import java.time.Instant
-import java.time.ZonedDateTime
-
-internal fun roundRemainingSeconds(expiresAt: String?, nowMillis: Long): Int {
-    val expiry = expiresAt?.let {
-        runCatching { Instant.parse(it).toEpochMilli() }.getOrNull()
-            ?: runCatching { ZonedDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull()
-    } ?: return 0
-    if (expiry <= nowMillis) return 0
-    return ((expiry.toDouble() - nowMillis.toDouble()) / 1_000)
-        .coerceAtMost(Int.MAX_VALUE.toDouble()).toInt()
-}
 
 @Composable
 fun RoundStatusCard(title: String, status: String, remainingSeconds: Int, onRefresh: () -> Unit) {

@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-29T03:21:34.259141+00:00",
-  "baseCommit": "9b8b39d9c2fb483f0c477998421ccd25186f7cb2",
+  "generatedAtUtc": "2026-11-29T03:43:16.189220+00:00",
+  "baseCommit": "cde774dbcd76920d6cdc46864f271d98d2da6c1f",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,19 +10,19 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3433,
-    "code-read": 1136,
+    "pending": 3432,
+    "code-read": 1138,
     "partial": 325
   },
   "countsByPhase": {
     "android": {
-      "pending": 1359,
+      "pending": 1358,
       "partial": 146,
-      "code-read": 659
+      "code-read": 660
     },
     "documentation": {
       "pending": 756,
-      "code-read": 79,
+      "code-read": 80,
       "partial": 24
     },
     "server": {
@@ -7835,7 +7835,7 @@
       "phase": "android",
       "gitBlobId": "dcef73934fb1b2d17d1d01a4efc68e39b8a2c840",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/297-reloj-de-rondas-en-el-controlador-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -12943,9 +12943,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/social/ChallengeController.kt",
       "phase": "android",
-      "gitBlobId": "e82660c0592e88c400abeb5a2af85ec28bfe3374",
+      "gitBlobId": "2e658c8f1980a03a82f67eadaa713dc3b3635278",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/255-rondas-al-volver-2026-11-26.md",
+      "evidence": "docs/oficial/297-reloj-de-rondas-en-el-controlador-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -13297,9 +13297,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/social/components/RoundStatusCard.kt",
       "phase": "android",
-      "gitBlobId": "06b450048b035f96e1ecf0eaa623875f2c09c5d4",
+      "gitBlobId": "e07ea842c4c79d31af41d8844f0854d1d259e4b6",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/146-conectividad-rondas-y-asistente-2026-11-14.md",
+      "evidence": "docs/oficial/297-reloj-de-rondas-en-el-controlador-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -18667,8 +18667,10 @@
     {
       "file": "app/src/test/java/conectate/com/presentation/social/components/RoundRemainingSecondsTest.kt",
       "phase": "android",
-      "gitBlobId": "b86d97a2d154a0951895f44faff3b0a800f81d02",
-      "reviewStatus": "pending"
+      "gitBlobId": "dc5d912ff58eb4cfa1f1f82eeeb5fb50d3bb85e1",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/297-reloj-de-rondas-en-el-controlador-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/test/java/conectate/com/presentation/surveys/SurveyApiErrorsTest.kt",
@@ -23217,6 +23219,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/297-reloj-de-rondas-en-el-controlador-2026-11-28.md",
+      "phase": "documentation",
+      "gitBlobId": "cfbd36595c112edf5711746871db0d1b971c4c3b",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/297-reloj-de-rondas-en-el-controlador-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/30-identidades-offline-por-cuenta-2026-09-17.md",
       "phase": "documentation",
       "gitBlobId": "f0194694aa19d6fc155992b48eb17e9a73cfba6d",
@@ -23643,9 +23653,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "9749e261fb67f2636e4effacec781c549cdac9b9",
+      "gitBlobId": "15c0e6a2615707590cac155f6f23ccb5341bd640",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/295-reloj-torneo-en-android-2026-11-28.md",
+      "evidence": "docs/oficial/297-reloj-de-rondas-en-el-controlador-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

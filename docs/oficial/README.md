@@ -4,6 +4,8 @@ Estado documental al 28 de noviembre de 2026. Esta es la entrada para desarrollo
 
 ## Estado vigente
 
+La [continuación 297](297-reloj-de-rondas-en-el-controlador-2026-11-28.md) pasa las pruebas al reloj real de Rondas y corrige un desbordamiento de fechas extremas. El caso falló con la referencia y pasaron 29 casos Kotlin/JUnit con el ajuste. Pasaron también 19 casos Node del contrato del ciclo. Quedan pendientes el build completo de Android y el recorrido autenticado de la ronda.
+
 La [continuación 295](295-reloj-torneo-en-android-2026-11-28.md) valida en Android 16 el reloj visible del torneo, el ranking y el podio después de jugar ajedrez local y en línea con transporte de prueba. También pasan dos casos de multimedia de invitado. El ensayo usa paquetes de depuración precompilados con ART.
 
 La [continuación 294](294-live-participacion-ventanas-estrechas-2026-11-28.md) adapta las encuestas y preguntas de LIVE a ventanas estrechas. Pasaron seis casos de LIVE y tres de administración en Android 16 con precompilación ART. El arranque en frío y el recorrido completo de adjuntos quedan pendientes. Los endpoints públicos de salud y preparación devolvieron HTTP 200 en esta revisión.

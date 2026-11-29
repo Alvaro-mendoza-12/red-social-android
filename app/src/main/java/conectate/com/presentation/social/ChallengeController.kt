@@ -382,8 +382,15 @@ internal fun sameRound(a: ActiveChallenge?, b: ActiveChallenge?) =
 internal fun remainingSeconds(round: ActiveChallenge?, now: Long): Int {
     if (round == null) return 0
     val deadline = if (round.status == "voting") round.votingExpiresAt ?: round.expiresAt else round.expiresAt
-    val millis = runCatching { Instant.parse(deadline).toEpochMilli() }.getOrNull() ?: return 0
-    return ((millis - now + 999L) / 1_000L).coerceIn(0, Int.MAX_VALUE.toLong()).toInt()
+    val expiresAtMillis = runCatching { Instant.parse(deadline).toEpochMilli() }.getOrNull() ?: return 0
+    if (expiresAtMillis <= now) return 0
+    val remainingMillis = try {
+        Math.subtractExact(expiresAtMillis, now)
+    } catch (_: ArithmeticException) {
+        Long.MAX_VALUE
+    }
+    val seconds = (remainingMillis - 1L) / 1_000L + 1L
+    return seconds.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
 }
 
 internal fun challengeError(error: Throwable?, fallback: String): String =
