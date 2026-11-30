@@ -208,8 +208,8 @@ android {
         applicationId = "conectate.com"
         minSdk = 24
         targetSdk = 36
-        versionCode = 202
-        versionName = "9.2.9"
+        versionCode = 203
+        versionName = "9.2.10"
         buildConfigField("String", "BUILD_COMMIT", buildCommit.asBuildConfigString())
 
         val props = Properties()
