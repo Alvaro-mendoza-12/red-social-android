@@ -5,7 +5,6 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.result.contract.ActivityResultContracts
 import android.content.Intent
 import android.util.Patterns
-import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.runtime.Composable
@@ -42,6 +41,7 @@ import androidx.navigation.NavController
 import conectate.com.R
 import conectate.com.auth.twoFactor.TwoFactorAuthManager
 import conectate.com.data.model.StoredAccountSession
+import conectate.com.presentation.common.recoveryClipboardText
 import conectate.com.presentation.components.CircularProfileImage
 import conectate.com.presentation.navigation.Screen
 import java.time.Instant
@@ -807,7 +807,7 @@ fun LoginScreen(
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE)
                                     as? ClipboardManager
                                 clipboard?.setPrimaryClip(
-                                    ClipData.newPlainText("Número de solicitud Novvin", caseId)
+                                    recoveryClipboardText("Número de solicitud Novvin", caseId)
                                 )
                                 assistedCaseCopied = clipboard != null
                             }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {

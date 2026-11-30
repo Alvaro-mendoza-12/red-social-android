@@ -48,12 +48,12 @@ import conectate.com.data.localfallback.SystemHealthResponse
 import conectate.com.presentation.components.FullScreenImageDialog
 import coil.compose.AsyncImage
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import conectate.com.presentation.common.AppFeedbackBus
+import conectate.com.presentation.common.recoveryClipboardText
 
 private fun recoveryDeliveryMessage(caseId: String, secret: String, contactCode: Boolean): String =
     if (contactCode) {
@@ -945,11 +945,11 @@ private fun AdminPanelContent(
                                             }
                                             OutlinedButton(onClick = {
                                                 (context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)
-                                                    ?.setPrimaryClip(ClipData.newPlainText("Mensaje de recuperación Novvin", message))
+                                                    ?.setPrimaryClip(recoveryClipboardText("Mensaje de recuperación Novvin", message))
                                             }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Copiar mensaje completo") }
                                             OutlinedButton(onClick = {
                                                 (context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)
-                                                    ?.setPrimaryClip(ClipData.newPlainText("Código de recuperación Novvin", secret))
+                                                    ?.setPrimaryClip(recoveryClipboardText("Código de recuperación Novvin", secret))
                                             }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Copiar solo el código") }
                                             TextButton(onClick = viewModel::clearRecoverySecret) { Text("Cerrar código") }
                                         }
@@ -1127,7 +1127,7 @@ private fun AdminRecoveryCard(
                 }
                 OutlinedButton(onClick = {
                     (context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)
-                        ?.setPrimaryClip(ClipData.newPlainText("Contacto recuperación Novvin", recovery.alternateContact))
+                        ?.setPrimaryClip(recoveryClipboardText("Contacto recuperación Novvin", recovery.alternateContact))
                 }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Copiar contacto") }
                 HorizontalDivider()
                 Text("Lo que cuenta la persona", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
