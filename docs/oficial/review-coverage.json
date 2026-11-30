@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T05:51:16.310788+00:00",
-  "baseCommit": "a221233289c142266d6bd8e6423b23c306e1d188",
+  "generatedAtUtc": "2026-11-30T06:05:58.193582+00:00",
+  "baseCommit": "8fd4281e343a7f93118492ad080385f2e99312c9",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3434,
+    "pending": 3436,
     "code-read": 1144,
-    "partial": 325
+    "partial": 324
   },
   "countsByPhase": {
     "android": {
-      "pending": 1355,
-      "partial": 146,
-      "code-read": 665
+      "pending": 1356,
+      "code-read": 665,
+      "partial": 145
     },
     "documentation": {
-      "pending": 761,
+      "pending": 762,
       "code-read": 81,
       "partial": 24
     },
@@ -319,9 +319,9 @@
     {
       "file": "NoWing-web/public/board-games/board-center.css",
       "phase": "web",
-      "gitBlobId": "dac4d0c155575fadac341be3e6354c80cc509ca5",
+      "gitBlobId": "d0b26ea2553ab3e2d5cecb320ff3d53fff4ba352",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/281-juegos-chat-confirmacion-y-borrador.md",
+      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -333,33 +333,33 @@
     {
       "file": "NoWing-web/public/board-games/board-games.css",
       "phase": "web",
-      "gitBlobId": "4888b62283c04690f69022cb3c9e1f7c0ead78f1",
+      "gitBlobId": "7afb947fbec986a2a6997f37865e6812121216f7",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/public/board-games/board-games.html",
       "phase": "web",
-      "gitBlobId": "e0e4f36216a1931be709e8debfe3fac48ab8abeb",
+      "gitBlobId": "ed03d1f86257d7f0bb988b1aea1788193725cf3d",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/public/board-games/board-games.js",
       "phase": "web",
-      "gitBlobId": "46e20bde58ded91e74f399b9ef4ec7329c3f5abf",
+      "gitBlobId": "0e155198bfef21d550167233ec2c0e9be7927cd2",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/public/board-games/board-online.js",
       "phase": "web",
-      "gitBlobId": "eb1d4d1928686aab0176b6b610da602b156b35cc",
+      "gitBlobId": "be840184eb2ed28fda3479dfe8e6dec4ec03b363",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -4675,17 +4675,17 @@
     {
       "file": "NoWing-web/tests/board-games.test.mjs",
       "phase": "web",
-      "gitBlobId": "a16ad609a3f8ecc0ffa766d38cc5a1cf881b2c51",
+      "gitBlobId": "a1326716554165b9bf7720070de9a218dcefab8b",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/tests/board-online.test.mjs",
       "phase": "web",
-      "gitBlobId": "a7c19f0592254927b6f1616784fd10b1b4916657",
+      "gitBlobId": "f4cd69d0638e04094a83981d0ba2fe51624d81a0",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -4981,10 +4981,8 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "b61de9ff2d04adb12fa6c807d3b3aebd2a2a184f",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/300-entrega-android-9-2-6-199-2026-11-29.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "2d57d0daf35f163c4b5c60908a15cb026a161d82",
+      "reviewStatus": "pending"
     },
     {
       "file": "app/lint.xml",
@@ -23290,6 +23288,12 @@
       "file": "docs/oficial/302-codigos-de-recuperacion-fuera-del-estado-guardado-2026-11-30.md",
       "phase": "documentation",
       "gitBlobId": "cef75beaa4491ea4c279076d0de279ff857f9ed9",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
+      "phase": "documentation",
+      "gitBlobId": "4a64eca76582ff370d418b192f02fa1e64addbaf",
       "reviewStatus": "pending"
     },
     {
