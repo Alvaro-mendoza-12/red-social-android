@@ -9,6 +9,15 @@ let webToken
 let refresh
 const requestTimeout = 12000
 
+function reportNativeLocation(resumeId = null, invitationId = null) {
+  if (!nativePort) return
+  try {
+    nativePort.postMessage(JSON.stringify({ action: 'location', resumeId, invitationId }))
+  } catch {
+    // The Android host may already have disposed this WebView.
+  }
+}
+
 function takeRequest(id) {
   const pending = requests.get(id)
   if (!pending) return
@@ -181,9 +190,20 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
   const reactionSendStatus = element('reaction-send-status')
   const rematchControl = element('request-rematch')
   const chatForm = element('table-chat-form')
+  const chatPanel = element('table-chat')
+  const chatShortcut = element('open-table-chat')
   const chatInput = element('table-message')
   const chatSend = chatForm.querySelector('button')
   const chatFeedback = element('table-chat-status')
+  chatPanel.addEventListener('toggle', () => chatShortcut.setAttribute('aria-expanded', String(chatPanel.open)))
+  chatShortcut.addEventListener('click', () => {
+    if (chatPanel.hidden) return
+    chatPanel.open = true
+    chatShortcut.setAttribute('aria-expanded', 'true')
+    chatPanel.scrollIntoView?.({ block: 'nearest' })
+    const focusTarget = chatForm.hidden ? chatPanel.querySelector('summary') : chatInput
+    focusTarget.focus({ preventScroll: true })
+  })
   const movePending = () => moveStatus?.phase === 'sending' || moveStatus?.phase === 'verifying'
   const status = message => {
     const inTable = room != null && room.status !== 'waiting'
@@ -219,6 +239,13 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
     setReactionBusy(false)
   }
 
+  function hideTableChat() {
+    chatPanel.open = false
+    chatPanel.hidden = true
+    chatShortcut.hidden = true
+    chatShortcut.setAttribute('aria-expanded', 'false')
+  }
+
   function show(next) {
     if (next !== mode) {
       generation++
@@ -226,6 +253,7 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
       clearTimeout(timer)
       clearTimeout(rankingTimer)
       room = null
+      hideTableChat()
       roomRecovery = null
       moveStatus = null
       rematchPhase = ''
@@ -240,6 +268,7 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
       invited.clear()
       status('')
       clearBoard()
+      if (next !== 'online') reportNativeLocation()
     }
     mode = next
     element('setup').hidden = mode !== 'offline'
@@ -342,8 +371,8 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
   }
 
   function updateSocial(value) {
-    const panel = element('table-chat')
-    panel.hidden = !Array.isArray(value.chat)
+    chatPanel.hidden = !Array.isArray(value.chat)
+    chatShortcut.hidden = chatPanel.hidden
     chatForm.hidden = value.status !== 'playing'
     if (Array.isArray(value.chat)) {
       if (chatDraft && value.chat.some(message => message.id === chatDraft.messageId && message.seat === value.seat)) {
@@ -422,9 +451,10 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
     }
     const enteringRoom = room?.id !== value.id
     if (enteringRoom) {
+      reportNativeLocation(value.id)
       rematchPhase = ''
       rematchNotice = ''
-      element('table-chat').open = false
+      chatPanel.open = false
       chatStamp = undefined
       chatDraft = undefined
       chatInput.value = ''
@@ -640,6 +670,7 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
       reconciling = false
     }
     room = null
+    hideTableChat()
     moveStatus = null
     rematchPhase = ''
     rematchNotice = ''
@@ -651,6 +682,7 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
     lobbyNotice = notice
     requestedRoomId = invitationId
     roomRecovery = resumeId ? { id: resumeId, fromJoin: verifyingJoin } : null
+    reportNativeLocation(resumeId, invitationId)
     roomsStamp = undefined
     focusedInvitation = false
     clearBoard()
@@ -1000,18 +1032,17 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
         const title = document.createElement('strong')
         title.textContent = self && player.name ? name + ' (tú)' : name
         const role = document.createElement('small')
-        role.textContent = label(player.seat) + (player.seat === turn ? ' · En turno' : '')
+        role.textContent = label(player.seat)
+        if (player.seat === turn) row.setAttribute('aria-current', 'true')
         summary.append(title, role)
         identity.append(personLabel(name), summary)
         row.append(identity)
         if (!self && player.id && android && nativePort) {
           const actions = document.createElement('div')
           actions.className = 'player-actions'
-          for (const [action, text] of [['profile', 'Perfil'], ['chat', 'Chat y llamadas']]) {
-            actions.append(actionButton(text, () => nativePort.postMessage(JSON.stringify({
-              action, opponentId: player.id, roomId: currentRoom.id,
-            }))))
-          }
+          actions.append(actionButton('Perfil', () => nativePort.postMessage(JSON.stringify({
+            action: 'profile', opponentId: player.id, roomId: currentRoom.id,
+          }))))
           row.append(actions)
         }
         return row

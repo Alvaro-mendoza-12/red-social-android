@@ -133,9 +133,9 @@ fun GamesHomeScreen(
             onBack = { resumeBoardRoom = null; openBoardGames = false },
             request = viewModel::boardRequest,
             resumeRoomId = resumeBoardRoom,
-            onOpenOpponent = { roomId, userId, openChat ->
+            onOpenOpponent = { roomId, userId ->
                 resumeBoardRoom = roomId
-                if (openChat) onOpenChat(userId) else onOpenPlayer(userId)
+                onOpenPlayer(userId)
             },
         )
         return

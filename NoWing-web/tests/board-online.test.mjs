@@ -40,9 +40,14 @@ async function openLobby(t, respond, {
     for (const key of ['window', 'document', 'location', 'Event']) delete globalThis[key]
     dom.window.close()
   })
+  const locations = []
   const makePort = () => ({
     postMessage(message) {
       const request = JSON.parse(message)
+      if (request.action === 'location') {
+        locations.push({ resumeId: request.resumeId, invitationId: request.invitationId })
+        return
+      }
       Promise.resolve(respond(request)).then(response => {
         if (response === undefined) return
         const reply = response === malformedPayload ? { payload: '{' } : response instanceof Error
@@ -68,6 +73,7 @@ async function openLobby(t, respond, {
   await settle()
   return {
     controller,
+    locations,
     wireErrors,
     async reconnect() {
       connectPort()
@@ -97,6 +103,7 @@ test('an Android notice waits for the native channel and presents the specified 
     if (path === `/rooms/${invited.id}/join`) return { room: played }
   }, { inviteId: invited.id, delayPort: true, onRoom: room => opened.push(room.id) })
   assert.deepEqual(requests, [])
+  assert.deepEqual(lobby.locations, [])
   await lobby.reconnect()
   assert.equal(lobby.get('online').hidden, false)
   const row = lobby.get('rooms').firstElementChild
@@ -104,12 +111,16 @@ test('an Android notice waits for the native channel and presents the specified 
   assert.equal(row.dataset.requested, 'true')
   assert.equal(document.activeElement, row.querySelector('button'))
   assert.deepEqual(requests, [['GET', '/rooms']])
+  assert.deepEqual(lobby.locations.at(-1), { resumeId: null, invitationId: invited.id })
   await lobby.tick(5000)
   assert.equal(document.activeElement, row.querySelector('button'))
   row.querySelector('button').click()
   await settle()
   assert.deepEqual(requests.at(-1), ['POST', `/rooms/${invited.id}/join`])
   assert.deepEqual(opened, [invited.id])
+  assert.deepEqual(lobby.locations.at(-1), { resumeId: invited.id, invitationId: null })
+  await lobby.click('open-bot')
+  assert.deepEqual(lobby.locations.at(-1), { resumeId: null, invitationId: null })
 })
 
 test('typing in the private room ignores stale player responses and preserves confirmed invitations', async t => {
@@ -493,7 +504,7 @@ test('a host can retry a failed friends lookup without leaving the room', async 
 
 test('returning from the Android opponent profile opens the same table and shows participant names', async t => {
   const players = [{ id: 'own', seat: 0, name: 'Ana' }, { id: 'opponent', seat: 1, name: 'Bruno' }]
-  const playing = { ...waitingRoom, revision: 2, status: 'playing', count: 2, players, reactions: [] }
+  const playing = { ...waitingRoom, revision: 2, status: 'playing', count: 2, players, reactions: [], chat: [] }
   const opened = []
   const lobby = await openLobby(t, ({ path }) => {
     if (path === '/rooms') return { rooms: [] }
@@ -503,11 +514,22 @@ test('returning from the Android opponent profile opens the same table and shows
   lobby.controller.renderPlayers(opened[0], 0, seat => ['Blancas', 'Negras'][seat])
   const panel = lobby.get('opponents')
   assert.match(panel.textContent, /Ana \(tú\).*Bruno/)
-  assert.equal(panel.querySelectorAll('button').length, 2)
+  assert.deepEqual([...panel.querySelectorAll('button')].map(button => button.textContent), ['Perfil'])
   assert.equal(panel.querySelector('[data-turn="true"] .player-identity strong').textContent, 'Ana (tú)')
+  assert.equal(lobby.get('open-table-chat').hidden, false)
+  await lobby.click('open-table-chat')
+  assert.equal(lobby.get('table-chat').open, true)
+  assert.equal(lobby.get('open-table-chat').getAttribute('aria-expanded'), 'true')
+  assert.equal(document.activeElement, lobby.get('table-message'))
+  assert.deepEqual(opened.map(room => room.id), [waitingRoom.id])
+  assert.deepEqual(lobby.wireErrors, [])
+  await lobby.click('open-bot')
+  assert.equal(lobby.get('table-chat').open, false)
+  assert.equal(lobby.get('table-chat').hidden, true)
+  assert.equal(lobby.get('open-table-chat').hidden, true)
 })
 
-test('Android retries the same room after a temporary error while returning from chat', async t => {
+test('Android retries the same room after a temporary error while recovering the table', async t => {
   const playing = { ...waitingRoom, revision: 2, status: 'playing', count: 2, reactions: [] }
   const requests = []
   const opened = []

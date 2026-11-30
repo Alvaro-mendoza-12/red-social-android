@@ -172,7 +172,7 @@ test('reversi brackets the opponent, skips an unavailable turn, and scores both 
   assert.deepEqual(end.outcome, { winner: 0, reason: '64 negras · 0 blancas' })
 })
 
-test('four in a row accepts a touch anywhere in a column and preserves keyboard focus', async t => {
+async function mountBoard(t) {
   const require = createRequire(import.meta.url)
   const { JSDOM } = createRequire(require.resolve('jest-environment-jsdom'))('jsdom')
   const assets = new URL('../public/board-games/', import.meta.url)
@@ -193,8 +193,12 @@ test('four in a row accepts a touch anywhere in a column and preserves keyboard 
   const source = await readFile(new URL('board-games.js', assets), 'utf8')
   const module = source.replace(/'\.\/(board-(?:rules|match|online)\.js)'/g,
     (_, file) => JSON.stringify(new URL(file, file === 'board-online.js' ? assets : engine).href))
-  await import('data:text/javascript;charset=utf-8,' + encodeURIComponent(module))
+  await import('data:text/javascript;charset=utf-8,' + encodeURIComponent(module) + '#' + encodeURIComponent(t.name))
+  return window
+}
 
+test('four in a row accepts a touch anywhere in a column and preserves keyboard focus', async t => {
+  const window = await mountBoard(t)
   const document = window.document
   document.querySelector('[data-game="connect_four"]').click()
   document.getElementById('setup').dispatchEvent(new window.Event('submit', { cancelable: true }))
@@ -220,4 +224,40 @@ test('four in a row accepts a touch anywhere in a column and preserves keyboard 
   assert.match(document.getElementById('status').textContent, /Gana X/)
   assert.equal(grid.querySelectorAll('.four-slot.winning').length, 4)
   assert.equal(grid.querySelectorAll('button:disabled').length, 7)
+})
+
+test('Ludo shows the falling die and enables only valid tokens when the result is visible', async t => {
+  const window = await mountBoard(t)
+  const document = window.document
+  const get = id => document.getElementById(id)
+  const rolls = [5, 1]
+  t.mock.method(globalThis.crypto, 'getRandomValues', values => {
+    values[0] = rolls.shift()
+    return values
+  })
+  document.querySelector('[data-game="ludo"]').click()
+  get('setup').dispatchEvent(new window.Event('submit', { cancelable: true }))
+  assert.equal(get('die-face').textContent, '–')
+  assert.match(get('ludo-guidance').textContent, /Lanza el dado/)
+  get('roll').click()
+  assert.equal(get('ludo-dice').hasAttribute('data-rolling'), true)
+  assert.match(get('ludo-guidance').textContent, /Espera a que caiga/)
+  assert.equal(get('roll').disabled, true)
+  assert.equal(get('board').querySelectorAll('.token:not(:disabled)').length, 0)
+
+  await new Promise(resolve => setTimeout(resolve, 500))
+  assert.equal(get('ludo-dice').hasAttribute('data-rolling'), false)
+  assert.equal(get('die-face').textContent, '⚅')
+  assert.match(get('ludo-guidance').textContent, /sacó 6.*ficha resaltada/)
+  assert.equal(get('board').querySelectorAll('.token:not(:disabled)').length, 4)
+  get('tokens').querySelector('button').click()
+  assert.equal(get('roll').disabled, false)
+
+  window.matchMedia = () => ({ matches: true })
+  get('restart').click()
+  get('roll').click()
+  assert.equal(get('ludo-dice').hasAttribute('data-rolling'), false)
+  assert.equal(get('die-face').textContent, '⚁')
+  assert.match(get('ludo-guidance').textContent, /sacó 2.*No hay fichas para mover/)
+  assert.equal(get('board').querySelectorAll('.token:not(:disabled)').length, 0)
 })

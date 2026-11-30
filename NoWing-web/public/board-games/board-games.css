@@ -106,7 +106,8 @@ button:disabled { opacity: .58; }
 #table[data-game="chess"] { --game-accent: #ffd095; }
 #table[data-game="checkers"] { --game-accent: #ffc3ac; }
 #table[data-game="connect_four"] { --game-accent: #b7d6ff; }
-.table-heading { display: flex; justify-content: space-between; align-items: center; gap: .45rem; min-height: 3rem; }
+.table-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem; min-height: 3rem; }
+.table-heading h2 { margin-inline-end: auto; }
 #game-title { font-size: clamp(1.65rem, 6.5vw, 2.55rem); }
 .table-heading > button { flex: none; background: transparent; }
 #return-to-lobby span { margin-inline-end: .15rem; }
@@ -132,6 +133,7 @@ button:disabled { opacity: .58; }
 #status {
   margin: .6rem 0 .4rem; padding: .4rem .58rem; border-inline-start: 3px solid var(--game-accent); border-radius: .25rem;
   background: var(--surface); color: var(--text); font-size: .9rem; line-height: 1.3;
+  min-block-size: calc(2.6em + .8rem);
 }
 #table[data-finished="true"] #status { background: #40392d; color: var(--gold); border-color: var(--gold); font-weight: 750; }
 .board-stage { display: grid; justify-items: center; }
@@ -245,9 +247,25 @@ button:disabled { opacity: .58; }
 }
 
 .turn-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .57rem 0; }
-.turn-controls:not(:has(> button:not([hidden]), #tokens:not(:empty))) { display: none; }
+.turn-controls:not(:has(> button:not([hidden]), #ludo-dice:not([hidden]), #tokens:not(:empty))) { display: none; }
+#ludo-dice { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; flex-basis: 100%; }
 #roll { display: inline-flex; align-items: center; gap: .42rem; }
-#die-face { font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif; font-size: 1.34rem; line-height: 1; }
+#die-face {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem; flex: none;
+  background: #fff8e7; color: #213b3a; border-radius: .38rem; box-shadow: 0 .16rem 0 #83a9a2;
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif; font-size: 1.65rem; line-height: 1;
+}
+#ludo-guidance { margin: 0; flex: 1 1 12rem; min-block-size: 2.6em; color: var(--text); font-size: .86rem; line-height: 1.3; }
+@media (prefers-reduced-motion: no-preference) {
+  #ludo-dice[data-rolling] #die-face { animation: ludo-die-drop 460ms ease-out; }
+}
+@keyframes ludo-die-drop {
+  0% { transform: translateY(0) rotate(0); }
+  32% { transform: translateY(-.75rem) rotate(-105deg); }
+  68% { transform: translateY(0) rotate(-245deg) scale(.91); }
+  83% { transform: translateY(-.18rem) rotate(-330deg); }
+  100% { transform: translateY(0) rotate(-360deg); }
+}
 #tokens { display: contents; }
 #tokens button:not(:disabled) { border-color: var(--game-accent); }
 #online-reactions { padding: .42rem 0; }

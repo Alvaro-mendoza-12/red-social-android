@@ -108,15 +108,16 @@
     <section id="table" hidden aria-label="Partida">
       <div class="table-heading">
         <h2 id="game-title" tabindex="-1"></h2>
+        <button id="open-table-chat" type="button" aria-controls="table-chat" aria-expanded="false" hidden>Chat de la mesa</button>
         <button id="return-to-lobby" type="button"><span aria-hidden="true">‹</span> Salir a juegos</button>
       </div>
       <div id="opponents" aria-label="Jugadores de la partida" hidden></div>
       <p id="status" role="status"></p>
-      <p id="table-connection" role="status" hidden></p>
       <div class="table-layout">
       <div class="playing-field">
         <div id="chess-clock" hidden aria-label="Tiempo de ajedrez"><span id="white-time"></span><span id="black-time"></span></div>
         <div class="board-stage"><div id="board" role="group" aria-label="Tablero"></div></div>
+        <p id="table-connection" role="status" hidden></p>
         <section id="result-panel" class="result-panel" hidden aria-labelledby="result-title">
           <h3 id="result-title" tabindex="-1"></h3><p id="result-detail"></p>
           <button class="primary" id="play-again" type="button" hidden>Jugar otra vez</button>
@@ -124,7 +125,10 @@
           <p id="rematch-status" role="status" hidden></p>
         </section>
         <div class="turn-controls" role="group" aria-label="Controles de la jugada">
-        <button class="primary" id="roll" type="button" hidden><span id="die-face" aria-hidden="true">⚄</span><span id="roll-label">Lanzar dado</span></button>
+        <div id="ludo-dice" hidden>
+          <button class="primary" id="roll" type="button" aria-describedby="ludo-guidance"><span id="die-face" aria-hidden="true">–</span><span id="roll-label">Lanzar dado</span></button>
+          <p id="ludo-guidance" role="status"></p>
+        </div>
         <div id="tokens"></div>
         <button id="claim" type="button" hidden>Reclamar tablas</button>
         <button id="resign" type="button" hidden>Abandonar</button>

@@ -88,6 +88,7 @@ function updateAvailability() {
 }
 function reset() {
   clearTimeout(state.timer)
+  clearDieAnimation()
   clearInterval(state.chessTimer)
   state.chessClock = null
   state.remoteClock = null
@@ -168,6 +169,7 @@ element('play-again').addEventListener('click', () => {
   element('game-title').focus()
 })
 function startLocal() {
+  clearDieAnimation()
   state.game = boardMatch(state.kind, Number(element('players').value), [])
   state.selection = null
   state.lastRendered = null
@@ -242,6 +244,7 @@ element('abandon-dialog').addEventListener('close', event => {
   completeMove()
 })
 element('roll').addEventListener('click', () => {
+  if (!state.game || state.kind !== 'ludo' || state.dieAnimation || cannotPlay()) return
   if (state.room) void online.move({ type: 'roll' })
   else if (!botTurn() && rollLudo(state.game, randomIndex(6) + 1)) completeMove()
 })
@@ -258,6 +261,7 @@ function move8(from, to, promotion) {
   }
 }
 function moveToken(token) {
+  if (state.dieAnimation || cannotPlay()) return
   if (state.room) void online.move({ type: 'move', token })
   else if (playLudo(state.game, token)) completeMove()
 }
@@ -465,7 +469,7 @@ function drawLudo() {
     const color = ludoColor(game, side)
     for (const [token, progress] of pieces.entries()) {
       const index = cellAt(...(progress < 0 ? dock(color, token) : ludoCell(game, side, progress)))
-      const piece = { token, color, side, playable: !cannotPlay() && side === turn() && legal.has(token) }
+      const piece = { token, color, side, playable: !state.dieAnimation && !cannotPlay() && side === turn() && legal.has(token) }
       if (placed.has(index)) placed.get(index).push(piece)
       else placed.set(index, [piece])
     }
@@ -489,7 +493,7 @@ function drawLudo() {
   board.replaceChildren(...cells)
   element('tokens').replaceChildren(...[...legal].map(token => {
     const node = button('Mover ficha ' + (token + 1), () => moveToken(token))
-    node.disabled = Boolean(cannotPlay())
+    node.disabled = Boolean(state.dieAnimation || cannotPlay())
     return node
   }))
 }
@@ -574,6 +578,31 @@ function runBot() {
   render()
 }
 
+function clearDieAnimation() {
+  window.clearTimeout(state.dieAnimation)
+  state.dieAnimation = 0
+}
+
+function showLudoDie(game, event) {
+  const rolling = Boolean(state.dieAnimation)
+  const waiting = Boolean(cannotPlay())
+  const roll = element('roll')
+  roll.disabled = rolling || waiting || game.die !== null
+  element('ludo-dice').toggleAttribute('data-rolling', rolling)
+  element('die-face').textContent = rolling ? '⚄' : game.lastDie ? '⚀⚁⚂⚃⚄⚅'[game.lastDie.value - 1] : '–'
+  element('roll-label').textContent = rolling ? 'Lanzando…' : game.die === null ? 'Lanzar dado' : 'Dado: ' + game.die
+  const guidance = element('ludo-guidance')
+  if (rolling) {
+    guidance.textContent = 'Espera a que caiga el dado.'
+    return
+  }
+  const result = game.lastDie ? `${player(game.lastDie.side)} sacó ${game.lastDie.value}.` : ''
+  const passed = event?.roll && game.die === null ? 'No hay fichas para mover con esa tirada.' : ''
+  const next = waiting ? 'Espera tu turno.' :
+    game.die === null ? 'Lanza el dado para jugar.' : 'Toca una ficha resaltada o elige su número.'
+  guidance.textContent = [result, passed, next].filter(Boolean).join(' ')
+}
+
 function render() {
   clearTimeout(state.timer)
   const game = state.game
@@ -584,6 +613,14 @@ function render() {
     game.history.length === previous.moves + 1 && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const board = element('board')
   const event = game.history.at(-1)
+  const ludo = state.kind === 'ludo'
+  if (state.dieAnimation && (previous?.room !== state.room?.id || previous?.moves !== game.history.length)) clearDieAnimation()
+  if (ludo && motion && event?.roll) {
+    state.dieAnimation = window.setTimeout(() => {
+      state.dieAnimation = 0
+      render()
+    }, 460)
+  }
   const resultPanel = element('result-panel')
   const resultArrived = Boolean(result) && resultPanel.hidden
   const movingToken = event && typeof event === 'object' && 'token' in event ? `[data-token="${event.side}-${event.token}"]` : null
@@ -592,13 +629,12 @@ function render() {
   state.lastRendered = { kind: state.kind, room: state.room?.id, moves: game.history.length }
   renderRoster(game)
   element('table').dataset.finished = String(Boolean(result))
-  const lastRoll = game.lastDie ? ` · ${player(game.lastDie.side)} sacó ${game.lastDie.value}` : ''
   const onlineTurn = state.room ? (state.room.seat === turn() ? ' · Tu turno' : ' · Esperando jugada') : ''
   const moveHint = state.kind === 'connect_four' && !cannotPlay() ? ' · Elige una columna' :
     state.kind === 'reversi' && game.passed != null ? ` · ${player(game.passed)} pasan` : ''
   element('status').textContent = result ?
     `${result.winner === null ? 'Empate' : 'Gana ' + player(result.winner)} · ${result.reason}` :
-    `Turno: ${player(turn())}${botTurn() ? ' · Novvin' : onlineTurn}${state.kind === 'chess' && game.board.isCheck() ? ' · Jaque' : ''}${lastRoll}${moveHint}`
+    `Turno: ${player(turn())}${botTurn() ? ' · Novvin' : onlineTurn}${state.kind === 'chess' && game.board.isCheck() ? ' · Jaque' : ''}${moveHint}`
   resultPanel.hidden = !result
   resultPanel.dataset.celebrate = String(Boolean(result && motion))
   element('play-again').hidden = !result || Boolean(state.room)
@@ -607,15 +643,10 @@ function render() {
     const mine = state.room?.seat ?? (state.bot ? 0 : -1)
     element('result-title').textContent = result.winner === null ? 'Empate' : mine < 0 ? `Gana ${player(result.winner)}` : mine === result.winner ? 'Victoria' : 'Derrota'
     element('result-detail').textContent = `${result.reason} · ${game.history.length} ${game.history.length === 1 ? 'acción' : 'acciones'}`
-    if (resultArrived) element('result-title').focus()
+    if (resultArrived) element('result-title').focus({ preventScroll: true })
   }
-  const ludo = state.kind === 'ludo'
-  element('roll').hidden = !ludo || Boolean(result)
-  element('roll').disabled = Boolean(cannotPlay()) || game.die !== null
-  if (ludo) {
-    element('die-face').textContent = game.lastDie ? '⚀⚁⚂⚃⚄⚅'[game.lastDie.value - 1] : '⚄'
-    element('roll-label').textContent = game.die === null ? 'Lanzar dado' : 'Elige una ficha'
-  }
+  element('ludo-dice').hidden = !ludo || Boolean(result)
+  if (ludo && !result) showLudoDie(game, event)
   element('claim').hidden = state.kind !== 'chess' || !canClaimChessDraw(game) || Boolean(cannotPlay())
   element('resign').hidden = ludo || Boolean(result) || Boolean(cannotPlay())
   element('tokens').replaceChildren()
@@ -628,8 +659,6 @@ function render() {
     if (moved && bounds) {
       const target = moved.getBoundingClientRect()
       moved.animate?.([{ transform: `translate(${bounds.left - target.left}px,${bounds.top - target.top}px)` }, { transform: 'none' }], { duration: 225, easing: 'ease-out' })
-    } else if (ludo && event && 'roll' in event) {
-      element('die-face').animate?.([{ transform: 'rotate(-90deg) scale(.58)' }, { transform: 'none' }], { duration: 300, easing: 'ease-out' })
     } else if (isLineGame()) {
       const mark = board.querySelector(`[data-position="${game.lastPosition}"]`)
       mark?.animate?.([{ transform: game.gravity ? 'translateY(-110%)' : 'scale(.65)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' })
@@ -651,6 +680,6 @@ function render() {
     log.push(item)
   })
   element('moves').replaceChildren(...log)
-  if (botTurn()) state.timer = window.setTimeout(runBot, 380)
+  if (botTurn() && !state.dieAnimation) state.timer = window.setTimeout(runBot, 380)
 }
 updateSetup()

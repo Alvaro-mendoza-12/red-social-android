@@ -17,7 +17,7 @@ import conectate.com.presentation.navigation.RequireLoggedIn
 import conectate.com.presentation.navigation.Screen
 
 private const val inviteRoute = "board_invitation/{roomId}"
-private val boardRoomId = Regex("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", RegexOption.IGNORE_CASE)
+internal val boardRoomId = Regex("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", RegexOption.IGNORE_CASE)
 
 internal fun boardInvitationRoute(id: String?): String? = id?.takeIf(boardRoomId::matches)?.let { "board_invitation/${it.lowercase()}" }
 
@@ -41,10 +41,9 @@ internal fun NavGraphBuilder.addBoardInvitationRoute(navController: NavHostContr
                         request = viewModel::boardRequest,
                         resumeRoomId = resumeRoom,
                         invitationRoomId = roomId,
-                        onOpenOpponent = { currentRoom, userId, openChat ->
+                        onOpenOpponent = { currentRoom, userId ->
                             resumeRoom = currentRoom
-                            val destination = if (openChat) Screen.Chat.createRoute(userId) else Screen.UserProfile.createRoute(userId)
-                            navController.navigate(destination) { launchSingleTop = true }
+                            navController.navigate(Screen.UserProfile.createRoute(userId)) { launchSingleTop = true }
                         },
                     )
                 }
