@@ -785,7 +785,8 @@ class AuthViewModel @Inject constructor(
         authEntryTasks.scope.launch {
             try {
                 val result = authEntryOperation {
-                    val files = withContext(Dispatchers.IO) { _recoveryEvidence.value.map { loadRecoveryEvidence(context, it) } }
+                    val owner = currentCoroutineContext()
+                    val files = _recoveryEvidence.value.map { prepareRecoveryEvidence(context, it, owner) }
                     localFallbackApiClient.requestAssistedRecovery(
                         identifier.trim(), alternateContact.trim(), description.trim(), contactType, profileHint.trim(), files
                     )
@@ -799,7 +800,10 @@ class AuthViewModel @Inject constructor(
                         .edit().putString("case_id", it.caseId).apply()
                     "Solicitud recibida. Un administrador revisará la cuenta y, si confirma que te pertenece, enviará un código al contacto indicado para que crees una contraseña nueva."
                 },
-                onFailure = { mapAuthError(it) }
+                onFailure = { error ->
+                    generateSequence<Throwable>(error) { it.cause }
+                        .filterIsInstance<RecoveryEvidenceReadException>().firstOrNull()?.message ?: mapAuthError(error)
+                }
             )
             } finally {
                 if (operation == assistedRecoveryGeneration) _assistedRecoverySubmitting.value = false

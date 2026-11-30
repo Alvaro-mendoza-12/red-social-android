@@ -48,6 +48,7 @@ import conectate.com.domain.auth.PasswordResetConfirmedNeedsSignInException
 import io.ktor.client.plugins.timeout
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.request.forms.InputProvider
 import io.ktor.client.request.forms.MultiPartFormDataContent
 import io.ktor.client.request.forms.formData
 import io.ktor.client.request.delete
@@ -166,7 +167,7 @@ data class AdminUserPage(
     val total: Int = 0
 )
 
-data class RecoveryUploadEvidence(val name: String, val mime: String, val bytes: ByteArray)
+data class RecoveryUploadEvidence(val name: String, val mime: String, val content: InputProvider)
 
 data class AdminRecoveryEvidence(val id: String, val name: String, val mime: String, val size: Int)
 
@@ -1806,7 +1807,7 @@ class LocalFallbackApiClient @Inject constructor(
                     setBody(MultiPartFormDataContent(formData {
                         append("identifier", identifier); append("alternateContact", alternateContact)
                         append("description", description); append("contactType", contactType); append("profileHint", profileHint)
-                        evidence.forEach { file -> append("evidence", file.bytes, Headers.build {
+                        evidence.forEach { file -> append("evidence", file.content, Headers.build {
                             append(HttpHeaders.ContentType, file.mime)
                             val safeName = file.name.replace(Regex("[\\\"\r\n]"), "_")
                             append(HttpHeaders.ContentDisposition, "filename=\"$safeName\"")
@@ -1820,6 +1821,8 @@ class LocalFallbackApiClient @Inject constructor(
             } else {
                 Result.failure(toException(response, decodeError(body)))
             }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (error: Exception) {
             Result.failure(error)
         }
