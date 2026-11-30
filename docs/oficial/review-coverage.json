@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T16:17:52.276094+00:00",
-  "baseCommit": "d3832becabf86f6cfe766cd573ea5c40f4f5ef95",
+  "generatedAtUtc": "2026-11-30T16:25:50.647267+00:00",
+  "baseCommit": "e3ea7cd81db70bae41dddbb72bfe42c216bbddf0",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,7 +10,7 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3437,
+    "pending": 3438,
     "code-read": 1149,
     "partial": 326
   },
@@ -21,7 +21,7 @@
       "partial": 147
     },
     "documentation": {
-      "pending": 766,
+      "pending": 767,
       "code-read": 81,
       "partial": 24
     },
@@ -12803,9 +12803,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/SettingsViewModel.kt",
       "phase": "android",
-      "gitBlobId": "2b7d4dc396e845fc56ce6371cafa89c322759dd3",
+      "gitBlobId": "6157a729f0b0cb39360b22ebdff851bea926bfb3",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/306-soporte-y-salida-de-ajustes-android-2026-11-30.md",
+      "evidence": "docs/oficial/308-conservar-el-borrador-al-contactar-a-soporte-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -18495,9 +18495,9 @@
     {
       "file": "app/src/test/java/conectate/com/presentation/profile/SettingsSupportContactTest.kt",
       "phase": "android",
-      "gitBlobId": "b81c80b1ca54efb15d7915b4d6b7f8fe34f19c03",
+      "gitBlobId": "510fd9a0c3b4fd5ff5d58d5a5b76a002ce302d72",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/306-soporte-y-salida-de-ajustes-android-2026-11-30.md",
+      "evidence": "docs/oficial/308-conservar-el-borrador-al-contactar-a-soporte-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23356,6 +23356,12 @@
       "file": "docs/oficial/307-encontrar-la-solicitud-de-eliminacion-android-2026-11-30.md",
       "phase": "documentation",
       "gitBlobId": "7ddccd62dc1baa985c004697c1e67b20f90710c1",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/308-conservar-el-borrador-al-contactar-a-soporte-2026-11-30.md",
+      "phase": "documentation",
+      "gitBlobId": "22094f12542eb30cce21387c0752cccd49287a92",
       "reviewStatus": "pending"
     },
     {
