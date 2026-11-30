@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T16:40:05.807284+00:00",
-  "baseCommit": "8950b913b2239148a0273c938b361b615e30cc18",
+  "generatedAtUtc": "2026-11-30T23:01:24.497981+00:00",
+  "baseCommit": "dd9359d57eb53909581fb4c4a0cbd2c6218be22d",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,24 +10,24 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3440,
+    "pending": 3441,
     "code-read": 1150,
-    "partial": 326
+    "partial": 327
   },
   "countsByPhase": {
     "android": {
       "pending": 1353,
-      "code-read": 671,
-      "partial": 147
+      "code-read": 670,
+      "partial": 148
     },
     "documentation": {
-      "pending": 769,
+      "pending": 770,
       "code-read": 81,
       "partial": 24
     },
     "server": {
       "pending": 717,
-      "code-read": 220,
+      "code-read": 221,
       "partial": 55
     },
     "tooling-and-other": {
@@ -319,9 +319,9 @@
     {
       "file": "NoWing-web/public/board-games/board-center.css",
       "phase": "web",
-      "gitBlobId": "d0b26ea2553ab3e2d5cecb320ff3d53fff4ba352",
+      "gitBlobId": "36308790317cd35cdd1255ddda3281647fb86df9",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
+      "evidence": "docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -341,25 +341,25 @@
     {
       "file": "NoWing-web/public/board-games/board-games.html",
       "phase": "web",
-      "gitBlobId": "ed03d1f86257d7f0bb988b1aea1788193725cf3d",
+      "gitBlobId": "7a5ab733b3098eb85c94cca48dfc4d33931051e2",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
+      "evidence": "docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/public/board-games/board-games.js",
       "phase": "web",
-      "gitBlobId": "0e155198bfef21d550167233ec2c0e9be7927cd2",
+      "gitBlobId": "eb2a10e9a79acf37b1ceb10ea32b6132c3cac010",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
+      "evidence": "docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/public/board-games/board-online.js",
       "phase": "web",
-      "gitBlobId": "be840184eb2ed28fda3479dfe8e6dec4ec03b363",
+      "gitBlobId": "460a22a49807e2593aa34713381399d3eda59f55",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
+      "evidence": "docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -4675,9 +4675,9 @@
     {
       "file": "NoWing-web/tests/board-games.test.mjs",
       "phase": "web",
-      "gitBlobId": "a1326716554165b9bf7720070de9a218dcefab8b",
+      "gitBlobId": "93afb5b4df944fb7b6ff1fc8cd43edb6be75b8a5",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
+      "evidence": "docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -4787,9 +4787,9 @@
     {
       "file": "NoWing-web/vite.config.ts",
       "phase": "web",
-      "gitBlobId": "ee5fc581df8e0419abdac339d1a8e4f54ca2fa05",
+      "gitBlobId": "f861b42065390bd038ee8294ce152b9c01340f2c",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/254-auditoria-web-y-juegos-2026-11-26.md",
+      "evidence": "docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10931,9 +10931,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/gaming/BoardGamesScreen.kt",
       "phase": "android",
-      "gitBlobId": "65713d895b9289415f21a36e59fa2654e3feceab",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "gitBlobId": "482bb598a44dfd1297e851ac62f9a9d8a4091fa3",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10983,9 +10983,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/gaming/PlayMatchScreens.kt",
       "phase": "android",
-      "gitBlobId": "c293605352eec6de353d1da322c6240c8546084d",
+      "gitBlobId": "713cb9b35c6a15353468193d86f3120a7c4c947d",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "evidence": "docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23393,6 +23393,12 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md",
+      "phase": "documentation",
+      "gitBlobId": "2511a53a06a46d096c4626f2b3752165a67325cf",
+      "reviewStatus": "pending"
+    },
+    {
       "file": "docs/oficial/32-permisos-stickers-y-cierre-destacados-2026-09-18.md",
       "phase": "documentation",
       "gitBlobId": "a5b6fec921b79bca7fd3d1b7d33695ca62e7e9bf",
@@ -25826,6 +25832,14 @@
       "gitBlobId": "bd1cbaf2b095866ce51e8462d914a8c740b21725",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/221-223-fortalecimiento-seguridad-rehidratacion-live-rendimiento-soak-release-2026-11-20.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "infrastructure/local-fallback/api/src/board-games/engine/board-bot.js",
+      "phase": "server",
+      "gitBlobId": "23143ddbc33ab0bc4df1bacdf32c71a8afd1be50",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
