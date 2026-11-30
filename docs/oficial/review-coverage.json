@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-29T03:49:29.230300+00:00",
-  "baseCommit": "901887f01fd19d663e1a4f28e40e78a798955369",
+  "generatedAtUtc": "2026-11-30T03:17:45.316387+00:00",
+  "baseCommit": "e3994342ba2ae65db9869585e26b44e3a34fd507",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3432,
-    "code-read": 1140,
-    "partial": 324
+    "pending": 3433,
+    "code-read": 1143,
+    "partial": 323
   },
   "countsByPhase": {
     "android": {
       "pending": 1358,
-      "partial": 145,
-      "code-read": 661
+      "partial": 144,
+      "code-read": 664
     },
     "documentation": {
-      "pending": 756,
+      "pending": 757,
       "code-read": 81,
       "partial": 24
     },
@@ -333,33 +333,33 @@
     {
       "file": "NoWing-web/public/board-games/board-games.css",
       "phase": "web",
-      "gitBlobId": "24544e8875db6a6d1070f7e4d495dce6a130148e",
+      "gitBlobId": "4888b62283c04690f69022cb3c9e1f7c0ead78f1",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/278-juegos-reacciones-y-busqueda.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/public/board-games/board-games.html",
       "phase": "web",
-      "gitBlobId": "9402032380aa3ef73ebd4e04e966c8354833b044",
+      "gitBlobId": "e0e4f36216a1931be709e8debfe3fac48ab8abeb",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/281-juegos-chat-confirmacion-y-borrador.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/public/board-games/board-games.js",
       "phase": "web",
-      "gitBlobId": "aca120fb33629e893d314341dba824cc35c15bdd",
+      "gitBlobId": "46e20bde58ded91e74f399b9ef4ec7329c3f5abf",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/277-juegos-mesa-controles.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/public/board-games/board-online.js",
       "phase": "web",
-      "gitBlobId": "a48f7bff4182fae9a0855bb863de6c76958705f3",
+      "gitBlobId": "eb1d4d1928686aab0176b6b610da602b156b35cc",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/281-juegos-chat-confirmacion-y-borrador.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -4675,17 +4675,17 @@
     {
       "file": "NoWing-web/tests/board-games.test.mjs",
       "phase": "web",
-      "gitBlobId": "7b689e0ec711603549258e8db702463f8c5d5230",
+      "gitBlobId": "a16ad609a3f8ecc0ffa766d38cc5a1cf881b2c51",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/248-centro-juegos-novvin-2026-11-26.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/tests/board-online.test.mjs",
       "phase": "web",
-      "gitBlobId": "aaadef7ab5a88ecf248395fed9c2c94084742569",
+      "gitBlobId": "a7c19f0592254927b6f1616784fd10b1b4916657",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/281-juegos-chat-confirmacion-y-borrador.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -5423,9 +5423,9 @@
     {
       "file": "app/src/androidTest/java/conectate/com/presentation/gaming/BoardGamesDeviceTest.kt",
       "phase": "android",
-      "gitBlobId": "e32374989c1332235de6d052ca6fa2fbdce8bf8b",
+      "gitBlobId": "c6cc0c20a13aff70ed77d141847836bf32a49fd8",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/295-reloj-torneo-en-android-2026-11-28.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -5659,6 +5659,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "app/src/androidTest/java/conectate/com/presentation/navigation/AndroidAppLinksDeviceTest.kt",
+      "phase": "android",
+      "gitBlobId": "20e5859a598c59e68a3efe1406b4810186c55e16",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/androidTest/java/conectate/com/presentation/navigation/IntentRouterResolutionTest.kt",
       "phase": "android",
       "gitBlobId": "a75a80e59525d2464c21890ceca456e88bff23a7",
@@ -5837,6 +5845,14 @@
       "phase": "android",
       "gitBlobId": "fe5ef25f28cbf7c0efd0fe57766116a8bd2cf1eb",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "app/src/androidTest/java/conectate/com/presentation/voicerooms/VoiceRoomLinkDialogDeviceTest.kt",
+      "phase": "android",
+      "gitBlobId": "95ffdc5348f901a805494d7b0db1b17eba6a4ca6",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/androidTest/java/conectate/com/smoke/DeviceOutboxReadOnlyTest.kt",
@@ -6369,9 +6385,9 @@
     {
       "file": "app/src/main/AndroidManifest.xml",
       "phase": "android",
-      "gitBlobId": "fd1bb18b62412d038493defe17b526f4dab82f8f",
+      "gitBlobId": "d23cb3389d1797ec94387776126b09dd64afcf2e",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7174,8 +7190,8 @@
       "file": "app/src/main/java/conectate/com/data/gaming/PlayMatchApiClient.kt",
       "phase": "android",
       "gitBlobId": "0e84044cb6759c0f9c9f5fbdd0b79d8c12bf2925",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/248-centro-juegos-novvin-2026-11-26.md",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10881,17 +10897,17 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/gaming/BoardGamesScreen.kt",
       "phase": "android",
-      "gitBlobId": "50e88c913e5322347a11dcd80c9ed84137dc4972",
+      "gitBlobId": "65713d895b9289415f21a36e59fa2654e3feceab",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/249-aviso-invitacion-de-juegos-2026-11-26.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/gaming/BoardInvitationRoute.kt",
       "phase": "android",
-      "gitBlobId": "7ad0af5043958889ae17a2c2546de5d997f169f7",
+      "gitBlobId": "aad8c9df8fc8814c22792254981d73ec13e13d27",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/249-aviso-invitacion-de-juegos-2026-11-26.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10933,9 +10949,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/gaming/PlayMatchScreens.kt",
       "phase": "android",
-      "gitBlobId": "def5e875e1c948daf3a4cdab05e7de838f5be5c9",
+      "gitBlobId": "c293605352eec6de353d1da322c6240c8546084d",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/244-juegos-de-mesa-perfil-rondas-2026-11-25.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -13861,9 +13877,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/voicerooms/VoiceRoomLinkDialog.kt",
       "phase": "android",
-      "gitBlobId": "d072791d06b0135772bdef0fa03559e11b3c9f8f",
+      "gitBlobId": "8121a789ba2fb106a6f698136d2b84a99367f4a5",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23233,6 +23249,12 @@
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/297-reloj-de-rondas-en-el-controlador-2026-11-28.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
+      "phase": "documentation",
+      "gitBlobId": "24022793cfe71d7c6eb1f48e2862da200bc21cb5",
+      "reviewStatus": "pending"
     },
     {
       "file": "docs/oficial/30-identidades-offline-por-cuenta-2026-09-17.md",
