@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T03:31:45.304151+00:00",
-  "baseCommit": "eaf6cb4c9c8cde4b228fdaebf8aed7f828256a9f",
+  "generatedAtUtc": "2026-11-30T04:50:17.426732+00:00",
+  "baseCommit": "14eb9b46079455444c4a9f5ba93f17c06e6e0e19",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,17 +11,17 @@
   },
   "counts": {
     "pending": 3432,
-    "code-read": 1144,
+    "code-read": 1145,
     "partial": 324
   },
   "countsByPhase": {
     "android": {
-      "pending": 1356,
+      "pending": 1355,
       "partial": 145,
-      "code-read": 665
+      "code-read": 666
     },
     "documentation": {
-      "pending": 758,
+      "pending": 759,
       "code-read": 81,
       "partial": 24
     },
@@ -4981,9 +4981,9 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "b04e89cd7d4a8f00139876ff47298d0c8865c631",
+      "gitBlobId": "b61de9ff2d04adb12fa6c807d3b3aebd2a2a184f",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "evidence": "docs/oficial/300-entrega-android-9-2-6-199-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -5691,8 +5691,10 @@
     {
       "file": "app/src/androidTest/java/conectate/com/presentation/profile/ProfileMusicContentDeviceTest.kt",
       "phase": "android",
-      "gitBlobId": "d86e4552eab36236945b27e92957e744d6b6076f",
-      "reviewStatus": "pending"
+      "gitBlobId": "107ac32f083f4646cccdc7fb0f5d74684dbbfac6",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/300-entrega-android-9-2-6-199-2026-11-29.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/androidTest/java/conectate/com/presentation/profile/ProfileVisitorsContentTest.kt",
@@ -10399,7 +10401,7 @@
       "phase": "android",
       "gitBlobId": "b185484686384d0aa0d34d69442470b708910eda",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/244-juegos-de-mesa-perfil-rondas-2026-11-25.md",
+      "evidence": "docs/oficial/300-entrega-android-9-2-6-199-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -12651,7 +12653,7 @@
       "phase": "android",
       "gitBlobId": "efab684439401fec066e646843c26630483c7bc0",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/244-juegos-de-mesa-perfil-rondas-2026-11-25.md",
+      "evidence": "docs/oficial/300-entrega-android-9-2-6-199-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -19427,7 +19429,7 @@
       "phase": "android",
       "gitBlobId": "a1dca8c41c7589ba8196cfe4657226de0f163d1a",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/102-r2-replica-y-entrega-multimedia.md",
+      "evidence": "docs/oficial/300-entrega-android-9-2-6-199-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23270,6 +23272,12 @@
       "file": "docs/oficial/30-identidades-offline-por-cuenta-2026-09-17.md",
       "phase": "documentation",
       "gitBlobId": "f0194694aa19d6fc155992b48eb17e9a73cfba6d",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/300-entrega-android-9-2-6-199-2026-11-29.md",
+      "phase": "documentation",
+      "gitBlobId": "d01752ca217a454c4bb45c8474fc3b7df8dc5334",
       "reviewStatus": "pending"
     },
     {
