@@ -3,6 +3,8 @@ package conectate.com.presentation.documents
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
+import android.view.ViewGroup
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -480,25 +482,48 @@ private fun WordParagraphEditor(
 
 @Composable
 private fun OfficeHtmlPreview(html: String, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val webView = remember(context, html) {
-        WebView(context).apply {
-            settings.javaScriptEnabled = false
-            settings.domStorageEnabled = false
-            settings.allowFileAccess = false
-            settings.allowContentAccess = false
-            settings.blockNetworkLoads = true
-            settings.setSupportZoom(true)
-            settings.builtInZoomControls = true
-            settings.displayZoomControls = false
-            webViewClient = object : WebViewClient() {
-                override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean = true
+    key(html) {
+        var rendererLost by remember { mutableStateOf(false) }
+        if (rendererLost) {
+            Box(modifier.padding(20.dp), contentAlignment = Alignment.Center) {
+                Column(
+                    modifier = Modifier.widthIn(max = 440.dp).verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text("Se cerró la vista de contenido.")
+                    Button(onClick = { rendererLost = false }) { Text("Volver a abrir contenido") }
+                }
             }
-            loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)
+        } else {
+            AndroidView(
+                modifier = modifier,
+                factory = { context ->
+                    WebView(context).apply {
+                        settings.javaScriptEnabled = false
+                        settings.domStorageEnabled = false
+                        settings.allowFileAccess = false
+                        settings.allowContentAccess = false
+                        settings.blockNetworkLoads = true
+                        settings.setSupportZoom(true)
+                        settings.builtInZoomControls = true
+                        settings.displayZoomControls = false
+                        webViewClient = object : WebViewClient() {
+                            override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean = true
+
+                            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                                (view.parent as? ViewGroup)?.removeView(view)
+                                rendererLost = true
+                                return true
+                            }
+                        }
+                        loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)
+                    }
+                },
+                onRelease = WebView::destroy,
+            )
         }
     }
-    DisposableEffect(webView) { onDispose { webView.destroy() } }
-    AndroidView(factory = { webView }, modifier = modifier)
 }
 
 @Composable

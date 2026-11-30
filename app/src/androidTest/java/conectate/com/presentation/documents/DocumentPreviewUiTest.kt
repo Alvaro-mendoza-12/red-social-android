@@ -1,16 +1,24 @@
 package conectate.com.presentation.documents
 
 import android.net.Uri
+import android.view.View
+import android.webkit.WebView
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.UiController
+import androidx.test.espresso.ViewAction
+import androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import conectate.com.presentation.components.DocumentSharePreviewDialog
 import java.io.File
 import java.util.concurrent.atomic.AtomicReference
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+import org.hamcrest.Matcher
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -20,17 +28,60 @@ import org.junit.runner.RunWith
 class DocumentPreviewUiTest {
     @get:Rule val compose = createComposeRule()
 
+    private fun writeWord(file: File) {
+        ZipOutputStream(file.outputStream()).use { zip ->
+            zip.putNextEntry(ZipEntry("word/document.xml"))
+            zip.write("""<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+                <w:p><w:r><w:t>Texto original</w:t></w:r></w:p></w:body></w:document>""".trimIndent().toByteArray())
+            zip.closeEntry()
+        }
+    }
+
+    private fun documentWebView(): WebView {
+        lateinit var web: WebView
+        onView(isAssignableFrom(WebView::class.java)).perform(object : ViewAction {
+            override fun getConstraints(): Matcher<View> = isAssignableFrom(WebView::class.java)
+            override fun getDescription() = "Ubicar el contenido del documento"
+            override fun perform(controller: UiController, view: View) { web = view as WebView }
+        })
+        compose.waitUntil(15_000) { compose.runOnIdle { web.progress == 100 && web.contentHeight > 0 } }
+        return web
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 29)
+    fun documentRemainsOpenAfterAndroidTerminatesItsContentRenderer() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val original = File.createTempFile("word-renderizador-", ".docx", context.cacheDir)
+        try {
+            writeWord(original)
+            val sourceBytes = original.readBytes()
+            compose.setContent {
+                MaterialTheme { InternalDocumentDialog(Uri.fromFile(original), onDismiss = {}) }
+            }
+            compose.waitUntil(15_000) { compose.onAllNodesWithText("Contenido").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Contenido").performClick()
+            val first = documentWebView()
+            compose.runOnIdle { assertTrue(first.webViewRenderProcess?.terminate() == true) }
+
+            val retry = "Volver a abrir contenido"
+            compose.waitUntil(15_000) { compose.onAllNodesWithText(retry).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Diseño").assertIsDisplayed()
+            compose.onNodeWithText(retry).assertIsDisplayed().performClick()
+            assertNotSame(first, documentWebView())
+            compose.onNodeWithText("Editar Word como copia").assertIsDisplayed()
+            assertArrayEquals(sourceBytes, original.readBytes())
+        } finally {
+            original.delete()
+        }
+    }
+
     @Test fun wordEditorSendsStyledDocxCopyAndKeepsSourceUnchanged() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val original = File.createTempFile("word-vista-previa-", ".docx", context.cacheDir)
         val sent = AtomicReference<Uri?>()
         try {
-            ZipOutputStream(original.outputStream()).use { zip ->
-                zip.putNextEntry(ZipEntry("word/document.xml"))
-                zip.write("""<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
-                    <w:p><w:r><w:t>Texto original</w:t></w:r></w:p></w:body></w:document>""".trimIndent().toByteArray())
-                zip.closeEntry()
-            }
+            writeWord(original)
             val sourceBytes = original.readBytes()
             compose.setContent {
                 MaterialTheme {
