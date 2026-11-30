@@ -82,6 +82,53 @@ private enum class GamesLibrary(val label: String) {
 }
 
 @Composable
+private fun BoardGamesEntrance(onOpen: () -> Unit) {
+    val title = Color(0xFFF8F3FF)
+    val accent = Color(0xFFD8C2FF)
+    Card(
+        onClick = onOpen,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = PlayMatchDimensions.ScreenPadding, vertical = 6.dp),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF30266B)),
+        border = BorderStroke(1.dp, Color(0xFF8876D5)),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Juegos de mesa", color = title, style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold)
+                Text("Ajedrez, Ludo, Damas y más", color = accent, style = MaterialTheme.typography.bodyMedium)
+                Row(
+                    Modifier.padding(top = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Abrir catálogo", color = title, style = MaterialTheme.typography.labelLarge)
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = title, modifier = Modifier.size(16.dp))
+                }
+            }
+            Canvas(Modifier.size(66.dp)) {
+                val step = size.width / 3
+                for (row in 0..2) for (column in 0..2) {
+                    drawRoundRect(
+                        color = accent.copy(alpha = if ((row + column) % 2 == 0) .30f else .12f),
+                        topLeft = androidx.compose.ui.geometry.Offset(step * column + 1.dp.toPx(), step * row + 1.dp.toPx()),
+                        size = androidx.compose.ui.geometry.Size(step - 2.dp.toPx(), step - 2.dp.toPx()),
+                        cornerRadius = CornerRadius(4.dp.toPx()),
+                    )
+                }
+                drawCircle(Color(0xFF7BE9D0), step * .30f, androidx.compose.ui.geometry.Offset(step * .5f, step * 1.5f))
+                drawCircle(Color(0xFFF4CC80), step * .30f, androidx.compose.ui.geometry.Offset(step * 1.5f, step * .5f))
+                drawCircle(accent, step * .30f, androidx.compose.ui.geometry.Offset(step * 2.5f, step * 2.5f))
+            }
+        }
+    }
+}
+
+@Composable
 fun GamesHomeScreen(
     onOpenProfile: () -> Unit,
     onOpenAddGame: () -> Unit,
@@ -150,23 +197,7 @@ fun GamesHomeScreen(
         Box(Modifier.fillMaxWidth().padding(horizontal = PlayMatchDimensions.ScreenPadding, vertical = 10.dp)) {
             PlayMatchHeader(state.profile?.avatarUrl, state.profile?.avatarMediaType, onOpenProfile)
         }
-        Card(
-            onClick = { openBoardGames = true },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = PlayMatchDimensions.ScreenPadding, vertical = 6.dp),
-            colors = CardDefaults.cardColors(containerColor = PlayMatchColors.Card),
-            border = BorderStroke(1.dp, PlayMatchColors.Accent.copy(alpha = .45f)),
-        ) {
-            Row(Modifier.fillMaxWidth().padding(14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.SportsEsports, null, tint = PlayMatchColors.Accent, modifier = Modifier.size(32.dp))
-                Column(Modifier.weight(1f)) {
-                    Text("Juegos de mesa", color = PlayMatchColors.White, style = MaterialTheme.typography.titleMedium)
-                    Text("Juega con amigos, en línea o contra Novvin", color = PlayMatchColors.SecondaryText,
-                        style = MaterialTheme.typography.bodySmall)
-                }
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = PlayMatchColors.Accent)
-            }
-        }
+        BoardGamesEntrance { openBoardGames = true }
         if (!state.capabilities.enabled) {
             Box(Modifier.padding(PlayMatchDimensions.ScreenPadding)) {
                 when {

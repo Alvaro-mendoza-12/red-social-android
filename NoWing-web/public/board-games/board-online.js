@@ -839,7 +839,10 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
     selector.value = value
     selector.dispatchEvent(new Event('change'))
     element('setup').scrollIntoView?.({ block: 'nearest' })
-    element('setup').querySelector('[type="submit"]').focus({ preventScroll: true })
+    const focus = value === 'bot'
+      ? element('level-control').querySelector(':checked')
+      : element('setup').querySelector('[type="submit"]')
+    focus.focus({ preventScroll: true })
   }
   element('open-offline').addEventListener('click', () => chooseOffline('local'))
   element('open-bot').addEventListener('click', () => chooseOffline('bot'))

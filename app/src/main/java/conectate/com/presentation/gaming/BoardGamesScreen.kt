@@ -57,6 +57,7 @@ private val contentTypes = mapOf(
     "/board-games.js" to "text/javascript",
     "/board-online.js" to "text/javascript",
     "/board-match.js" to "text/javascript",
+    "/board-bot.js" to "text/javascript",
     "/board-rules.js" to "text/javascript",
     "/chess-1.4.0.js" to "text/javascript",
 )
@@ -231,7 +232,7 @@ private fun BoardGamesWebView(
                             WebResourceResponse(
                                 mime, if (mime.startsWith("image/")) null else "UTF-8", 200, "OK",
                                 mapOf("Content-Security-Policy" to
-                                    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'"),
+                                    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'none'"),
                                 context.assets.open(path.removePrefix("/")),
                             )
                         } else {

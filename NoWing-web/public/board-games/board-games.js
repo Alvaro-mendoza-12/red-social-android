@@ -1,12 +1,13 @@
-import { createChess, chessActions, playChess, canClaimChessDraw, claimChessDraw,
+import { chessActions, playChess, canClaimChessDraw, claimChessDraw,
   checkerActions, playCheckers, rollLudo, playLudo,
   ludoActions, ludoSafe, ludoTrack, ludoHome, ludoCell, ludoColor, lineBoardActions, playLineBoard,
   reversiActions, playReversi } from './board-rules.js'
 import { boardMatch, boardTurn } from './board-match.js'
+import { chooseBotMove, snapshotBotGame } from './board-bot.js'
 import { boardNames, onlineBoard } from './board-online.js'
 
 const element = id => document.getElementById(id)
-const state = { kind: 'chess', game: null, selection: null, bot: false, depth: 2, timer: 0 }
+const state = { kind: 'chess', game: null, selection: null, bot: false, level: 'hard', timer: 0 }
 const gameDetails = {
   chess: ['Estrategia', '2 jugadores', 'Domina el centro, protege tu rey y encuentra el jaque mate.'],
   ludo: ['Para amigos', '2 a 4 jugadores', 'Lanza el dado y lleva tus cuatro fichas a la meta.'],
@@ -20,7 +21,13 @@ let listedRooms
 const colors = ['Rojo', 'Verde', 'Amarillo', 'Azul']
 const symbols = { k:'♚', q:'♛', r:'♜', b:'♝', n:'♞', p:'♟' }
 const pieceNames = { k:'rey', q:'dama', r:'torre', b:'alfil', n:'caballo', p:'peón' }
-const values = { p: 1, n: 3, b: 3.1, r: 5, q: 9, k: 0 }
+const levelDescriptions = {
+  easy: 'Practica con un rival que deja oportunidades.',
+  hard: 'Novvin anticipa respuestas y protege sus posiciones.',
+  impossible: 'El nivel más fuerte de Novvin.',
+}
+const levelLabels = { easy: 'Fácil', hard: 'Difícil', impossible: 'Imposible' }
+let cancelBotSearch
 const rules = {
   chess: 'Elige una pieza y una casilla legal. Incluye enroque, captura al paso y las cuatro promociones. Puedes reclamar tablas desde la posición actual cuando corresponde.',
   checkers: 'Damas inglesas de 8 × 8. Las fichas avanzan en diagonal. La captura y la cadena son obligatorias. Una ficha coronada termina su turno.',
@@ -74,9 +81,20 @@ function updateSetup() {
   document.querySelectorAll('#games [data-game]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.game === state.kind)))
   element('players-control').hidden = state.kind !== 'ludo'
   element('online-players-control').hidden = state.kind !== 'ludo'
-  element('level-control').hidden = element('mode').value !== 'bot'
+  const playingBot = element('mode').value === 'bot'
+  element('setup').toggleAttribute('data-bot', playingBot)
+  element('level-control').hidden = !playingBot
+  updateLevelDescription()
   element('clock-control').hidden = state.kind !== 'chess'
   element('online-clock-control').hidden = state.kind !== 'chess'
+}
+
+function selectedLevel() {
+  return element('level-control').querySelector(':checked').value
+}
+function updateLevelDescription() {
+  const help = levelDescriptions[selectedLevel()]
+  element('level-description').textContent = state.kind === 'ludo' ? help + ' Los dados siguen al azar.' : help
 }
 
 function updateAvailability() {
@@ -87,6 +105,7 @@ function updateAvailability() {
   element('featured-availability').textContent = [count, waiting ? `${waiting} ${waiting === 1 ? 'mesa en espera' : 'mesas en espera'}` : ''].filter(Boolean).join(' · ')
 }
 function reset() {
+  cancelBotSearch?.()
   clearTimeout(state.timer)
   clearDieAnimation()
   clearInterval(state.chessTimer)
@@ -111,7 +130,7 @@ function showBoard() {
   element('setup').hidden = true
   element('table').hidden = false
   element('table').dataset.game = state.kind
-  element('game-title').textContent = boardNames[state.kind]
+  element('game-title').textContent = state.bot ? boardNames[state.kind] + ' · ' + levelLabels[state.level] : boardNames[state.kind]
   element('rules').textContent = rules[state.kind]
   element('restart').hidden = Boolean(state.room)
   render()
@@ -157,10 +176,11 @@ document.querySelectorAll('#games [data-game]').forEach(node => node.addEventLis
   element('featured').scrollIntoView?.({ block: 'nearest' })
 }))
 element('mode').addEventListener('change', updateSetup)
+element('level-control').addEventListener('change', updateLevelDescription)
 element('setup').addEventListener('submit', event => {
   event.preventDefault()
   state.bot = element('mode').value === 'bot'
-  state.depth = Number(element('level').value)
+  state.level = selectedLevel()
   startLocal()
 })
 element('restart').addEventListener('click', startLocal)
@@ -169,6 +189,7 @@ element('play-again').addEventListener('click', () => {
   element('game-title').focus()
 })
 function startLocal() {
+  cancelBotSearch?.()
   clearDieAnimation()
   state.game = boardMatch(state.kind, Number(element('players').value), [])
   state.selection = null
@@ -497,83 +518,55 @@ function drawLudo() {
   }))
 }
 
-function botChoice(actions, evaluate) {
-  if (state.depth === 0) return actions[randomIndex(actions.length)]
-  const ranked = actions.map(action => ({ action, value: evaluate(action) })).sort((a,b) => b.value - a.value)
-  const candidates = state.depth === 1 ? Math.ceil(ranked.length * .65) : state.depth === 2 ? Math.ceil(ranked.length * .25) : state.depth === 3 ? Math.min(2, ranked.length) : 1
-  return ranked[randomIndex(candidates)].action
-}
-function gomokuScore(game, position) {
-  const column = position % game.width
-  const row = Math.floor(position / game.width)
-  function longest(side) {
-    return Math.max(...[[0, 1], [1, 0], [1, 1], [1, -1]].map(([dx, dy]) => {
-      let length = 1
-      for (const dir of [-1, 1]) {
-        for (let x = column + dx * dir, y = row + dy * dir;
-          x >= 0 && x < game.width && y >= 0 && y < game.height && game.board[y * game.width + x] === side;
-          x += dx * dir, y += dy * dir) length++
-      }
-      return length
-    }))
+function searchBot(kind, position, level) {
+  const fallback = () => chooseBotMove(kind, position, level, { timeBudget: 125 })
+  if (!window.Worker || kind === 'ludo' || kind === 'tic_tac_toe' || level === 'easy') return fallback()
+  let worker
+  try {
+    worker = new window.Worker(new URL('./board-bot.js', import.meta.url), { type: 'module' })
+  } catch {
+    return fallback()
   }
-  const own = longest(game.turn)
-  const rival = longest(1 - game.turn)
-  if (own >= 5) return 10000
-  if (rival >= 5) return 9000
-  return own * own * 5 + rival * rival * 4 - .15 * (Math.abs(column - 7) + Math.abs(row - 7))
+  return new Promise(resolve => {
+    function finish(move) {
+      clearTimeout(timeout)
+      worker.terminate()
+      cancelBotSearch = null
+      resolve(move)
+    }
+    const timeout = window.setTimeout(() => finish(fallback()), 2100)
+    cancelBotSearch = () => finish(undefined)
+    worker.onmessage = ({ data }) => finish(data)
+    worker.onerror = event => {
+      event.preventDefault()
+      finish(fallback())
+    }
+    try {
+      worker.postMessage({ kind, position, level })
+    } catch {
+      finish(fallback())
+    }
+  })
 }
-function runBot() {
-  if (!botTurn()) return
-  if (state.kind === 'chess' && !tickChessClock()) return
-  if (state.kind === 'chess') {
-    const move = botChoice(chessActions(state.game), candidate => {
-      const value = (values[candidate.captured] || 0) * 2 + (values[candidate.promotion] || 0) + (candidate.san.includes('#') ? 100 : candidate.san.includes('+') ? .4 : 0)
-      if (state.depth < 3) return value
-      const copy = createChess().board
-      copy.load(candidate.after)
-      const threat = copy.moves({ verbose: true }).reduce((highest, reply) => Math.max(highest, (values[reply.captured] || 0) + (reply.san.includes('#') ? 100 : 0)), 0)
-      return value - threat
-    })
-    playChess(state.game, move)
-  } else if (state.kind === 'checkers') {
-    const move = botChoice(checkerActions(state.game), candidate => {
-      const copy = structuredClone(state.game)
-      playCheckers(copy, candidate.from, candidate.to)
-      const losesPiece = state.depth >= 3 && copy.turn !== state.game.turn && checkerActions(copy).some(reply => reply.capture === candidate.to)
-      return (candidate.capture === null ? 0 : 3) + Number(copy.board[candidate.to].king) - Number(losesPiece) * 2
-    })
-    playCheckers(state.game, move.from, move.to)
-  } else if (state.kind === 'gomoku') {
-    const move = botChoice(lineBoardActions(state.game), position => gomokuScore(state.game, position))
-    playLineBoard(state.game, move)
-  } else if (state.kind === 'reversi') {
-    const move = botChoice(reversiActions(state.game), position => {
-      if ([0, 7, 56, 63].includes(position)) return 100
-      const trial = structuredClone(state.game)
-      playReversi(trial, position)
-      return trial.flipped.length - reversiActions(trial).length * .4
-    })
-    playReversi(state.game, move)
-  } else if (isLineGame()) {
-    const move = botChoice(lineBoardActions(state.game), position => {
-      const trial = structuredClone(state.game)
-      playLineBoard(trial, position)
-      if (trial.outcome?.winner === state.game.turn) return 100
-      const rivalCanWin = lineBoardActions(trial).some(reply => {
-        const replyGame = structuredClone(trial)
-        return playLineBoard(replyGame, reply) && replyGame.outcome?.winner === trial.turn
-      })
-      return (rivalCanWin ? -50 : 0) - Math.abs(position % trial.width - (trial.width - 1) / 2)
-    })
-    playLineBoard(state.game, move)
-  } else if (state.game.die === null) rollLudo(state.game, randomIndex(6) + 1)
-  else {
-    const move = botChoice(ludoActions(state.game), candidate => candidate.to === 56 ? 100 :
-      state.game.pieces[turn()][candidate.token] < 0 ? 40 : candidate.to)
-    playLudo(state.game, move.token)
+
+async function runBot() {
+  if (!botTurn() || cancelBotSearch) return
+  const { kind, game, level } = state
+  if (kind === 'chess' && !tickChessClock()) return
+  if (kind === 'ludo' && game.die === null) {
+    rollLudo(game, randomIndex(6) + 1)
+  } else {
+    const move = await searchBot(kind, snapshotBotGame(kind, game), level)
+    if (move === undefined || state.game !== game || !botTurn()) return
+    if (kind === 'chess') {
+      if (!tickChessClock()) return
+      playChess(game, move)
+    } else if (kind === 'checkers') playCheckers(game, move.from, move.to)
+    else if (kind === 'ludo') playLudo(game, move.token)
+    else if (kind === 'reversi') playReversi(game, move)
+    else playLineBoard(game, move)
   }
-  state.selection = state.kind === 'checkers' ? state.game.forced : null
+  state.selection = kind === 'checkers' ? game.forced : null
   render()
 }
 
@@ -629,13 +622,14 @@ function render() {
   const activeSeat = state.dieAnimation ? event.side : turn()
   renderRoster(game, result ? null : activeSeat)
   element('table').dataset.finished = String(Boolean(result))
-  const onlineTurn = state.room ? (state.room.seat === activeSeat ? ' · Tu turno' : ' · Esperando jugada') : ''
+  const turnLabel = state.room ? (state.room.seat === activeSeat ? ' · Tu turno' : ' · Esperando jugada') :
+    state.bot ? (activeSeat === 0 ? ' · Tu turno' : ' · Novvin está jugando') : ''
   const moveHint = state.kind === 'connect_four' && !cannotPlay() ? ' · Elige una columna' :
     state.kind === 'reversi' && game.passed != null ? ` · ${player(game.passed)} pasan` : ''
   const status = element('status')
   const announcement = result ?
     `${result.winner === null ? 'Empate' : 'Gana ' + player(result.winner)} · ${result.reason}` :
-    `Turno: ${player(activeSeat)}${state.bot && activeSeat !== 0 ? ' · Novvin' : onlineTurn}${state.kind === 'chess' && game.board.isCheck() ? ' · Jaque' : ''}${moveHint}`
+    `Turno: ${player(activeSeat)}${turnLabel}${state.kind === 'chess' && game.board.isCheck() ? ' · Jaque' : ''}${moveHint}`
   if (status.textContent !== announcement) status.textContent = announcement
   resultPanel.hidden = !result
   resultPanel.dataset.celebrate = String(Boolean(result && motion))

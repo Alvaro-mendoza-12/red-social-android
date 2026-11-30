@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
+import { chooseBotMove, snapshotBotGame } from '../../infrastructure/local-fallback/api/src/board-games/engine/board-bot.js'
 import { createChess, chessActions, playChess, claimChessDraw, canClaimChessDraw,
   createCheckers, checkerActions, playCheckers,
   createLudo, ludoActions, ludoCell, rollLudo, playLudo,
@@ -172,6 +173,100 @@ test('reversi brackets the opponent, skips an unavailable turn, and scores both 
   assert.deepEqual(end.outcome, { winner: 0, reason: '64 negras · 0 blancas' })
 })
 
+test('Impossible three in a row cannot lose after any legal human response', () => {
+  const results = new Set()
+  function play(game) {
+    if (game.outcome) {
+      results.add(game.outcome.winner)
+      return
+    }
+    const moves = game.turn === 1 ? [chooseBotMove('tic_tac_toe', game, 'impossible')] : lineBoardActions(game)
+    for (const move of moves) {
+      const next = { ...game, board: [...game.board], history: [] }
+      assert.ok(playLineBoard(next, move))
+      play(next)
+    }
+  }
+  play(createLineBoard('tic_tac_toe'))
+  assert.deepEqual(results, new Set([null, 1]))
+  const opening = createLineBoard('tic_tac_toe')
+  assert.notEqual(chooseBotMove('tic_tac_toe', opening, 'easy', { random: () => .99 }),
+    chooseBotMove('tic_tac_toe', opening, 'impossible'))
+})
+
+test('Difícil blocks the only immediate winning square in Four in a Row and Gomoku', () => {
+  const connect = createLineBoard('connect_four')
+  for (const column of [0, 6, 1, 6, 2]) {
+    assert.ok(playLineBoard(connect, lineBoardActions(connect).find(move => move % 7 === column)))
+  }
+  assert.equal(chooseBotMove('connect_four', connect, 'hard'), 38)
+  const gomoku = createLineBoard('gomoku')
+  for (const move of [0, 15, 1, 16, 2, 17, 3]) assert.ok(playLineBoard(gomoku, move))
+  assert.equal(chooseBotMove('gomoku', gomoku, 'hard'), 4)
+})
+
+test('Impossible Four in a Row avoids a forced trap beyond the hard search horizon', () => {
+  const game = createLineBoard('connect_four')
+  for (const column of [3, 2, 3, 3, 3, 1, 6, 0, 6]) {
+    assert.ok(playLineBoard(game, lineBoardActions(game).find(move => move % 7 === column)))
+  }
+  function forcedWin(position, depth) {
+    if (position.outcome) return position.outcome.winner === 0
+    if (depth === 0) return false
+    const replies = lineBoardActions(position).map(move => {
+      const next = { ...position, board: [...position.board], history: [] }
+      playLineBoard(next, move)
+      return forcedWin(next, depth - 1)
+    })
+    return position.turn === 0 ? replies.some(Boolean) : replies.every(Boolean)
+  }
+  for (const [level, trapped] of [['hard', true], ['impossible', false]]) {
+    const next = { ...game, board: [...game.board], history: [] }
+    assert.ok(playLineBoard(next, chooseBotMove('connect_four', game, level, { timeBudget: 2000 })))
+    assert.equal(forcedWin(next, 5), trapped)
+  }
+})
+
+test('chess selects checkmate and avoids exchanges that lose a queen', () => {
+  const mate = createChess()
+  for (const [from, to] of [['f2', 'f3'], ['e7', 'e5'], ['g2', 'g4']]) assert.ok(playChess(mate, { from, to }))
+  assert.equal(chooseBotMove('chess', snapshotBotGame('chess', mate), 'hard').san, 'Qh4#')
+  const exchange = createChess()
+  exchange.board.load('4k3/8/2p5/3r4/8/8/8/3QK3 w - - 0 1')
+  assert.equal(chooseBotMove('chess', exchange, 'easy', { random: () => 0 }).san, 'Qxd5')
+  assert.notEqual(chooseBotMove('chess', exchange, 'hard', { timeBudget: 2000 }).san, 'Qxd5')
+})
+
+test('Damas follows chained captures and Reversi prioritizes a stable corner', () => {
+  const checkers = createCheckers()
+  checkers.board.fill(null)
+  checkers.board[42] = {side:0,king:false}
+  checkers.board[35] = checkers.board[21] = {side:1,king:false}
+  const first = chooseBotMove('checkers', checkers, 'impossible')
+  assert.deepEqual(first, {from:42,to:28,capture:35})
+  assert.ok(playCheckers(checkers, first.from, first.to))
+  assert.deepEqual(chooseBotMove('checkers', checkers, 'hard'), {from:28,to:14,capture:21})
+  const reversi = createReversi()
+  reversi.board[1] = 1
+  reversi.board[2] = 0
+  assert.ok(reversiActions(reversi).length > 1)
+  assert.equal(chooseBotMove('reversi', reversi, 'hard'), 0)
+})
+
+test('Ludo chooses a capture and stronger play avoids a threatened landing', () => {
+  const game = createLudo(2)
+  game.turn = 1
+  game.pieces[1] = [12, 44, -1, -1]
+  game.pieces[0] = [41, -1, -1, -1]
+  assert.ok(rollLudo(game, 3))
+  assert.deepEqual(chooseBotMove('ludo', game, 'hard'), {token:0,to:15})
+  game.pieces[1] = [42, 7, -1, -1]
+  game.pieces[0] = [16, -1, -1, -1]
+  assert.deepEqual(chooseBotMove('ludo', game, 'hard'), {token:0,to:45})
+  assert.deepEqual(chooseBotMove('ludo', game, 'impossible'), {token:1,to:10})
+  assert.equal(game.die, 3)
+})
+
 async function mountBoard(t) {
   const require = createRequire(import.meta.url)
   const { JSDOM } = createRequire(require.resolve('jest-environment-jsdom'))('jsdom')
@@ -191,7 +286,7 @@ async function mountBoard(t) {
   }
   // Gradle packages these modules together. Resolve the same imports in the source tree.
   const source = await readFile(new URL('board-games.js', assets), 'utf8')
-  const module = source.replace(/'\.\/(board-(?:rules|match|online)\.js)'/g,
+  const module = source.replace(/'\.\/(board-(?:rules|match|bot|online)\.js)'/g,
     (_, file) => JSON.stringify(new URL(file, file === 'board-online.js' ? assets : engine).href))
   await import('data:text/javascript;charset=utf-8,' + encodeURIComponent(module) + '#' + encodeURIComponent(t.name))
   return window

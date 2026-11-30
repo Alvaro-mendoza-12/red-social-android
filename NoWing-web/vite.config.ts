@@ -15,7 +15,7 @@ const sharedDiscoveryPublicKey = fs.existsSync(sharedDiscoveryPublicKeyPath)
 const backendDiscoveryPublicKey =
   String(process.env.VITE_BACKEND_DISCOVERY_PUBLIC_KEY || '').trim() || sharedDiscoveryPublicKey
 
-const boardNames = ['board-rules.js', 'board-match.js', 'chess-1.4.0.js', 'chess-LICENSE.txt']
+const boardNames = ['board-rules.js', 'board-match.js', 'board-bot.js', 'chess-1.4.0.js', 'chess-LICENSE.txt']
 const boardEngine = path.resolve(import.meta.dirname, '../infrastructure/local-fallback/api/src/board-games/engine')
 const sharedBoardEngine: import('vite').Plugin = {
   name: 'novvin-board-engine',

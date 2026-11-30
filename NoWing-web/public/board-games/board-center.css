@@ -45,6 +45,22 @@ h1 { margin: .18rem 0 0; font-size: clamp(1.95rem, 7.4vw, 4.2rem); }
 #games .cover { width: 100%; aspect-ratio: 1; border-radius: .55rem; }
 #games button span:last-child { padding: .24rem .23rem .26rem; }
 #setup { width: fit-content; max-width: 100%; }
+#setup[data-bot] { width: 100%; }
+#level-control { order: -1; flex: 1 1 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
+#level-control legend { font-weight: 700; margin-bottom: .44rem; }
+.level-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .42rem; }
+#setup .level-choices label {
+  position: relative; min-height: 44px; padding: .35rem; display: flex; gap: .34rem;
+  justify-content: center; align-items: center; border: 1px solid var(--line);
+  border-radius: .56rem; cursor: pointer; color: inherit;
+}
+#setup .level-choices label:has(:checked) { background: var(--raised); border-color: var(--gold); font-weight: 700; }
+.level-choices label:focus-within { outline: 2px solid var(--gold); outline-offset: 1px; }
+.level-choices input { flex: 0 0 auto; margin: 0; accent-color: var(--gold); }
+#level-description { margin: .4rem 0 .2rem; color: var(--muted); font-size: .82rem; }
+@media (max-width: 370px) {
+  #setup .level-choices label { padding-inline: .2rem; gap: .2rem; }
+}
 #setup select { max-width: 100%; }
 #online-status:not(:empty) { padding: .55rem .7rem; margin: .2rem 0; background: var(--surface); border-radius: .5rem; }
 #lobby-summary { margin: .15rem 0; color: var(--muted); font-size: .86rem; }

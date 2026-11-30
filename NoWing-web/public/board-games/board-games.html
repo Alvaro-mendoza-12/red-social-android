@@ -17,7 +17,7 @@
     </header>
     <div id="hub">
       <div class="center-heading">
-        <div><p class="center-brand">Novvin</p><h1>Sala de Juegos</h1></div>
+        <div><p class="center-brand">Novvin</p><h1>Juegos de mesa</h1></div>
         <div class="center-actions"><button type="button" id="open-activity">Mis partidas</button><button type="button" id="open-ranking">Torneo semanal</button></div>
       </div>
       <section class="featured" id="featured" data-cover="chess" aria-labelledby="featured-title">
@@ -39,7 +39,15 @@
     <form id="setup">
       <label>Modo<select id="mode"><option value="local">Dos jugadores en este teléfono</option><option value="bot">Contra Novvin</option></select></label>
       <label id="players-control" hidden>Jugadores<select id="players"><option>2</option><option>3</option><option>4</option></select></label>
-      <label id="level-control" hidden>Dificultad<select id="level"><option value="0">Principiante</option><option value="1">Fácil</option><option value="2" selected>Intermedio</option><option value="3">Avanzado</option><option value="4">Experto</option></select></label>
+      <fieldset id="level-control" aria-describedby="level-description" hidden>
+        <legend>Dificultad</legend>
+        <div class="level-choices">
+          <label><input type="radio" name="bot-level" value="easy">Fácil</label>
+          <label><input type="radio" name="bot-level" value="hard" checked>Difícil</label>
+          <label><input type="radio" name="bot-level" value="impossible">Imposible</label>
+        </div>
+        <p id="level-description"></p>
+      </fieldset>
       <label id="clock-control">Reloj de ajedrez<select id="chess-time"><option value="0">Sin límite</option><option value="3">3 minutos</option><option value="5">5 minutos</option><option value="10">10 minutos</option></select></label>
       <button class="primary" type="submit">Empezar partida</button>
     </form>
