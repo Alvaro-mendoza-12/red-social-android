@@ -99,6 +99,7 @@ class SettingsViewModel @Inject constructor(
     val webSessionsLoading: StateFlow<Boolean> = _webSessionsLoading.asStateFlow()
     private val _webSessionMessage = MutableStateFlow<String?>(null)
     val webSessionMessage: StateFlow<String?> = _webSessionMessage.asStateFlow()
+    private var webSessionsLease: conectate.com.data.supabase.AuthSessionLease? = null
     private val _adminPanelAccess = MutableStateFlow(false)
     val adminPanelAccess: StateFlow<Boolean> = _adminPanelAccess.asStateFlow()
     private val _appearanceSaving = MutableStateFlow(false)
@@ -515,75 +516,79 @@ class SettingsViewModel @Inject constructor(
         _appearanceMessage.value = null
     }
 
-    fun loadWebSessions() {
-        if (_webSessionsLoading.value) return
+    fun loadWebSessions() = manageWebSessions(
+        signInMessage = "Inicia sesión nuevamente para revisar tus sesiones web.",
+        failureMessage = "No se pudieron cargar las sesiones web.",
+        request = webLoginPairingRepository::listActiveWebSessions,
+    ) { sessions ->
+        _webSessions.value = sessions
+    }
+
+    fun revokeWebSession(sessionId: String) = manageWebSessions(
+        signInMessage = "Inicia sesión nuevamente para cerrar sesiones web.",
+        failureMessage = "No se pudo cerrar la sesión web.",
+        request = { token -> webLoginPairingRepository.revokeWebSession(sessionId, token) },
+    ) {
+        _webSessions.value = _webSessions.value.filterNot { it.sessionId == sessionId }
+        _webSessionMessage.value = "Sesión web cerrada."
+    }
+
+    fun revokeAllWebSessions() = manageWebSessions(
+        signInMessage = "Inicia sesión nuevamente para cerrar sesiones web.",
+        failureMessage = "No se pudieron cerrar las sesiones web.",
+        request = webLoginPairingRepository::revokeAllWebSessions,
+    ) { count ->
+        _webSessions.value = emptyList()
+        _webSessionMessage.value = if (count == 1) "Se cerró 1 sesión web." else "Se cerraron $count sesiones web."
+    }
+
+    private fun <T> manageWebSessions(
+        signInMessage: String,
+        failureMessage: String,
+        request: suspend (String) -> Result<T>,
+        applyResult: (T) -> Unit,
+    ) {
+        val lease = authRepository.captureAccountLease()
+        val sameVisit = webSessionsLease?.sameVisit(lease) == true
+        if (sameVisit && _webSessionsLoading.value) return
+        if (!sameVisit) _webSessions.value = emptyList()
+        webSessionsLease = lease
+        _webSessionMessage.value = null
+        _webSessionsLoading.value = lease.accountId != null
+        if (lease.accountId == null) {
+            _webSessionMessage.value = signInMessage
+            return
+        }
         accountTasks.scope.launch {
-            _webSessionsLoading.value = true
-            _webSessionMessage.value = null
             try {
-                val accessToken = authRepository.getCurrentAccessTokenAwait()?.trim().orEmpty()
-                if (accessToken.isBlank()) {
+                lease.requireCurrent()
+                val token = authRepository.getCurrentAccessTokenAwait()?.trim().orEmpty()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                lease.requireCurrent()
+                if (token.isBlank()) {
                     _webSessions.value = emptyList()
-                    _webSessionMessage.value = "Inicia sesión nuevamente para revisar tus sesiones web."
+                    _webSessionMessage.value = signInMessage
                     return@launch
                 }
-                val result = webLoginPairingRepository.listActiveWebSessions(accessToken)
-                if (result.isSuccess) {
-                    _webSessions.value = result.getOrDefault(emptyList())
-                } else {
-                    _webSessionMessage.value =
-                        result.exceptionOrNull()?.message ?: "No se pudieron cargar las sesiones web."
+                val result = request(token).getOrThrow()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                lease.requireCurrent()
+                if (webSessionsLease === lease) applyResult(result)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (webSessionsLease === lease && lease.isCurrent()) {
+                    _webSessionMessage.value = failure.toUserFacingMessage(failureMessage)
                 }
             } finally {
-                _webSessionsLoading.value = false
-            }
-        }
-    }
-
-    fun revokeWebSession(sessionId: String) {
-        if (_webSessionsLoading.value) return
-        _webSessionsLoading.value = true
-        accountTasks.scope.launch {
-            val accessToken = authRepository.getCurrentAccessTokenAwait()?.trim().orEmpty()
-            if (accessToken.isBlank()) {
-                _webSessionMessage.value = "Inicia sesión nuevamente para cerrar sesiones web."
-                _webSessionsLoading.value = false
-                return@launch
-            }
-            _webSessionsLoading.value = true
-            val result = webLoginPairingRepository.revokeWebSession(sessionId, accessToken)
-            if (result.isSuccess) {
-                _webSessionMessage.value = "Sesión web cerrada."
-                _webSessions.value = _webSessions.value.filterNot { it.sessionId == sessionId }
-                _webSessionsLoading.value = false
-            } else {
-                _webSessionsLoading.value = false
-                _webSessionMessage.value = result.exceptionOrNull()?.message ?: "No se pudo cerrar la sesión web."
-            }
-        }
-    }
-
-    fun revokeAllWebSessions() {
-        if (_webSessionsLoading.value) return
-        _webSessionsLoading.value = true
-        accountTasks.scope.launch {
-            val accessToken = authRepository.getCurrentAccessTokenAwait()?.trim().orEmpty()
-            if (accessToken.isBlank()) {
-                _webSessionMessage.value = "Inicia sesión nuevamente para cerrar sesiones web."
-                _webSessionsLoading.value = false
-                return@launch
-            }
-            _webSessionsLoading.value = true
-            val result = webLoginPairingRepository.revokeAllWebSessions(accessToken)
-            if (result.isSuccess) {
-                val count = result.getOrDefault(0)
-                _webSessionMessage.value =
-                    if (count == 1) "Se cerró 1 sesión web." else "Se cerraron $count sesiones web."
-                _webSessions.value = emptyList()
-                _webSessionsLoading.value = false
-            } else {
-                _webSessionsLoading.value = false
-                _webSessionMessage.value = result.exceptionOrNull()?.message ?: "No se pudieron cerrar las sesiones web."
+                if (webSessionsLease === lease) {
+                    _webSessionsLoading.value = false
+                    if (!lease.isCurrent()) {
+                        _webSessions.value = emptyList()
+                        _webSessionMessage.value = null
+                    }
+                }
             }
         }
     }
@@ -862,7 +867,9 @@ class SettingsViewModel @Inject constructor(
                     currentUser = null
                     _serverRecoveryCodes.value = emptyList(); _passwordRecoveryCodes.value = emptyList()
                     _serverTwoFactorSetup.value = null; _serverTwoFactorStatus.value = null
+                    webSessionsLease = null
                     _webSessions.value = emptyList(); _additionalLoginEmails.value = emptyList()
+                    _webSessionMessage.value = null
                     _webSessionsLoading.value = false; _twoFactorBusy.value = false; _passwordRecoveryBusy.value = false
                     _appearanceSaving.value = false; _profileMusicUploading.value = false; _isDeletingAccount.value = false
                     _privacyAccepted.value = false; _adminPanelAccess.value = false
