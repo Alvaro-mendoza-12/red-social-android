@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T16:12:03.344642+00:00",
-  "baseCommit": "3af869ba505dd37b5c38fa409b72de2942564743",
+  "generatedAtUtc": "2026-11-30T16:17:52.276094+00:00",
+  "baseCommit": "d3832becabf86f6cfe766cd573ea5c40f4f5ef95",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,7 +10,7 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3436,
+    "pending": 3437,
     "code-read": 1149,
     "partial": 326
   },
@@ -21,7 +21,7 @@
       "partial": 147
     },
     "documentation": {
-      "pending": 765,
+      "pending": 766,
       "code-read": 81,
       "partial": 24
     },
@@ -12787,9 +12787,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/SettingsDirectory.kt",
       "phase": "android",
-      "gitBlobId": "bac2dca6580a192b6ce9267f42dd55c130c1c042",
+      "gitBlobId": "a5457bb9fb1e74020b529d088d9c083405a683da",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md",
+      "evidence": "docs/oficial/307-encontrar-la-solicitud-de-eliminacion-android-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -18487,9 +18487,9 @@
     {
       "file": "app/src/test/java/conectate/com/presentation/profile/SettingsDirectoryTest.kt",
       "phase": "android",
-      "gitBlobId": "0ef626ce48c6dc7a753c9e0854eb91c0b63d8526",
+      "gitBlobId": "519459483a845081198756d4c1e76d76e41c6c17",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md",
+      "evidence": "docs/oficial/307-encontrar-la-solicitud-de-eliminacion-android-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23350,6 +23350,12 @@
       "file": "docs/oficial/306-soporte-y-salida-de-ajustes-android-2026-11-30.md",
       "phase": "documentation",
       "gitBlobId": "e851c5f89d69dc8f9c885ed3c24eb33ab301c1e0",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/307-encontrar-la-solicitud-de-eliminacion-android-2026-11-30.md",
+      "phase": "documentation",
+      "gitBlobId": "7ddccd62dc1baa985c004697c1e67b20f90710c1",
       "reviewStatus": "pending"
     },
     {
