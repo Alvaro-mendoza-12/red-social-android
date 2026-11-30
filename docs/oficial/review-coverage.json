@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T06:05:58.193582+00:00",
-  "baseCommit": "8fd4281e343a7f93118492ad080385f2e99312c9",
+  "generatedAtUtc": "2026-11-30T13:37:54.998829+00:00",
+  "baseCommit": "92a55433e237dcb5d97eebe0cdf8c903adf6ea0f",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3436,
-    "code-read": 1144,
-    "partial": 324
+    "pending": 3434,
+    "code-read": 1146,
+    "partial": 326
   },
   "countsByPhase": {
     "android": {
-      "pending": 1356,
-      "code-read": 665,
-      "partial": 145
+      "pending": 1353,
+      "code-read": 667,
+      "partial": 147
     },
     "documentation": {
-      "pending": 762,
+      "pending": 763,
       "code-read": 81,
       "partial": 24
     },
@@ -4981,7 +4981,7 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "2d57d0daf35f163c4b5c60908a15cb026a161d82",
+      "gitBlobId": "f016c8710ba4f23de14caaecc9f26d8052b9b6b9",
       "reviewStatus": "pending"
     },
     {
@@ -5296,6 +5296,14 @@
       "gitBlobId": "97a9a54136055de2d052de1d9446895c4a336d39",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/295-reloj-torneo-en-android-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "app/src/androidTest/java/conectate/com/presentation/auth/RecoveryEvidenceDeviceTest.kt",
+      "phase": "android",
+      "gitBlobId": "9171d51548863001394c514c150b9607324372c3",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/304-adjuntos-recuperacion-en-flujo-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7715,8 +7723,10 @@
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/LocalFallbackApiClient.kt",
       "phase": "android",
-      "gitBlobId": "24e32b6a14429ce6947f63bcc124443056f1002c",
-      "reviewStatus": "pending"
+      "gitBlobId": "6f95c757b671b233247d127df981fa37e8b7056d",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/304-adjuntos-recuperacion-en-flujo-2026-11-30.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/MessageMarkers.kt",
@@ -9971,8 +9981,10 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/auth/AuthViewModel.kt",
       "phase": "android",
-      "gitBlobId": "1c62c7759f8fa87107fb46c49db9c3db6794d0aa",
-      "reviewStatus": "pending"
+      "gitBlobId": "c3be58b4f35770b77201da0040db63ef795b92e7",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/304-adjuntos-recuperacion-en-flujo-2026-11-30.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/auth/ChangePasswordScreen.kt",
@@ -10063,8 +10075,10 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/auth/RecoveryEvidenceFiles.kt",
       "phase": "android",
-      "gitBlobId": "137564f71cf7403121c5d6efa8318e84d7627e19",
-      "reviewStatus": "pending"
+      "gitBlobId": "871a9350a0a3d990cfb67c06a40f3b3469d038fe",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/304-adjuntos-recuperacion-en-flujo-2026-11-30.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/auth/RegisterScreen.kt",
@@ -23294,6 +23308,12 @@
       "file": "docs/oficial/303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md",
       "phase": "documentation",
       "gitBlobId": "4a64eca76582ff370d418b192f02fa1e64addbaf",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/304-adjuntos-recuperacion-en-flujo-2026-11-30.md",
+      "phase": "documentation",
+      "gitBlobId": "af8bab367558996ab94830a28ca856cf5b3be7cb",
       "reviewStatus": "pending"
     },
     {
