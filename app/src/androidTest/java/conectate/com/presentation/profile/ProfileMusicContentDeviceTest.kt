@@ -31,10 +31,13 @@ class ProfileMusicContentDeviceTest {
         compose.onNodeWithContentDescription("LOVE: 1").assertIsSelected().performClick()
         compose.runOnIdle { assertNull(summary.reaction); assertEquals(0, summary.total) }
         compose.onNodeWithText("Disco", useUnmergedTree = true).performClick()
-        compose.onNodeWithText("Mi música").assertIsDisplayed()
+        compose.onNodeWithText("Música de entrada").assertIsDisplayed()
+        compose.onAllNodesWithContentDescription("Reproducir").assertCountEquals(1)
         compose.runOnIdle { assertEquals("disc", summary.presentation) }
         compose.onNodeWithText("Solo audio", useUnmergedTree = true).performClick()
-        compose.onNodeWithText("Mi música").assertDoesNotExist()
+        compose.onNodeWithText("Música de entrada").assertDoesNotExist()
+        compose.onAllNodesWithContentDescription("Reproducir").assertCountEquals(1)
+        compose.runOnIdle { assertEquals("audio", summary.presentation) }
     }
 
     @Test fun aVisitorCannotChangeTheOwnerPresentation() {
