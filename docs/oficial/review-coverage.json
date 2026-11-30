@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T14:30:48.531940+00:00",
-  "baseCommit": "cde3a13f14ae74808bba21a536c774cf901a0114",
+  "generatedAtUtc": "2026-11-30T16:12:03.344642+00:00",
+  "baseCommit": "3af869ba505dd37b5c38fa409b72de2942564743",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3435,
-    "code-read": 1148,
+    "pending": 3436,
+    "code-read": 1149,
     "partial": 326
   },
   "countsByPhase": {
     "android": {
       "pending": 1353,
-      "code-read": 669,
+      "code-read": 670,
       "partial": 147
     },
     "documentation": {
-      "pending": 764,
+      "pending": 765,
       "code-read": 81,
       "partial": 24
     },
@@ -4981,7 +4981,7 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "f016c8710ba4f23de14caaecc9f26d8052b9b6b9",
+      "gitBlobId": "2a1ed1e60b02c8e97924f37b4d97e91c8d8b5fa6",
       "reviewStatus": "pending"
     },
     {
@@ -12795,17 +12795,17 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/SettingsScreen.kt",
       "phase": "android",
-      "gitBlobId": "19757a2e63bb8b6244411a2c8c0f225acee71585",
+      "gitBlobId": "cc0e7d375be79bdd199ba1e4faab73fe51c4043c",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md",
+      "evidence": "docs/oficial/306-soporte-y-salida-de-ajustes-android-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/SettingsViewModel.kt",
       "phase": "android",
-      "gitBlobId": "5f19390a5100a6d1b619abf9d260d9936fdb70f8",
+      "gitBlobId": "2b7d4dc396e845fc56ce6371cafa89c322759dd3",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/148-acceso-recuperacion-y-validacion-por-modulo-2026-11-15.md",
+      "evidence": "docs/oficial/306-soporte-y-salida-de-ajustes-android-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -18493,6 +18493,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "app/src/test/java/conectate/com/presentation/profile/SettingsSupportContactTest.kt",
+      "phase": "android",
+      "gitBlobId": "b81c80b1ca54efb15d7915b4d6b7f8fe34f19c03",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/306-soporte-y-salida-de-ajustes-android-2026-11-30.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/test/java/conectate/com/presentation/proximity/AnonymousSendPolicyTest.kt",
       "phase": "android",
       "gitBlobId": "993a97d896ec61581537970584dd25415fb6dc86",
@@ -23336,6 +23344,12 @@
       "file": "docs/oficial/305-portapapeles-de-recuperacion-android-2026-11-30.md",
       "phase": "documentation",
       "gitBlobId": "83fc6fc404758fa0ee7028da8bc7224224d02807",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/306-soporte-y-salida-de-ajustes-android-2026-11-30.md",
+      "phase": "documentation",
+      "gitBlobId": "e851c5f89d69dc8f9c885ed3c24eb33ab301c1e0",
       "reviewStatus": "pending"
     },
     {
