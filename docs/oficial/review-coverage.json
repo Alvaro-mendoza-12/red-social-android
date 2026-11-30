@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T16:25:50.647267+00:00",
-  "baseCommit": "e3ea7cd81db70bae41dddbb72bfe42c216bbddf0",
+  "generatedAtUtc": "2026-11-30T16:35:12.891866+00:00",
+  "baseCommit": "c12c14485ef375c5fbf571c2a1b8cb97f40eccef",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3438,
-    "code-read": 1149,
+    "pending": 3439,
+    "code-read": 1150,
     "partial": 326
   },
   "countsByPhase": {
     "android": {
       "pending": 1353,
-      "code-read": 670,
+      "code-read": 671,
       "partial": 147
     },
     "documentation": {
-      "pending": 767,
+      "pending": 768,
       "code-read": 81,
       "partial": 24
     },
@@ -12803,9 +12803,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/SettingsViewModel.kt",
       "phase": "android",
-      "gitBlobId": "6157a729f0b0cb39360b22ebdff851bea926bfb3",
+      "gitBlobId": "958933ea306a1d10fa61352e954bffa43f576168",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/308-conservar-el-borrador-al-contactar-a-soporte-2026-11-30.md",
+      "evidence": "docs/oficial/310-sesiones-web-y-cambio-de-cuenta-en-android-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -18501,6 +18501,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "app/src/test/java/conectate/com/presentation/profile/SettingsWebSessionsOwnershipTest.kt",
+      "phase": "android",
+      "gitBlobId": "bacd0436bfb7178db5d3042625c85a1e7bdd8429",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/310-sesiones-web-y-cambio-de-cuenta-en-android-2026-11-30.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/test/java/conectate/com/presentation/proximity/AnonymousSendPolicyTest.kt",
       "phase": "android",
       "gitBlobId": "993a97d896ec61581537970584dd25415fb6dc86",
@@ -23371,6 +23379,12 @@
       "reviewStatus": "partial",
       "evidence": "docs/oficial/104-camara-y-reacciones-android.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/310-sesiones-web-y-cambio-de-cuenta-en-android-2026-11-30.md",
+      "phase": "documentation",
+      "gitBlobId": "1c1d661ec9c266ab5a6c205ee9c1c71d24e33104",
+      "reviewStatus": "pending"
     },
     {
       "file": "docs/oficial/32-permisos-stickers-y-cierre-destacados-2026-09-18.md",
