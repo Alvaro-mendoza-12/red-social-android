@@ -1,6 +1,8 @@
 package conectate.com.presentation.voicerooms
 
 import android.net.Uri
+import android.view.ViewGroup
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -39,22 +41,40 @@ internal fun isVoiceRoomWebLink(link: String): Boolean = runCatching {
 
 /** Keeps shared links in the room, with visible loading, recovery and navigation. */
 @Composable
-internal fun VoiceRoomLinkDialog(link: String, onDismiss: () -> Unit) {
-    var webView by remember(link) { mutableStateOf<WebView?>(null) }
-    var progress by remember(link) { mutableIntStateOf(0) }
-    var loadGeneration by remember(link) { mutableIntStateOf(0) }
-    var failed by remember(link) { mutableStateOf(!isVoiceRoomWebLink(link)) }
-    var canGoBack by remember(link) { mutableStateOf(false) }
-    var currentHost by remember(link) { mutableStateOf(Uri.parse(link).host.orEmpty()) }
+internal fun VoiceRoomLinkDialog(link: String, onDismiss: () -> Unit) = key(link) {
+    val validLink = isVoiceRoomWebLink(link)
+    val initialHost = Uri.parse(link).host.orEmpty()
+    var webView by remember { mutableStateOf<WebView?>(null) }
+    var progress by remember { mutableIntStateOf(0) }
+    var loadGeneration by remember { mutableIntStateOf(0) }
+    var failed by remember { mutableStateOf(!validLink) }
+    var rendererLost by remember { mutableStateOf(false) }
+    var canGoBack by remember { mutableStateOf(false) }
+    var currentHost by remember { mutableStateOf(initialHost) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val dismissLatest by rememberUpdatedState(onDismiss)
-    fun disposePreview() {
+    fun disposePreview(rendererAvailable: Boolean = true) {
         val page = webView ?: return
         webView = null
-        page.stopLoading()
-        page.webChromeClient = null
-        (page.parent as? android.view.ViewGroup)?.removeView(page)
+        if (rendererAvailable) {
+            page.stopLoading()
+            page.webChromeClient = null
+        }
+        (page.parent as? ViewGroup)?.removeView(page)
         page.destroy()
+    }
+    fun closePreview() {
+        disposePreview()
+        dismissLatest()
+    }
+    fun retry() {
+        failed = false
+        progress = 0
+        loadGeneration++
+        if (rendererLost) {
+            currentHost = initialHost
+            rendererLost = false
+        } else webView?.reload()
     }
     DisposableEffect(lifecycle, link) {
         var dismissed = false
@@ -67,8 +87,7 @@ internal fun VoiceRoomLinkDialog(link: String, onDismiss: () -> Unit) {
                 // WebView.onPause alone does not stop JavaScript playback.
                 // Background recomposition can be suspended. Release on the
                 // lifecycle thread immediately, before asking Compose to close.
-                disposePreview()
-                dismissLatest()
+                closePreview()
             }
         }
         lifecycle.addObserver(observer)
@@ -86,8 +105,8 @@ internal fun VoiceRoomLinkDialog(link: String, onDismiss: () -> Unit) {
             disposePreview()
         }
     }
-    Dialog(onDismissRequest=onDismiss,properties=DialogProperties(usePlatformDefaultWidth=false)) {
-        BackHandler { if(canGoBack) webView?.goBack() else onDismiss() }
+    Dialog(onDismissRequest = ::closePreview, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        BackHandler { if (canGoBack && webView != null) webView?.goBack() else closePreview() }
         Surface(Modifier.padding(16.dp).widthIn(max=640.dp).fillMaxWidth().fillMaxHeight(0.86f),shape=RoundedCornerShape(20.dp)) {
             Column {
                 Row(Modifier.fillMaxWidth().padding(horizontal=8.dp),verticalAlignment=Alignment.CenterVertically) {
@@ -95,16 +114,16 @@ internal fun VoiceRoomLinkDialog(link: String, onDismiss: () -> Unit) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack,stringResource(R.string.room_link_back))
                     }
                     Text(currentHost,Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
-                    IconButton(onClick={ failed=false; progress=0; loadGeneration++; webView?.reload() },enabled=isVoiceRoomWebLink(link)) {
+                    IconButton(onClick = ::retry, enabled = validLink) {
                         Icon(Icons.Default.Refresh,stringResource(R.string.room_link_retry))
                     }
-                    IconButton(onClick=onDismiss) { Icon(Icons.Default.Close,stringResource(R.string.room_link_close)) }
+                    IconButton(onClick = ::closePreview) { Icon(Icons.Default.Close,stringResource(R.string.room_link_close)) }
                 }
                 if(progress<100 && !failed) {
                     LinearProgressIndicator(progress={ progress/100f },modifier=Modifier.fillMaxWidth().testTag("room_link_loading"))
                 }
                 Box(Modifier.fillMaxWidth().weight(1f)) {
-                    AndroidView(factory={ context ->
+                    if (validLink && !rendererLost) AndroidView(factory={ context ->
                         WebView(context).apply {
                             settings.javaScriptEnabled=true
                             settings.domStorageEnabled=true
@@ -112,31 +131,46 @@ internal fun VoiceRoomLinkDialog(link: String, onDismiss: () -> Unit) {
                             settings.allowContentAccess=false
                             settings.mixedContentMode=WebSettings.MIXED_CONTENT_NEVER_ALLOW
                             webChromeClient=object: WebChromeClient() {
-                                override fun onProgressChanged(view: WebView?, newProgress: Int) { progress=newProgress }
+                                override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                                    if (view != null && view === webView) progress = newProgress
+                                }
                             }
                             webViewClient=object: WebViewClient() {
+                                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                                    if (view === webView) {
+                                        disposePreview(rendererAvailable = false)
+                                        rendererLost = true
+                                        canGoBack = false
+                                        failLoad()
+                                    }
+                                    return true
+                                }
+
                                 override fun shouldOverrideUrlLoading(view: WebView?,request: WebResourceRequest?): Boolean {
                                     val allowed=request?.url?.toString()?.let(::isVoiceRoomWebLink)==true
+                                    if (view !== webView || view == null) return true
                                     if(!allowed && request?.isForMainFrame==true) failLoad()
                                     return !allowed
                                 }
                                 override fun onPageStarted(view: WebView?,url: String?,favicon: android.graphics.Bitmap?) {
+                                    if (view == null || view !== webView) return
                                     failed=false; progress=0; loadGeneration++
                                     currentHost=Uri.parse(url.orEmpty()).host.orEmpty()
-                                    canGoBack=view?.canGoBack()==true
+                                    canGoBack=view.canGoBack()
                                 }
                                 override fun onPageFinished(view: WebView?,url: String?) {
-                                    progress=100; canGoBack=view?.canGoBack()==true
+                                    if (view == null || view !== webView) return
+                                    progress=100; canGoBack=view.canGoBack()
                                 }
                                 override fun onReceivedError(view: WebView?,request: WebResourceRequest?,error: WebResourceError?) {
-                                    if(request?.isForMainFrame==true) failLoad()
+                                    if (view != null && view === webView && request?.isForMainFrame == true) failLoad()
                                 }
                                 override fun onReceivedHttpError(view: WebView?,request: WebResourceRequest?,errorResponse: WebResourceResponse?) {
-                                    if(request?.isForMainFrame==true) failLoad()
+                                    if (view != null && view === webView && request?.isForMainFrame == true) failLoad()
                                 }
                             }
                             webView=this
-                            if(isVoiceRoomWebLink(link)) loadUrl(link)
+                            loadUrl(link)
                         }
                     },modifier=Modifier.fillMaxSize().alpha(if(failed) 0f else 1f))
                     if(failed) {
@@ -144,7 +178,7 @@ internal fun VoiceRoomLinkDialog(link: String, onDismiss: () -> Unit) {
                             Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp),verticalArrangement=Arrangement.spacedBy(16.dp,Alignment.CenterVertically),horizontalAlignment=Alignment.CenterHorizontally) {
                                 Text(stringResource(R.string.room_link_error),style=MaterialTheme.typography.titleMedium,modifier=Modifier.testTag("room_link_error"))
                                 Text(stringResource(R.string.room_link_error_hint))
-                                Button(onClick={ failed=false; progress=0; loadGeneration++; webView?.reload() },enabled=isVoiceRoomWebLink(link),modifier=Modifier.testTag("room_link_retry")) {
+                                Button(onClick = ::retry, enabled = validLink, modifier = Modifier.testTag("room_link_retry")) {
                                     Text(stringResource(R.string.room_link_retry))
                                 }
                             }
