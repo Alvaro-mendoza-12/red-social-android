@@ -108,12 +108,16 @@ fun SettingsScreen(
     DisposableEffect(settingsLifecycleOwner, viewModel, authViewModel, accountEntryVisit) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) viewModel.loadWebSessions()
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) authViewModel.cancelAccountEntryOperations(accountEntryVisit)
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) {
+                authViewModel.cancelAccountEntryOperations(accountEntryVisit)
+                viewModel.cancelSupportContact(accountEntryVisit)
+            }
         }
         settingsLifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             settingsLifecycleOwner.lifecycle.removeObserver(observer)
             authViewModel.cancelAccountEntryOperations(accountEntryVisit)
+            viewModel.cancelSupportContact(accountEntryVisit)
         }
     }
     LaunchedEffect(twoFactorDisabled) {
@@ -1001,7 +1005,7 @@ fun SettingsScreen(
                                         onClick = { 
                                             showSupportDialog = false
                                             try {
-                                                viewModel.contactSupport("novvin", mainNavController, context)
+                                                viewModel.contactSupport(accountEntryVisit, "novvin", mainNavController, context)
                                             } catch (e: Exception) {
                                                 android.util.Log.e("SettingsScreen", "Error contacting support", e)
                                             }
@@ -1014,7 +1018,7 @@ fun SettingsScreen(
                                         onClick = { 
                                             showSupportDialog = false
                                             try {
-                                                viewModel.contactSupport("alvaro", mainNavController, context)
+                                                viewModel.contactSupport(accountEntryVisit, "alvaro", mainNavController, context)
                                             } catch (e: Exception) {
                                                 android.util.Log.e("SettingsScreen", "Error contacting support", e)
                                             }
@@ -1418,7 +1422,7 @@ fun SettingsScreen(
                 TextButton(
                     onClick = {
                         showDeleteAccountDialog = false
-                        viewModel.contactSupport("novvin", mainNavController, screenContext,
+                        viewModel.contactSupport(accountEntryVisit, "novvin", mainNavController, screenContext,
                             initialMessage = "Solicito la eliminación de mi cuenta Novvin y de sus datos asociados. " +
                                 "Por favor, indíquenme cómo confirmar mi identidad y avísenme cuando termine el proceso.")
                     },

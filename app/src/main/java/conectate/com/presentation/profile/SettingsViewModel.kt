@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.map
@@ -186,43 +187,51 @@ class SettingsViewModel @Inject constructor(
         return resolveSupportAdmin(adminName)?.id?.trim()?.takeIf { it.isNotBlank() }
     }
 
-    fun contactSupport(adminName: String, navController: NavController, context: android.content.Context,
-        initialMessage: String = "Hola $adminName, necesito ayuda con la aplicación.") {
+    private var supportContactVisit: Any? = null
+    private var supportContactJob: Job? = null
+
+    fun cancelSupportContact(visit: Any) {
+        if (supportContactVisit !== visit) return
+        supportContactJob?.cancel()
+        supportContactJob = null
+        supportContactVisit = null
+    }
+
+    fun contactSupport(
+        visit: Any,
+        adminName: String,
+        navController: NavController,
+        context: android.content.Context,
+        initialMessage: String = "Hola $adminName, necesito ayuda con la aplicación.",
+    ) {
         val owner = authRepository.getCurrentUserId() ?: return
+        supportContactJob?.cancel()
+        supportContactVisit = visit
         android.widget.Toast.makeText(context, "Conectando con $adminName...", android.widget.Toast.LENGTH_SHORT).show()
-        accountTasks.scope.launch {
+        supportContactJob = accountTasks.scope.launch {
             try {
                 if (owner != authRepository.getCurrentUserId()) throw kotlinx.coroutines.CancellationException("La cuenta cambió.")
-                val targetAdminId = resolveSupportAdminId(adminName)
+                val target = resolveSupportAdminId(adminName)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (owner != authRepository.getCurrentUserId()) throw kotlinx.coroutines.CancellationException("La cuenta cambió.")
-                if (targetAdminId != null) {
-                    messageRepository.getOrCreateChat(targetAdminId)
-                        .onSuccess {
-                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                            if (owner != authRepository.getCurrentUserId()) throw kotlinx.coroutines.CancellationException("La cuenta cambió.")
-                            val route = Screen.Chat.createRoute(
-                                userId = targetAdminId,
-                                initialMessage = initialMessage
-                            )
-                            navController.navigate(route)
-                        }
-                        .onFailure { error ->
-                            android.util.Log.e("SettingsViewModel", "Support chat creation failed", error)
-                            conectate.com.presentation.common.AppFeedbackBus.showError(
-                                error.toUserFacingMessage("No se pudo abrir el chat de soporte.")
-                            )
-                        }
-                } else {
+                if (target == null) {
                     conectate.com.presentation.common.AppFeedbackBus.showError(
                         "No encontramos la cuenta de $adminName. Inténtalo nuevamente."
                     )
+                    return@launch
                 }
-            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-            catch (e: Exception) {
-                android.util.Log.e("SettingsViewModel", "Contact support failed", e)
+                messageRepository.getOrCreateChat(target).getOrThrow()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (owner != authRepository.getCurrentUserId()) throw kotlinx.coroutines.CancellationException("La cuenta cambió.")
+                val route = Screen.Chat.createRoute(userId = target, initialMessage = initialMessage)
+                navController.navigate(route)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                android.util.Log.e("SettingsViewModel", "Contact support failed", failure)
                 conectate.com.presentation.common.AppFeedbackBus.showError(
-                    e.toUserFacingMessage("No se pudo abrir el chat de soporte.")
+                    failure.toUserFacingMessage("No se pudo abrir el chat de soporte.")
                 )
             }
         }
@@ -846,6 +855,8 @@ class SettingsViewModel @Inject constructor(
                 if (account != settingsAccount) {
                     settingsAccount = account
                     accountTasks.reset()
+                    supportContactJob = null
+                    supportContactVisit = null
                     currentUser = null
                     _serverRecoveryCodes.value = emptyList(); _passwordRecoveryCodes.value = emptyList()
                     _serverTwoFactorSetup.value = null; _serverTwoFactorStatus.value = null
