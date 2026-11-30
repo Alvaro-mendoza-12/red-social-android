@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T03:17:45.316387+00:00",
-  "baseCommit": "e3994342ba2ae65db9869585e26b44e3a34fd507",
+  "generatedAtUtc": "2026-11-30T03:31:45.304151+00:00",
+  "baseCommit": "eaf6cb4c9c8cde4b228fdaebf8aed7f828256a9f",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3433,
-    "code-read": 1143,
-    "partial": 323
+    "pending": 3432,
+    "code-read": 1144,
+    "partial": 324
   },
   "countsByPhase": {
     "android": {
-      "pending": 1358,
-      "partial": 144,
-      "code-read": 664
+      "pending": 1356,
+      "partial": 145,
+      "code-read": 665
     },
     "documentation": {
-      "pending": 757,
+      "pending": 758,
       "code-read": 81,
       "partial": 24
     },
@@ -5405,8 +5405,10 @@
     {
       "file": "app/src/androidTest/java/conectate/com/presentation/documents/DocumentPreviewUiTest.kt",
       "phase": "android",
-      "gitBlobId": "1c27ed60065a80a08f3df16ba3c7f9dce898d2cd",
-      "reviewStatus": "pending"
+      "gitBlobId": "7ced68da9a69aa45d6a30428287f9d0ad1938b1d",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/299-recuperacion-del-contenido-de-documentos-2026-11-29.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/androidTest/java/conectate/com/presentation/documents/DocumentProcessingTest.kt",
@@ -10861,8 +10863,10 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/documents/InternalDocumentDialog.kt",
       "phase": "android",
-      "gitBlobId": "22bbaa754f5c393a7ce784d323f5f04c7e2d0add",
-      "reviewStatus": "pending"
+      "gitBlobId": "0c5e227b97b0a3e115f1b0ca95c946b6eab84312",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/299-recuperacion-del-contenido-de-documentos-2026-11-29.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/documents/OfficePreviewHtml.kt",
@@ -23254,6 +23258,12 @@
       "file": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "phase": "documentation",
       "gitBlobId": "24022793cfe71d7c6eb1f48e2862da200bc21cb5",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/299-recuperacion-del-contenido-de-documentos-2026-11-29.md",
+      "phase": "documentation",
+      "gitBlobId": "3abfd098529a2ac79b962ea81db0012ae27a3328",
       "reviewStatus": "pending"
     },
     {
