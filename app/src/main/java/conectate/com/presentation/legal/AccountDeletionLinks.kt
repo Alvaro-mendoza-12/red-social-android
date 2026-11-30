@@ -15,9 +15,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import conectate.com.data.model.PublicWebDomain
 
-internal const val PUBLIC_PRIVACY_POLICY_URL = "https://conectate.tail9b267c.ts.net/privacidad"
-internal const val PUBLIC_ACCOUNT_DELETION_URL = "https://conectate.tail9b267c.ts.net/eliminar-cuenta"
+internal const val PUBLIC_PRIVACY_POLICY_URL = "${PublicWebDomain.activeOrigin}/privacidad"
+internal const val PUBLIC_ACCOUNT_DELETION_URL = "${PublicWebDomain.activeOrigin}/eliminar-cuenta"
 
 /** Opens the public request journey; opening a link never deletes an account. */
 @Composable
