@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T13:37:54.998829+00:00",
-  "baseCommit": "92a55433e237dcb5d97eebe0cdf8c903adf6ea0f",
+  "generatedAtUtc": "2026-11-30T14:30:48.531940+00:00",
+  "baseCommit": "cde3a13f14ae74808bba21a536c774cf901a0114",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3434,
-    "code-read": 1146,
+    "pending": 3435,
+    "code-read": 1148,
     "partial": 326
   },
   "countsByPhase": {
     "android": {
       "pending": 1353,
-      "code-read": 667,
+      "code-read": 669,
       "partial": 147
     },
     "documentation": {
-      "pending": 763,
+      "pending": 764,
       "code-read": 81,
       "partial": 24
     },
@@ -5299,6 +5299,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "app/src/androidTest/java/conectate/com/presentation/auth/RecoveryClipboardDeviceTest.kt",
+      "phase": "android",
+      "gitBlobId": "84a53edba9d37a9e8bfe0ecfdc71fd8b4139f6eb",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/305-portapapeles-de-recuperacion-android-2026-11-30.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/androidTest/java/conectate/com/presentation/auth/RecoveryEvidenceDeviceTest.kt",
       "phase": "android",
       "gitBlobId": "9171d51548863001394c514c150b9607324372c3",
@@ -10047,9 +10055,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/auth/LoginScreen.kt",
       "phase": "android",
-      "gitBlobId": "feb47e582537dac4f11a8e5ce5268e3098eb1a6b",
+      "gitBlobId": "2719809c3c6957dc42a3fa9c20af23f6c998860e",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/302-codigos-de-recuperacion-fuera-del-estado-guardado-2026-11-30.md",
+      "evidence": "docs/oficial/305-portapapeles-de-recuperacion-android-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10296,6 +10304,14 @@
       "gitBlobId": "beae9b3750e269a125d70cd52ccfbada9a2fd6c9",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "app/src/main/java/conectate/com/presentation/common/RecoveryClipboard.kt",
+      "phase": "android",
+      "gitBlobId": "b1b10ae3867bcfb0d7734e21f04cec8567697629",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/305-portapapeles-de-recuperacion-android-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -12493,9 +12509,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/AdminPanelScreen.kt",
       "phase": "android",
-      "gitBlobId": "dfff83ed81afa8fa9861d92c98fe2b42bad5b405",
+      "gitBlobId": "d070c4d28a4876dcc392c009d52b422aae5d3dd5",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/305-portapapeles-de-recuperacion-android-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23314,6 +23330,12 @@
       "file": "docs/oficial/304-adjuntos-recuperacion-en-flujo-2026-11-30.md",
       "phase": "documentation",
       "gitBlobId": "af8bab367558996ab94830a28ca856cf5b3be7cb",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/305-portapapeles-de-recuperacion-android-2026-11-30.md",
+      "phase": "documentation",
+      "gitBlobId": "83fc6fc404758fa0ee7028da8bc7224224d02807",
       "reviewStatus": "pending"
     },
     {
