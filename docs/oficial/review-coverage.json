@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T04:50:17.426732+00:00",
-  "baseCommit": "14eb9b46079455444c4a9f5ba93f17c06e6e0e19",
+  "generatedAtUtc": "2026-11-30T05:13:55.890204+00:00",
+  "baseCommit": "2e2b2295e373a33f8ef229b85c809dde7a8a7973",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3432,
-    "code-read": 1145,
-    "partial": 324
+    "pending": 3433,
+    "code-read": 1144,
+    "partial": 325
   },
   "countsByPhase": {
     "android": {
       "pending": 1355,
-      "partial": 145,
-      "code-read": 666
+      "partial": 146,
+      "code-read": 665
     },
     "documentation": {
-      "pending": 759,
+      "pending": 760,
       "code-read": 81,
       "partial": 24
     },
@@ -6440,8 +6440,8 @@
       "file": "app/src/main/java/conectate/com/MainActivity.kt",
       "phase": "android",
       "gitBlobId": "434406738c48d0f502c55f8d4be6c6c42990bee9",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/301-acceso-y-recuperacion-tras-muerte-de-proceso-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10039,7 +10039,7 @@
       "phase": "android",
       "gitBlobId": "f2fbfdbda5e0995c55466a68c090ded77ebdc991",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/195-restauracion-del-registro-en-android-2026-11-18.md",
+      "evidence": "docs/oficial/301-acceso-y-recuperacion-tras-muerte-de-proceso-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -12301,7 +12301,7 @@
       "phase": "android",
       "gitBlobId": "a68a02a63495702954c977111cbd4ec0788769a9",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/148-acceso-recuperacion-y-validacion-por-modulo-2026-11-15.md",
+      "evidence": "docs/oficial/301-acceso-y-recuperacion-tras-muerte-de-proceso-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -18161,7 +18161,7 @@
       "phase": "android",
       "gitBlobId": "dd09870ab06e066d9b93fccbd58bdb1ffc3fbd71",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/148-acceso-recuperacion-y-validacion-por-modulo-2026-11-15.md",
+      "evidence": "docs/oficial/301-acceso-y-recuperacion-tras-muerte-de-proceso-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23278,6 +23278,12 @@
       "file": "docs/oficial/300-entrega-android-9-2-6-199-2026-11-29.md",
       "phase": "documentation",
       "gitBlobId": "d01752ca217a454c4bb45c8474fc3b7df8dc5334",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/301-acceso-y-recuperacion-tras-muerte-de-proceso-2026-11-30.md",
+      "phase": "documentation",
+      "gitBlobId": "d764bc39378884477336d2fe512d89efcddaae5d",
       "reviewStatus": "pending"
     },
     {
