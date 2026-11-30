@@ -14,6 +14,7 @@ import conectate.com.data.repository.UserRepository
 import conectate.com.data.repository.WebLoginPairingRepository
 import conectate.com.data.supabase.AuthResponse
 import conectate.com.data.supabase.AuthSessionMutationGuard
+import conectate.com.presentation.navigation.Screen
 import conectate.com.test.UnitTestApplication
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -71,6 +72,7 @@ class SettingsSupportContactTest {
             visits.invalidate { account = "fixture-account" }
         }
         fun contact(visit: Any, alias: String) = model.contactSupport(visit, alias, nav, context)
+        fun requestDeletion(visit: Any, draft: String) = model.contactSupport(visit, "novvin", nav, context, draft)
         fun close() = store.clear()
     }
 
@@ -97,6 +99,7 @@ class SettingsSupportContactTest {
             coVerify(exactly = 0) { fixture.messages.getOrCreateChat(any(), "previous-support") }
             coVerify(exactly = 1) { fixture.messages.getOrCreateChat(any(), "current-support") }
             verify(exactly = 1) { fixture.nav.navigate(any<String>()) }
+            verify(exactly = 1) { fixture.nav.navigate(Screen.Chat.createRoute(userId = "current-support")) }
         } finally {
             earlier.complete(Result.success("unused"))
             fixture.close()
@@ -154,6 +157,28 @@ class SettingsSupportContactTest {
             verify(exactly = 0) { fixture.nav.navigate(any<String>()) }
         } finally {
             earlier.complete(Result.success("unused"))
+            fixture.close()
+            runCurrent()
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun accountDeletionCarriesTheExplicitDraftToTheOfficialChat() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        val fixture = Fixture()
+        try {
+            runCurrent()
+            fixture.startSession()
+            val draft = "Solicito la eliminación de mi cuenta Novvin."
+            coEvery { fixture.api.resolveSupportAdminId("fixture-token", "novvin") } returns Result.success("support-test")
+            coEvery { fixture.messages.getOrCreateChat(any(), "support-test") } returns Result.success(Chat())
+            fixture.requestDeletion(Any(), draft)
+            runCurrent()
+            verify(exactly = 1) {
+                fixture.nav.navigate(Screen.Chat.createRoute(userId = "support-test", initialMessage = draft))
+            }
+        } finally {
             fixture.close()
             runCurrent()
             Dispatchers.resetMain()

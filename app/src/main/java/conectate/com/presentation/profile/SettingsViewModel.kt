@@ -202,7 +202,7 @@ class SettingsViewModel @Inject constructor(
         adminName: String,
         navController: NavController,
         context: android.content.Context,
-        initialMessage: String = "Hola $adminName, necesito ayuda con la aplicación.",
+        initialMessage: String? = null,
     ) {
         val lease = authRepository.captureAccountLease()
         if (lease.accountId == null) return
