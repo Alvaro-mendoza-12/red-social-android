@@ -19,7 +19,7 @@ internal object SettingsDirectory {
         "Privacidad de la Cuenta" to "cuenta privada favoritos publicos",
         "Visibilidad del Perfil" to "quien puede verme todos amigos ocultar",
         "Correos de Inicio de Sesión" to "email correo login acceso secundario",
-        "Cuenta y seguridad" to "contraseña telefono correo autenticacion datos editar",
+        "Cuenta y seguridad" to "contraseña telefono correo autenticacion datos editar solicitar eliminacion eliminar borrar",
         "Ambiente" to "personalizar tema colores apariencia",
         "Copia de seguridad" to "backup exportar importar restaurar preferencias google android nube",
         "Tomar un descanso" to "silencio notificaciones pausar ocultar perfil bienestar",

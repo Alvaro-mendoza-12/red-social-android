@@ -22,6 +22,12 @@ class SettingsDirectoryTest {
         assertFalse(SettingsDirectory.matches("Administración", "eliminar cuenta"))
     }
 
+    @Test fun deletionSearchIncludesTheInAppRequest() {
+        for (query in listOf("eliminar mi cuenta", "solicitar eliminación", "borrar cuenta")) {
+            assertTrue(query, SettingsDirectory.matches("Cuenta y seguridad", query))
+        }
+    }
+
     @Test fun logoutIsDirectlyDiscoverableWithoutGeneralCategory() {
         for (query in listOf("cerrar sesion", "salir", "desconectar")) {
             assertTrue(query, SettingsDirectory.hasMatches(query, includeAdmin = false))
