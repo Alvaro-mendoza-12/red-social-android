@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T16:35:12.891866+00:00",
-  "baseCommit": "c12c14485ef375c5fbf571c2a1b8cb97f40eccef",
+  "generatedAtUtc": "2026-11-30T16:40:05.807284+00:00",
+  "baseCommit": "8950b913b2239148a0273c938b361b615e30cc18",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,7 +10,7 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3439,
+    "pending": 3440,
     "code-read": 1150,
     "partial": 326
   },
@@ -21,7 +21,7 @@
       "partial": 147
     },
     "documentation": {
-      "pending": 768,
+      "pending": 769,
       "code-read": 81,
       "partial": 24
     },
@@ -11035,9 +11035,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/legal/AccountDeletionLinks.kt",
       "phase": "android",
-      "gitBlobId": "b82056055c742b8bbd34c0bf2bf45ac258a15d6a",
+      "gitBlobId": "71103d371d34cfdc3892fe477583d3213855881a",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/243-editor-de-stickers-y-peso-apk-2026-11-25.md",
+      "evidence": "docs/oficial/311-enlaces-legales-en-el-dominio-de-novvin-2026-11-30.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23384,6 +23384,12 @@
       "file": "docs/oficial/310-sesiones-web-y-cambio-de-cuenta-en-android-2026-11-30.md",
       "phase": "documentation",
       "gitBlobId": "1c1d661ec9c266ab5a6c205ee9c1c71d24e33104",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/311-enlaces-legales-en-el-dominio-de-novvin-2026-11-30.md",
+      "phase": "documentation",
+      "gitBlobId": "f1cb25d9b7b1eaa8925323f39d80d7deb34500eb",
       "reviewStatus": "pending"
     },
     {
