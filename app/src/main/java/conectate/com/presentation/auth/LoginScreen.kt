@@ -82,13 +82,14 @@ fun LoginScreen(
     var secondFactorCode by remember { mutableStateOf("") }
     var needsTwoFactor by rememberSaveable { mutableStateOf(false) }
     var passwordVisible by remember { mutableStateOf(false) }
-    var migrationEmail by rememberSaveable { mutableStateOf("") }
-    var migrationDisplayName by rememberSaveable { mutableStateOf("") }
-    var migrationToken by rememberSaveable { mutableStateOf("") }
+    // Restore the entry form, not a password-change step whose credential lived in this process.
+    var migrationEmail by remember { mutableStateOf("") }
+    var migrationDisplayName by remember { mutableStateOf("") }
+    var migrationToken by remember { mutableStateOf("") }
     var migrationNewPassword by remember { mutableStateOf("") }
     var migrationConfirmPassword by remember { mutableStateOf("") }
-    var recoveryCodeRequired by rememberSaveable { mutableStateOf(false) }
-    var migrationInfo by rememberSaveable { mutableStateOf("") }
+    var recoveryCodeRequired by remember { mutableStateOf(false) }
+    var migrationInfo by remember { mutableStateOf("") }
     var emailCodeCooldown by rememberSaveable { mutableIntStateOf(0) }
     var passwordFlowMode by rememberSaveable { mutableStateOf("migration") }
     var assistedIdentifier by rememberSaveable { mutableStateOf("") }
