@@ -78,40 +78,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Generic web deep links. Domain verification is disabled until assetlinks.json is deployed. -->
-            <intent-filter android:autoVerify="false">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" />
-                <data android:scheme="https" />
-                <data android:host="conectate.com" />
-                <data android:host="www.conectate.com" />
-                <data android:pathPrefix="/post" />
-                <data android:pathPrefix="/survey" />
-                <data android:pathPrefix="/video" />
-                <data android:pathPrefix="/u" />
-                <data android:pathPrefix="/profile" />
-                <data android:pathPrefix="/chat" />
-                <data android:pathPrefix="/group" />
-                <data android:pathPrefix="/community" />
-                <data android:pathPrefix="/web-login" />
-            </intent-filter>
-
-            <!-- Custom Scheme Fallback -->
+            <!-- HTTPS App Links for the domains that publish the package association. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="red-social-android.vercel.app" android:pathPrefix="/voice/" />
-                <data android:scheme="https" android:host="red-social-android.vercel.app" android:pathPrefix="/post/" />
-                <data android:scheme="https" android:host="red-social-android.vercel.app" android:pathPrefix="/app/feed/post/" />
-                <data android:scheme="https" android:host="red-social-android.vercel.app" android:pathPrefix="/app/profile/" />
-                <data android:scheme="https" android:host="red-social-android.vercel.app" android:pathPrefix="/u/" />
-                <data android:scheme="https" android:host="red-social-android.vercel.app" android:pathPrefix="/app/reels/" />
-                <data android:scheme="https" android:host="red-social-android.vercel.app" android:pathPrefix="/app/live/" />
-                <data android:scheme="https" android:host="red-social-android.vercel.app" android:pathPrefix="/group/" />
-                <data android:scheme="https" android:host="red-social-android.vercel.app" android:pathPrefix="/community/" />
                 <data android:scheme="https" android:host="novvinapp.com" android:pathPrefix="/voice/" />
                 <data android:scheme="https" android:host="novvinapp.com" android:pathPrefix="/post/" />
                 <data android:scheme="https" android:host="novvinapp.com" android:pathPrefix="/app/feed/post/" />
