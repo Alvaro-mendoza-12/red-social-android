@@ -13,6 +13,7 @@ import conectate.com.data.repository.MessageRepository
 import conectate.com.data.repository.UserRepository
 import conectate.com.data.repository.WebLoginPairingRepository
 import conectate.com.data.supabase.AuthResponse
+import conectate.com.data.supabase.AuthSessionMutationGuard
 import conectate.com.test.UnitTestApplication
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -41,6 +42,7 @@ import org.robolectric.annotation.Config
 class SettingsSupportContactTest {
     private class Fixture {
         private var account: String? = null
+        private val visits = AuthSessionMutationGuard()
         private val store = ViewModelStore()
         private val context = ApplicationProvider.getApplicationContext<Application>()
         val api = mockk<LocalFallbackApiClient>()
@@ -50,6 +52,7 @@ class SettingsSupportContactTest {
 
         init {
             val auth = mockk<AuthRepository>()
+            every { auth.captureAccountLease() } answers { visits.captureAccountLease { account } }
             every { auth.getCurrentUserId() } answers { account }
             every { auth.getAuthStateFlow() } returns MutableStateFlow<AuthResponse?>(null)
             coEvery { auth.getCurrentAccessTokenAwait() } coAnswers { account?.let { "fixture-token" } }
@@ -62,6 +65,11 @@ class SettingsSupportContactTest {
         }
 
         fun startSession() { account = "fixture-account" }
+
+        fun leaveAndReturnToSameAccount() {
+            visits.invalidate { account = "other-account" }
+            visits.invalidate { account = "fixture-account" }
+        }
         fun contact(visit: Any, alias: String) = model.contactSupport(visit, alias, nav, context)
         fun close() = store.clear()
     }
@@ -79,15 +87,15 @@ class SettingsSupportContactTest {
                 withContext(NonCancellable) { earlier.await() }
             }
             coEvery { fixture.api.resolveSupportAdminId("fixture-token", "alvaro") } returns Result.success("current-support")
-            coEvery { fixture.messages.getOrCreateChat(any()) } returns Result.success(Chat())
+            coEvery { fixture.messages.getOrCreateChat(any(), any()) } returns Result.success(Chat())
             fixture.contact(visit, "novvin")
             runCurrent()
             fixture.contact(visit, "alvaro")
             runCurrent()
             earlier.complete(Result.success("previous-support"))
             runCurrent()
-            coVerify(exactly = 0) { fixture.messages.getOrCreateChat("previous-support") }
-            coVerify(exactly = 1) { fixture.messages.getOrCreateChat("current-support") }
+            coVerify(exactly = 0) { fixture.messages.getOrCreateChat(any(), "previous-support") }
+            coVerify(exactly = 1) { fixture.messages.getOrCreateChat(any(), "current-support") }
             verify(exactly = 1) { fixture.nav.navigate(any<String>()) }
         } finally {
             earlier.complete(Result.success("unused"))
@@ -107,18 +115,45 @@ class SettingsSupportContactTest {
             fixture.startSession()
             val visit = Any()
             coEvery { fixture.api.resolveSupportAdminId("fixture-token", "novvin") } returns Result.success("support-test")
-            coEvery { fixture.messages.getOrCreateChat("support-test") } coAnswers {
+            coEvery { fixture.messages.getOrCreateChat(any(), "support-test") } coAnswers {
                 withContext(NonCancellable) { reply.await() }
             }
             fixture.contact(visit, "novvin")
             runCurrent()
-            coVerify(exactly = 1) { fixture.messages.getOrCreateChat("support-test") }
+            coVerify(exactly = 1) { fixture.messages.getOrCreateChat(any(), "support-test") }
             fixture.model.cancelSupportContact(visit)
             reply.complete(Result.success(Chat()))
             runCurrent()
             verify(exactly = 0) { fixture.nav.navigate(any<String>()) }
         } finally {
             reply.complete(Result.success(Chat()))
+            fixture.close()
+            runCurrent()
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun directoryReplyCannotFollowTheAccountIntoANewVisit() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        val fixture = Fixture()
+        val earlier = CompletableDeferred<Result<String>>()
+        try {
+            runCurrent()
+            fixture.startSession()
+            coEvery { fixture.api.resolveSupportAdminId("fixture-token", "novvin") } coAnswers { earlier.await() }
+            coEvery { fixture.messages.getOrCreateChat(any()) } returns Result.success(Chat())
+            coEvery { fixture.messages.getOrCreateChat(any(), any()) } returns Result.success(Chat())
+            fixture.contact(Any(), "novvin")
+            runCurrent()
+            fixture.leaveAndReturnToSameAccount()
+            earlier.complete(Result.success("previous-support"))
+            runCurrent()
+            coVerify(exactly = 0) { fixture.messages.getOrCreateChat(any()) }
+            coVerify(exactly = 0) { fixture.messages.getOrCreateChat(any(), any()) }
+            verify(exactly = 0) { fixture.nav.navigate(any<String>()) }
+        } finally {
+            earlier.complete(Result.success("unused"))
             fixture.close()
             runCurrent()
             Dispatchers.resetMain()

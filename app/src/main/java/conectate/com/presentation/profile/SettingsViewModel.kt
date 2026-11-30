@@ -204,31 +204,33 @@ class SettingsViewModel @Inject constructor(
         context: android.content.Context,
         initialMessage: String = "Hola $adminName, necesito ayuda con la aplicación.",
     ) {
-        val owner = authRepository.getCurrentUserId() ?: return
+        val lease = authRepository.captureAccountLease()
+        if (lease.accountId == null) return
         supportContactJob?.cancel()
         supportContactVisit = visit
         android.widget.Toast.makeText(context, "Conectando con $adminName...", android.widget.Toast.LENGTH_SHORT).show()
         supportContactJob = accountTasks.scope.launch {
             try {
-                if (owner != authRepository.getCurrentUserId()) throw kotlinx.coroutines.CancellationException("La cuenta cambió.")
+                lease.requireCurrent()
                 val target = resolveSupportAdminId(adminName)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (owner != authRepository.getCurrentUserId()) throw kotlinx.coroutines.CancellationException("La cuenta cambió.")
+                lease.requireCurrent()
                 if (target == null) {
                     conectate.com.presentation.common.AppFeedbackBus.showError(
                         "No encontramos la cuenta de $adminName. Inténtalo nuevamente."
                     )
                     return@launch
                 }
-                messageRepository.getOrCreateChat(target).getOrThrow()
+                messageRepository.getOrCreateChat(lease, target).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (owner != authRepository.getCurrentUserId()) throw kotlinx.coroutines.CancellationException("La cuenta cambió.")
+                lease.requireCurrent()
                 val route = Screen.Chat.createRoute(userId = target, initialMessage = initialMessage)
                 navController.navigate(route)
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                lease.requireCurrent()
                 android.util.Log.e("SettingsViewModel", "Contact support failed", failure)
                 conectate.com.presentation.common.AppFeedbackBus.showError(
                     failure.toUserFacingMessage("No se pudo abrir el chat de soporte.")
