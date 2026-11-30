@@ -177,7 +177,7 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
   let roomsStamp
   let focusedInvitation = false
   let chatDraft
-  let chatStamp
+  let chatMessageIds
   let rematchPhase = ''
   let rematchNotice = ''
   const invited = new Set()
@@ -195,11 +195,23 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
   const chatInput = element('table-message')
   const chatSend = chatForm.querySelector('button')
   const chatFeedback = element('table-chat-status')
-  chatPanel.addEventListener('toggle', () => chatShortcut.setAttribute('aria-expanded', String(chatPanel.open)))
+  const chatMessages = element('table-messages')
+  function markTableChatUnread(unread) {
+    chatShortcut.toggleAttribute('data-unread', unread)
+    if (unread) chatShortcut.setAttribute('aria-label', 'Chat de la mesa, mensajes nuevos')
+    else chatShortcut.removeAttribute('aria-label')
+  }
+  function syncTableChatShortcut() {
+    chatShortcut.setAttribute('aria-expanded', String(chatPanel.open))
+    if (!chatPanel.open || chatPanel.hidden) return
+    markTableChatUnread(false)
+    chatMessages.scrollTop = chatMessages.scrollHeight
+  }
+  chatPanel.addEventListener('toggle', syncTableChatShortcut)
   chatShortcut.addEventListener('click', () => {
     if (chatPanel.hidden) return
     chatPanel.open = true
-    chatShortcut.setAttribute('aria-expanded', 'true')
+    syncTableChatShortcut()
     chatPanel.scrollIntoView?.({ block: 'nearest' })
     const focusTarget = chatForm.hidden ? chatPanel.querySelector('summary') : chatInput
     focusTarget.focus({ preventScroll: true })
@@ -244,6 +256,7 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
     chatPanel.hidden = true
     chatShortcut.hidden = true
     chatShortcut.setAttribute('aria-expanded', 'false')
+    markTableChatUnread(false)
   }
 
   function show(next) {
@@ -383,9 +396,13 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
         chatDraft = undefined
         chatFeedback.textContent = 'La partida terminó antes de que pudiéramos confirmar el mensaje.'
       }
-      const stamp = value.chat.map(message => message.id).join(',')
-      if (stamp !== chatStamp) {
-        const list = element('table-messages')
+      const ids = value.chat.map(message => message.id)
+      if (ids.length !== chatMessageIds?.length || ids.some((id, index) => id !== chatMessageIds[index])) {
+        if (!chatPanel.open && chatMessageIds) {
+          const previous = new Set(chatMessageIds)
+          if (value.chat.some(message => message.seat !== value.seat && !previous.has(message.id))) markTableChatUnread(true)
+        }
+        const list = chatMessages
         const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 32
         list.replaceChildren(...value.chat.map(message => {
           const item = document.createElement('li')
@@ -394,7 +411,7 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
           return item
         }))
         if (nearBottom) list.scrollTop = list.scrollHeight
-        chatStamp = stamp
+        chatMessageIds = ids
       }
     }
   }
@@ -455,7 +472,8 @@ export function onlineBoard({ selection, onRoom, clearBoard, onRooms = () => {},
       rematchPhase = ''
       rematchNotice = ''
       chatPanel.open = false
-      chatStamp = undefined
+      chatMessageIds = undefined
+      markTableChatUnread(false)
       chatDraft = undefined
       chatInput.value = ''
       chatFeedback.textContent = ''

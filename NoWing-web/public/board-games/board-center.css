@@ -105,6 +105,11 @@ h1 { margin: .18rem 0 0; font-size: clamp(1.95rem, 7.4vw, 4.2rem); }
 .result-panel p { margin: .32rem 0 .58rem; color: var(--text); }
 .result-panel[data-celebrate="true"] { animation: result-arrival .4s ease-out both; }
 #table-messages { list-style: none; padding: 0; display: grid; gap: .38rem; overflow: auto; max-height: 12rem; }
+#open-table-chat { position: relative; padding-inline-end: 1.1rem; }
+#open-table-chat[data-unread]::after {
+  content: ''; position: absolute; inset-block-start: .37rem; inset-inline-end: .32rem;
+  width: .46rem; aspect-ratio: 1; background: var(--aqua); border-radius: 50%;
+}
 #table-messages li { border-radius: .4rem; padding: .3rem .42rem; background: var(--raised); overflow-wrap: anywhere; white-space: pre-wrap; }
 #table-chat-form { display: flex; gap: .4rem; }
 #table-message { flex: 1; min-width: 0; }

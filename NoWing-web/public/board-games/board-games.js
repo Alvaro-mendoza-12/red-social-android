@@ -271,9 +271,8 @@ function playLineAt(position) {
   else if ((state.kind === 'reversi' ? playReversi : playLineBoard)(state.game, position)) completeMove()
 }
 
-function renderRoster(game) {
+function renderRoster(game, activeSeat) {
   const identity = state.room || game
-  const activeSeat = game.outcome ? null : turn()
   if (state.rosterIdentity === identity && state.rosterTurn === activeSeat) return
   state.rosterIdentity = identity
   state.rosterTurn = activeSeat
@@ -627,14 +626,17 @@ function render() {
   const from = motion && (movingToken ?? (game.lastMove ? `[data-square="${game.lastMove[0]}"] .piece, [data-square="${game.lastMove[0]}"] .disc` : null))
   const bounds = from ? board.querySelector(from)?.getBoundingClientRect() : null
   state.lastRendered = { kind: state.kind, room: state.room?.id, moves: game.history.length }
-  renderRoster(game)
+  const activeSeat = state.dieAnimation ? event.side : turn()
+  renderRoster(game, result ? null : activeSeat)
   element('table').dataset.finished = String(Boolean(result))
-  const onlineTurn = state.room ? (state.room.seat === turn() ? ' · Tu turno' : ' · Esperando jugada') : ''
+  const onlineTurn = state.room ? (state.room.seat === activeSeat ? ' · Tu turno' : ' · Esperando jugada') : ''
   const moveHint = state.kind === 'connect_four' && !cannotPlay() ? ' · Elige una columna' :
     state.kind === 'reversi' && game.passed != null ? ` · ${player(game.passed)} pasan` : ''
-  element('status').textContent = result ?
+  const status = element('status')
+  const announcement = result ?
     `${result.winner === null ? 'Empate' : 'Gana ' + player(result.winner)} · ${result.reason}` :
-    `Turno: ${player(turn())}${botTurn() ? ' · Novvin' : onlineTurn}${state.kind === 'chess' && game.board.isCheck() ? ' · Jaque' : ''}${moveHint}`
+    `Turno: ${player(activeSeat)}${state.bot && activeSeat !== 0 ? ' · Novvin' : onlineTurn}${state.kind === 'chess' && game.board.isCheck() ? ' · Jaque' : ''}${moveHint}`
+  if (status.textContent !== announcement) status.textContent = announcement
   resultPanel.hidden = !result
   resultPanel.dataset.celebrate = String(Boolean(result && motion))
   element('play-again').hidden = !result || Boolean(state.room)

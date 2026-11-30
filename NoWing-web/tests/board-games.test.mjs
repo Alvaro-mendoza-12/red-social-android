@@ -261,3 +261,25 @@ test('Ludo shows the falling die and enables only valid tokens when the result i
   assert.match(get('ludo-guidance').textContent, /sacó 2.*No hay fichas para mover/)
   assert.equal(get('board').querySelectorAll('.token:not(:disabled)').length, 0)
 })
+
+test('Ludo keeps the rolling player highlighted until the die passes the turn', async t => {
+  const window = await mountBoard(t)
+  const document = window.document
+  const get = id => document.getElementById(id)
+  t.mock.method(globalThis.crypto, 'getRandomValues', values => {
+    values[0] = 1
+    return values
+  })
+  document.querySelector('[data-game="ludo"]').click()
+  get('setup').dispatchEvent(new window.Event('submit', { cancelable: true }))
+  get('roll').click()
+  assert.match(get('status').textContent, /Rojo/)
+  assert.equal(get('opponents').querySelector('[aria-current=true]').dataset.color, '0')
+  assert.equal(get('roll').disabled, true)
+
+  await new Promise(resolve => setTimeout(resolve, 500))
+  assert.match(get('status').textContent, /Amarillo/)
+  assert.equal(get('opponents').querySelector('[aria-current=true]').dataset.color, '2')
+  assert.match(get('ludo-guidance').textContent, /Rojo sacó 2.*No hay fichas para mover/)
+  assert.equal(get('roll').disabled, false)
+})

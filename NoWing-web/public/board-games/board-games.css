@@ -248,8 +248,9 @@ button:disabled { opacity: .58; }
 
 .turn-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .57rem 0; }
 .turn-controls:not(:has(> button:not([hidden]), #ludo-dice:not([hidden]), #tokens:not(:empty))) { display: none; }
-#ludo-dice { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; flex-basis: 100%; }
-#roll { display: inline-flex; align-items: center; gap: .42rem; }
+#ludo-dice { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem .7rem; flex-basis: 100%; }
+#roll { display: inline-flex; align-items: center; gap: .42rem; min-inline-size: 9.5rem; }
+#ludo-dice[data-rolling] #roll:disabled { opacity: .9; }
 #die-face {
   display: inline-grid; place-items: center; width: 2rem; height: 2rem; flex: none;
   background: #fff8e7; color: #213b3a; border-radius: .38rem; box-shadow: 0 .16rem 0 #83a9a2;

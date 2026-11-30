@@ -395,6 +395,31 @@ test('retrying a table message reuses the ID and preserves the error across poll
   assert.match(lobby.get('table-chat-status').textContent, /Mensaje enviado/)
 })
 
+test('closed table chat marks newly received rival messages until opened inside the table', async t => {
+  const saved = { id: 'history', seat: 1, text: 'Mensaje previo' }
+  let current = { ...waitingRoom, status: 'playing', count: 2, revision: 3, chat: [saved] }
+  const lobby = await openLobby(t, ({ path }) => path === '/rooms' ? { rooms: [] } : { room: current },
+    { resumeId: waitingRoom.id })
+  const shortcut = lobby.get('open-table-chat')
+  const hasUnread = () => shortcut.hasAttribute('data-unread')
+  assert.equal(hasUnread(), false)
+  for (const message of [{ id: 'mine', seat: 0, text: 'Hola' }, { id: 'new', seat: 1, text: 'Tu turno' }]) {
+    current = { ...current, chat: [...current.chat, message] }
+    window.dispatchEvent(new window.Event('online'))
+    await settle()
+    assert.equal(hasUnread(), message.seat === 1)
+  }
+  assert.match(shortcut.getAttribute('aria-label'), /mensajes nuevos/i)
+  await lobby.click('open-table-chat')
+  assert.equal(hasUnread(), false)
+  assert.equal(document.activeElement, lobby.get('table-message'))
+  assert.equal(lobby.get('table-messages').lastElementChild.textContent, 'Jugador 2: Tu turno')
+  lobby.get('table-chat').open = false
+  window.dispatchEvent(new window.Event('online'))
+  await settle()
+  assert.equal(hasUnread(), false)
+})
+
 test('opening another waiting table clears the old chat draft before the new game starts', async t => {
   const first = { ...waitingRoom, status: 'playing', count: 2, revision: 3, chat: [] }
   const second = { ...waitingRoom, id: rematchRoomId }
