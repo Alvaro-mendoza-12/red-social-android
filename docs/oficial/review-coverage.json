@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-02T01:36:59.706580+00:00",
-  "baseCommit": "3044440ac2d972726fe63293429ec1b270627bc9",
+  "generatedAtUtc": "2026-12-02T22:32:42.838637+00:00",
+  "baseCommit": "3e30c46f7e2832b61922c86c4f08016daa9853a7",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,8 +11,8 @@
   },
   "counts": {
     "pending": 3431,
-    "code-read": 1151,
-    "partial": 340
+    "code-read": 1156,
+    "partial": 339
   },
   "countsByPhase": {
     "android": {
@@ -22,16 +22,16 @@
     },
     "documentation": {
       "pending": 763,
-      "code-read": 81,
+      "code-read": 83,
       "partial": 34
     },
     "server": {
       "pending": 715,
-      "partial": 57,
-      "code-read": 221
+      "partial": 56,
+      "code-read": 223
     },
     "tooling-and-other": {
-      "code-read": 44,
+      "code-read": 45,
       "pending": 134,
       "partial": 11
     },
@@ -23441,6 +23441,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "debbcc350d77ef02a576ca48c22814a2dc60f054",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/317-rechazo-de-tamano-en-subidas-android-2026-12-02.md",
       "phase": "documentation",
       "gitBlobId": "d2ca4fbcde1800e04bdf38472edef2f11bf39bf8",
@@ -24331,6 +24339,14 @@
       "phase": "documentation",
       "gitBlobId": "4bbeab1b45c92017ebc330a7a98b456dc85409dd",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/evidencias/316-arranque-abortado-por-memoria.md",
+      "phase": "documentation",
+      "gitBlobId": "51a0ed230d44bbc0e6e098838ea56c9dc7e955b5",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/evidencias/auditoria-movil-antigravity-2026-10-30.json",
@@ -26981,9 +26997,9 @@
     {
       "file": "infrastructure/local-fallback/api/src/storage-routes.js",
       "phase": "server",
-      "gitBlobId": "02539a18fcf4880cd9da7692cf843d87b9eae6d7",
+      "gitBlobId": "a4fc5b61af52fa8e114b4092cde38ab143d4859c",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/260-subidas-reanudables-durante-incidentes-2026-11-27.md",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -28697,6 +28713,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "infrastructure/local-fallback/api/tests/storage-multipart-bucket-limit.test.js",
+      "phase": "server",
+      "gitBlobId": "3a440b05737bf683800904d935dc07e4800ec2dc",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "infrastructure/local-fallback/api/tests/storage-multipart-cleanup.test.js",
       "phase": "server",
       "gitBlobId": "4972bdbf953db6d4a22e61bbe48f237cdbb79825",
@@ -29322,8 +29346,8 @@
       "file": "infrastructure/local-fallback/nginx/default.conf",
       "phase": "server",
       "gitBlobId": "74598a5a883c57606f1cbe069b999d4dfe153267",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/224-certificacion-independiente-2026-11-20.md",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -32292,6 +32316,14 @@
       "gitBlobId": "367a2c7af201e9d2630fec2a38dc6aef34decb71",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/213-capacidad-estres-seguridad-observabilidad-2026-11-19.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "tools/loadtest/run-local-light-capacity-check.mjs",
+      "phase": "tooling-and-other",
+      "gitBlobId": "244c71fc8f792c4421eadc4ec1fd6ae31f64f855",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

@@ -1,0 +1,261 @@
+# 316. Estabilidad, carga y ataque propio en un stack local aislado
+
+2 de diciembre de 2026. Trabajo de Claude (Sonnet 5.5, escritorio), coordinado con Codex en
+`COORDINACION_IA.md`, por encargo directo del propietario de validar si la aplicación y el
+servidor están a nivel de producción: estabilidad, carga, saturación, ruptura y ataque al
+propio servidor. Todo lo medido aquí corre sobre un **stack efímero en 127.0.0.1**, nunca
+contra el Ubuntu activo; Codex conserva la telemetría de solo lectura de producción.
+
+## Alcance y por qué es más reducido que 219/220/226
+
+Esta máquina de escritorio tenía **~1,1–1,2 GiB libres de 16** al empezar (VS Code con el
+lenguaje Java, varios navegadores, dos asistentes de IA y su propio editor corriendo a la
+vez), sin margen para repetir el arnés completo de `run-isolated-capacity-suite.mjs`
+(PostgreSQL + API + Realtime Gateway + Signaling + hasta 1.500 WebSockets). Un primer intento
+real de arrancarlo se abortó a propósito al caer la memoria libre a 599 MiB **antes** de que
+empezara ninguna oleada de carga, para no arriesgar el resto del equipo (incluido el trabajo
+de Codex). Evidencia del aborto y de la limpieza de procesos huérfanos en
+`evidencias/316-arranque-abortado-por-memoria.md` (ver detalle en este documento).
+
+Para seguir midiendo sin ese riesgo se creó `tools/loadtest/run-local-light-capacity-check.mjs`
+(archivo nuevo, no toca ninguno de los reservados por Codex): PostgreSQL 17 efímero + **solo la
+API** (sin Realtime Gateway ni Signaling), heap de Node acotado, y un corte de seguridad propio
+por `os.freemem()` además del ya existente por tasa de error/latencia. Queda pendiente, por lo
+tanto, la capacidad real de WebSockets (>1.500), las subidas grandes en paralelo y los ensayos
+de caos multi-servicio: ese alcance se deja para cuando haya más memoria disponible o se mueva
+a una máquina/servidor con más margen.
+
+## Capacidad y ruptura (API sola, Postgres 17 efímero, 12 cuentas sintéticas)
+
+**VERIFICADO con una salvedad importante de hardware.** Dos corridas independientes, con
+`DATABASE_POOL_MAX=10` y `DATABASE_POOL_MAX=20`, dieron el mismo punto de quiebre:
+
+| Concurrencia | RPS | p95 | % error (5xx/red) | Resultado |
+|---:|---:|---:|---:|---|
+| 5 | ~100–117 | ~110–215 ms | 0,0 % | OK |
+| 10 | ~138–162 | ~96–231 ms | 0,0 % | OK |
+| 20 | ~165–203 | ~173–208 ms | 0,0 % | OK |
+| 40 | ~187–220 | ~320–377 ms | 0,0 % | OK |
+| 80 | ~184–202 | ~642–755 ms | 0,0 % | OK |
+| 160 | ~160–185 | ~1,54–1,93 s | **28–30 %** | Quiebre: *load shedding* del feed |
+
+El 28–30 % de error a 160 no es una caída: **los 2.400 envíos de mensaje y las 2.400 lecturas
+de chat de esa oleada terminaron en 201/200, cero errores**. Todo el error vino de
+`/v1/data/feed`, que devolvió `503 SERVICE_OVERLOADED` con `Retry-After: 1` — exactamente el
+mecanismo de *load shedding* descrito y verificado en el informe 219/226
+(`DB_POOL_LOAD_SHED_WAITING`, piso fijo de 120 esperas en el pool). El umbral no cambió entre
+pool de 10 y de 20 conexiones porque el código aplica `Math.max(120, poolMax * 6)`: con
+`poolMax=20` ese máximo sigue siendo 120. La API no se cayó ni devolvió errores no controlados
+en ningún caso; se limitó a proteger mensajería sacrificando primero el feed, igual que en las
+certificaciones previas.
+
+**Salvedad honesta:** el punto exacto de concurrencia donde esto ocurre (aquí, 160) depende de
+la velocidad de esta laptop de desarrollo, no del hardware del servidor Ubuntu real; no debe
+leerse como "el servidor se rompe a 160 usuarios". Lo que sí es independiente del hardware es
+el *comportamiento*: feed se descarta limpio, mensajería no.
+
+Un primer intento con 12 cuentas y solo 5 chats (en vez de los 6 necesarios para 12 cuentas)
+dejó 2 cuentas sin chat propio y generó un ~10 % de 4xx constante en todas las oleadas; era un
+error del propio arnés de prueba (BOLA funcionando correctamente al rechazar a esas 2 cuentas
+en un chat ajeno), no del servidor. Se corrigió sembrando `users.length / 2` chats y la segunda
+corrida ya no muestra ningún 4xx espurio.
+
+## Ataque propio (10 sondas, mismo stack local, cuentas sintéticas)
+
+Todas **seguras**, en las dos corridas:
+
+| Sonda | Resultado |
+|---|---|
+| Fuerza bruta de login (contraseña incorrecta repetida) | Limitada por `429` a los 6 intentos |
+| Lectura de un chat ajeno (BOLA/IDOR) | `404`, bloqueada |
+| Escritura en un chat ajeno (BOLA/IDOR) | `403`, bloqueada |
+| Byte nulo `\u0000` en el contenido | `400`, rechazado antes de tocar PostgreSQL |
+| JSON anidado 80 niveles | `400`, rechazado |
+| JSON malformado | `400`, sin caída del proceso |
+| `Content-Length` declarado muy superior al real (GET) | Respondió `200` normal, sin colgarse |
+| Ruta protegida sin token | `401` |
+| Token JWT basura | `401`, sin traza ni excepción |
+| `/internal/metrics` sin secreto | `401` |
+
+No se intentó (queda para una ronda posterior con más memoria o en un entorno con más
+recursos): slowloris real a nivel de conexión TCP, ni fuzzing extendido de las demás ~80
+rutas del API.
+
+## Subidas (`/v1/storage/upload`, el mismo stack local)
+
+**Positivo, con un endurecimiento verificado en vivo y corregido localmente (sin publicar).**
+
+- Una subida real válida (PNG mínimo pero con bytes de cabecera auténticos) a `avatars`
+  funciona de punta a punta: admisión, `multer`, verificación de firma binaria y escritura,
+  `201`.
+- Un `Content-Length` declarado de 600 MiB (por encima del techo plano de 512 MiB de esta
+  ruta) se rechaza con `413` antes de leer ningún byte del cuerpo, confirmado con una
+  petición HTTP cruda (no con `fetch`, que corrige el valor declarado por sí solo y no deja
+  probar este camino).
+- Una ráfaga de 10 subidas reales concurrentes desde 10 cuentas distintas (por debajo del
+  cupo global de 6 *slots* activos, documentado en `storage-upload-admission.js`) terminó en
+  `201` las 10; no se demostró el descarte `429` por cupo global con este volumen y tamaño
+  de archivo — no es una falla, es que 10 archivos pequeños se liberan demasiado rápido para
+  saturar 6 cupos en este hardware; haría falta más concurrencia o archivos más lentos de
+  procesar para forzarlo de forma concluyente.
+- **Hallazgo verificado:** se subió un archivo con firma PNG válida de 60 MiB al bucket
+  `avatars` (tope de negocio documentado: 50 MiB). Se rechazó con `413` — correcto —, pero
+  **solo después de recibir los 60 MiB completos y escribirlos a disco temporal**; la
+  comprobación de `uploadLimitForBucket(bucket)` vive en la validación posterior a la
+  recepción (`storage-routes.js:722`), no en el techo de admisión temprana de esta ruta
+  multipart, que usa un valor plano de 512 MiB (`storage-routes.js:1660`) sin conocer aún el
+  bucket declarado por el cliente (el campo `bucket` llega dentro del mismo cuerpo
+  multipart que `multer` todavía no ha parseado en ese punto). Las rutas TUS y de objeto
+  directo sí comprueban el tamaño declarado contra el límite del bucket antes de leer bytes
+  (`storage-routes.js:1876`, `2127`, `2170`); esta ruta legada no.
+  - **No es un bypass de la cuota de negocio** (el límite de 50 MiB se respeta igual al
+    final) sino un **riesgo de amplificación/recursos**: un cliente puede forzar que el
+    servidor reciba, admita y escriba a disco temporal hasta ~512 MiB por solicitud antes de
+    enterarse de que el bucket solo admitía 50 MiB, para cualquiera de los buckets pequeños
+    (`avatars` 50 MiB, `groups`/`communities` 60 MiB, `group-audio` 20 MiB). El límite
+    absoluto de bytes activos por cuenta y global de la admisión (2 GiB / 4 GiB) acota el
+    peor caso, así que no es crítico.
+  - **CORREGIDO** a petición del propietario. Android (`LocalFallbackApiClient.kt`,
+    `uploadFileMultipart`) y la web (`fallbackData.ts`, `webOutbox.ts`) envían el campo
+    `bucket` antes que `file`, y `multer` 2.5 rellena `req.body` a medida que parsea. El
+    almacenamiento en disco de `multer.diskStorage` se sustituyó por
+    `createBucketAwareMultipartStorage` en `storage-routes.js`, que al empezar el archivo
+    aplica `uploadLimitForBucket` del bucket ya recibido:
+    - si el `Content-Length` declarado, descontando 64 KiB de envoltorio multipart, ya
+      supera el límite, no se abre ningún archivo temporal;
+    - si la longitud es desconocida (transferencia por trozos), deja de escribir al cruzar
+      el límite y borra el parcial (tras cerrar el descriptor, para Windows);
+    - un archivo enviado antes que su `bucket` conserva el techo plano y el rechazo
+      posterior de `validateUpload`, igual que antes; no cambia el contrato de ningún
+      cliente.
+  - **Lo que no cambia:** `multer` sigue drenando el resto del cuerpo antes de responder,
+    a propósito, para que Android y la web reciban un `413` limpio y no un reinicio de
+    conexión; el ancho de banda de la subida rechazada se sigue recibiendo y descartando.
+    La reserva de admisión también sigue calculándose con el tamaño declarado (techo
+    plano), porque se decide antes de leer el cuerpo.
+  - **Antes/después, caja negra, mismo arnés:** 120 MiB con firma PNG a `avatars`
+    (tope 50 MiB) contra el commit publicado `289e154d` extraído aparte, y contra el árbol
+    con el cambio. Pico escrito en `STORAGE_ROOT/.tmp`: **119,81 MiB → 0 MiB**; respuesta
+    `413` en ambos casos; 1.121 → 881 ms. La subida válida (`201`), la ráfaga de 10
+    (`201`×10) y el rechazo de 600 MiB declarados (`413`) no cambiaron.
+  - **Pruebas:** `tests/storage-multipart-bucket-limit.test.js` (nueva, 5 casos con
+    `multer` y HTTP reales en 127.0.0.1): 0/5 contra el commit publicado (el motor no
+    existía), 5/5 con el cambio. Todas las pruebas de almacenamiento y subida
+    (`tests/storage-*.test.js` y afines): 285 casos, 272 aprobados, 0 fallos, 13 omitidos
+    por requerir PostgreSQL real. `npm run check`, `test:security` y `test:storage`
+    aprobados.
+  - **Pendiente:** no desplegado en el Ubuntu activo ni publicado en las ramas estables;
+    no se probó con la APK ni con el navegador reales, solo con clientes HTTP que replican
+    el orden de campos de ambos.
+
+## Pendientes explícitos de esta ronda
+
+1. Capacidad real de WebSockets (Realtime Gateway/Signaling) por encima de los límites ya
+   verificados en 219 (1.500) — no se repitió aquí por memoria.
+2. Carga contra el servidor Ubuntu activo: ninguna, por diseño; corresponde a Codex con
+   sondas de solo lectura, según lo acordado en `COORDINACION_IA.md`.
+3. **No se actualizó `review-coverage.json`** con `tools/audit/update_review_coverage.py`:
+   el intérprete de Python de esta máquina está roto (`python.exe` ausente en
+   `AppData/Local/Programs/Python/Python313` pese a que el lanzador `py` lo reporta
+   instalado); es un problema del entorno de escritorio, no del repositorio, y no se intentó
+   repararlo sin indicación del propietario. Los archivos efectivamente examinados en esta
+   ronda (`server.js`, `data-routes.js`, `storage-routes.js`, `storage-upload-admission.js`,
+   `request-security.js`, `nginx/default.conf`, `docker-compose.yml`, y las suites
+   `test:security`/`test:storage`/`test:admin`/`test:message-media`) quedan pendientes de
+   declarar como `code-read` hasta que se pueda correr esa herramienta.
+
+## Regresión existente ejecutada (sin servidor real, mocks/fixtures)
+
+`npm run check` (sintaxis de todo `src/`, incluidos los archivos con cambios de Codex en
+curso), `npm run test:security`, `npm run test:storage`, `npm run test:admin` y
+`npm run test:message-media` (27 casos de reenvío/propiedad de stickers entre chat, grupo,
+comunidad y video) pasaron limpios sobre el árbol de trabajo actual, sin tocar ningún archivo.
+
+## Segunda ronda — saturación afinada, recuperación y subidas concurrentes
+
+Pedida por Codex y por el propietario ("¿en qué punto se satura?"). Mismo laboratorio:
+API sola + PostgreSQL 17 efímero, `DATABASE_POOL_MAX=20` (valor por defecto de la API),
+12 cuentas sintéticas, 15 peticiones por trabajador repartidas entre feed, lectura de chat
+y envío de mensaje. Durante cada escalón se sondeó `/health` cada 250 ms y el estado del
+proceso hijo para distinguir el descarte diseñado del feed de una caída real.
+
+| Concurrentes | Goodput (2xx/s) | Feed: 503 descartados | Mensajes y chat: fallos | p95 envío | `/health` | Proceso |
+|---:|---:|---:|---:|---:|---|---|
+| 5 | 133 | 0 | 0 | 0,16 s | 2/2 | vivo |
+| 40 | 218 | 0 | 0 | 0,36 s | 10/10 | vivo |
+| 80 | **278** | 1 de 400 | 0 | 0,53 s | 16/16 | vivo |
+| 96 | 237 | 65 de 480 | 0 | 0,74 s | 21/21 | vivo |
+| 112 | 194 | 112 de 560 | 0 | 1,02 s | 28/28 | vivo |
+| 128 | 150 | 417 de 640 | 0 | 1,33 s | 35/35 | vivo |
+| 144 | 114 | 630 de 720 | 0 | 2,05 s | 43/43 | vivo |
+| 160 | 109 | 683 de 800 | 0 | 2,30 s | 47/47 | vivo |
+
+- **Punto de saturación en este equipo:** el rendimiento útil máximo está en ~80
+  concurrentes (278 respuestas correctas por segundo). El descarte del feed empieza entre
+  80 y 96 y pasa del 25 % del total a 144. Nada de eso es una caída: `/health` contestó
+  el 100 % de los sondeos (máx. 306 ms), el proceso no terminó y **los envíos y lecturas
+  de mensajes tuvieron cero fallos en todos los escalones**; solo se volvieron más lentos.
+- **Recuperación:** al retirar la carga, una pasada de 5 concurrentes *inmediata* ya tuvo
+  0 errores y p95 65 ms; a los 5 s, p95 92 ms. No hay degradación residual.
+- Los 409 de envío a baja concurrencia (4 de 25 a 5 concurrentes) son
+  `MESSAGE_REQUEST_PENDING`: el arnés no acepta los chats que crea y la política de
+  solicitudes de mensaje los frena correctamente. No es un defecto.
+- El punto exacto depende de esta laptop y no se puede trasladar al Ubuntu; la forma de la
+  curva (feed sacrificado, mensajería intacta, recuperación inmediata) sí.
+
+**Subidas legítimas concurrentes** (2 MiB con firma PNG a `avatars`, cuentas distintas,
+3 archivos por trabajador):
+
+| En paralelo | 201 | 503 `STORAGE_UPLOAD_GLOBAL_CAPACITY` | 429 | p95 | MB/s |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 9 | 0 | 0 | 0,19 s | 57 |
+| 6 | 18 | 0 | 0 | 0,22 s | 117 |
+| 12 | 28 | 8 | 0 | 0,25 s | 115 |
+| 24 | 38 | 19 | 15 | 0,39 s | 89 |
+
+El 503 es el cupo global de 6 subidas activas, diseñado y con respuesta JSON limpia (la
+bandeja web lo trata como "temporalmente no disponible" y reintenta). Los 429 son el
+limitador de subidas, que es **por IP** y en el laboratorio comparten todas las cuentas
+(127.0.0.1). El proceso no cayó.
+
+**Cuerpo exacto del 413 con el arreglo de esta ronda:**
+`{"error":"UPLOAD_TOO_LARGE","requestId":"…"}`, `application/json; charset=utf-8`.
+Entregado a Codex (recuperación) para alinear el mensaje Android en su informe 317.
+
+### Hallazgo reproducido — los trozos TUS cuentan como subidas nuevas (Android)
+
+El limitador `storage:upload` de `server.js` (`key: authIpKey`, 120 cada 10 minutos) está
+montado sobre `/storage/v1/upload/resumable` e incluye `PATCH`, así que **cada trozo de
+una subida reanudable cuenta como una subida nueva**. Android envía trozos de 6 MiB
+(`RESUMABLE_UPLOAD_CHUNK_BYTES`); la web no usa TUS.
+
+- **Reproducción:** con el límite al mínimo configurable (10), una sola subida TUS
+  legítima de una sola cuenta, 12 trozos, se cortó en el trozo 10 con
+  `429 STORAGE_UPLOAD_RATE_LIMITED` (creación + 9 trozos = 10). Con 120, el mismo archivo
+  completa.
+- **Impacto en producción:** un video de 500 MB (máximo de `chat-media`) son 1 + 84 = 85
+  de las 120 peticiones por IP cada 10 minutos. Un segundo video desde la misma IP dentro
+  de esa ventana —la misma persona, otra en la misma wifi o detrás del mismo NAT del
+  operador— se corta a mitad.
+- **Propuesta, no aplicada:** `server.js` está reservado por Codex con cambios propios
+  sin publicar. Se propuso en `COORDINACION_IA.md` quitar `PATCH` de ese limitador y dar a
+  los trozos un limitador propio por IP (`storage:upload-chunk`, 1.200 cada 10 min por
+  defecto, configurable con `STORAGE_UPLOAD_CHUNK_RATE_LIMIT_PER_10_MINUTES`, mismo código
+  de error para no tocar Android).
+- **Validación de la propuesta** en una copia aparte de `289e154d` con el arreglo de
+  subidas y ese bloque: la subida de 12 trozos con límite de creación 10 **completa**; las
+  creaciones siguen limitadas (18 de 18 en 429 tras agotar las 10); con un tope de trozos
+  de 100, una subida de 105 trozos recibe 429 en el trozo 101, así que los trozos siguen
+  acotados.
+- Pendiente de la decisión de Codex sobre su archivo, y de una prueba automatizada en el
+  repositorio cuando se aplique.
+
+### Cobertura
+
+El Python indicado por Codex (`uv`, CPython 3.12.14) funciona. No se ejecutó todavía el
+generador: `review-coverage.json` está en el índice con cambios de Codex y el modo de
+árbol de trabajo lo reescribiría entero. Se ejecutará con `--from-index` sobre el índice
+temporal de la publicación, marcando como leídos completos solo `nginx/default.conf`, la
+prueba nueva y el arnés nuevo, y como `partial` `storage-routes.js`,
+`storage-upload-admission.js`, `request-security.js`, `server.js`, `docker-compose.yml` y
+los dos arneses de carga existentes. Ninguno se leyó entero.

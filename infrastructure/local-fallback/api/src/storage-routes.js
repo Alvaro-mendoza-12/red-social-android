@@ -114,11 +114,93 @@ function delegateStoredObjectToEdge(res, filePath, prefix = storageAccelPrefix, 
   return true
 }
 
+// Boundaries, part headers and at most four short text fields (see the multer
+// limits below) that can accompany the single file inside one request body.
+const MULTIPART_ENVELOPE_BYTES = 64 * 1024
+
+function uploadTooLargeError() {
+  const error = new Error('UPLOAD_TOO_LARGE')
+  error.status = 413
+  return error
+}
+
+// Admission sees only the request headers, so for /v1/storage/upload it can
+// apply nothing tighter than the flat multipart ceiling. Android and web send
+// the `bucket` field before `file`; once multer has parsed it, the file stream
+// gets that bucket's own limit. A file that arrives before its bucket keeps
+// the flat ceiling and is still rejected by validateUpload after it is stored.
+function multipartFileByteLimit(req) {
+  const bucket = cleanBucketName(req.body?.bucket)
+  if (!bucket || !allowedBuckets.has(bucket)) return maxUploadBytes
+  return uploadLimitForBucket(bucket, req[SCAN_COORDINATOR] || defaultScanCoordinator)
+}
+
+// Disk engine equivalent to multer.diskStorage, except that an oversized file
+// never reaches the temp volume: a declared length already over the bucket
+// limit opens no file, and an unknown length stops writing at the limit and
+// removes the partial file. Multer still drains the remaining request body so
+// clients receive the 413 instead of a reset connection.
+function createBucketAwareMultipartStorage({ directory = () => tempDir, byteLimit = multipartFileByteLimit } = {}) {
+  return {
+    _handleFile(req, file, callback) {
+      let limit
+      try { limit = byteLimit(req) } catch (error) {
+        file.stream.resume()
+        return callback(error)
+      }
+      const declared = Number(req.headers['content-length'])
+      if (Number.isSafeInteger(declared) && declared - MULTIPART_ENVELOPE_BYTES > limit) {
+        file.stream.resume()
+        return callback(uploadTooLargeError())
+      }
+      const destination = directory()
+      const filename = `admitted-${req[UPLOAD_RESERVATION]?.id || crypto.randomUUID()}-${crypto.randomUUID()}`
+      const target = path.join(destination, filename)
+      fs.mkdir(destination, { recursive: true }, (mkdirError) => {
+        if (mkdirError) {
+          file.stream.resume()
+          return callback(mkdirError)
+        }
+        const output = fs.createWriteStream(target, { flags: 'wx' })
+        let size = 0
+        let settled = false
+        const fail = (error) => {
+          if (settled) return
+          settled = true
+          file.stream.unpipe(output)
+          file.stream.resume()
+          // Unlink only after the descriptor closes; Windows refuses to remove
+          // a file that is still open.
+          const remove = () => fs.unlink(target, () => callback(error))
+          if (output.closed) remove()
+          else {
+            output.once('close', remove)
+            output.destroy()
+          }
+        }
+        file.stream.pipe(output)
+        file.stream.on('data', (chunk) => {
+          size += chunk.length
+          if (size > limit) fail(uploadTooLargeError())
+        })
+        file.stream.on('error', fail)
+        output.on('error', fail)
+        output.on('finish', () => {
+          if (settled) return
+          settled = true
+          callback(null, { destination, filename, path: target, size })
+        })
+      })
+    },
+    _removeFile(_req, file, callback) {
+      if (!file?.path) return callback(null)
+      fs.unlink(file.path, (error) => callback(error && error.code !== 'ENOENT' ? error : null))
+    },
+  }
+}
+
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: (_req, _file, callback) => callback(null, tempDir),
-    filename: (req, _file, callback) => callback(null, `admitted-${req[UPLOAD_RESERVATION]?.id || crypto.randomUUID()}-${crypto.randomUUID()}`),
-  }),
+  storage: createBucketAwareMultipartStorage(),
   limits: {
     fileSize: maxUploadBytes,
     files: 1, fields: 4, parts: 5, fieldSize: 2048, fieldNameSize: 64, headerPairs: 20,
@@ -2244,6 +2326,8 @@ function registerStorageRoutes(app, { pool, authRequired, storageScanCoordinator
 
 module.exports = {
   allowedBuckets,
+  createBucketAwareMultipartStorage,
+  multipartFileByteLimit,
   createImageVariant,
   delegateStoredObjectToEdge,
   etagMatches,

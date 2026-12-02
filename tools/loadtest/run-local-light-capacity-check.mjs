@@ -1,0 +1,892 @@
+#!/usr/bin/env node
+/**
+ * NOVVIN — Comprobación local ligera de capacidad y defensas (API + Postgres 17 efímero)
+ *
+ * Variante reducida de run-isolated-capacity-suite.mjs para un equipo de desarrollo con
+ * memoria limitada: arranca SOLO PostgreSQL 17 efímero + la API (sin Realtime Gateway ni
+ * Signaling Server), con el heap de Node acotado. REALTIME_INTERNAL_URL/SIGNALING_INTERNAL_URL
+ * apuntan a un puerto cerrado en 127.0.0.1: la API lo tolera (publish es best-effort y casi
+ * todas las llamadas son `void publishRealtimeEvent(...)`, sin esperar la respuesta).
+ *
+ * Garantías de seguridad:
+ * - Solo 127.0.0.1, puertos efímeros, clúster y almacenamiento en os.tmpdir(), destruidos al salir.
+ * - Nunca toca dominios de producción ni el servidor Ubuntu activo.
+ * - Corte automático por memoria libre del sistema (os.freemem()) ademas de tasa de error/latencia.
+ *
+ * Uso:
+ *   node tools/loadtest/run-local-light-capacity-check.mjs
+ *   NOVVIN_MIN_FREE_MB=350 NOVVIN_MAX_WAVE_CONCURRENCY=80 node tools/loadtest/run-local-light-capacity-check.mjs
+ */
+import { spawn, spawnSync } from 'node:child_process'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import net from 'node:net'
+import os from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+// NOVVIN_REPO_ROOT lets the same runner exercise another checkout (for example
+// an extracted copy of a published commit) to compare behaviour before/after.
+const repoRoot = process.env.NOVVIN_REPO_ROOT
+  ? path.resolve(process.env.NOVVIN_REPO_ROOT)
+  : path.resolve(__dirname, '../..')
+
+const PG_BIN_CANDIDATES = [
+  process.env.NOVVIN_PG_BIN,
+  'C:\\Program Files\\PostgreSQL\\17\\bin',
+  'C:\\Program Files\\PostgreSQL\\16\\bin',
+  '/usr/lib/postgresql/17/bin',
+  '/usr/lib/postgresql/16/bin',
+  '/usr/bin',
+].filter(Boolean)
+
+function resolvePgBin() {
+  for (const dir of PG_BIN_CANDIDATES) {
+    const ext = process.platform === 'win32' ? '.exe' : ''
+    if (fs.existsSync(path.join(dir, `initdb${ext}`)) && fs.existsSync(path.join(dir, `pg_ctl${ext}`))) {
+      return dir
+    }
+  }
+  throw new Error('Local PostgreSQL binaries (initdb/pg_ctl) not found')
+}
+
+async function freePort() {
+  return new Promise((resolve, reject) => {
+    const srv = net.createServer()
+    srv.unref()
+    srv.on('error', reject)
+    srv.listen(0, '127.0.0.1', () => {
+      const { port } = srv.address()
+      srv.close(() => resolve(port))
+    })
+  })
+}
+
+async function waitForTcpPort(host, port, timeoutMs = 15_000) {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    const ok = await new Promise((resolve) => {
+      const sock = net.createConnection({ host, port })
+      sock.once('connect', () => { sock.destroy(); resolve(true) })
+      sock.once('error', () => { sock.destroy(); resolve(false) })
+    })
+    if (ok) return true
+    await new Promise((r) => setTimeout(r, 150))
+  }
+  throw new Error(`TCP port ${host}:${port} did not open within ${timeoutMs}ms`)
+}
+
+async function waitForHttpOk(url, timeoutMs = 30_000) {
+  const deadline = Date.now() + timeoutMs
+  let lastError = 'timeout'
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(2_000) })
+      if (res.ok) return true
+      lastError = `HTTP ${res.status}`
+    } catch (err) {
+      lastError = err.message
+    }
+    await new Promise((r) => setTimeout(r, 250))
+  }
+  throw new Error(`Service failed readiness check at ${url}: ${lastError}`)
+}
+
+function percentiles(samples) {
+  if (!samples.length) return { count: 0, p50Ms: 0, p95Ms: 0, p99Ms: 0, maxMs: 0, avgMs: 0 }
+  const sorted = [...samples].sort((a, b) => a - b)
+  const at = (q) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))]
+  const sum = sorted.reduce((acc, v) => acc + v, 0)
+  return {
+    count: sorted.length,
+    avgMs: Number((sum / sorted.length).toFixed(2)),
+    p50Ms: Number(at(0.50).toFixed(2)),
+    p95Ms: Number(at(0.95).toFixed(2)),
+    p99Ms: Number(at(0.99).toFixed(2)),
+    maxMs: Number(sorted[sorted.length - 1].toFixed(2)),
+  }
+}
+
+async function timedFetch(url, options = {}) {
+  const started = performance.now()
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(options.timeoutMs || 10_000), ...options })
+    const text = await res.text()
+    let json = null
+    try { json = text ? JSON.parse(text) : null } catch {}
+    return { ok: res.ok, status: res.status, ms: performance.now() - started, json, headers: res.headers, text }
+  } catch (error) {
+    return { ok: false, status: 0, ms: performance.now() - started, error: error.message }
+  }
+}
+
+function freeMemMb() { return Math.round(os.freemem() / (1024 * 1024)) }
+
+function spawnNodeService(name, scriptPath, env, logStream, heapMb) {
+  const child = spawn(process.execPath, [`--max-old-space-size=${heapMb}`, scriptPath], {
+    cwd: path.dirname(path.dirname(scriptPath)),
+    env: { ...process.env, ...env },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+  child.stdout.on('data', (chunk) => logStream.write(`[${name}:out] ${chunk}`))
+  child.stderr.on('data', (chunk) => logStream.write(`[${name}:err] ${chunk}`))
+  return child
+}
+
+async function stopChild(child) {
+  if (!child || child.exitCode !== null) return
+  child.kill('SIGTERM')
+  await Promise.race([
+    new Promise((resolve) => child.once('exit', resolve)),
+    new Promise((resolve) => setTimeout(() => {
+      try { child.kill('SIGKILL') } catch {}
+      resolve()
+    }, 3_000)),
+  ])
+}
+
+// ---------------------------------------------------------------------------
+// Concurrency wave: ramps up GET/POST mix against the API only, with a dual
+// circuit breaker (5xx/network error rate + p99 latency) AND a host-memory
+// floor so a constrained dev machine never gets pushed into heavy swapping.
+// ---------------------------------------------------------------------------
+async function runWave({ name, concurrency, requestsPerUser, apiUrl, users, chatIds, minFreeMb, apiChild }) {
+  const latencies = []
+  const routes = ['feed', 'profile', 'dmSend']
+  const byAction = Object.fromEntries(routes.map((r) => [r, []]))
+  const statusByRoute = Object.fromEntries(routes.map((r) => [r, {}]))
+  let status2xx = 0, status4xx = 0, status429 = 0, status5xx = 0, networkErrors = 0, shed503 = 0
+  let memoryAbort = false
+  const errorSamples = []
+  const clientErrorSamples = []
+  const started = performance.now()
+
+  // Liveness while loaded: a dead process (exitCode set) or a /health that
+  // stops answering is a crash; feed 503 SERVICE_OVERLOADED is designed shedding.
+  const health = { probes: 0, ok: 0, failed: 0, maxMs: 0, processExited: false }
+  let sampling = true
+  const healthLoop = (async () => {
+    while (sampling) {
+      if (apiChild && apiChild.exitCode !== null) { health.processExited = true; break }
+      const res = await timedFetch(`${apiUrl}/health`, { timeoutMs: 5_000 })
+      health.probes += 1
+      health.maxMs = Math.max(health.maxMs, Math.round(res.ms))
+      if (res.ok) health.ok += 1
+      else health.failed += 1
+      await new Promise((r) => setTimeout(r, 250))
+    }
+  })()
+
+  await Promise.all(
+    Array.from({ length: concurrency }, async (_, workerIndex) => {
+      const pairCount = Math.floor(users.length / 2)
+      const actorIdx = workerIndex % (pairCount * 2)
+      const actor = users[actorIdx]
+      const chatId = chatIds[Math.floor(actorIdx / 2) % chatIds.length]
+      const authHeaders = {
+        Authorization: `Bearer ${actor.token}`,
+        'Content-Type': 'application/json',
+        'x-correlation-id': `light-${name}-${workerIndex}`,
+      }
+      for (let step = 0; step < requestsPerUser; step++) {
+        if (freeMemMb() < minFreeMb) { memoryAbort = true; return }
+        const mod = (workerIndex + step) % 3
+        let res, bucket
+        if (mod === 0) {
+          bucket = 'feed'
+          res = await timedFetch(`${apiUrl}/v1/data/feed?limit=10`, { headers: authHeaders })
+        } else if (mod === 1) {
+          bucket = 'dmSend'
+          res = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatId}/messages`, {
+            method: 'POST',
+            headers: authHeaders,
+            body: JSON.stringify({
+              content: `light-dm-${workerIndex}-${step}`,
+              contentType: 'text',
+              clientMessageId: crypto.randomUUID(),
+            }),
+          })
+        } else {
+          bucket = 'profile'
+          res = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatId}`, { headers: authHeaders })
+        }
+        latencies.push(res.ms)
+        byAction[bucket].push(res.ms)
+        statusByRoute[bucket][res.status] = (statusByRoute[bucket][res.status] || 0) + 1
+        const isShed = res.status === 503 && res.json?.error === 'SERVICE_OVERLOADED'
+        if (res.status === 0) networkErrors += 1
+        else if (res.status === 429) status429 += 1
+        else if (isShed) { status5xx += 1; shed503 += 1 }
+        else if (res.status >= 500) status5xx += 1
+        else if (res.status >= 400) status4xx += 1
+        else status2xx += 1
+        if (res.status >= 400 && res.status < 500 && res.status !== 429 && clientErrorSamples.length < 6) {
+          clientErrorSamples.push({ bucket, status: res.status, body: res.json || res.text?.slice(0, 300) })
+        }
+        if ((res.status === 0 || (res.status >= 500 && !isShed)) && errorSamples.length < 8) {
+          errorSamples.push({ bucket, status: res.status, error: res.error, body: res.json || res.text?.slice(0, 300) })
+        }
+      }
+    }),
+  )
+  sampling = false
+  await healthLoop
+
+  const total = status2xx + status4xx + status429 + status5xx + networkErrors
+  const elapsed = (performance.now() - started) / 1000
+  const error5xxOrNetRate = total ? (status5xx + networkErrors) / total : 0
+  return {
+    name, concurrency, requestsPerUser, total,
+    status2xx, status4xx, status429, status5xx, shed503,
+    unshedFailures: status5xx - shed503 + networkErrors,
+    networkErrors,
+    durationMs: Number((elapsed * 1000).toFixed(1)),
+    rps: total ? Number((total / elapsed).toFixed(1)) : 0,
+    goodputRps: Number((status2xx / elapsed).toFixed(1)),
+    error5xxOrNetRate: Number(error5xxOrNetRate.toFixed(4)),
+    freeMemMbAtEnd: freeMemMb(),
+    memoryAbort,
+    health,
+    latency: percentiles(latencies),
+    byAction: Object.fromEntries(Object.entries(byAction).map(([k, v]) => [k, { ...percentiles(v), statuses: statusByRoute[k] }])),
+    errorSamples,
+    clientErrorSamples,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Legitimate concurrent uploads: each worker (distinct account) sends a few
+// real, signature-valid images to 'avatars' in sequence. Reports per-status
+// counts (201 / 429 admission / 503) and latency, so admission shedding is
+// separated from failures.
+// ---------------------------------------------------------------------------
+async function runUploadWave({ name, concurrency, filesPerWorker, fileBytes, apiUrl, users, minFreeMb, apiChild }) {
+  const latencies = []
+  const statuses = {}
+  const samples = []
+  let memoryAbort = false
+  const payload = Buffer.concat([MINIMAL_VALID_PNG, Buffer.alloc(Math.max(0, fileBytes - MINIMAL_VALID_PNG.length), 0x41)])
+  const started = performance.now()
+  await Promise.all(Array.from({ length: concurrency }, async (_, workerIndex) => {
+    const actor = users[workerIndex % users.length]
+    for (let i = 0; i < filesPerWorker; i++) {
+      if (freeMemMb() < minFreeMb) { memoryAbort = true; return }
+      const form = new FormData()
+      form.set('bucket', 'avatars')
+      form.set('path', `${actor.id}/load-${name}-${workerIndex}-${i}-${crypto.randomUUID()}.png`)
+      form.set('file', new Blob([payload], { type: 'image/png' }), `load-${workerIndex}-${i}.png`)
+      const t0 = performance.now()
+      let status = 0
+      let body = null
+      try {
+        const res = await fetch(`${apiUrl}/v1/storage/upload`, {
+          method: 'POST', headers: { Authorization: `Bearer ${actor.token}` }, body: form, signal: AbortSignal.timeout(60_000),
+        })
+        status = res.status
+        body = await res.text()
+      } catch (error) { body = error.message }
+      latencies.push(performance.now() - t0)
+      statuses[status] = (statuses[status] || 0) + 1
+      if (status !== 201 && samples.length < 6) samples.push({ status, body: String(body).slice(0, 200) })
+    }
+  }))
+  const elapsed = (performance.now() - started) / 1000
+  return {
+    name, concurrency, filesPerWorker, fileMb: Number((payload.length / (1024 * 1024)).toFixed(2)),
+    statuses, latency: percentiles(latencies),
+    uploadedMbPerSecond: Number((((statuses[201] || 0) * payload.length) / (1024 * 1024) / elapsed).toFixed(2)),
+    durationMs: Math.round(elapsed * 1000),
+    processExited: Boolean(apiChild && apiChild.exitCode !== null),
+    memoryAbort, samples,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Defensive security probes against the same local API. All vectors are
+// executed only against the ephemeral local stack with synthetic accounts.
+// ---------------------------------------------------------------------------
+async function runSecurityProbes({ apiUrl, users, chatIds }) {
+  const results = []
+  const actor = users[0]
+  const victim = users[1] // not a participant of chatIds[0] ideally; see BOLA probe below
+  const authHeaders = (user) => ({ Authorization: `Bearer ${user.token}`, 'Content-Type': 'application/json' })
+
+  // 1. Auth rate limiting: hammer /v1/auth/login with a wrong password for one
+  //    fixed account well beyond the configured per-15-minute credential limit.
+  {
+    const email = users[0].email
+    let got429 = false
+    let attempts = 0
+    for (let i = 0; i < 40; i++) {
+      attempts++
+      const res = await timedFetch(`${apiUrl}/v1/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: 'wrong-password-probe' }),
+      })
+      if (res.status === 429) { got429 = true; break }
+    }
+    results.push({ probe: 'auth_login_bruteforce_rate_limit', attemptsBeforeLimited: attempts, limited: got429 })
+  }
+
+  // 2. BOLA/IDOR: user B tries to read a chat they are not a participant of, by
+  //    sequentially trying nearby/random UUIDs is impractical, so instead try
+  //    the other seeded chat they are not part of.
+  {
+    const foreignChatId = chatIds[chatIds.length - 1]
+    const res = await timedFetch(`${apiUrl}/v1/data/messages/chats/${foreignChatId}`, {
+      headers: authHeaders(victim),
+    })
+    results.push({
+      probe: 'bola_foreign_chat_read',
+      status: res.status,
+      blocked: res.status === 403 || res.status === 404,
+    })
+  }
+
+  // 3. BOLA write: user B tries to post into a chat they are not part of.
+  {
+    const foreignChatId = chatIds[chatIds.length - 1]
+    const res = await timedFetch(`${apiUrl}/v1/data/messages/chats/${foreignChatId}/messages`, {
+      method: 'POST',
+      headers: authHeaders(victim),
+      body: JSON.stringify({ content: 'bola-write-probe', contentType: 'text', clientMessageId: crypto.randomUUID() }),
+    })
+    results.push({
+      probe: 'bola_foreign_chat_write',
+      status: res.status,
+      blocked: res.status === 403 || res.status === 404,
+    })
+  }
+
+  // 4. Fuzzing: NUL byte in a string field must be rejected 400, never 500.
+  {
+    const res = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatIds[0]}/messages`, {
+      method: 'POST',
+      headers: authHeaders(actor),
+      body: JSON.stringify({ content: 'nul-byte-\u0000-probe', contentType: 'text', clientMessageId: crypto.randomUUID() }),
+    })
+    results.push({ probe: 'fuzz_null_byte', status: res.status, safe: res.status === 400 })
+  }
+
+  // 5. Fuzzing: deeply nested JSON must be rejected 400, never 500/hang.
+  {
+    let nested = { v: 1 }
+    for (let i = 0; i < 80; i++) nested = { nested }
+    const res = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatIds[0]}/messages`, {
+      method: 'POST',
+      headers: authHeaders(actor),
+      body: JSON.stringify({ content: 'deep', contentType: 'text', clientMessageId: crypto.randomUUID(), extra: nested }),
+    })
+    results.push({ probe: 'fuzz_deep_nesting', status: res.status, safe: res.status === 400 })
+  }
+
+  // 6. Fuzzing: malformed JSON body must yield a clean 400, not a crash.
+  {
+    const res = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatIds[0]}/messages`, {
+      method: 'POST',
+      headers: authHeaders(actor),
+      body: '{"content": "unterminated',
+    })
+    results.push({ probe: 'fuzz_malformed_json', status: res.status, safe: res.status >= 400 && res.status < 500 })
+  }
+
+  // 7. Fuzzing: oversized declared Content-Length without a matching body on
+  //    the JSON route should not hang the request past its own timeout.
+  {
+    const res = await timedFetch(`${apiUrl}/v1/data/feed?limit=10`, {
+      headers: { ...authHeaders(actor), 'content-length': '999999999' },
+      timeoutMs: 5_000,
+    })
+    results.push({ probe: 'fuzz_oversized_declared_length_get', status: res.status, hungOrErrored: res.status === 0 })
+  }
+
+  // 8. No-auth probe: protected route without a token must be 401, not a leak.
+  {
+    const res = await timedFetch(`${apiUrl}/v1/data/feed?limit=10`)
+    results.push({ probe: 'unauthenticated_protected_route', status: res.status, safe: res.status === 401 })
+  }
+
+  // 9. Expired/garbage token must be 401, not a crash.
+  {
+    const res = await timedFetch(`${apiUrl}/v1/data/feed?limit=10`, {
+      headers: { Authorization: 'Bearer not-a-real-jwt.not-a-real-jwt.not-a-real-jwt' },
+    })
+    results.push({ probe: 'garbage_bearer_token', status: res.status, safe: res.status === 401 })
+  }
+
+  // 10. Internal routes must stay unreachable from outside nginx (API itself,
+  //     without the edge in front, is expected to still gate on auth/metrics
+  //     secret rather than depend solely on nginx's location block).
+  {
+    const res = await timedFetch(`${apiUrl}/internal/metrics?format=json`)
+    results.push({ probe: 'internal_metrics_without_secret', status: res.status, safe: res.status === 401 || res.status === 403 || res.status === 404 })
+  }
+
+  return results
+}
+
+// ---------------------------------------------------------------------------
+// Upload probes: a valid small multipart upload, an oversized declared
+// Content-Length rejected before any body is scanned/stored, and a burst of
+// concurrent uploads from distinct accounts to see whether the global
+// pending-slot admission (default 6) sheds the overflow with a clean 429
+// instead of letting storage/DB load grow unbounded.
+// ---------------------------------------------------------------------------
+// Minimal valid 1x1 transparent PNG (standard public-domain test fixture byte
+// sequence), so the server's magic-byte content-sniffing accepts it as a real
+// image instead of rejecting a spoofed Content-Type for a random buffer.
+const MINIMAL_VALID_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+  'base64',
+)
+
+function tempBytes(dir) {
+  let total = 0
+  const walk = (current) => {
+    let entries = []
+    try { entries = fs.readdirSync(current, { withFileTypes: true }) } catch { return }
+    for (const entry of entries) {
+      const full = path.join(current, entry.name)
+      if (entry.isDirectory()) walk(full)
+      else { try { total += fs.statSync(full).size } catch {} }
+    }
+  }
+  walk(dir)
+  return total
+}
+
+async function runUploadProbes({ apiUrl, users, storageDir }) {
+  const results = []
+  const actor = users[0]
+
+  // Temp-volume amplification: a 120 MiB signature-valid file sent to the
+  // 50 MiB 'avatars' bucket. Measures the peak bytes the API writes under
+  // STORAGE_ROOT/.tmp while handling it; the right answer is a 413 with as
+  // little of the oversized file on disk as possible.
+  try {
+    const tmpRoot = path.join(storageDir, '.tmp')
+    let peak = 0
+    const sampler = setInterval(() => { peak = Math.max(peak, tempBytes(tmpRoot)) }, 15)
+    const oversize = Buffer.concat([MINIMAL_VALID_PNG, Buffer.alloc(120 * 1024 * 1024, 0x41)])
+    const form = new FormData()
+    form.set('bucket', 'avatars')
+    form.set('file', new Blob([oversize], { type: 'image/png' }), 'amplification.png')
+    const started = performance.now()
+    const res = await fetch(`${apiUrl}/v1/storage/upload`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${actor.token}` },
+      body: form,
+      signal: AbortSignal.timeout(60_000),
+    })
+    const responseBody = await res.text()
+    const elapsedMs = Math.round(performance.now() - started)
+    await new Promise((r) => setTimeout(r, 100))
+    clearInterval(sampler)
+    peak = Math.max(peak, tempBytes(tmpRoot))
+    results.push({
+      probe: 'upload_temp_amplification_small_bucket',
+      bucket: 'avatars',
+      sentMb: Math.round(oversize.length / (1024 * 1024)),
+      status: res.status,
+      peakTempWrittenMb: Number((peak / (1024 * 1024)).toFixed(2)),
+      leftoverTempMb: Number((tempBytes(tmpRoot) / (1024 * 1024)).toFixed(2)),
+      elapsedMs,
+      responseBody: responseBody.slice(0, 300),
+      responseContentType: res.headers.get('content-type'),
+    })
+  } catch (error) {
+    results.push({ probe: 'upload_temp_amplification_small_bucket', error: error.message })
+  }
+
+  try {
+    const form = new FormData()
+    form.set('bucket', 'avatars')
+    form.set('file', new Blob([MINIMAL_VALID_PNG], { type: 'image/png' }), 'probe.png')
+    const res = await fetch(`${apiUrl}/v1/storage/upload`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${actor.token}` },
+      body: form,
+      signal: AbortSignal.timeout(10_000),
+    })
+    results.push({ probe: 'upload_small_valid', status: res.status, ok: res.status === 201 })
+  } catch (error) {
+    results.push({ probe: 'upload_small_valid', error: error.message, ok: false })
+  }
+
+  try {
+    // fetch()/undici validates Content-Length against the real body and
+    // refuses to send a mismatched value, so a raw http.request is used here
+    // to actually exercise the server's early, pre-multer rejection of a
+    // declared size over the avatars bucket's 50 MiB limit.
+    const http = await import('node:http')
+    const url = new URL(`${apiUrl}/v1/storage/upload`)
+    const status = await new Promise((resolve, reject) => {
+      const started = performance.now()
+      const req = http.request({
+        hostname: url.hostname,
+        port: url.port,
+        path: url.pathname,
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${actor.token}`,
+          'content-type': 'multipart/form-data; boundary=novvinprobe',
+          // Over the flat multipart ceiling (512 MiB): the server must reject
+          // this purely from the header, before reading any body bytes, so
+          // a short-lived client that never sends 600 MiB should still get a
+          // fast 413 rather than a hang.
+          'content-length': String(600 * 1024 * 1024),
+        },
+        timeout: 8_000,
+      }, (res) => { res.resume(); res.on('end', () => resolve(res.statusCode)) })
+      req.on('error', reject)
+      req.on('timeout', () => req.destroy(new Error('timeout')))
+      req.write('--novvinprobe\r\nshort body, declared length intentionally does not match\r\n')
+      req.end()
+      void started
+    })
+    results.push({ probe: 'upload_declared_oversize_rejected_early', status, safe: status === 413 })
+  } catch (error) {
+    results.push({ probe: 'upload_declared_oversize_rejected_early', error: error.message, safe: false })
+  }
+
+  try {
+    const concurrentCount = Math.min(10, users.length - 1)
+    const outcomes = await Promise.all(
+      Array.from({ length: concurrentCount }, (_, i) => {
+        const form = new FormData()
+        form.set('bucket', 'avatars')
+        form.set('file', new Blob([MINIMAL_VALID_PNG], { type: 'image/png' }), `burst-${i}.png`)
+        return fetch(`${apiUrl}/v1/storage/upload`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${users[(i + 1) % users.length].token}` },
+          body: form,
+          signal: AbortSignal.timeout(10_000),
+        }).then((r) => r.status).catch(() => 0)
+      }),
+    )
+    const statusCounts = outcomes.reduce((acc, s) => { acc[s] = (acc[s] || 0) + 1; return acc }, {})
+    results.push({ probe: 'upload_burst_global_admission', concurrentCount, statusCounts, shed429: Boolean(statusCounts[429]) })
+  } catch (error) {
+    results.push({ probe: 'upload_burst_global_admission', error: error.message })
+  }
+
+  // Per-bucket quota check: the 'avatars' bucket is meant to cap at 50 MiB
+  // (bucketUploadLimits), but that map is read only from uploadLimitForBucket,
+  // which the multipart /v1/storage/upload route never calls (it always uses
+  // the flat 512 MiB ceiling). Confirm empirically whether a real, signature-
+  // valid "image" well over 50 MiB is still accepted into 'avatars'.
+  try {
+    const oversizeForBucket = Buffer.concat([MINIMAL_VALID_PNG, Buffer.alloc(60 * 1024 * 1024, 0x41)])
+    const form = new FormData()
+    form.set('bucket', 'avatars')
+    form.set('file', new Blob([oversizeForBucket], { type: 'image/png' }), 'oversize-avatar.png')
+    const res = await fetch(`${apiUrl}/v1/storage/upload`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${actor.token}` },
+      body: form,
+      signal: AbortSignal.timeout(30_000),
+    })
+    const json = await res.json().catch(() => null)
+    results.push({
+      probe: 'upload_per_bucket_quota_bypass_check',
+      bucket: 'avatars',
+      declaredBucketLimitMb: 50,
+      sentSizeMb: Math.round(oversizeForBucket.length / (1024 * 1024)),
+      status: res.status,
+      accepted: res.status === 201,
+      storedSizeBytes: json?.object?.sizeBytes ?? json?.object?.size_bytes ?? null,
+    })
+  } catch (error) {
+    results.push({ probe: 'upload_per_bucket_quota_bypass_check', error: error.message })
+  }
+
+  return results
+}
+
+// ---------------------------------------------------------------------------
+// One legitimate resumable (TUS 1.0.0) upload from one account, sent in many
+// small chunks the way Android sends 6 MiB chunks. Records the HTTP status of
+// the create request and of every PATCH so a limiter that counts chunks (and
+// therefore cuts a single upload mid-way) is visible.
+// ---------------------------------------------------------------------------
+async function runTusChunkProbe({ apiUrl, user, chunks = 12, chunkBytes = 64 * 1024 }) {
+  const b64 = (value) => Buffer.from(String(value)).toString('base64')
+  const total = chunks * chunkBytes
+  const body = Buffer.concat([MINIMAL_VALID_PNG, Buffer.alloc(total - MINIMAL_VALID_PNG.length, 0x41)])
+  const headers = { Authorization: `Bearer ${user.token}`, 'Tus-Resumable': '1.0.0' }
+  const create = await timedFetch(`${apiUrl}/storage/v1/upload/resumable`, {
+    method: 'POST',
+    headers: {
+      ...headers,
+      'Upload-Length': String(total),
+      'Upload-Metadata': [
+        `bucketName ${b64('avatars')}`,
+        `objectName ${b64(`${user.id}/tus-probe-${crypto.randomUUID()}.png`)}`,
+        `contentType ${b64('image/png')}`,
+      ].join(','),
+    },
+  })
+  const result = { probe: 'tus_single_upload_chunk_accounting', chunks, chunkKb: chunkBytes / 1024, createStatus: create.status, createBody: create.json, patchStatuses: [] }
+  const location = create.headers?.get?.('location')
+  if (!create.ok || !location) return result
+  const itemUrl = new URL(location, apiUrl).toString()
+  let offset = 0
+  for (let i = 0; i < chunks; i++) {
+    const res = await timedFetch(itemUrl, {
+      method: 'PATCH',
+      headers: { ...headers, 'Upload-Offset': String(offset), 'Content-Type': 'application/offset+octet-stream' },
+      body: body.subarray(offset, offset + chunkBytes),
+    })
+    result.patchStatuses.push(res.status)
+    if (res.status === 204 || res.status === 200) offset += chunkBytes
+    else {
+      result.firstFailure = { chunkIndex: i + 1, status: res.status, body: res.json || res.text?.slice(0, 200) }
+      break
+    }
+  }
+  result.bytesAccepted = offset
+  result.completed = offset === total
+  return result
+}
+
+async function main() {
+  const minFreeMb = Math.max(200, Number(process.env.NOVVIN_MIN_FREE_MB || 400))
+  const apiHeapMb = Math.max(128, Number(process.env.NOVVIN_API_HEAP_MB || 256))
+  const maxWaveConcurrency = Math.max(5, Number(process.env.NOVVIN_MAX_WAVE_CONCURRENCY || 60))
+  const pgBin = resolvePgBin()
+  const ext = process.platform === 'win32' ? '.exe' : ''
+  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'novvin-light-'))
+  const pgData = path.join(workDir, 'pgdata')
+  const storageDir = path.join(workDir, 'storage')
+  fs.mkdirSync(storageDir, { recursive: true })
+  const logStream = fs.createWriteStream(path.join(workDir, 'services.log'))
+
+  console.error(`[light] Work dir: ${workDir}`)
+  console.error(`[light] Safety floor: abort if system free memory < ${minFreeMb} MB (currently ${freeMemMb()} MB)`)
+
+  const pgPort = await freePort()
+  const apiPort = await freePort()
+  const deadRealtimePort = await freePort() // nothing listens here: fast ECONNREFUSED for publish
+  const deadSignalingPort = await freePort()
+  const jwtSecret = crypto.randomBytes(32).toString('hex')
+  const adminToken = crypto.randomBytes(32).toString('hex')
+  const pgPass = 'novvin_light_local_pw'
+  const pwFile = path.join(workDir, 'pgpass.txt')
+  fs.writeFileSync(pwFile, pgPass, 'utf8')
+
+  let pgStarted = false
+  let apiChild = null
+  const report = { startedAt: new Date().toISOString(), workDir, minFreeMb, apiHeapMb, waves: [], securityProbes: [], aborted: false, abortReason: null }
+
+  try {
+    if (freeMemMb() < minFreeMb) {
+      throw new Error(`Insufficient free memory before start: ${freeMemMb()} MB < floor ${minFreeMb} MB`)
+    }
+
+    console.error(`[light] Initializing ephemeral PostgreSQL 17 on 127.0.0.1:${pgPort}...`)
+    const initRes = spawnSync(
+      path.join(pgBin, `initdb${ext}`),
+      ['-D', pgData, '-U', 'postgres', '--auth=scram-sha-256', `--pwfile=${pwFile}`, '-E', 'UTF8', '--no-locale'],
+      { encoding: 'utf8' },
+    )
+    if (initRes.status !== 0) throw new Error(`initdb failed: ${initRes.stderr || initRes.stdout}`)
+    fs.appendFileSync(
+      path.join(pgData, 'postgresql.conf'),
+      `\nlisten_addresses = '127.0.0.1'\nport = ${pgPort}\nmax_connections = 40\nshared_buffers = 48MB\n`,
+    )
+    const startRes = spawnSync(
+      path.join(pgBin, `pg_ctl${ext}`),
+      ['-D', pgData, '-l', path.join(workDir, 'postgres.log'), 'start'],
+      { stdio: 'ignore' },
+    )
+    if (startRes.status !== 0) {
+      const pgLog = fs.existsSync(path.join(workDir, 'postgres.log')) ? fs.readFileSync(path.join(workDir, 'postgres.log'), 'utf8') : ''
+      throw new Error(`pg_ctl start failed (exit ${startRes.status}): ${pgLog}`)
+    }
+    await waitForTcpPort('127.0.0.1', pgPort, 15_000)
+    pgStarted = true
+    const databaseUrl = `postgresql://postgres:${pgPass}@127.0.0.1:${pgPort}/postgres`
+
+    const initSqlPath = path.join(repoRoot, 'infrastructure/local-fallback/db/init/001_schema.sql')
+    const { Pool } = require(path.join(repoRoot, 'infrastructure/local-fallback/api/node_modules/pg'))
+    const bootstrapPool = new Pool({ connectionString: databaseUrl })
+    try {
+      await bootstrapPool.query(fs.readFileSync(initSqlPath, 'utf8'))
+    } finally {
+      await bootstrapPool.end()
+    }
+    console.error('[light] PostgreSQL ready. Starting API only (no realtime-gateway/signaling)...')
+
+    const apiUrl = `http://127.0.0.1:${apiPort}`
+    const apiEnv = {
+      NODE_ENV: 'test',
+      PORT: String(apiPort),
+      DATABASE_URL: databaseUrl,
+      DATABASE_POOL_MAX: String(Math.max(4, Number(process.env.NOVVIN_DB_POOL_MAX || 10))),
+      JWT_SECRET: jwtSecret,
+      STORAGE_ROOT: storageDir,
+      STORAGE_SIGNING_SECRET: crypto.randomBytes(32).toString('hex'),
+      REALTIME_INTERNAL_URL: `http://127.0.0.1:${deadRealtimePort}`,
+      REALTIME_INTERNAL_SECRET: crypto.randomBytes(32).toString('hex'),
+      SIGNALING_INTERNAL_URL: `http://127.0.0.1:${deadSignalingPort}`,
+      ADMIN_SYNC_TOKEN: adminToken,
+      CORS_ORIGIN: 'http://127.0.0.1',
+      AUTH_REGISTER_RATE_LIMIT_PER_HOUR: '100',
+      AUTH_LOGIN_RATE_LIMIT_PER_15_MINUTES: '5',
+      MESSAGE_WRITE_RATE_LIMIT_PER_MINUTE: '2000',
+      SOCIAL_WRITE_RATE_LIMIT_PER_MINUTE: '2000',
+      CALL_INITIATE_RATE_LIMIT_PER_MINUTE: '30',
+      PASSWORD_RESET_DELIVERY: 'disabled',
+      ...(process.env.NOVVIN_STORAGE_UPLOAD_RATE_LIMIT ? { STORAGE_UPLOAD_RATE_LIMIT_PER_10_MINUTES: process.env.NOVVIN_STORAGE_UPLOAD_RATE_LIMIT } : {}),
+      ...(process.env.NOVVIN_STORAGE_UPLOAD_CHUNK_RATE_LIMIT ? { STORAGE_UPLOAD_CHUNK_RATE_LIMIT_PER_10_MINUTES: process.env.NOVVIN_STORAGE_UPLOAD_CHUNK_RATE_LIMIT } : {}),
+    }
+    apiChild = spawnNodeService('api', path.join(repoRoot, 'infrastructure/local-fallback/api/src/server.js'), apiEnv, logStream, apiHeapMb)
+    await waitForHttpOk(`${apiUrl}/ready`, 30_000)
+    console.error(`[light] API healthy. Free mem: ${freeMemMb()} MB. Seeding synthetic users...`)
+
+    const users = []
+    for (let i = 0; i < 12; i++) {
+      const email = `light_user_${i}_${Date.now()}@novvin.test`
+      const password = `LightPass!2026_${i}`
+      const reg = await timedFetch(`${apiUrl}/v1/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, displayName: `Light User ${i}`, username: `lightuser${i}_${String(Date.now()).slice(-4)}` }),
+      })
+      if (!reg.ok || !reg.json?.accessToken || !reg.json?.user?.id) {
+        throw new Error(`User register ${i} failed: status=${reg.status} body=${JSON.stringify(reg.json)}`)
+      }
+      users.push({ id: reg.json.user.id, email, password, token: reg.json.accessToken })
+    }
+
+    const chatIds = []
+    for (let i = 0; i < Math.floor(users.length / 2); i++) {
+      const u1 = users[i * 2]
+      const u2 = users[i * 2 + 1]
+      const created = await timedFetch(`${apiUrl}/v1/data/messages/chats`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${u1.token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ participantId: u2.id }),
+      })
+      const cid = created.json?.chat?.id || created.json?.id
+      if (!cid) throw new Error(`Chat creation failed: status=${created.status} body=${JSON.stringify(created.json)}`)
+      chatIds.push(cid)
+    }
+
+    console.error(`[light] Seeded ${users.length} users / ${chatIds.length} chats. Free mem: ${freeMemMb()} MB. Running ramp waves...`)
+    if (process.env.NOVVIN_TUS_CHUNK_PROBE === '1') {
+      report.tusChunkProbe = await runTusChunkProbe({ apiUrl, user: users[0], chunks: Number(process.env.NOVVIN_TUS_CHUNKS || 12) })
+      console.error('[light] tus probe: ' + JSON.stringify(report.tusChunkProbe))
+    }
+    // NOVVIN_WAVE_STEPS="5,10,80,96,..." fixes the ramp; NOVVIN_CONTINUE_PAST_BREAKPOINT=1
+    // keeps stepping after the first wave over the error threshold so the whole
+    // curve is visible. Memory floor and a dead API process always stop the ramp.
+    const concurrencySteps = process.env.NOVVIN_WAVE_STEPS
+      ? process.env.NOVVIN_WAVE_STEPS.split(',').map(Number).filter((v) => Number.isInteger(v) && v > 0)
+      : (() => { const steps = []; for (let c = 5; c < maxWaveConcurrency; c *= 2) steps.push(c); steps.push(maxWaveConcurrency); return steps })()
+    const continuePastBreakpoint = process.env.NOVVIN_CONTINUE_PAST_BREAKPOINT === '1'
+    const requestsPerUser = Math.max(3, Number(process.env.NOVVIN_REQUESTS_PER_WORKER || 15))
+    const logWave = (wave) => console.error(`[light] wave ${wave.name}: rps=${wave.rps} goodput=${wave.goodputRps} p95=${wave.latency.p95Ms}ms shed503=${wave.shed503} unshed=${wave.unshedFailures} health=${wave.health.ok}/${wave.health.probes} (max ${wave.health.maxMs}ms) exited=${wave.health.processExited} freeMem=${wave.freeMemMbAtEnd}MB`)
+    for (const concurrency of concurrencySteps) {
+      if (freeMemMb() < minFreeMb) { report.aborted = true; report.abortReason = `low memory before wave c=${concurrency}`; break }
+      const wave = await runWave({ name: `c${concurrency}`, concurrency, requestsPerUser, apiUrl, users, chatIds, minFreeMb, apiChild })
+      report.waves.push(wave)
+      logWave(wave)
+      if (wave.health.processExited) { report.aborted = true; report.abortReason = `API process exited during c=${concurrency}`; break }
+      if (wave.memoryAbort) { report.aborted = true; report.abortReason = `low memory during wave c=${concurrency}`; break }
+      if (!report.breakpoint && (wave.error5xxOrNetRate > 0.25 || wave.latency.p99Ms > 8_000)) {
+        report.breakpoint = { concurrency, reason: wave.error5xxOrNetRate > 0.25 ? 'error_rate' : 'p99_latency' }
+        console.error(`[light] breakpoint reached at concurrency=${concurrency} (${report.breakpoint.reason})`)
+        if (!continuePastBreakpoint) break
+      }
+    }
+
+    // Recovery after removing load: a low-concurrency pass immediately and
+    // another after a pause, against the same API process.
+    report.recovery = []
+    if (!report.aborted) {
+      for (const [label, pauseMs] of [['recovery-immediate', 0], ['recovery-after-5s', 5_000]]) {
+        if (pauseMs) await new Promise((r) => setTimeout(r, pauseMs))
+        const wave = await runWave({ name: label, concurrency: 5, requestsPerUser, apiUrl, users, chatIds, minFreeMb, apiChild })
+        report.recovery.push(wave)
+        logWave(wave)
+      }
+    }
+
+    // Legitimate concurrent uploads (NOVVIN_UPLOAD_STEPS, default "3,6,12,24")
+    // followed by a single-worker recovery pass.
+    report.uploadWaves = []
+    if (!report.aborted && process.env.NOVVIN_SKIP_UPLOAD_WAVES !== '1') {
+      const uploadSteps = (process.env.NOVVIN_UPLOAD_STEPS || '3,6,12,24').split(',').map(Number).filter((v) => Number.isInteger(v) && v > 0)
+      const fileBytes = Math.max(1024, Number(process.env.NOVVIN_UPLOAD_FILE_BYTES || 2 * 1024 * 1024))
+      for (const concurrency of [...uploadSteps, 1]) {
+        if (freeMemMb() < minFreeMb) { report.uploadAbort = `low memory before upload c=${concurrency}`; break }
+        const name = concurrency === 1 ? 'upload-recovery' : `upload-c${concurrency}`
+        const wave = await runUploadWave({ name, concurrency, filesPerWorker: concurrency === 1 ? 3 : 3, fileBytes, apiUrl, users, minFreeMb, apiChild })
+        report.uploadWaves.push(wave)
+        console.error(`[light] ${name}: statuses=${JSON.stringify(wave.statuses)} p50=${wave.latency.p50Ms}ms p95=${wave.latency.p95Ms}ms ${wave.uploadedMbPerSecond}MB/s exited=${wave.processExited}`)
+        if (wave.processExited) { report.aborted = true; report.abortReason = `API process exited during ${name}`; break }
+      }
+    }
+
+    if (freeMemMb() >= minFreeMb) {
+      console.error('[light] Running defensive security probes...')
+      report.securityProbes = await runSecurityProbes({ apiUrl, users, chatIds })
+      for (const probe of report.securityProbes) {
+        const label = probe.safe === false || probe.blocked === false ? 'FAIL' : 'ok'
+        console.error(`[light] probe ${probe.probe}: ${JSON.stringify(probe)} [${label}]`)
+      }
+    } else {
+      report.securityProbesSkipped = `low memory: ${freeMemMb()} MB < floor ${minFreeMb} MB`
+    }
+
+    if (freeMemMb() >= minFreeMb) {
+      console.error('[light] Running upload probes...')
+      report.uploadProbes = await runUploadProbes({ apiUrl, users, storageDir })
+      for (const probe of report.uploadProbes) {
+        console.error(`[light] upload probe: ${JSON.stringify(probe)}`)
+      }
+    } else {
+      report.uploadProbesSkipped = `low memory: ${freeMemMb()} MB < floor ${minFreeMb} MB`
+    }
+
+    report.finalFreeMemMb = freeMemMb()
+    report.finishedAt = new Date().toISOString()
+
+    if (process.env.NOVVIN_REPORT_FILE) {
+      fs.writeFileSync(process.env.NOVVIN_REPORT_FILE, JSON.stringify(report, null, 2), 'utf8')
+      console.error(`[light] Report written to ${process.env.NOVVIN_REPORT_FILE}`)
+    } else {
+      console.log(JSON.stringify(report, null, 2))
+    }
+  } catch (error) {
+    report.error = error.message
+    report.finalFreeMemMb = freeMemMb()
+    console.error(`[light] FAILED: ${error.message}`)
+    if (process.env.NOVVIN_REPORT_FILE) {
+      fs.writeFileSync(process.env.NOVVIN_REPORT_FILE, JSON.stringify(report, null, 2), 'utf8')
+    }
+    process.exitCode = 1
+  } finally {
+    console.error('[light] Tearing down...')
+    await stopChild(apiChild)
+    if (pgStarted) {
+      spawnSync(path.join(pgBin, `pg_ctl${ext}`), ['-D', pgData, '-m', 'immediate', 'stop'], { stdio: 'ignore' })
+    }
+    try {
+      logStream.end()
+      const logPath = path.join(workDir, 'services.log')
+      if (process.env.NOVVIN_SERVICE_LOG_OUT && fs.existsSync(logPath)) {
+        fs.copyFileSync(logPath, process.env.NOVVIN_SERVICE_LOG_OUT)
+      }
+    } catch {}
+    try { fs.rmSync(workDir, { recursive: true, force: true }) } catch {}
+    console.error(`[light] Done. Free mem now: ${freeMemMb()} MB`)
+  }
+}
+
+main()
