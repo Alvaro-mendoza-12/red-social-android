@@ -528,7 +528,21 @@ app.use([
   windowMs: 10 * 60_000,
   code: 'STORAGE_UPLOAD_RATE_LIMITED',
   key: authIpKey,
-  methods: ['POST', 'PUT', 'PATCH', 'DELETE'],
+  methods: ['POST', 'PUT', 'DELETE'],
+}))
+// A TUS session is admitted, and its bytes reserved, by the POST counted above.
+// Its PATCH chunks continue that one upload (Android sends 6 MiB chunks, so a
+// 500 MB video is 84 of them); counting them as new uploads cut a single
+// legitimate upload mid-way. Chunks keep their own, larger per-IP budget.
+app.use('/storage/v1/upload/resumable', createDistributedRateLimitMiddleware({
+  pool,
+  ...distributedRateLimitStoreOptions,
+  scope: 'storage:upload-chunk',
+  limit: boundedInteger(process.env.STORAGE_UPLOAD_CHUNK_RATE_LIMIT_PER_10_MINUTES, 1200, 100, 20000),
+  windowMs: 10 * 60_000,
+  code: 'STORAGE_UPLOAD_RATE_LIMITED',
+  key: authIpKey,
+  methods: ['PATCH'],
 }))
 
 // Authenticated write anti-flood protection keyed by verified JWT subject (or IP fallback).

@@ -259,3 +259,77 @@ temporal de la publicación, marcando como leídos completos solo `nginx/default
 prueba nueva y el arnés nuevo, y como `partial` `storage-routes.js`,
 `storage-upload-admission.js`, `request-security.js`, `server.js`, `docker-compose.yml` y
 los dos arneses de carga existentes. Ninguno se leyó entero.
+
+## Tercera ronda — gateway en tiempo real (WebSockets)
+
+Nuevo arnés `tools/loadtest/run-realtime-gateway-capacity.mjs`: gateway real
+(`realtime-gateway/src/server.js`) en 127.0.0.1 y, en un **proceso aparte**, un sustituto
+mínimo de `GET /v1/auth/me` y `HEAD /v1/data/messages/chats/:id` que cuenta cada llamada
+por segundo. Así se mide exactamente la carga que el gateway envía a la API. JWT
+sintéticos con secreto por corrida, corte por memoria libre, nada contra producción. En
+el laboratorio todas las conexiones salen de 127.0.0.1, por lo que se sube el límite por
+IP (en producción 200 por IP cliente).
+
+### Llegada escalonada, difusión y revalidación (3.000 sockets × 2 canales de chat)
+
+- **3.000/3.000** conectados en oleadas de 100 (~26 s, p95 por cliente ~1 s).
+- **Difusión:** 10.000/10.000 entregas, p95 de entrega 136–157 ms; publicación por lotes
+  p95 ~180–230 ms. RSS del gateway ~185–190 MiB.
+- **Carga permanente sobre la API:** cada socket revalida cada 60 s su identidad y cada
+  canal de chat suscrito. Con 3.000 sockets y 2 chats son **9.000 consultas por minuto**
+  (~150 por segundo de media) solo para mantener las conexiones, proporcional a usuarios
+  conectados × canales.
+
+### Tormenta de reconexión — hallazgo reproducido y corregido (sin publicar)
+
+Todas las conexiones caen y vuelven a la vez (como tras reiniciar el gateway o un corte
+de red).
+
+- **Antes (gateway publicado):** solo **391–488 de 3.000** conectan; **2.110–2.609**
+  reciben `1013 IDENTITY_CHECK_UNAVAILABLE`, aunque el sustituto de la API es trivial y
+  llegó a ~1.150 respuestas/s. Causa: cada conexión lanza su consulta de identidad **sin
+  límite de concurrencia**, con un plazo fijo de 5 s que corre mientras espera; con miles a
+  la vez casi todas vencen, y cada `1013` provoca un reintento del cliente que repite la
+  tormenta. Contra la API real, más lenta que el sustituto, sería peor.
+- **Además:** después de la tormenta las revalidaciones quedan **sincronizadas** y llegan
+  a la API en ráfagas (848/s).
+- **Corrección** en `realtime-gateway/src/server.js`:
+  - consultas a la API (identidad y permisos de canal) con turno acotado
+    (`REALTIME_API_CHECK_CONCURRENCY`, 64 por defecto) y cola con espera máxima
+    (`REALTIME_API_CHECK_QUEUE_MS`, 15 s); el plazo de 5 s cuenta desde el turno; si la cola
+    vence, el resultado es el mismo de hoy (`1013`, temporal);
+  - se omite la consulta de identidad de un cliente que ya cerró mientras esperaba;
+  - la revalidación periódica se reparte entre 48 y 60 s, **solo hacia abajo**: nunca se
+    revalida más tarde que hoy, así que `_validatedUntil` y la revocación no se relajan;
+  - métricas nuevas: consultas en vuelo, en cola y esperas vencidas.
+- **Prueba nueva** `realtime-gateway/tests/api-check-admission.test.js`, añadida a
+  `npm test`: con una API que atiende de una en una (40 ms), 160 conexiones simultáneas.
+  **Gateway publicado: 102 conectan y 58 reciben `1013`. Con el cambio: 160/160, sin
+  superar nunca 4 consultas abiertas.** Un segundo caso comprueba que una espera vencida
+  sigue siendo un `1013` temporal. `npm test` del gateway: 4/4; bus de Redis 1/1.
+- **Caja negra, 3.000 sockets, mismas condiciones (cliente espera 20 s):** conectados
+  **391 → 1.463**; cierres `1013` por identidad **2.609 → 0**; pico de revalidación tras la
+  tormenta **848/s → 419/s**, repartido en el doble de segundos; revalidación previa
+  pico 523/s → 370/s.
+- **Pendiente:** con 64 consultas simultáneas este equipo procesa ~370 consultas/s, y una
+  tormenta de 3.000 clientes son ~9.000 consultas (identidad + 2 canales), más que los 15 s
+  de cola; en una corrida con el cliente esperando 60 s hubo 2.658 esperas vencidas que,
+  en las suscripciones, siguen cerrando el socket con `1013 CHANNEL_CHECK_UNAVAILABLE`.
+  Esa corrida además quedó contaminada por agotamiento de puertos efímeros de Windows
+  (~20.000 en `TIME_WAIT` frente a 16.384 disponibles; 122 `EADDRINUSE` en el cliente).
+  Falta medir 128 y 256 consultas simultáneas con los puertos drenados, para fijar el valor
+  por defecto con datos y no a ojo, y decidir con Astra si una suscripción que no obtiene
+  turno debe cerrar el socket o responder un error reintentable (afecta al cliente
+  Android).
+- **Ventana de autorización vencida (revisión de Codex recuperación, adoptada):** un
+  primer ajuste amplió `_validatedUntil` con la espera de cola; se descartó porque la
+  difusión también usa esa ventana y habría prolongado la entrega con una autorización
+  vencida. Queda la ventana original (última validación + 70 s) y, al vencer: si el JWT
+  sigue vigente, cierre `1013 REVALIDATION_UNAVAILABLE` (temporal: Android reintenta con
+  la misma credencial); si caducó, `4401 SESSION_EXPIRED` como siempre. **Defecto previo
+  corregido de paso:** con el gateway publicado, una revalidación tardía producía `4401`
+  (Android deja de reconectar hasta renovar el token) y la difusión omitía eventos **en
+  silencio** con el socket abierto; ahora el socket se cierra con `1013` y el cliente
+  reconecta y resincroniza. Prueba nueva `tests/stale-authorization.test.js`: gateway
+  publicado 1/3 (`4401` y evento perdido sin cierre), con el cambio 3/3. `npm test` del
+  gateway: 7/7; bus de Redis 1/1.

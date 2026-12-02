@@ -36,6 +36,7 @@ const gatewayMetrics = {
   rateLimitDrops: 0,
   connectionLimitRejections: 0,
   authFailures: 0,
+  apiCheckQueueTimeouts: 0,
   streamEventsPublished: 0,
   streamEventsReceived: 0,
   streamDuplicatesSkipped: 0,
@@ -88,6 +89,72 @@ const server = http.createServer(app)
 const wss = new WebSocket.Server({ server, maxPayload: 32 * 1024, perMessageDeflate: false })
 const MAX_SUBSCRIPTIONS = 32
 const AUTH_RECHECK_MS = 60_000
+
+function boundedSetting(raw, fallback, minimum, maximum) {
+  const value = Number(raw)
+  return Number.isFinite(value) ? Math.round(Math.max(minimum, Math.min(maximum, value))) : fallback
+}
+
+// Every new socket checks its identity against the API, and every subscription
+// its channel. After a gateway restart or a network cut all clients reconnect
+// together; unbounded, thousands of checks hit the API at once, most outlive
+// their 5 s deadline and the gateway answers 1013, which makes clients retry
+// into the same storm. Checks therefore take turns: the deadline starts when a
+// check gets its turn, and one that cannot get a turn in time fails as a
+// temporary error, exactly like an API timeout did before.
+const API_CHECK_CONCURRENCY = boundedSetting(process.env.REALTIME_API_CHECK_CONCURRENCY, 64, 1, 1_000)
+const API_CHECK_QUEUE_MS = boundedSetting(process.env.REALTIME_API_CHECK_QUEUE_MS, 15_000, 0, 60_000)
+const apiChecks = { active: 0, waiting: [] }
+
+function releaseApiCheckTurn() {
+  const next = apiChecks.waiting.shift()
+  if (!next) {
+    apiChecks.active -= 1
+    return
+  }
+  clearTimeout(next.timer)
+  next.resolve()
+}
+
+async function withApiCheckTurn(task) {
+  if (apiChecks.active < API_CHECK_CONCURRENCY) {
+    apiChecks.active += 1
+  } else {
+    await new Promise((resolve, reject) => {
+      const entry = { resolve }
+      entry.timer = setTimeout(() => {
+        const index = apiChecks.waiting.indexOf(entry)
+        if (index >= 0) apiChecks.waiting.splice(index, 1)
+        gatewayMetrics.apiCheckQueueTimeouts += 1
+        reject(new Error('API_CHECK_QUEUE_TIMEOUT'))
+      }, API_CHECK_QUEUE_MS)
+      apiChecks.waiting.push(entry)
+    })
+  }
+  try {
+    return await task()
+  } finally {
+    releaseApiCheckTurn()
+  }
+}
+
+// Periodic re-checks of sockets that connected together would stay aligned and
+// reach the API as one burst every minute. Spread them, only ever earlier than
+// AUTH_RECHECK_MS, so _validatedUntil and revocation timing never get looser.
+function recheckPeriodMs() {
+  return Math.round(AUTH_RECHECK_MS * (0.8 + Math.random() * 0.2))
+}
+
+// When a re-check has not completed inside the validity window, the socket can
+// neither receive events nor act under that stale authorization. Close it so the
+// client reconnects and resynchronises instead of silently missing events, and
+// tell an expired token (4401: credential rejected) apart from a check that is
+// only late (1013: temporary, the client retries with the same credential).
+function closeStaleAuthorization(ws) {
+  if (ws.readyState !== WebSocket.OPEN) return
+  if (Date.now() >= (ws._tokenExpiresAt || 0)) return ws.close(4401, 'SESSION_EXPIRED')
+  return ws.close(1013, 'REVALIDATION_UNAVAILABLE')
+}
 
 // O(1) fan-out indexes avoiding O(N_total_clients) full scans on every broadcast.
 const channelSubscribers = new Map()
@@ -190,10 +257,13 @@ function isTemporaryAccessFailure(status) {
 
 async function resolveSocketUserIds(ws, payload, deniedCode, deniedReason) {
   try {
-    const response = await fetch(`${localFallbackApiUrl}/v1/auth/me`, {
-      headers: { Authorization: `Bearer ${ws._token}` },
-      signal: AbortSignal.timeout(5_000),
-    })
+    // A client that gave up while this check waited for its turn costs no API call.
+    const response = await withApiCheckTurn(() => (ws.readyState === WebSocket.OPEN
+      ? fetch(`${localFallbackApiUrl}/v1/auth/me`, {
+        headers: { Authorization: `Bearer ${ws._token}` },
+        signal: AbortSignal.timeout(5_000),
+      })
+      : Promise.reject(new Error('SOCKET_CLOSED_BEFORE_IDENTITY_CHECK'))))
     if (response.ok) {
       const { user } = await response.json()
       if (typeof user?.id === 'string' && user.id.trim()) {
@@ -256,11 +326,11 @@ async function checkChannelAccess(token, allowedUserIds, channel) {
   const authorizationPath = subscriptionAuthorizationUrl(channel)
   if (!authorizationPath) return false
   try {
-    const response = await fetch(`${localFallbackApiUrl}${authorizationPath}`, {
+    const response = await withApiCheckTurn(() => fetch(`${localFallbackApiUrl}${authorizationPath}`, {
       method: authorizationPath.startsWith('/v1/data/messages/chats/') ? 'HEAD' : 'GET',
       headers: { Authorization: `Bearer ${token}` },
       signal: AbortSignal.timeout(5_000),
-    })
+    }))
     if (isTemporaryAccessFailure(response.status)) return null
     return response.ok
   } catch (error) {
@@ -313,6 +383,7 @@ async function revalidateSocket(ws) {
         send(ws, { type: 'error', error: 'FORBIDDEN_CHANNEL', channel })
       }
     }
+    ws._tokenExpiresAt = payload.exp * 1000
     ws._validatedUntil = Math.min(payload.exp * 1000, Date.now() + AUTH_RECHECK_MS + 10_000)
   } finally {
     ws._revalidating = false
@@ -372,6 +443,7 @@ wss.on('connection', (ws, req) => {
       }
       setSocketUserIds(ws, ids)
       ws._authenticated = true
+      ws._tokenExpiresAt = payload.exp * 1000
       ws._validatedUntil = Math.min(payload.exp * 1000, Date.now() + AUTH_RECHECK_MS + 10_000)
       const expire = () => {
         const remaining = payload.exp * 1000 - Date.now()
@@ -380,7 +452,7 @@ wss.on('connection', (ws, req) => {
         expiryTimer.unref()
       }
       expire()
-      recheckTimer = setInterval(() => { void revalidateSocket(ws) }, AUTH_RECHECK_MS)
+      recheckTimer = setInterval(() => { void revalidateSocket(ws) }, recheckPeriodMs())
       recheckTimer.unref()
       send(ws, { type: 'connected', userId: ws._userId, service: serviceName, version })
       return ids
@@ -410,7 +482,7 @@ wss.on('connection', (ws, req) => {
     if (!ws._identityReady) return send(ws, { type: 'error', error: 'AUTHENTICATION_REQUIRED' })
     const allowedUserIds = await ws._identityReady
     if (!allowedUserIds || !ws._authenticated || ws.readyState !== WebSocket.OPEN) return
-    if (Date.now() >= ws._validatedUntil) return ws.close(4401, 'SESSION_EXPIRED')
+    if (Date.now() >= ws._validatedUntil) return closeStaleAuthorization(ws)
 
     if (type === 'subscribe') {
       const channel = String(msg.channel || '').trim()
@@ -500,7 +572,11 @@ function broadcastLocal(channel, payload, options = {}) {
   let delivered = 0
   for (const client of recipients) {
     if (client.readyState !== WebSocket.OPEN) continue
-    if (!client._authenticated || now >= client._validatedUntil) continue
+    if (!client._authenticated) continue
+    if (now >= client._validatedUntil) {
+      closeStaleAuthorization(client)
+      continue
+    }
     if (excludeSessionId && client._sessionId && client._sessionId === excludeSessionId) continue
     const matchesCanonicalUser = Boolean(targetUserId && client._userIds?.has(targetUserId))
     if (sendRaw(client, serialized)) {
@@ -783,6 +859,9 @@ app.get('/internal/metrics', (req, res) => {
     rateLimitDrops: gatewayMetrics.rateLimitDrops,
     connectionLimitRejections: gatewayMetrics.connectionLimitRejections,
     authFailures: gatewayMetrics.authFailures,
+    apiChecksInFlight: apiChecks.active,
+    apiChecksQueued: apiChecks.waiting.length,
+    apiCheckQueueTimeouts: gatewayMetrics.apiCheckQueueTimeouts,
     eventLoopLagP95Ms: Number((eventLoopMonitor.percentile(95) / 1e6).toFixed(2)),
     memoryRssBytes: mem.rss,
     memoryHeapUsedBytes: mem.heapUsed,
@@ -823,6 +902,10 @@ app.get('/internal/metrics', (req, res) => {
     `novvin_realtime_rate_limit_drops_total ${snapshot.rateLimitDrops}`,
     '# TYPE novvin_realtime_connection_limit_rejections_total counter',
     `novvin_realtime_connection_limit_rejections_total ${snapshot.connectionLimitRejections}`,
+    '# TYPE novvin_realtime_api_checks_queued gauge',
+    `novvin_realtime_api_checks_queued ${snapshot.apiChecksQueued}`,
+    '# TYPE novvin_realtime_api_check_queue_timeouts_total counter',
+    `novvin_realtime_api_check_queue_timeouts_total ${snapshot.apiCheckQueueTimeouts}`,
     '# TYPE novvin_realtime_event_loop_lag_p95_ms gauge',
     `novvin_realtime_event_loop_lag_p95_ms ${snapshot.eventLoopLagP95Ms}`,
     '# TYPE novvin_realtime_memory_rss_bytes gauge',

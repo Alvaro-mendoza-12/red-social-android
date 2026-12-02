@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-02T22:35:26.597460+00:00",
-  "baseCommit": "ca63d7a3baebb8125c6f693fba113d2777ed3249",
+  "generatedAtUtc": "2026-12-02T23:09:38.035977+00:00",
+  "baseCommit": "cec6926d33344e05a49204d5e9ebc4c3b25c55fb",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,8 +10,8 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3431,
-    "code-read": 1159,
+    "pending": 3430,
+    "code-read": 1164,
     "partial": 339
   },
   "countsByPhase": {
@@ -26,12 +26,12 @@
       "partial": 34
     },
     "server": {
-      "pending": 715,
+      "pending": 714,
       "partial": 56,
-      "code-read": 223
+      "code-read": 227
     },
     "tooling-and-other": {
-      "code-read": 45,
+      "code-read": 46,
       "pending": 134,
       "partial": 11
     },
@@ -23459,7 +23459,7 @@
     {
       "file": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "debbcc350d77ef02a576ca48c22814a2dc60f054",
+      "gitBlobId": "863c288bc67509c94a783d48a19cc26d09d95cef",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -26849,9 +26849,9 @@
     {
       "file": "infrastructure/local-fallback/api/src/server.js",
       "phase": "server",
-      "gitBlobId": "bdfa0fa4f994c02b243161ea63d4fe0eab7a0090",
+      "gitBlobId": "1876887217f15d128bec1c9633dd2265b6169591",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/226-capacidad-conmutacion-y-ci-2026-11-20.md",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -28831,6 +28831,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "infrastructure/local-fallback/api/tests/storage-upload-rate-limit-scope.test.js",
+      "phase": "server",
+      "gitBlobId": "937d73d312ad3b3351ab90f3741e3434172266ca",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "infrastructure/local-fallback/api/tests/storage-url-canonicalization.test.js",
       "phase": "server",
       "gitBlobId": "d9b12344e97cfae365471e99c3294e7a6fb06e65",
@@ -29477,8 +29485,10 @@
     {
       "file": "infrastructure/local-fallback/realtime-gateway/package.json",
       "phase": "server",
-      "gitBlobId": "ae740b4785ce0d1a3549de370d8d86fdf0fced9f",
-      "reviewStatus": "pending"
+      "gitBlobId": "73bd889135e56cbbd6c6501139fa2037b2fce007",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/realtime-gateway/src/redis-resp-client.js",
@@ -29491,9 +29501,17 @@
     {
       "file": "infrastructure/local-fallback/realtime-gateway/src/server.js",
       "phase": "server",
-      "gitBlobId": "8e4d6fbd69453cf782debc819a29c1b5605edec5",
+      "gitBlobId": "1135be035dc34bd254002182df6aeb7fba5b106a",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/224-certificacion-independiente-2026-11-20.md",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "infrastructure/local-fallback/realtime-gateway/tests/api-check-admission.test.js",
+      "phase": "server",
+      "gitBlobId": "b33516691409520ca79dd9c6d8c68cdb7ebfc3a2",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -29526,6 +29544,14 @@
       "gitBlobId": "83f78a0d6eb5b60812a7c0dfb06d9f45c0b35b4c",
       "reviewStatus": "partial",
       "evidence": "docs/oficial/224-certificacion-independiente-2026-11-20.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "infrastructure/local-fallback/realtime-gateway/tests/stale-authorization.test.js",
+      "phase": "server",
+      "gitBlobId": "a364f91714ffbfb6d20fb5eaac04a31ba427c9ef",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -32346,6 +32372,14 @@
       "file": "tools/loadtest/run-local-light-capacity-check.mjs",
       "phase": "tooling-and-other",
       "gitBlobId": "244c71fc8f792c4421eadc4ec1fd6ae31f64f855",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "tools/loadtest/run-realtime-gateway-capacity.mjs",
+      "phase": "tooling-and-other",
+      "gitBlobId": "968313e92eda2995b1e4bad94dce64c165906c20",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
