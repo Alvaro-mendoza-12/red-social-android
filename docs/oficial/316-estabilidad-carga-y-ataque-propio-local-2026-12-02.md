@@ -280,7 +280,7 @@ IP (en producción 200 por IP cliente).
   (~150 por segundo de media) solo para mantener las conexiones, proporcional a usuarios
   conectados × canales.
 
-### Tormenta de reconexión — hallazgo reproducido y corregido (sin publicar)
+### Tormenta de reconexión — hallazgo reproducido y corregido (publicado en `3325e68a`)
 
 Todas las conexiones caen y vuelven a la vez (como tras reiniciar el gateway o un corte
 de red).
@@ -333,3 +333,43 @@ de red).
   reconecta y resincroniza. Prueba nueva `tests/stale-authorization.test.js`: gateway
   publicado 1/3 (`4401` y evento perdido sin cierre), con el cambio 3/3. `npm test` del
   gateway: 7/7; bus de Redis 1/1.
+
+### Limitador de trozos TUS — publicado en `3325e68a`
+
+El bloque propuesto se aplicó a `server.js` de la API (solo ese bloque; ningún otro cambio
+pendiente del archivo entró en el commit) con la prueba
+`api/tests/storage-upload-rate-limit-scope.test.js`: 0/2 con el `server.js` anterior,
+2/2 con el bloque. Batería completa de la API sobre el árbol íntegro extraído del
+candidato: 1.258 pruebas, 0 fallos, 71 omitidas por requerir PostgreSQL. Android (según la
+verificación de Codex recuperación): ante el 429 de TUS detiene el intento y conserva la
+sesión; en Videos reanuda desde el último offset, en adjuntos de chat el reintento
+explícito empieza de cero, lo que hacía más dañino el corte.
+
+## Cuarta ronda — servidor de señalización (llamadas, salas de voz, LIVE)
+
+**Hallazgo reproducido.** `signaling-server/index.js` valida cada conexión Socket.IO y
+cada ruta HTTP autenticada (`/turn-credentials`) contra `/v1/auth/me` sin límite global de
+concurrencia (solo 90 por minuto y por IP) y con plazo de 5 s. Además, en
+`resolveUbuntuUser`, **un timeout, un error de red o un 5xx de la API se informaba como
+`Invalid or expired bearer token`**, y las rutas HTTP respondían 401.
+
+- Prueba nueva `signaling-server/tests/identity-admission.test.js` (servidor real como
+  proceso hijo, API que atiende de una en una): con 80 peticiones simultáneas a
+  `/turn-credentials` y 80 ms por consulta, **el código publicado devolvió 401 "token
+  inválido" a 28 de 80 usuarios legítimos**; con una API que no responde a tiempo nunca
+  informaba "no disponible". Con el cambio: 80/80 correctas sin superar 4 consultas
+  abiertas, los fallos transitorios dan `503 IDENTITY_CHECK_UNAVAILABLE` y un token que la
+  API rechaza sigue siendo 401.
+- **Efecto en clientes:** Android (Call, Voice, LIVE) no cierra sesión ante
+  `connect_error`, pero reintenta por polling (otra consulta de identidad) y redescubre el
+  endpoint, multiplicando la carga cuando la API ya está saturada; ante un fallo de
+  `/turn-credentials` usa STUN y reintenta a los 30 s, igual con 401 que con 503. La web
+  mostraba en crudo el texto en inglés "Invalid or expired bearer token"; con el código
+  nuevo muestra su mensaje en español de reconexión.
+- **Corrección:** turnos acotados para la consulta de identidad
+  (`SIGNALING_API_CHECK_CONCURRENCY` 64, `SIGNALING_API_CHECK_QUEUE_MS` 15 s; el plazo de 5 s
+  cuenta desde el turno) y clasificación correcta: solo una respuesta 4xx de la API
+  rechaza el token; un timeout, un error de red, 408, 429 o 5xx es `503`.
+- `npm test` de `signaling-server`: 63/63 (2 omitidas por Redis real).
+- **Pendiente para la fase web:** un token realmente inválido sigue llegando a la web como
+  texto en inglés por `connect_error`; conviene un código estable y su traducción.

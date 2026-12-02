@@ -428,13 +428,62 @@ async function callUbuntuApi(path, options = {}) {
     return payload;
 }
 
+// Every Socket.IO connection and authenticated HTTP request checks its token
+// against the API. When calls, voice rooms and LIVE reconnect together, an
+// unbounded burst outlives the 5 s deadline and clients retry by polling and by
+// endpoint rediscovery, multiplying the load. Checks take turns instead; the
+// deadline starts with the turn and a check without a turn in time is reported
+// as unavailable, like any other temporary API failure.
+const identityCheckConcurrency = clampInt(process.env.SIGNALING_API_CHECK_CONCURRENCY, 64, 1, 1000);
+const identityCheckQueueMs = clampInt(process.env.SIGNALING_API_CHECK_QUEUE_MS, 15_000, 0, 60_000);
+const identityChecks = { active: 0, waiting: [] };
+
+function releaseIdentityCheckTurn() {
+    const next = identityChecks.waiting.shift();
+    if (!next) {
+        identityChecks.active -= 1;
+        return;
+    }
+    clearTimeout(next.timer);
+    next.resolve();
+}
+
+async function withIdentityCheckTurn(task) {
+    if (identityChecks.active < identityCheckConcurrency) {
+        identityChecks.active += 1;
+    } else {
+        await new Promise((resolve, reject) => {
+            const entry = { resolve };
+            entry.timer = setTimeout(() => {
+                const index = identityChecks.waiting.indexOf(entry);
+                if (index >= 0) identityChecks.waiting.splice(index, 1);
+                reject(Object.assign(new Error('IDENTITY_CHECK_QUEUE_TIMEOUT'), { status: 503 }));
+            }, identityCheckQueueMs);
+            identityChecks.waiting.push(entry);
+        });
+    }
+    try {
+        return await task();
+    } finally {
+        releaseIdentityCheckTurn();
+    }
+}
+
+// Only an answer from the API can reject a token. A timeout, network error,
+// 408, 429 or 5xx says nothing about the credential and must not reach clients
+// (or HTTP callers such as /turn-credentials) as 401 "invalid token".
+function isTemporaryIdentityFailure(error) {
+    const status = Number(error?.status);
+    return !Number.isInteger(status) || status === 408 || status === 429 || status >= 500;
+}
+
 async function resolveUbuntuUser(accessToken) {
     if (!accessToken) {
         return { error: 'Missing bearer token', status: 401 };
     }
 
     try {
-        const payload = await callUbuntuApi('/v1/auth/me', { accessToken });
+        const payload = await withIdentityCheckTurn(() => callUbuntuApi('/v1/auth/me', { accessToken }));
         const user = payload?.user;
         if (!user?.id) {
             return { error: 'Invalid Ubuntu auth response', status: 401 };
@@ -448,8 +497,11 @@ async function resolveUbuntuUser(accessToken) {
         return { user: { ...user, canonicalId } };
     } catch (error) {
         console.error('[SOCKET_DEBUG] [AUTH] Failed to validate bearer token with Ubuntu API:', diagnosticError(error));
+        if (isTemporaryIdentityFailure(error)) {
+            return { error: 'IDENTITY_CHECK_UNAVAILABLE', status: 503 };
+        }
         return {
-            error: error.status === 503 ? error.message : 'Invalid or expired bearer token',
+            error: 'Invalid or expired bearer token',
             status: error.status || 401
         };
     }
