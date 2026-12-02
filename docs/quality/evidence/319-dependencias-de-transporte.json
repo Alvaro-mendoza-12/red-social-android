@@ -1,0 +1,167 @@
+{
+  "observed": "2026-12-02",
+  "failingCiSource": "cec6926d33344e05a49204d5e9ebc4c3b25c55fb",
+  "ciRunIds": [
+    46987794564,
+    46987794319
+  ],
+  "auditTool": "npm 11.20.0, package-lock-only, all dependencies",
+  "components": {
+    "api": {
+      "knownAdvisories": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "resolvedVersionChanges": {
+        "node_modules/engine.io-client": {
+          "before": "6.6.6",
+          "after": "6.6.8"
+        },
+        "node_modules/fast-xml-builder": {
+          "before": "1.3.1",
+          "after": "1.3.2"
+        },
+        "node_modules/fast-xml-parser": {
+          "before": "5.12.0",
+          "after": "5.12.1"
+        },
+        "node_modules/socket.io-client": {
+          "before": "4.8.3",
+          "after": "4.8.4"
+        },
+        "node_modules/websocket-driver": {
+          "before": "0.7.5",
+          "after": "0.8.3"
+        },
+        "node_modules/websocket-extensions": {
+          "before": "0.1.4",
+          "after": "0.3.0"
+        },
+        "node_modules/ws": {
+          "before": "8.21.3",
+          "after": "8.23.1"
+        },
+        "node_modules/xml-naming": {
+          "before": "0.3.0",
+          "after": "0.3.1"
+        }
+      }
+    },
+    "realtime": {
+      "knownAdvisories": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "resolvedVersionChanges": {
+        "node_modules/ws": {
+          "before": "8.21.1",
+          "after": "8.23.1"
+        }
+      }
+    },
+    "signaling": {
+      "knownAdvisories": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "resolvedVersionChanges": {
+        "node_modules/engine.io": {
+          "before": "6.6.10",
+          "after": "6.6.13"
+        },
+        "node_modules/socket.io-adapter": {
+          "before": "2.5.8",
+          "after": "2.5.9"
+        },
+        "node_modules/ws": {
+          "before": "8.21.1",
+          "after": "8.23.1"
+        }
+      }
+    },
+    "web": {
+      "knownAdvisories": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "resolvedVersionChanges": {
+        "node_modules/chrome-remote-interface/node_modules/ws": {
+          "before": "7.5.13",
+          "after": "7.5.14"
+        },
+        "node_modules/cross-spawn": {
+          "before": "7.0.6",
+          "after": "7.1.2"
+        },
+        "node_modules/engine.io-client": {
+          "before": "6.6.6",
+          "after": "6.6.8"
+        },
+        "node_modules/engine.io-client/node_modules/ws": {
+          "before": "8.21.3",
+          "after": null
+        },
+        "node_modules/socket.io-client": {
+          "before": "4.8.3",
+          "after": "4.8.4"
+        },
+        "node_modules/terser": {
+          "before": "5.50.0",
+          "after": "5.51.3"
+        },
+        "node_modules/ws": {
+          "before": "8.22.0",
+          "after": "8.23.1"
+        }
+      }
+    }
+  },
+  "runtimeBefore": {
+    "api": {
+      "image": "sha256:7b9549ed192a3ca38fec4f0f80f321889ca1a89141f68188be6e724b4757ca85",
+      "packages": {
+        "engine.io-client": "6.6.6",
+        "fast-xml-parser": "5.12.0",
+        "socket.io-client": "4.8.3",
+        "websocket-driver": "0.7.5",
+        "ws": "8.21.3"
+      }
+    },
+    "realtime": {
+      "image": "sha256:be7705ac621841ec1207bf3b7eaa2a07c7490a33e120b2f80bb826fe9ff97c06",
+      "packages": {
+        "ws": "8.21.1"
+      }
+    },
+    "signaling": {
+      "image": "sha256:288e287ef7666d6fbe08d4d27c29ec6a9b12d5edfc5794fed32582bf42274e13",
+      "packages": {
+        "engine.io": "6.6.10",
+        "socket.io-adapter": "2.5.8",
+        "ws": "8.21.1"
+      }
+    }
+  },
+  "gatewayCompatibility": {
+    "source": "cec6926d",
+    "npmCi": true,
+    "npmTestExit": 0,
+    "ws": "8.23.1"
+  }
+}

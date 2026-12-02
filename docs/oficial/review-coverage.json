@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-02T23:16:52.868032+00:00",
-  "baseCommit": "3325e68a5eec4a95f39935f8ca1210ae92903190",
+  "generatedAtUtc": "2026-12-02T23:21:04.573917+00:00",
+  "baseCommit": "2f3ee416e8273453deee041769f36dd3acf075d5",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,9 +10,9 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3430,
-    "code-read": 1165,
-    "partial": 339
+    "pending": 3428,
+    "code-read": 1166,
+    "partial": 342
   },
   "countsByPhase": {
     "android": {
@@ -22,18 +22,18 @@
     },
     "documentation": {
       "pending": 763,
-      "code-read": 85,
+      "code-read": 87,
       "partial": 34
     },
     "server": {
-      "pending": 714,
-      "partial": 56,
-      "code-read": 227
+      "pending": 713,
+      "partial": 58,
+      "code-read": 226
     },
     "tooling-and-other": {
       "code-read": 47,
-      "pending": 134,
-      "partial": 11
+      "pending": 133,
+      "partial": 12
     },
     "web": {
       "partial": 90,
@@ -285,17 +285,17 @@
     {
       "file": "NoWing-web/package-lock.json",
       "phase": "web",
-      "gitBlobId": "1a94302527d5c5177f13d0da9af2b028ee45dc7e",
+      "gitBlobId": "0d56be36e42195f5ce7652dec82e42cd34657772",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/254-auditoria-web-y-juegos-2026-11-26.md",
+      "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/package.json",
       "phase": "web",
-      "gitBlobId": "837d2afb68cb2ea652414cd7ee7f4db1a3cbf69d",
+      "gitBlobId": "fb6f0b22250e5d98c6c63d4558aa3ef4b9724f5f",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/254-auditoria-web-y-juegos-2026-11-26.md",
+      "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23471,6 +23471,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "e7b4269b54869ecb8b8bf8793aeed9f9e48973f1",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/32-permisos-stickers-y-cierre-destacados-2026-09-18.md",
       "phase": "documentation",
       "gitBlobId": "a5b6fec921b79bca7fd3d1b7d33695ca62e7e9bf",
@@ -24959,6 +24967,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/quality/evidence/319-dependencias-de-transporte.json",
+      "phase": "documentation",
+      "gitBlobId": "2a2a7d858fa134ee2b197dda8e69279db4f79ab2",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/research/COMPETITIVE_BENCHMARK.md",
       "phase": "documentation",
       "gitBlobId": "b314877e00dd7354fb87330e2d08cbf2dde258ec",
@@ -25257,17 +25273,17 @@
     {
       "file": "infrastructure/local-fallback/api/package-lock.json",
       "phase": "server",
-      "gitBlobId": "2055163638bb2d471894b1d7386b7f80eb453d17",
+      "gitBlobId": "7b75a4e650c7176ccf05a29ea002bb5d5ddb0c13",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/125-live-participacion-y-recuperacion-2026-11-13.md",
+      "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/package.json",
       "phase": "server",
-      "gitBlobId": "6bd5ec25cf6bff949b126c4bb568b24757c40a97",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/220-certificacion-escalabilidad-multiinstancia-soak-cobertura-2026-11-19.md",
+      "gitBlobId": "cff25bd9c4573ce1d468d0176c6a00db200e51be",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -29479,8 +29495,10 @@
     {
       "file": "infrastructure/local-fallback/realtime-gateway/package-lock.json",
       "phase": "server",
-      "gitBlobId": "18671df44eff4b9c957c41d6e3fe68c80274463f",
-      "reviewStatus": "pending"
+      "gitBlobId": "69bc74ad45776b2eba271ed831c8b0b25caa5e75",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/realtime-gateway/package.json",
@@ -30557,8 +30575,10 @@
     {
       "file": "signaling-server/package-lock.json",
       "phase": "tooling-and-other",
-      "gitBlobId": "28772134fdbf62dc19d46058b2eac584ac7e7394",
-      "reviewStatus": "pending"
+      "gitBlobId": "31763378b602fe388d4cc4f116fae140e5a0b36f",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "signaling-server/package.json",
