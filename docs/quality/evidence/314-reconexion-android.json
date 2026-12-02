@@ -1,0 +1,389 @@
+{
+  "dateBogota": "2026-12-02",
+  "baselineAppCommit": "3044440ac2d972726fe63293429ec1b270627bc9",
+  "baselineReviewCommit": "289e154d581b3b48d15081a3e976e4309cd20012",
+  "candidateTransportGitBlob": "e0910c9c069a21ee50760b721de525272cf75acf",
+  "scope": "Synthetic WebSocket events. JVM over loopback and Android ART over adb reverse. Public network probes used separate temporary instrumentation on one Moto g04.",
+  "jvm": {
+    "baselineTests": 19,
+    "baselineFailures": 3,
+    "finalTests": 26,
+    "finalFailures": 0
+  },
+  "wire": {
+    "baselineJvm": {
+      "clients": 12,
+      "outageMs": 24000,
+      "attemptsWhileUnavailable": 312,
+      "perSecond": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        24,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        16,
+        20,
+        12,
+        12,
+        12
+      ],
+      "recoveredSubscriptions": 12,
+      "recoveryMs": [
+        500,
+        501,
+        507,
+        507,
+        541,
+        542,
+        542,
+        542,
+        558,
+        559,
+        559,
+        575
+      ]
+    },
+    "intermediate30sJvm": {
+      "clients": 12,
+      "outageMs": 24000,
+      "attemptsWhileUnavailable": 48,
+      "perSecond": [
+        0,
+        12,
+        0,
+        4,
+        8,
+        0,
+        0,
+        2,
+        2,
+        4,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        4,
+        2,
+        2
+      ],
+      "recoveredSubscriptions": 12,
+      "recoveryMs": [
+        10793,
+        11075,
+        12627,
+        13227,
+        13355,
+        15301,
+        16124,
+        17637,
+        22438,
+        23243,
+        23799,
+        24222
+      ]
+    },
+    "final8sJvm": {
+      "clients": 12,
+      "outageMs": 24000,
+      "attemptsWhileUnavailable": 60,
+      "perSecond": [
+        1,
+        11,
+        1,
+        3,
+        8,
+        0,
+        1,
+        0,
+        2,
+        3,
+        4,
+        2,
+        1,
+        1,
+        0,
+        3,
+        5,
+        2,
+        2,
+        1,
+        5,
+        1,
+        3,
+        0
+      ],
+      "recoveredSubscriptions": 12,
+      "recoveryMs": [
+        1239,
+        1267,
+        1556,
+        1736,
+        2500,
+        2608,
+        2666,
+        3212,
+        3896,
+        4397,
+        4984,
+        5779
+      ]
+    },
+    "final8sMoto": {
+      "clients": 12,
+      "outageMs": 24000,
+      "attemptsWhileUnavailable": 57,
+      "perSecond": [
+        0,
+        12,
+        0,
+        4,
+        8,
+        0,
+        0,
+        0,
+        2,
+        2,
+        7,
+        1,
+        0,
+        0,
+        2,
+        3,
+        2,
+        3,
+        3,
+        1,
+        1,
+        3,
+        2,
+        1
+      ],
+      "recoveredSubscriptions": 12,
+      "recoveryMs": [
+        40,
+        111,
+        587,
+        1249,
+        2359,
+        2616,
+        2619,
+        2893,
+        3003,
+        5118,
+        5403,
+        5626
+      ]
+    }
+  },
+  "phone": {
+    "model": "Moto g04",
+    "androidApi": 34,
+    "installedApplicationVersion": "9.2.10 (203)",
+    "initialPublicProbeDebugFixture": {
+      "defaultDomain": "novvin-qa.invalid",
+      "health": "timeout",
+      "ready": "timeout"
+    },
+    "releaseDnsFirstRun": {
+      "wifi": {
+        "transport": "wifi",
+        "requestedTransport": true,
+        "validatedAtStart": true,
+        "osDns": "CGNAT",
+        "releaseDns": "publicIPv4,publicIPv4",
+        "dnsMs": 390,
+        "/health": {
+          "http": 200,
+          "ok": true,
+          "ms": 1794
+        },
+        "/ready": {
+          "http": 200,
+          "ok": true,
+          "capabilities": 26,
+          "ms": 278
+        }
+      },
+      "cell": {
+        "transport": "cell",
+        "requestedTransport": true,
+        "validatedAtStart": false,
+        "osDns": "publicIPv4,publicIPv4",
+        "releaseDns": "publicIPv4,publicIPv4",
+        "dnsMs": 9,
+        "/health": {
+          "error": "InterruptedIOException",
+          "ms": 12016
+        },
+        "/ready": {
+          "error": "InterruptedIOException",
+          "ms": 12006
+        }
+      }
+    },
+    "releaseDnsWithControls": {
+      "wifi": {
+        "transport": "wifi",
+        "requestedTransport": true,
+        "validatedAtStart": true,
+        "validatedWithin12s": true,
+        "osDns": "CGNAT",
+        "releaseDns": "publicIPv4,publicIPv4",
+        "dnsMs": 496,
+        "/health": {
+          "http": 200,
+          "ok": true,
+          "ms": 1060,
+          "events": [
+            "dns:10",
+            "tcp:10",
+            "tls:118",
+            "sent:687"
+          ]
+        },
+        "/ready": {
+          "http": 200,
+          "ok": true,
+          "capabilities": 26,
+          "ms": 254,
+          "events": [
+            "sent:4"
+          ]
+        },
+        "marca": {
+          "http": 200,
+          "ms": 710,
+          "events": [
+            "dns:2",
+            "tcp:289",
+            "tls:309",
+            "sent:366"
+          ]
+        },
+        "controlAndroid": {
+          "http": 204,
+          "ms": 489,
+          "events": [
+            "dns:3",
+            "tcp:16",
+            "tls:126",
+            "sent:266"
+          ]
+        },
+        "validatedAtEnd": true
+      },
+      "cell": {
+        "transport": "cell",
+        "requestedTransport": true,
+        "validatedAtStart": false,
+        "validatedWithin12s": false,
+        "osDns": "publicIPv4,publicIPv4",
+        "releaseDns": "publicIPv4,publicIPv4",
+        "dnsMs": 9,
+        "/health": {
+          "error": "InterruptedIOException",
+          "ms": 12014,
+          "events": [
+            "dns:18",
+            "tcp:21",
+            "tls:371",
+            "SocketTimeoutException:6383",
+            "tcp:6384",
+            "tls:6540",
+            "SocketException:12012"
+          ]
+        },
+        "/ready": {
+          "error": "InterruptedIOException",
+          "ms": 12005,
+          "events": [
+            "dns:2",
+            "tcp:2",
+            "tls:146",
+            "SocketTimeoutException:6155",
+            "tcp:6155",
+            "tls:6318",
+            "SocketException:12005"
+          ]
+        },
+        "marca": {
+          "error": "SocketTimeoutException",
+          "ms": 6282,
+          "events": [
+            "dns:4",
+            "tcp:201",
+            "tls:263",
+            "SocketTimeoutException:6281"
+          ]
+        },
+        "controlAndroid": {
+          "error": "SocketTimeoutException",
+          "ms": 6139,
+          "events": [
+            "dns:5",
+            "tcp:53",
+            "tls:122",
+            "SocketTimeoutException:6139"
+          ]
+        },
+        "validatedAtEnd": false
+      }
+    }
+  },
+  "desktopPublic": [
+    {
+      "ruta": "/health",
+      "utc": "2026-12-02T22:04:07.6552317Z",
+      "codigo": 200,
+      "ms": 1054,
+      "ok": true,
+      "capacidades": 0,
+      "campos": [
+        "ok",
+        "service",
+        "version",
+        "time",
+        "pushNotifications"
+      ]
+    },
+    {
+      "ruta": "/ready",
+      "utc": "2026-12-02T22:04:07.8458737Z",
+      "codigo": 200,
+      "ms": 134,
+      "ok": true,
+      "capacidades": 26,
+      "campos": [
+        "ok",
+        "service",
+        "version",
+        "release",
+        "storageScan",
+        "capabilities",
+        "databaseTime",
+        "pushNotifications"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 00 — Contexto y estado actual
 
-## Estado vigente al 1 de diciembre de 2026
+## Estado vigente al 2 de diciembre de 2026
 
 | Superficie | Última comprobación y alcance |
 | --- | --- |
@@ -12,6 +12,8 @@
 | Verificación integral | Se mantiene abierta la [revisión de Android](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) antes de la revisión integral web. El rendimiento bajo carga sostenida y los recorridos físicos autenticados siguen pendientes. |
 
 Las correcciones confirmadas se publican en `main` y `feature/live-gifts` con árboles iguales. Sigue vigente la coordinación por `COORDINACION_IA.md` y el alcance de cada rama indicado en los acuerdos del proyecto.
+
+La revisión del 2 de diciembre corrigió la reconexión de Android durante cortes de tiempo real. El Moto g04 recuperó las 12 suscripciones del ensayo y alcanzó el servidor público por Wi‑Fi. La red celular quedó sin validar durante la prueba. La APK 203 precede al ajuste. [Resultados de conectividad y alcance](314-reconexion-android-y-redes-del-moto-2026-12-02.md)
 
 Los apartados siguientes registran mediciones y entregas históricas con su alcance original.
 

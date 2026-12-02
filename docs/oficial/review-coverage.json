@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-02T22:32:42.838637+00:00",
-  "baseCommit": "3e30c46f7e2832b61922c86c4f08016daa9853a7",
+  "generatedAtUtc": "2026-12-02T22:35:26.597460+00:00",
+  "baseCommit": "ca63d7a3baebb8125c6f693fba113d2777ed3249",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,18 +11,18 @@
   },
   "counts": {
     "pending": 3431,
-    "code-read": 1156,
+    "code-read": 1159,
     "partial": 339
   },
   "countsByPhase": {
     "android": {
       "pending": 1353,
-      "code-read": 671,
+      "code-read": 672,
       "partial": 148
     },
     "documentation": {
       "pending": 763,
-      "code-read": 83,
+      "code-read": 85,
       "partial": 34
     },
     "server": {
@@ -7795,9 +7795,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/UbuntuRealtimeClient.kt",
       "phase": "android",
-      "gitBlobId": "08891b7c8db95e4b1788565b0dc5fd1b2db846cd",
+      "gitBlobId": "e0910c9c069a21ee50760b721de525272cf75acf",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/125-live-participacion-y-recuperacion-2026-11-13.md",
+      "evidence": "docs/oficial/314-reconexion-android-y-redes-del-moto-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -16077,6 +16077,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "app/src/test/java/conectate/com/data/localfallback/UbuntuRealtimeReconnectTest.kt",
+      "phase": "android",
+      "gitBlobId": "26804414c27f7b7af3eee8c544588f662db7d443",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/314-reconexion-android-y-redes-del-moto-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/test/java/conectate/com/data/localfallback/UbuntuRealtimeSubscriptionsTest.kt",
       "phase": "android",
       "gitBlobId": "a2c3ec55b21b53835fb7b358ebdcfa027e2084df",
@@ -21969,9 +21977,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "c0ecaab2a626281a1c9c0035559f0d67c9a9b9b5",
+      "gitBlobId": "653a9d04ba45886ea35da6807ea0fe5e8a78b5c9",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "evidence": "docs/oficial/314-reconexion-android-y-redes-del-moto-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23432,6 +23440,14 @@
       "gitBlobId": "641ee622fd6892b47579dd4ba6a42156ac9af73b",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/314-reconexion-android-y-redes-del-moto-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "c6932757cba8cfac29150a3c2603ea7be8818cde",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/314-reconexion-android-y-redes-del-moto-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -24932,6 +24948,14 @@
       "gitBlobId": "dbd52d9d79cef7050b76d06b032b156ba6de36a1",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/138-tonos-android-y-web-desplegada-2026-11-14.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/314-reconexion-android.json",
+      "phase": "documentation",
+      "gitBlobId": "a44cb737ade869d900dc0bb37a50a9cb3825154d",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/314-reconexion-android-y-redes-del-moto-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

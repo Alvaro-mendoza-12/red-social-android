@@ -1,11 +1,15 @@
 package conectate.com.data.localfallback
 
+import android.os.SystemClock
 import android.util.Log
+import conectate.com.core.concurrency.nextRetryDelayMs
 import conectate.com.core.network.PublicBackendDns
 import conectate.com.data.supabase.AuthService
 import conectate.com.data.supabase.AuthSessionLease
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -26,8 +30,10 @@ import okhttp3.Request
 import okhttp3.Response
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.random.Random
 
 data class UbuntuRealtimeEnvelope(
     val channel: String,
@@ -43,7 +49,18 @@ class UbuntuRealtimeClient internal constructor(
     private val currentAccessToken: () -> String?,
     private val commitOwner: (AuthSessionLease, () -> Unit) -> Boolean,
     private val openSocket: (Request, WebSocketListener) -> WebSocket,
+    private val scope: CoroutineScope,
+    private val elapsedMs: () -> Long,
+    private val random: Random,
 ) {
+    internal constructor(
+        captureOwner: () -> AuthSessionLease,
+        currentAccessToken: () -> String?,
+        commitOwner: (AuthSessionLease, () -> Unit) -> Boolean,
+        openSocket: (Request, WebSocketListener) -> WebSocket,
+    ) : this(captureOwner, currentAccessToken, commitOwner, openSocket,
+        CoroutineScope(SupervisorJob() + Dispatchers.IO), SystemClock::elapsedRealtime, Random.Default)
+
     @Inject constructor(auth: AuthService) : this(
         auth::captureAccountLease, auth::getAccessToken, auth::commitForAccountLease,
         OkHttpClient.Builder().dns(PublicBackendDns).build()::newWebSocket,
@@ -54,8 +71,11 @@ class UbuntuRealtimeClient internal constructor(
         // The gateway accepts four concurrent authorization checks. Leave a slot
         // for the completion of an acknowledgement already travelling to us.
         private const val MAX_PENDING_SUBSCRIPTIONS = 3
+        private const val INITIAL_RETRY_WINDOW_MS = 1_800L
+        private const val MAX_RETRY_WINDOW_MS = 8_000L
+        private const val STABLE_CONNECTION_MS = 30_000L
+        private val rejectedTokens = setOf("SESSION_EXPIRED", "WEB_SESSION_REVOKED", "UNAUTHORIZED")
     }
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val json = Json { ignoreUnknownKeys = true }
     // Desired rooms survive a token refresh. The remaining sets belong only to
     // the current connection and are accessed under the transport monitor.
@@ -70,7 +90,10 @@ class UbuntuRealtimeClient internal constructor(
         _events.onSubscription(action).filter(::isCurrent)
 
     @Volatile private var socket: WebSocket? = null
-    private var socketReady = false
+    private var connectedAtMs: Long? = null
+    private var reconnectJob: Job? = null
+    private var retryWindowMs = INITIAL_RETRY_WINDOW_MS
+    private var credentialRejected = false
     @Volatile private var accessToken = ""
     @Volatile private var socketGeneration = 0L
     @Volatile private var userSubscriptionGeneration = 0L
@@ -94,7 +117,11 @@ class UbuntuRealtimeClient internal constructor(
         socketGeneration++
         val previous = socket
         socket = null
-        socketReady = false
+        connectedAtMs = null
+        reconnectJob?.cancel()
+        reconnectJob = null
+        retryWindowMs = INITIAL_RETRY_WINDOW_MS
+        credentialRejected = false
         clearConnectionSubscriptionsLocked()
         previous?.close(1000, reason)
     }
@@ -174,7 +201,7 @@ class UbuntuRealtimeClient internal constructor(
     }.toString()
 
     private fun drainSubscriptionsLocked() {
-        if (!socketReady) return
+        if (connectedAtMs == null) return
         val transport = socket ?: return
         for (channel in subscribedChannels) {
             if (awaitingSubscriptions.size >= MAX_PENDING_SUBSCRIPTIONS) break
@@ -197,7 +224,7 @@ class UbuntuRealtimeClient internal constructor(
                 deniedSubscriptions.remove(clean)
                 // An outstanding authorization still occupies a gateway slot.
                 // Release it on its reply and undo any late successful join.
-                if (socketReady) socket?.send(command("unsubscribe", clean))
+                if (connectedAtMs != null) socket?.send(command("unsubscribe", clean))
             }
         }
     }
@@ -209,7 +236,7 @@ class UbuntuRealtimeClient internal constructor(
     }
 
     private fun ensureConnectedLocked(owner: AuthSessionLease) {
-        if (socket != null) return
+        if (socket != null || reconnectJob != null || credentialRejected) return
         val url = wsUrlLocked() ?: return
         val generation = ++socketGeneration
         val connectionToken = accessToken
@@ -224,28 +251,72 @@ class UbuntuRealtimeClient internal constructor(
 
             override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
                 Log.w(TAG, "socket failure", t)
-                if (!detachCurrentSocket(webSocket, generation, connectionToken)) return
-                scope.launch { RuntimeBackendEndpoint.refreshAfterEndpointFailure(); delay(900); reconnectIfCurrent(owner) }
+                if (response != null && (response.code == 429 || response.code == 503)) {
+                    // The gateway answered. Respect its pause without triggering endpoint discovery.
+                    endConnection(webSocket, generation, owner, minWaitMs = retryAfterMs(response))
+                } else {
+                    endConnection(webSocket, generation, owner, failedUrl = request.url.toString())
+                }
+            }
+
+            override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
+                // 1005 represents a close frame without a status and cannot be sent on the wire.
+                webSocket.close(if (code == 1005) 1000 else code, null)
             }
 
             override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
-                if (!detachCurrentSocket(webSocket, generation, connectionToken)) return
-                scope.launch { delay(900); reconnectIfCurrent(owner) }
+                val rejected = code == 4401 && reason in rejectedTokens
+                endConnection(webSocket, generation, owner, rejected = rejected)
             }
         })
     }
 
-    private fun reconnectIfCurrent(owner: AuthSessionLease) = forOwner(owner) {
-        if (accountOwner?.sameVisit(owner) == true) ensureConnectedLocked(owner)
+    private fun retryAfterMs(response: Response): Long {
+        val value = response.header("Retry-After")?.trim() ?: return 0L
+        value.toLongOrNull()?.let { return TimeUnit.SECONDS.toMillis(it.coerceAtLeast(0L)) }
+        val date = response.headers.getDate("Retry-After") ?: return 0L
+        return (date.time - System.currentTimeMillis()).coerceAtLeast(0L)
     }
 
-    @Synchronized private fun detachCurrentSocket(webSocket: WebSocket, generation: Long, token: String): Boolean {
-        if (socket !== webSocket || socketGeneration != generation || accessToken != token) return false
-        socketGeneration++
+    @Synchronized private fun endConnection(
+        webSocket: WebSocket, generation: Long, owner: AuthSessionLease,
+        failedUrl: String? = null, rejected: Boolean = false, minWaitMs: Long = 0L,
+    ) {
+        if (socket !== webSocket || socketGeneration != generation) return
+        val retryGeneration = ++socketGeneration
         socket = null
-        socketReady = false
+        // A short-lived authenticated handshake during a flapping outage should keep its backoff.
+        val readySince = connectedAtMs
+        if (readySince != null && elapsedMs() - readySince >= STABLE_CONNECTION_MS) {
+            retryWindowMs = INITIAL_RETRY_WINDOW_MS
+        }
+        connectedAtMs = null
         clearConnectionSubscriptionsLocked()
-        return true
+        credentialRejected = rejected
+        if (rejected) return
+
+        val jitterMs = random.nextLong(retryWindowMs / 2, retryWindowMs + 1)
+        val waitMs = minWaitMs.coerceAtMost(Long.MAX_VALUE - jitterMs) + jitterMs
+        retryWindowMs = nextRetryDelayMs(retryWindowMs, MAX_RETRY_WINDOW_MS)
+        reconnectJob = scope.launch {
+            delay(waitMs)
+            if (!owner.isCurrent()) return@launch
+            if (failedUrl != null) {
+                try {
+                    RuntimeBackendEndpoint.refreshAfterEndpointFailure(failedUrl)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (failure: Exception) {
+                    Log.w(TAG, "Endpoint discovery failed during reconnect", failure)
+                }
+            }
+            forOwner(owner) {
+                if (socketGeneration == retryGeneration) {
+                    reconnectJob = null
+                    ensureConnectedLocked(owner)
+                }
+            }
+        }
     }
 
     internal suspend fun publishAcceptedEnvelope(envelope: UbuntuRealtimeEnvelope) {
@@ -257,7 +328,7 @@ class UbuntuRealtimeClient internal constructor(
             val root = json.parseToJsonElement(text).jsonObject
             val type = root["type"]?.jsonPrimitive?.contentOrNull
             if (type == "connected") {
-                socketReady = true
+                if (connectedAtMs == null) connectedAtMs = elapsedMs()
                 drainSubscriptionsLocked()
                 return
             }
