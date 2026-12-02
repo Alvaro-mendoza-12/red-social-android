@@ -18,13 +18,15 @@ internal class StorageUploadHttpException(
         get() = statusCode == 409 || (statusCode in 500..599 && statusCode != 503)
 }
 
+internal const val STORAGE_UPLOAD_TOO_LARGE_MESSAGE = "El archivo supera el tamaño permitido. Selecciona uno más pequeño."
+
 private val uploadRequestIdPattern = Regex("[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}")
 
 internal fun Response.storageUploadFailure(fallbackMessage: String): StorageUploadHttpException {
     val message = when (code) {
         401 -> "Tu sesión venció. Inicia sesión y vuelve a subir el archivo."
         403 -> "No tienes permiso para subir este archivo."
-        413 -> "El archivo supera el tamaño permitido. Selecciona uno más pequeño."
+        413 -> STORAGE_UPLOAD_TOO_LARGE_MESSAGE
         415, 422 -> "No pudimos validar el archivo. Selecciona otro archivo compatible."
         429 -> "Hay demasiadas subidas en este momento. Espera antes de volver a intentarlo."
         503 -> "Las subidas están temporalmente interrumpidas. Vuelve a intentarlo más tarde."

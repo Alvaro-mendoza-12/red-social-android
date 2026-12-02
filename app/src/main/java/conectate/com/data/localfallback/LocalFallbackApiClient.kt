@@ -43,6 +43,8 @@ import conectate.com.data.model.Video
 import conectate.com.data.model.VideoComment
 import conectate.com.data.model.VoiceParticipant
 import conectate.com.data.model.VoiceRoom
+import conectate.com.data.supabase.STORAGE_UPLOAD_TOO_LARGE_MESSAGE
+import conectate.com.data.supabase.StorageUploadHttpException
 import conectate.com.data.supabase.SupabaseConfig
 import conectate.com.domain.auth.PasswordResetConfirmedNeedsSignInException
 import io.ktor.client.plugins.timeout
@@ -6544,7 +6546,7 @@ class LocalFallbackApiClient @Inject constructor(
                 if (StorageUploadPolicy.isUnsupportedRawRoute(
                         response.status.value, error.error, reportedPath, requestedPath
                     )) Result.failure(StorageRawRouteUnavailableException())
-                else Result.failure(toException(response, error))
+                else Result.failure(toStorageUploadException(response, error))
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -6593,7 +6595,7 @@ class LocalFallbackApiClient @Inject constructor(
             if (response.status.isSuccess()) {
                 Result.success(json.decodeFromString<LocalFallbackStorageResponse>(body).`object`.normalized())
             } else {
-                Result.failure(toException(response, decodeError(body)))
+                Result.failure(toStorageUploadException(response, decodeError(body)))
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -6601,6 +6603,13 @@ class LocalFallbackApiClient @Inject constructor(
             Result.failure(error)
         }
     }
+
+    private fun toStorageUploadException(response: HttpResponse, error: LocalFallbackErrorResponse): Exception =
+        if (response.status.value == 413) {
+            StorageUploadHttpException(response.status.value, STORAGE_UPLOAD_TOO_LARGE_MESSAGE)
+        } else {
+            toException(response, error)
+        }
 
     suspend fun downloadPublicFile(url: String): Result<ByteArray> {
         if (!isConfigured) return Result.failure(Exception("Servidor Ubuntu no configurado."))
