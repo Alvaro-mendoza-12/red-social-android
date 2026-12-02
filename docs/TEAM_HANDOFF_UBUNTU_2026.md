@@ -1,5 +1,6 @@
 # Handoff tecnico para equipo de desarrollo
 
+El [índice oficial](oficial/README.md) y el [estado por plataforma](oficial/00-contexto-y-estado.md) son las referencias de entrada del equipo. Sus guías enlazan los clientes, la API, las pruebas y las entregas. Lee los ejemplos fechados de este documento para entender el traspaso original.
 Fecha de ultima revision: 2026-06-18
 Alcance: Android, web y backend Ubuntu de Conectate.
 Objetivo: que un equipo nuevo pueda entender el estado real del proyecto, levantarlo, validarlo y continuar el desarrollo sin depender de conocimiento oral.

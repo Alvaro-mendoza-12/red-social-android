@@ -1,5 +1,6 @@
 # 03 — Backend Ubuntu / servidor mini PC
 
+La [entrega operativa 313](313-entrega-android-203-y-operacion-2026-12-01.md) registra la imagen activa verificada para el ajuste de borrado y la comprobación de `/ready`. Para identificar el servicio usa el [runbook de Ubuntu](06-operaciones-runbook.md). Las mediciones de host y capacidad que siguen están fechadas.
 El backend Ubuntu es el servidor principal de Conéctate. Corre sobre una mini PC con Ubuntu Server, Docker Compose y servicios systemd/watchdog.
 
 El [cierre 90 del 29/10](90-cierre-produccion-red-y-presupuesto-2026-10-29.md) comprueba 14 contenedores operativos, canario público correcto, restauración aislada de 256 tablas del respaldo externo y ausencia de vulnerabilidades npm conocidas en la imagen API activa. Confirma enlace Ethernet a 100 Mbps con NIC gigabit, registra un timeout SMTP transitorio seguido de autenticación correcta y mantiene los retiros desactivados. No despliega la optimización SQL candidata ni modifica el ingreso Funnel; el documento detalla dominio, presupuesto y límites de crecimiento.
@@ -431,4 +432,3 @@ La huella desplegada es
 `docker compose config --quiet`, el estado saludable de los ocho servicios y
 `/ready` directo/edge se comprobaron después de recrearlos. No hace falta
 reiniciar todo el host para aplicar un cambio de un único módulo.
-

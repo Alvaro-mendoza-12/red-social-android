@@ -2,7 +2,13 @@
 
 Este es un avance de correcciones comprobadas, no el cierre de la revisión integral ni una declaración de que toda la aplicación esté lista. Se continúa primero en Android. La revisión 100 ya registró la reparación de documentos de la web y la comprobación de 20 formatos; ese recorrido y el historial con personas y grupos se revalidarán en la fase web, después del móvil.
 
-## Estado vigente — 15 de noviembre de 2026
+## Estado vigente — 1 de diciembre de 2026
+
+El [estado por plataforma](00-contexto-y-estado.md) resume la candidata Android firmada **9.2.10 (203)**, la web y el servidor. La [entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md) documenta huellas, arranque y verificación de administración. La [revisión 312](312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md) contiene la evidencia focalizada de Juegos.
+
+Las correcciones del 30 de noviembre cubren [encontrar la solicitud de eliminación](307-encontrar-la-solicitud-de-eliminacion-android-2026-11-30.md), [conservar el borrador de Soporte](308-conservar-el-borrador-al-contactar-a-soporte-2026-11-30.md), [la propiedad de las sesiones web](310-sesiones-web-y-cambio-de-cuenta-en-android-2026-11-30.md) y [los destinos de privacidad y eliminación](311-enlaces-legales-en-el-dominio-de-novvin-2026-11-30.md). La revisión integral de Android y los recorridos autenticados en dispositivos físicos siguen abiertos. El [registro de cobertura](review-coverage.json) vincula el nivel de lectura con la huella de cada archivo. Las pruebas y los despliegues se acreditan en sus informes.
+
+## Evidencia histórica de las revisiones anteriores
 
 La [continuación 161 retomada](161-stickers-visibilidad-y-recuperacion-2026-11-15.md) corrige callbacks de visibilidad obsoletos y añade recuperación acotada de fallos transitorios de medios, conservando identidad, permisos y capacidades de un uso. Aprueba 1.304 pruebas web, build y selector con 24/24 imágenes en tres anchos con datos ficticios. Despliegue y sesión real del propietario, un rechazo de catálogo, APK actualizada y revisión integral siguen pendientes.
 

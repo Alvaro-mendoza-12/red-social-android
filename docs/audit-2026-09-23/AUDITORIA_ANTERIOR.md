@@ -4,8 +4,8 @@
 > representa el estado actual del proyecto. Contiene hallazgos, versiones y
 > resultados de dependencias que fueron corregidos o reemplazados posteriormente.
 > Para el estado vigente de `feature/live-gifts`, prioridades y evidencia ejecutada,
-> consulta la [auditoría extrema oficial](docs/oficial/15-auditoria-extrema-2026-08-24.md)
-> y la [auditoría técnica más reciente](docs/AUDITORIA_TECNICA_2026-08-25.md).
+> consulta la [auditoría extrema oficial](../oficial/15-auditoria-extrema-2026-08-24.md)
+> y la [auditoría técnica más reciente](../AUDITORIA_TECNICA_2026-08-25.md).
 
 > **Tipo:** Auditoría de arquitectura de software senior, pre-lanzamiento a miles de usuarios.
 > **Fecha:** 2026-07-19

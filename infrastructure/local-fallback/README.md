@@ -1,16 +1,6 @@
 # Conectate Ubuntu Backend
 
-Fecha de ultima revision documental: 2026-06-18.
-
-Servidor local para mantener Conectate operando desde infraestructura propia
-Ubuntu. Originalmente nacio como fallback ante restricciones de Supabase, pero
-ahora tambien puede usarse como backend principal para autenticacion, datos
-basicos, storage local y pantallas web/Android ya migradas.
-
-El puente con Supabase queda como herramienta opcional de importacion/sync y
-esta apagado por defecto. El servidor puede arrancar con
-`LEGACY_SUPABASE_IMPORT_ENABLED=false`, sin `SUPABASE_URL`, sin
-`SUPABASE_SERVICE_ROLE_KEY` y sin el SDK de Supabase.
+Este módulo contiene el backend principal de Novvin en Ubuntu. Los adaptadores de importación conservan contratos para identidades y datos legados. Consulta [arquitectura](../../docs/oficial/01-arquitectura.md), el [estado vigente](../../docs/oficial/00-contexto-y-estado.md) y el [runbook de producción](../../docs/oficial/06-operaciones-runbook.md) antes de cambiar el origen activo.
 
 ## Servicios
 
@@ -39,8 +29,7 @@ SUPABASE_URL=
 SUPABASE_ANON_KEY=
 ```
 
-Voz, llamadas y audio usan el mismo origen HTTPS cuando el Cloudflare Tunnel
-nombrado apunta al puerto `3080`.
+La API y la señalización se publican mediante el ingreso HTTPS documentado en la [guía de Ubuntu](../../docs/oficial/03-backend-mini-pc.md). El tráfico multimedia WebRTC tiene su [propia configuración de TURN/STUN](../../docs/oficial/04-webrtc-llamadas-salas.md).
 
 ## Copiar desde Windows a la VM
 
@@ -65,15 +54,7 @@ ssh -p 2222 alvaro@127.0.0.1 "umask 077; install -d -m 700 ~/conectate-local-fal
 El contenedor `api` sólo recibe ese archivo como montaje de lectura. No se
 guarda en `.env`, Kotlin, APK, logs ni commits.
 
-Si solo quieres actualizar rapido el backend despues de un cambio:
-
-```powershell
-scp -P 2222 infrastructure/local-fallback/api/src/data-routes.js alvaro@127.0.0.1:~/conectate-local-fallback/api/src/data-routes.js
-scp -P 2222 infrastructure/local-fallback/api/src/storage-routes.js alvaro@127.0.0.1:~/conectate-local-fallback/api/src/storage-routes.js
-scp -P 2222 infrastructure/local-fallback/api/src/server.js alvaro@127.0.0.1:~/conectate-local-fallback/api/src/server.js
-scp -P 2222 infrastructure/local-fallback/nginx/default.conf alvaro@127.0.0.1:~/conectate-local-fallback/nginx/default.conf
-scp -P 2222 -r infrastructure/local-fallback/scripts alvaro@127.0.0.1:~/conectate-local-fallback/
-```
+Para actualizar el host activo, identifica la imagen en ejecución y compara el código instalado con el cambio revisado. Aplica el proceso del [runbook](../../docs/oficial/06-operaciones-runbook.md#identidad-verificable-del-release). El [incidente 313](../../docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md#incidente-del-borrado-administrativo) documenta un cambio de un módulo sobre la imagen activa y sus comprobaciones posteriores.
 
 ## Levantar en Ubuntu
 
@@ -86,8 +67,7 @@ PUBLIC_BASE_URL=https://api.novvin.example bash scripts/repair-ubuntu-primary.sh
 ```
 
 Si todavía no tienes dominio HTTPS estable, no ejecutes un despliegue de
-producción. Configura primero el Cloudflare Tunnel nombrado siguiendo
-[`docs/NAMED_CLOUDFLARE_TUNNEL_RUNBOOK_2026.md`](../../docs/NAMED_CLOUDFLARE_TUNNEL_RUNBOOK_2026.md).
+producción. Usa el origen y los pasos descritos en el [runbook de Ubuntu](../../docs/oficial/06-operaciones-runbook.md).
 
 `sync-env-from-example.sh` agrega claves nuevas de `config.example` a `.env`
 sin borrar tus valores actuales, contrasenas ni tokens.

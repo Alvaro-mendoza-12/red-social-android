@@ -1,14 +1,10 @@
 # Novvin — Red social móvil
 
-Estado documental: 12 de noviembre de 2026. La revisión integral sigue en curso.
+Empieza por [la documentación oficial](docs/oficial/README.md) y [el estado por plataforma](docs/oficial/00-contexto-y-estado.md). La [entrega Android 9.2.10 (203)](docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md) identifica los binarios firmados, sus huellas y la versión observada en Google Play. La [revisión móvil](docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) sigue abierta.
 
-Empieza por [la documentación oficial](docs/oficial/README.md) y el [estado vigente de la revisión móvil](docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md). Ese estado distingue cambios de código, verificaciones automatizadas, despliegues y pruebas pendientes. No se ha declarado cerrada toda la aplicación.
+Novvin usa Kotlin y Jetpack Compose en Android, React y Vite en la web y un servidor propio Ubuntu para autenticación, PostgreSQL, almacenamiento, señalización y tiempo real. Consulta [arquitectura](docs/oficial/01-arquitectura.md) y el [runbook de Ubuntu](docs/oficial/06-operaciones-runbook.md). Los informes fechados conservan las comprobaciones de su versión.
 
-El último AAB firmado documentado es **9.1.40 / 180**. La [revisión 110](docs/oficial/110-contadores-social-y-avatares.md) identifica su código y la [revisión 122](docs/oficial/122-stickers-monedero-imagenes-y-dominio-2026-11-12.md) registra cambios posteriores y el despliegue web. Las correcciones se publican en `main` y `feature/live-gifts` con árboles iguales. `correciones` está reservada al otro chat.
-
-Novvin usa **Kotlin y Jetpack Compose** en Android y un **servidor propio Ubuntu** para autenticación, PostgreSQL, almacenamiento, tiempo real y señalización. Los adaptadores de importación que todavía existen no implican que se utilice un servicio externo como backend activo. Consulta los contratos y el runbook actuales antes de cambiarlos.
-
-Los informes fechados conservan evidencia histórica de sus versiones; sus cifras de pruebas, paquetes y despliegues no describen automáticamente el código actual. Los documentos operativos 00–08 y el estado vigente enlazado arriba son la entrada de mantenimiento.
+Las correcciones estables se publican en `main` y `feature/live-gifts` con árboles iguales. La rama `correciones` pertenece al otro trabajo y los rediseños experimentales se rigen por los acuerdos del proyecto.
 
 ## Probar Novvin
 
@@ -23,7 +19,8 @@ Novvin está en beta pública. Las pruebas y comentarios honestos de usuarios re
 - 💬 **Mensajería en tiempo real** (texto, imágenes, videos, audio)
 - 🎥 **Feed de videos** con likes y comentarios
 - 👤 **Perfiles de usuario** personalizables
-- 🎤 **Salas de voz** de alto rendimiento (WebRTC + Socket.io)
+- 🎤 **Salas de voz y llamadas** (WebRTC y Socket.IO)
+- 🎮 **Juegos de mesa** con partidas locales, con Novvin o en línea cuando hay acceso
 - 🔔 **Notificaciones push** en tiempo real
 
 ## 🏗️ Arquitectura
@@ -188,78 +185,16 @@ No comitees `secrets.properties`, `.env` ni llaves de migracion.
 
 El storage de produccion se sirve desde `conectate-fallback-storage` y las rutas compatibles `/storage/v1/object/...`.
 
-## 🛠️ Tecnologías Utilizadas
+## Tecnologías
 
-- **Kotlin** 2.2.10 / **KSP** 2.2.10-2.0.2
-- **Jetpack Compose** BOM 2026.06.00
-- **Ubuntu backend** (Node/Express, Postgres, storage local, realtime gateway, nginx edge)
-- **Supabase legacy** solo para migracion temporal
-- **Hilt** 2.57.2
-- **Navigation Compose** 2.7.5
-- **Coil** 2.5.0 (carga de imágenes)
-- **Media3 / ExoPlayer** 1.11.0 (reproducción, caché y exportación multimedia)
-- **WebRTC Native** 137.7151.05
-- **Socket.io Client** 2.1.0
+El [catálogo de versiones de Gradle](gradle/libs.versions.toml) y la [configuración de Android](app/build.gradle.kts) definen Kotlin, Compose, Hilt y los SDK. El [manifiesto de dependencias web](NoWing-web/package.json) define el cliente React y Vite. Las imágenes y servicios propios se configuran en [Docker Compose](infrastructure/local-fallback/docker-compose.yml).
 
-## 📝 Estado Actual del Proyecto
+## Estado y verificación
 
-El proyecto ya no está en estado inicial. Hoy cuenta con:
-
-- autenticación, perfil y storage sobre Ubuntu;
-- mensajería, grupos, comunidades y salas de voz con Android nativo;
-- feed de video, perfil y Social en beta pública;
-- Hilt, Compose, navegación y repositorios ya integrados;
-- validación local con `compileDebugKotlin`, `testDebugUnitTest` y `lintDebug`.
-
-Puntos importantes sobre el estado real:
-
-- La app usa **Ubuntu como backend principal** cuando `FALLBACK_API_URL` esta configurado.
-- Todavia existen piezas legacy de Supabase en Android/web que deben limpiarse solo cuando cada modulo tenga equivalente Ubuntu probado.
-- El contrato activo de push quedó centralizado en `conectate.com.data.service.MyFirebaseMessagingService`; la implementación legacy ya no forma parte de la superficie principal.
-- `wallet` y el descubrimiento público por hashtags quedaron **feature-gateados** para evitar rutas rotas mientras se terminan sus contratos reales.
-- La base ya es funcional, pero todavía sigue en fase de **saneamiento estructural**: repositorios grandes, tests insuficientes y deuda SQL/RLS todavía abierta.
-- A nivel Android, la base ya quedó bastante más consistente para seguir con nuevas funcionalidades sin cargar otra vez tanta duplicación entre `mensajes`, `grupos` y `comunidades`.
-- La línea base histórica para esa estructura está en `docs/ANDROID_CODEBASE_BASELINE_2026.md`.
-- La guía de orden del repositorio y clasificación de carpetas está en `docs/REPO_STRUCTURE_GUIDE_2026.md`.
-- En Windows, el gate local de debug, herramientas y seguridad se ejecuta con `.\tools\quality_gate.ps1 -DebugOnly`; el release completo requiere la configuración de firma original descrita en `docs/oficial/08-pruebas-release-handoff.md`.
-
-Validación histórica cerrada el `2026-04-26` (el cierre vigente del 30/10 está en las revisiones 96/97):
-
-- `:app:compileDebugKotlin`
-- `:app:assembleDebug`
-- `:app:testDebugUnitTest`
-- `:app:lintDebug`
-- `:app:qualityGateDebug`
-- `:app:assembleRelease`
-- `:app:bundleRelease`
-- `python tools/verify_android_release.py app/build/outputs/bundle/release/app-release.aab`
-- `python tools/verify_android_page_size.py app/build/outputs/bundle/release/app-release.aab`
-- `python tools/performance_budget_check.py --artifacts app/build/outputs/bundle/release/app-release.aab`
-
-### Base técnica ya consolidada
-
-- Modelos de datos y persistencia local
-- Repositorios principales de `auth`, `user`, `message`, `video`, `group`, `community`
-- Módulos de Hilt
-- Navegación principal
-- Pantallas principales de `mensajes`, `videos`, `social` y `perfil`
-- Ajustes de app y de mensajes
-- Infraestructura de realtime, voz y push
-
-### Deuda prioritaria antes de grandes funcionalidades nuevas
-
-- aumentar cobertura de tests unitarios e instrumentados;
-- limpiar documentación para que refleje exactamente el código actual;
-- endurecer seguridad SQL/RLS.
-
-La limpieza estructural principal del Android ya está bastante avanzada; lo que más condiciona la siguiente etapa ya no es tanto duplicación visual/repositorios de `grupo` y `comunidad`, sino pruebas de regresión y seguridad backend.
-
-## 🎨 Diseño
-
-El tema utiliza colores rojos como color primario:
-- **Primary**: #E53935
-- **Primary Dark**: #B71C1C
-- **Primary Light**: #FF6F60
+- [Estado vigente por plataforma](docs/oficial/00-contexto-y-estado.md)
+- [Pruebas, publicación y traspaso](docs/oficial/08-pruebas-release-handoff.md)
+- [Guía de estructura del repositorio](docs/REPO_STRUCTURE_GUIDE_2026.md)
+- [Guía de datos y almacenamiento](docs/oficial/05-datos-storage-backups.md)
 
 ## 📧 Contacto
 

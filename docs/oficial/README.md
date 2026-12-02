@@ -1,8 +1,12 @@
 # Novvin — Documentación oficial del proyecto
 
-Estado documental al 28 de noviembre de 2026. Esta es la entrada para desarrollo, operación y traspaso técnico.
+Esta es la entrada para desarrollo, operación y traspaso técnico. Actualización documental del 1 de diciembre de 2026.
 
 ## Estado vigente
+
+Consulta primero [el estado por plataforma](00-contexto-y-estado.md). La [entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md) identifica Android 9.2.10 (203), el estado observado en Google Play y el ajuste ya activo en Ubuntu para eliminar cuentas suspendidas con archivos escaneados. La [revisión móvil 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene el alcance de la auditoría y enlaza las comprobaciones de cada cambio.
+
+## Continuaciones y evidencia histórica
 
 La [continuación 296](296-borradores-independientes-live-2026-11-28.md) conserva los borradores de encuestas y preguntas y limpia cada formulario tras su propia confirmación. Pasaron siete casos de LIVE en Android 16 y 70 pruebas JVM. Quedan pendientes los recorridos autenticados en dos teléfonos y la entrega firmada con estas correcciones.
 
@@ -230,6 +234,227 @@ Los informes numerados y fechados registran lo que se comprobó en esa versión.
 102. [Colas web y carpetas de chats por cuenta](98-colas-web-y-carpetas-por-cuenta-2026-10-30.md)
 103. [Contraste de auditoría móvil y candidato 174](99-contraste-auditoria-movil-y-candidato-174-2026-10-30.md)
 104. [Compartidos completos, documentos y candidato 175](100-compartidos-completos-documentos-y-candidato-175-2026-10-31.md)
+
+## Índice de continuaciones 101–313
+
+Abre el tramo de informes que quieras consultar.
+
+<details>
+<summary>Informes 101–149</summary>
+
+- **101** [Revisión móvil en curso: entrada, cuentas y comentarios](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md)
+- **102** [R2: réplica y entrega multimedia](102-r2-replica-y-entrega-multimedia.md)
+- **103** [Rendimiento de Social y Videos Android](103-rendimiento-social-y-videos.md)
+- **104** [Cámara y reacciones en Android](104-camara-y-reacciones-android.md)
+- **110** [Contadores de Social y reproducción única de avatares](110-contadores-social-y-avatares.md)
+- **112** [Probar las ramas desde Android Studio y estado de la API](112-pruebas-android-studio-y-api-experimental.md)
+- **113** [Arranque y desplazamiento de Videos en Android](113-arranque-y-desplazamiento-de-videos.md)
+- **114** [Selección de correcciones de `correcciones-dot`](114-comparacion-correcciones-dot-2026-11-12.md)
+- **115** [Tiempo real por sesión y cancelación segura de solicitudes](115-tiempo-real-y-cancelacion-amistades-2026-11-12.md)
+- **116** [Ubuntu: tiempo real, amistades y controles de la web](116-ubuntu-tiempo-real-y-diseno-web-2026-11-12.md)
+- **117** [Cambio de cuenta y verificación de la web pública](117-cambio-de-cuenta-y-web-publica-2026-11-12.md)
+- **118** [Veinte criterios de la web y su aplicación en Android](118-veinte-criterios-web-y-android-2026-11-12.md)
+- **119** [Dominio propio, correo y recuperación de bandeja — 12 de noviembre de 2026](119-dominio-y-recuperacion-bandeja-2026-11-12.md)
+- **120** [Contadores de bandeja e iconos — 12 de noviembre de 2026](120-contadores-bandeja-e-iconos-2026-11-12.md)
+- **121** [Dominio en LIVE y encargo de auditoría — 12 de noviembre de 2026](121-dominio-live-y-prompt-auditoria-2026-11-12.md)
+- **122** [Stickers, monedero y publicación en novvinapp.com](122-stickers-monedero-imagenes-y-dominio-2026-11-12.md)
+- **123** [Rediseño web, navegación y acciones de Novvin](123-rediseno-web-navegacion-y-controles-2026-11-12.md)
+- **125** [LIVE: participación, permisos y recuperación](125-live-participacion-y-recuperacion-2026-11-13.md)
+- **127** [Android: pausa de participación, borradores y requisitos omitidos](127-android-participacion-pausa-y-trazabilidad-2026-11-13.md)
+- **129** [Menú lateral e invitaciones durante llamadas web](129-web-menu-plegable-e-invitaciones-de-llamada-2026-11-13.md)
+- **130** [Navegación compacta, asistente Novvin y portada real](130-web-compacta-asistente-y-portada-2026-11-13.md)
+- **131** [Vistas previas públicas del objeto compartido](131-compartidos-publicos-por-contenido-2026-11-13.md)
+- **132** [Visitas de cuenta, juego y canjes de puntos LIVE](132-cuentas-juego-y-canjes-live-2026-11-13.md)
+- **133** [Formularios de puntos y herramientas LIVE por visita de cuenta](133-formularios-de-herramientas-live-2026-11-13.md)
+- **134** [Último mensaje y diagnóstico de historial](134-ultimo-mensaje-y-diagnostico-de-historial-2026-11-13.md)
+- **135** [API de bandeja activada y candidata web pendiente de integración](135-api-bandeja-y-candidata-web-2026-11-14.md)
+- **136** [API integrada, compartidos públicos y mandato Word contrastado](136-integracion-api-compartidos-y-mandato-word-2026-11-14.md)
+- **137** [Seguidores, Social, asistente y menú web](137-seguidores-social-asistente-y-menu-web-2026-11-14.md)
+- **138** [Integración de tonos Android y web desplegada](138-tonos-android-y-web-desplegada-2026-11-14.md)
+- **139** [Notificaciones y cierres de una visita LIVE](139-visitas-notificacion-y-cierre-live-2026-11-14.md)
+- **140** [Acciones de notificación por visita de llamada](140-notificaciones-visitas-llamadas-2026-11-14.md)
+- **141** [Continuación 141: propiedad de cuenta, motor y pantallas LIVE en Android](141-cuentas-motor-y-pantallas-live-2026-11-14.md)
+- **142** [Continuación 142: IDE, conectividad y recuperación web](142-ide-conectividad-stickers-y-seguridad-2026-11-14.md)
+- **143** [Continuación 143: velocidad del servidor y entorno Android](143-velocidad-servidor-y-entorno-android-2026-11-14.md)
+- **144** [Compilación QA, IDE y latencia de medios](144-qa-medios-y-sincronizacion-2026-11-14.md)
+- **145** [Medición móvil, avatares y rutas de vídeo](145-medicion-movil-avatares-y-rutas-de-video-2026-11-15.md)
+- **146** [Conectividad, Rondas y asistente](146-conectividad-rondas-y-asistente-2026-11-14.md)
+- **147** [Carga multimedia, caché y servidor](147-carga-multimedia-cache-y-servidor-2026-11-15.md)
+- **148** [Acceso, recuperación y validación por módulo](148-acceso-recuperacion-y-validacion-por-modulo-2026-11-15.md)
+- **149** [Host, respaldo y mantenimiento acotado](149-host-respaldo-y-mantenimiento-acotado-2026-11-15.md)
+
+</details>
+
+<details>
+<summary>Informes 150–199</summary>
+
+- **150** [Conectividad y enlaces públicos de Novvin](150-conectividad-y-enlaces-publicos-2026-11-15.md)
+- **151** [Consultas de autores en Explorar](151-explorar-consultas-de-autores-2026-11-15.md)
+- **152** [Cuentas guardadas y salida de Ajustes](152-cuentas-guardadas-y-salida-de-ajustes-2026-11-15.md)
+- **153** [Entrega de botellas pendientes](153-entrega-de-botellas-2026-11-15.md)
+- **154** [Plan de host vigente después de API153](154-plan-host-vigente-tras-api153-2026-11-15.md)
+- **155** [Recuperación por correo, persistencia y salida](155-recuperacion-correo-persistencia-y-salida-2026-11-15.md)
+- **156** [Recuperación compartida y escrituras tardías](156-recuperacion-compartida-y-escrituras-tardias-2026-11-15.md)
+- **157** [Recuperación confirmada y limpieza local](157-recuperacion-confirmada-y-limpieza-local-2026-11-15.md)
+- **158** [Rediseño de Juegos en Android y web](158-playmatch-juegos-estable-2026-11-15.md)
+- **159** [Ajustes web de Juegos y validación Android](159-juegos-web-y-validacion-android-2026-11-15.md)
+- **161** [161 retomada · Stickers, visibilidad y recuperación de medios](161-stickers-visibilidad-y-recuperacion-2026-11-15.md)
+- **162** [Fechas locales y separadores del chat](162-fechas-locales-y-separadores-del-chat-2026-11-15.md)
+- **163** [Álbumes y cambio local de día](163-albumes-y-cambio-local-de-dia-2026-11-15.md)
+- **165** [Preparación del video visible en Android](165-android-preparacion-del-video-visible-2026-11-16.md)
+- **171** [Cierres, precarga, avatares y fondos](171-cierres-precarga-avatares-y-fondos-2026-11-16.md)
+- **173** [Google Play: privacidad y solicitud de eliminación](173-google-play-privacidad-y-eliminacion-2026-11-16.md)
+- **174** [Comentarios, búsqueda contextual y medios en Android](174-comentarios-busqueda-y-medios-android-2026-11-17.md)
+- **175** [Hilos incompletos de comentarios en Videos](175-hilos-incompletos-de-videos-2026-11-17.md)
+- **176** [Teclado y desplazamiento de chats en Android](176-teclado-y-desplazamiento-android-2026-11-17.md)
+- **177** [Carga, búsqueda y borrado de la biblioteca de Videos](177-carga-y-borrado-biblioteca-videos-2026-11-17.md)
+- **178** [Auditoría móvil en curso: sesión, conexión y plazos](178-auditoria-movil-sesion-red-y-plazos-2026-11-17.md)
+- **179** [Retiros: cuenta, reintentos duraderos y respuestas de pantalla](179-retiros-sesion-y-reintentos-duraderos-2026-11-17.md)
+- **180** [Salas de voz desde grupos](180-salas-de-voz-en-grupos-2026-11-17.md)
+- **181** [Continuación 181 · Reportes, cargas parciales y confirmación del servidor](181-reportes-cargas-parciales-y-confirmaciones-2026-11-17.md)
+- **182** [Continuación 182 · Saldo confirmado y errores de actualización del monedero](182-saldo-confirmado-y-errores-de-actualizacion-2026-11-17.md)
+- **183** [Continuación 183 · Regalos, visitas de sesión y reintentos duraderos](183-regalos-sesion-confirmacion-y-reintentos-2026-11-18.md)
+- **184** [Continuación 184 · Ganancias confirmadas y formularios de retiro por visita](184-ganancias-confirmadas-y-formularios-por-visita-2026-11-18.md)
+- **185** [Continuación 185 · Escritura efectiva y limpieza fallida de reintentos](185-escritura-efectiva-y-reintentos-tras-limpieza-fallida-2026-11-18.md)
+- **186** [Continuación 186 · Historial confirmado, páginas y visita de cuenta](186-historial-confirmado-paginacion-y-visitas-2026-11-18.md)
+- **187** [Auditoría integral y criterios de producción de Novvin](187-auditoria-integral-y-criterios-de-produccion-2026-11-18.md)
+- **188** [Refresco por visita y disponibilidad de compras confirmada](188-refresco-sesion-y-disponibilidad-confirmada-2026-11-18.md)
+- **189** [Compras: cierre, comprobantes y errores seguros](189-compras-ciclo-confirmacion-y-errores-seguros-2026-11-18.md)
+- **190** [Revisión jurídica inicial por mercados y evidencia pendiente](190-revision-juridica-inicial-por-mercados-2026-11-18.md)
+- **191** [Precio consentido y comprobantes recuperados de regalos](191-precio-consentido-y-comprobantes-de-regalos-2026-11-18.md)
+- **192** [Orden de las respuestas de saldo del monedero](192-orden-de-respuestas-de-saldo-2026-11-18.md)
+- **193** [Búsqueda por visita de cuenta](193-busqueda-por-visita-de-cuenta-2026-11-18.md)
+- **194** [Entrada y salida de salas durante una respuesta tardía](194-entrada-y-salida-vigentes-de-salas-2026-11-18.md)
+- **195** [Restauración del registro y contraseñas en Android](195-restauracion-del-registro-en-android-2026-11-18.md)
+- **196** [Privacidad de las secciones del perfil en Ubuntu](196-privacidad-de-secciones-del-perfil-2026-11-18.md)
+- **197** [Verificación de firmas Android en Windows con configuración regional distinta](197-verificacion-de-firmas-android-en-windows-2026-11-18.md)
+- **198** [Bloqueos respetados en los avisos de cumpleaños](198-bloqueos-y-avisos-de-cumpleanos-2026-11-18.md)
+- **199** [Candidata Android Novvin 9.1.43 (183)](199-verificacion-de-la-candidata-android-183-2026-11-18.md)
+
+</details>
+
+<details>
+<summary>Informes 200–249</summary>
+
+- **200** [Resultado de llamada y cuenta propietaria en Android](200-resultado-y-cuenta-de-llamadas-2026-11-18.md)
+- **201** [APK y AAB Android 9.1.43 (183) con correcciones de acceso y salas](201-validacion-android-183-acceso-y-arranque-2026-11-18.md)
+- **202** [Primera respuesta en llamadas de grupo y comunidad](202-primera-respuesta-llamadas-colectivas-2026-11-18.md)
+- **205** [Sesión propietaria de controles de llamada en Android](205-sesion-de-controles-de-llamada-2026-11-18.md)
+- **207** [Privacidad y formato de cumpleaños en Android](207-privacidad-y-formato-de-cumpleanos-2026-11-19.md)
+- **208** [Candidata Android y estado de incorporación en Ubuntu](208-candidata-android-y-activacion-api-2026-11-19.md)
+- **209** [Fotos y carruseles sin saltos al cargar en el feed Android](209-altura-estable-de-fotos-en-el-feed-2026-11-19.md)
+- **210** [Audio y video tras reconectar sala, llamada y directo](210-medios-y-reconexion-en-tres-recorridos-2026-11-19.md)
+- **211** [Una aceptación de llamada por cuenta y sesión](211-aceptacion-de-llamadas-por-sesion-2026-11-19.md)
+- **212** [Auditoría integral de mensajería (~2 s), medios/video, llamadas multidispositivo, salas de voz, perfil y ajustes](212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md)
+- **213** [Auditoría de capacidad, estrés, caos, seguridad defensiva, observabilidad y optimización (Fases 11–15)](213-capacidad-estres-seguridad-observabilidad-2026-11-19.md)
+- **214** [Responsable de privacidad y entrega Android del 19 de noviembre](214-responsable-de-privacidad-y-candidata-android-2026-11-19.md)
+- **215** [Cumpleaños sin año en los perfiles web](215-cumpleanos-sin-ano-en-perfiles-web-2026-11-19.md)
+- **216** [Liberación del anfitrión al terminar un directo](216-liberacion-del-anfitrion-en-redis-2026-11-19.md)
+- **219** [Certificación técnica integral: punto de ruptura (1.000 concurrentes), caos, backup/restore, reglas de negocio y fuzzing](219-certificacion-tecnica-breakpoint-caos-seguridad-fuzzing-2026-11-19.md)
+- **220** [Certificación final: escalabilidad real con Redis, multi-instancia (Redis Streams), latencia de mensajería, soak, cobertura y seguridad](220-certificacion-escalabilidad-multiinstancia-soak-cobertura-2026-11-19.md)
+- **221** [223 · Fortalecimiento de Ciberseguridad, Rehidratación Multi-Instancia de Directos en Redis, Optimización de Rendimiento, Soak Extendido, Limpieza de Código Muerto, QA Web y Certificación Android Release (`9.1.43`)](221-223-fortalecimiento-seguridad-rehidratacion-live-rendimiento-soak-release-2026-11-20.md)
+- **224** [Certificación interna independiente de NOVVIN](224-certificacion-independiente-2026-11-20.md)
+- **225** [Conversión de documentos y controles de integración](225-conversor-y-controles-de-integracion-2026-11-20.md)
+- **226** [Capacidad sostenida, recuperación de PostgreSQL y Android CI](226-capacidad-conmutacion-y-ci-2026-11-20.md)
+- **227** [Espacio del runner Android y capacidad de la candidata](227-espacio-ci-y-carga-de-la-candidata-2026-11-20.md)
+- **228** [Pruebas condicionales de PostgreSQL, Redis y medios](228-pruebas-condicionales-de-postgresql-redis-y-medios-2026-11-20.md)
+- **229** [Recuperación de una copia completa de NOVVIN con sus permisos](229-respaldo-y-restauracion-con-permisos-2026-11-20.md)
+- **230** [Una sustitución de avatar durante el respaldo](230-coherencia-de-medios-durante-el-respaldo-2026-11-20.md)
+- **231** [Actualización desde el historial de migraciones del Ubuntu activo](231-actualizacion-con-huellas-historicas-de-migracion-2026-11-20.md)
+- **232** [Conversor Office, compatibilidad de libxml2 y fidelidad de los PDF](232-conversor-office-compatibilidad-y-fidelidad-2026-11-20.md)
+- **233** [Fuentes incrustadas en la vista previa de Office](233-fuentes-incrustadas-del-conversor-office-2026-11-20.md)
+- **234** [Precarga del feed tras recuperar el búfer](234-precarga-del-feed-tras-recuperar-el-buffer-2026-11-20.md)
+- **235** [Reacciones del feed y primera auditoría de Juegos y Compartir](235-reacciones-y-auditoria-juegos-compartir-2026-11-22.md)
+- **236** [Fase 0: estado y criterios de paso de Novvin](236-fase-0-novvin-compartir-juegos-api-2026-11-22.md)
+- **237** [Fase 1: referencias de publicaciones en la API de mensajes](237-fase-1-referencias-de-publicaciones-api-2026-11-22.md)
+- **238** [Fase 1: compartir publicaciones desde Android](238-fase-1-compartir-publicaciones-android-2026-11-22.md)
+- **240** [Confirmación de una reacción cuando se pierde la respuesta](240-confirmacion-de-reacciones-con-respuesta-perdida-2026-11-23.md)
+- **241** [Selección del catálogo de PlayMatch](241-playmatch-ficha-vigente-y-evaluacion-ajedrez-2026-11-23.md)
+- **242** [Compartir y Reenviar por sesión en web](242-compartir-y-reenviar-por-sesion-web-2026-11-23.md)
+- **243** [Editor de stickers y peso de la APK](243-editor-de-stickers-y-peso-apk-2026-11-25.md)
+- **244** [Juegos de mesa, presentación de perfil y caducidad de Rondas](244-juegos-de-mesa-perfil-rondas-2026-11-25.md)
+- **245** [Recuperación en Juegos y cambios de fase en Rondas](245-recuperacion-juegos-y-transicion-rondas-2026-11-25.md)
+- **246** [Cuatro en línea y salas privadas de Juegos](246-juegos-columnas-y-salas-2026-11-26.md)
+- **247** [Rediseño de los cinco juegos de mesa](247-diseno-cinco-juegos-de-mesa-2026-11-26.md)
+- **248** [Reconstrucción del centro de juegos de Novvin](248-centro-juegos-novvin-2026-11-26.md)
+- **249** [Abrir una invitación de Juegos desde su aviso](249-aviso-invitacion-de-juegos-2026-11-26.md)
+
+</details>
+
+<details>
+<summary>Informes 250–299</summary>
+
+- **250** [Recuperar una partida de Juegos al volver a Android](250-recuperar-partida-android-2026-11-26.md)
+- **251** [Confirmar una jugada cuando se pierde la respuesta](251-confirmar-jugada-android-2026-11-26.md)
+- **252** [Sincronización del reloj del ajedrez en línea](252-reloj-ajedrez-android-2026-11-26.md)
+- **253** [Cierre y recuperación del torneo semanal de Juegos](253-torneo-semanal-android-2026-11-26.md)
+- **254** [Auditoría web y personalización de Juegos · 26 de noviembre de 2026](254-auditoria-web-y-juegos-2026-11-26.md)
+- **255** [Rondas al volver a Novvin Android](255-rondas-al-volver-2026-11-26.md)
+- **256** [Aviso de actualización de Novvin para Android](256-actualizacion-google-play-2026-11-26.md)
+- **257** [Novvin · auditoría de producción y entrada web](257-auditoria-produccion-y-entrada-web-2026-11-27.md)
+- **258** [Notificaciones Android, Ajustes web y restauración](258-notificaciones-ajustes-y-restauracion-2026-11-27.md)
+- **259** [Novvin 190, dominio de marca y procedencia de Ubuntu](259-novvin-190-dns-y-procedencia-ubuntu-2026-11-27.md)
+- **260** [Subidas reanudables durante incidentes de almacenamiento](260-subidas-reanudables-durante-incidentes-2026-11-27.md)
+- **261** [Protección de las solicitudes de mensajes durante un despliegue](261-migracion-historica-y-solicitudes-de-mensajes-2026-11-27.md)
+- **262** [Novvin Android 9.2.1 con código 191](262-android-191-subidas-y-verificacion-2026-11-27.md)
+- **263** [Acciones de notificaciones Android y latencia en el laboratorio Ubuntu](263-acciones-de-notificaciones-android-2026-11-27.md)
+- **264** [Lectura visible en Android y diagnóstico de mensajería en Ubuntu](264-lectura-visible-android-y-diagnostico-ubuntu-2026-11-27.md)
+- **265** [Novvin Android 9.2.1 con código 192](265-android-192-lectura-y-notificaciones-2026-11-27.md)
+- **266** [Consultas de solicitudes de mensajes en Ubuntu](266-indices-y-solicitudes-ubuntu-2026-11-27.md)
+- **267** [Estadísticas del panel y ciclo de Rondas en Ubuntu](267-estadisticas-del-panel-y-rondas-2026-11-27.md)
+- **268** [Solicitudes de mensajes en la web](268-solicitudes-web-y-validacion-2026-11-27.md)
+- **269** [Web activa y APK ARM64 de Android 192](269-web-activa-y-apk-arm64-2026-11-27.md)
+- **270** [Confirmación de fragmentos en las subidas de Android](270-offsets-reanudables-android-2026-11-27.md)
+- **271** [Novvin Android 9.2.1 con código 193](271-android-193-subidas-reanudables-2026-11-27.md)
+- **272** [Compresión de la web y medición de carga en Ubuntu](272-compresion-y-carga-web-2026-11-27.md)
+- **273** [Avisos de actualización y novedades en Android](273-avisos-android-2026-11-27.md)
+- **274** [Comentarios en el modo invitado de Android](274-comentarios-invitados-2026-11-27.md)
+- **275** [Novvin Android 9.2.1 con código 194](275-android-194-2026-11-27.md)
+- **276** [Novvin Android 9.2.2 con código 195](276-android-195-busqueda-invitados.md)
+- **277** [Modos, invitaciones y tablero de los juegos de mesa](277-juegos-mesa-controles.md)
+- **278** [Reacciones durante la partida y recuperación de la búsqueda](278-juegos-reacciones-y-busqueda.md)
+- **279** [Recuperación al aceptar invitaciones y reintentar búsquedas](279-juegos-recuperacion-de-invitaciones.md)
+- **280** [Confirmación y recuperación de revanchas en línea](280-juegos-confirmacion-de-revanchas.md)
+- **281** [Confirmación de mensajes en el chat de la mesa](281-juegos-chat-confirmacion-y-borrador.md)
+- **282** [Novvin 9.2.3 (196) y comprobaciones de producción](282-android-196-validacion-de-produccion.md)
+- **283** [Acceso web en pantallas cortas](283-acceso-web-pantallas-cortas.md)
+- **284** [Partida de ajedrez entre dos sesiones autenticadas](284-juegos-dos-sesiones-y-persistencia.md)
+- **285** [Reconexión web y permisos de voz y llamadas](285-voz-y-llamadas-validacion.md)
+- **286** [Reconexión de voz en Android](286-android-reconexion-de-voz-nativa.md)
+- **287** [Novvin 9.2.4 (197)](287-android-197-validacion.md)
+- **288** [Audio web mediante TURN en Ubuntu](288-voz-web-relay-turn.md)
+- **289** [Transportes TURN públicos y verificación de relé](289-relay-turn-publico-y-laboratorio.md)
+- **290** [Recuperación de adjuntos del chat web ante HTTP 503](290-chat-web-subidas-indisponibles.md)
+- **291** [Respaldo Android de preferencias portables y avisos de permisos](291-respaldo-portable-y-avisos-android-2026-11-28.md)
+- **292** [Caché acotada para el historial de impresiones del feed](292-feed-cache-lru-bounded-2026-11-28.md)
+- **293** [Aviso de Google Play y revisión de lint Android](293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md)
+- **294** [Participación en directos con poco espacio](294-live-participacion-ventanas-estrechas-2026-11-28.md)
+- **295** [Reloj del torneo en la prueba Android](295-reloj-torneo-en-android-2026-11-28.md)
+- **296** [Borradores de encuestas y preguntas de LIVE](296-borradores-independientes-live-2026-11-28.md)
+- **297** [Reloj de Rondas en el controlador Android](297-reloj-de-rondas-en-el-controlador-2026-11-28.md)
+- **298** [Juegos de mesa, enlaces y vistas de salas en Android](298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md)
+- **299** [Recuperación de la vista de contenido de documentos Android](299-recuperacion-del-contenido-de-documentos-2026-11-29.md)
+
+</details>
+
+<details>
+<summary>Informes 300–313</summary>
+
+- **300** [Novvin 9.2.6 (199) y regresión de apartados Android](300-entrega-android-9-2-6-199-2026-11-29.md)
+- **301** [Acceso y recuperación tras terminar el proceso Android](301-acceso-y-recuperacion-tras-muerte-de-proceso-2026-11-30.md)
+- **302** [Códigos de recuperación fuera del estado guardado de Android](302-codigos-de-recuperacion-fuera-del-estado-guardado-2026-11-30.md)
+- **303** [Dado, turnos y chat en la mesa](303-dado-turnos-y-chat-en-la-mesa-2026-11-30.md)
+- **304** [Adjuntos de recuperación asistida en Android](304-adjuntos-recuperacion-en-flujo-2026-11-30.md)
+- **305** [Portapapeles de recuperación en Android](305-portapapeles-de-recuperacion-android-2026-11-30.md)
+- **306** [Contacto con soporte y salida de Ajustes en Android](306-soporte-y-salida-de-ajustes-android-2026-11-30.md)
+- **307** [Encontrar la solicitud de eliminación en Ajustes](307-encontrar-la-solicitud-de-eliminacion-android-2026-11-30.md)
+- **308** [Conservar el borrador al contactar a Soporte](308-conservar-el-borrador-al-contactar-a-soporte-2026-11-30.md)
+- **310** [Sesiones web y cambio de cuenta en Android](310-sesiones-web-y-cambio-de-cuenta-en-android-2026-11-30.md)
+- **311** [Enlaces legales en el dominio de Novvin](311-enlaces-legales-en-el-dominio-de-novvin-2026-11-30.md)
+- **312** [Niveles de Novvin y acceso a Juegos de mesa](312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md)
+- **313** [Entrega Android 203 y corrección del borrado administrativo](313-entrega-android-203-y-operacion-2026-12-01.md)
+
+</details>
 
 ## Reglas para quien trabaje en este proyecto
 

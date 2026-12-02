@@ -1,8 +1,8 @@
 # 02 — Aplicación Android
 
-## Trabajo de código en curso
+## Candidata y alcance
 
-Estado del 3 de noviembre de 2026: la [revisión 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene la corrección de Android, primero móvil y después web. Sigue abierta la revisión integral. El último AAB firmado es **9.1.38 / 178**, identificado en la [operación R2 102](102-r2-replica-y-entrega-multimedia.md); no incluye automáticamente los commits posteriores de acceso y bandeja. La APK universal 178 excedió presupuestos de tamaño y no es una entrega aprobada. La APK histórica entregada es 9.1.35 / 175. Las pruebas físicas corresponden al propietario y `correciones` sigue reservada al otro chat. Los apartados de versiones siguientes son evidencia histórica, no el estado vigente.
+La [entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md) identifica **9.2.10 (203)** con AAB y APK firmados y SDK objetivo 36. El APK de producción observado en Play Console figuraba como **9.2.9 (202)**. Para consultas de versiones, parte del [estado por plataforma](00-contexto-y-estado.md) y los [criterios de release](08-pruebas-release-handoff.md). La [revisión móvil](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene los recorridos pendientes.
 
 ## Actualización 9.1.35 / 175
 
@@ -587,4 +587,3 @@ Antes de Play Store:
 - probar notificaciones;
 - probar llamadas/salas en Android real;
 - revisar crash logs.
-

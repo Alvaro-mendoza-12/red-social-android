@@ -36,10 +36,7 @@ READY LOCAL ok:true
 READY PUBLIC ok:true
 ```
 
-Al 30/09/2026, verificar además `tailscale funnel status` y consultar
-`https://conectate.tail9b267c.ts.net/ready` desde una conexión pública.
-El texto `cloudflare=active` de los scripts históricos no describe el ingreso
-vigente. El documento 33 contiene las evidencias y límites de la auditoría actual.
+Verifica `tailscale funnel status` en el host y consulta [la preparación pública](https://conectate.tail9b267c.ts.net/ready) desde otra red. El indicador de Cloudflare de los scripts históricos corresponde a su entorno original. El [estado por plataforma](00-contexto-y-estado.md) enlaza el último control documentado.
 
 ## Identidad verificable del release
 
@@ -64,6 +61,15 @@ del API falla, restaura el marcador anterior. No sustituir `COMMIT_VALIDADO` ni
 del artefacto de release revisado y del resultado que imprime el despliegue. La
 huella se calcula sobre los tarballs exactos transferidos, por lo que también
 identifica cambios locales que todavía no tengan commit de Git.
+
+## Diagnosticar borrado de cuentas suspendidas
+
+1. Comprueba `/health` y `/ready` en el origen. Obtén la etiqueta y el estado del contenedor `conectate-local-fallback-api-main` con `docker inspect`.
+2. Busca en el registro de la API el código del error, sin copiar datos de la cuenta a la documentación. Si aparece `HARD_DELETE_STORAGE_PATH_OUTSIDE_ROOT`, coteja la huella del módulo activo con [la entrega operativa 313](313-entrega-android-203-y-operacion-2026-12-01.md) y comprueba que la ruta de la fila coincida con su revisión escaneada.
+3. Reproduce con cuentas y archivos ficticios en un contenedor aislado. Comprueba el borrado de objetos legados y escaneados y la devolución de los archivos si falla la transacción.
+4. Para un ajuste de Ubuntu aplicado sobre la imagen activa, conserva su digest, el módulo del host y el selector de imagen. Usa el bloqueo de Compose y recrea solo la API si el cambio se limita a ella. Si fallan salud y capacidades, restaura los archivos anteriores y recrea la API con la imagen previa.
+
+El marcador global de `/ready` puede conservar una revisión anterior si se superpone un módulo sin cambiarlo. Registra la imagen y la huella de ese archivo.
 
 ## Recuperación rápida
 

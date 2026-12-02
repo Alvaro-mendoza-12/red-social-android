@@ -2,9 +2,9 @@
 
 Este documento define cómo probar, publicar y entregar el proyecto a otro equipo o IA.
 
-Estado del 3 de noviembre de 2026. La [revisión 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene la revisión móvil abierta y separa pruebas de código, ensayos de dispositivo y despliegues. La [revisión 104](104-camara-y-reacciones-android.md) identifica el AAB firmado **9.1.39 / 179**, su huella y las comprobaciones de firma, R8, 16 KiB y tamaño. Incluye las correcciones posteriores a la entrega 178. Lint final aprobó con cero errores y 318 avisos. La APK histórica entregada es 9.1.35 / 175. La aceptación física y la subida a Google Play corresponden al propietario. Antes de distribuir se deben contrastar versión disponible, firma de instalación y pendientes.
+## Referencia de entrega
 
-La revisión 85 registra la comparación de carga anterior/candidata y sus límites. Las revisiones 78/79 conservan la historia del host y de la publicación web; ninguna sustituye la aceptación física del APK ni acredita capacidad sostenida de todos los módulos.
+Consulta [la entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md) para **9.2.10 (203)**. Incluye tres binarios firmados y sus SHA-256, la verificación de Android 16, los resultados del paquete y el estado observado en Play Console. La [revisión móvil](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene los recorridos autenticados y físicos pendientes. El [estado por plataforma](00-contexto-y-estado.md) distingue las pruebas de compilación, el comportamiento de los dispositivos, la configuración de la tienda y las comprobaciones de servicio.
 
 ## Estados permitidos
 
@@ -677,4 +677,3 @@ La puerta enfocada de renovación de token y vistas previas pasó 60 casos el
 Room de bandeja con SQLite nativo. Véase
 [visibilidad de bandeja](19-visibilidad-bandeja-2026-09-10.md) para fallos
 encontrados, corrección, límites y resultados finales cuando estén disponibles.
-

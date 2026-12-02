@@ -1,5 +1,6 @@
 # SQL Structure Plan
 
+Antes de ejecutar SQL en producción, consulta [datos y mantenimiento](../docs/oficial/05-datos-storage-backups.md) y el [runbook de Ubuntu](../docs/oficial/06-operaciones-runbook.md). El [manifiesto de auditoría SQL](release-manifest.txt) enumera los archivos que verifica CI. Contrasta las migraciones con el esquema del entorno y ensaya primero sobre un respaldo restaurado.
 Este directorio es la estructura destino para ir sacando los scripts SQL de la raíz del repositorio sin romper el historial ni mezclar migraciones, hotfixes, diagnósticos y experimentos.
 
 ## Estructura objetivo

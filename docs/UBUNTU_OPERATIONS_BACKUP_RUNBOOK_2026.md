@@ -1,5 +1,6 @@
 # Operacion y copias del backend Ubuntu
 
+Consulta primero [operación en producción](oficial/06-operaciones-runbook.md) y [datos, storage y backups](oficial/05-datos-storage-backups.md). Las fechas, temporizadores y ejemplos posteriores describen la configuración de aquella revisión. Para una restauración, comprueba el servicio y la copia más reciente que pasó la verificación en el host.
 Fecha de creacion: 2026-06-19  
 Fecha de ultima revision: 2026-07-15
 Estado: implementado y validado en la mini PC

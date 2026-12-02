@@ -1,5 +1,6 @@
 # 05 — Datos, storage y backups
 
+La [arquitectura](01-arquitectura.md) identifica PostgreSQL en Ubuntu y [la réplica privada de medios](102-r2-replica-y-entrega-multimedia.md). El [incidente 313](313-entrega-android-203-y-operacion-2026-12-01.md#incidente-del-borrado-administrativo) documenta el tratamiento de archivos escaneados durante el borrado administrativo y su prueba de reversión transaccional. El estado de restauración se verifica con el [runbook de copias](../UBUNTU_OPERATIONS_BACKUP_RUNBOOK_2026.md).
 La estrategia de datos debe proteger la base de datos, los archivos de usuario y la continuidad del servicio.
 
 ## Principio principal
@@ -191,4 +192,3 @@ Si se agrega Redis:
 - Redis solo cache/ephemeral;
 - invalidar por eventos;
 - documentar TTL por entidad.
-

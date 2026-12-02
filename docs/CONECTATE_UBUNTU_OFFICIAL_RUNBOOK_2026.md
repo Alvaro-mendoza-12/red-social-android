@@ -4,21 +4,11 @@ Fecha de creacion: 2026-06-18
 Fecha de ultima revision: 2026-06-19
 Estado: Ubuntu es backend primario operativo para los flujos migrados. Supabase queda permitido solo como fuente temporal de migracion/importacion.
 
-## 0. Como usar esta documentacion
+## 0. Vigencia
 
-Este es el documento principal de operacion. Para onboarding de un equipo nuevo,
-leer primero `docs/TEAM_HANDOFF_UBUNTU_2026.md` y volver aqui para ejecutar
-despliegues, validar modulos y revisar contratos de produccion.
+Consulta [el estado oficial](oficial/00-contexto-y-estado.md) y el [runbook de operaciones](oficial/06-operaciones-runbook.md) antes de ejecutar un cambio en producción. Este documento conserva la arquitectura y los procedimientos iniciales de Ubuntu. Para una instalación nueva, contrasta los ejemplos de VM y túneles con el entorno que operarás.
 
-Convencion de fechas: todos los documentos oficiales llevan fecha de creacion o
-fecha de ultima revision en formato `YYYY-MM-DD`.
-
-Para exponer la VM Ubuntu o la futura mini PC gratis con dominio HTTPS estable,
-usar `docs/HOME_SERVER_PUBLIC_ACCESS_UBUNTU_2026.md`. Esa guia cubre DuckDNS,
-Caddy, puertos del router, CGNAT, Android `FALLBACK_API_URL` y migracion a mini PC.
-
-Para backups verificados, timers, watchdog, restauracion aislada y endpoint dinamico,
-usar `docs/UBUNTU_OPERATIONS_BACKUP_RUNBOOK_2026.md`.
+Para restauraciones, copia de datos y comprobaciones de integridad, consulta el [runbook de copias](UBUNTU_OPERATIONS_BACKUP_RUNBOOK_2026.md).
 
 ## 1. Objetivo
 

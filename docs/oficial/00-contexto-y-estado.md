@@ -1,8 +1,19 @@
 # 00 — Contexto y estado actual
 
-## Trabajo de código en curso
+## Estado vigente al 1 de diciembre de 2026
 
-Estado del 3 de noviembre de 2026: la [revisión 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene la corrección móvil en curso, antes de la web. La revisión integral sigue abierta. La [operación 102](102-r2-replica-y-entrega-multimedia.md) identifica el servidor Ubuntu con réplica a R2 privado y su Worker de lectura, y el AAB firmado **9.1.38 / 178**. Ese paquete no contiene automáticamente las correcciones posteriores de acceso y bandeja; su APK universal no pasó los presupuestos de tamaño. La APK entregada anteriormente fue 9.1.35 / 175. La validación física corresponde al propietario. `main` y `feature/live-gifts` deben tener árboles iguales; `correciones` permanece para el otro chat. Las versiones y mediciones de los apartados fechados siguientes conservan su alcance histórico.
+| Superficie | Última comprobación y alcance |
+| --- | --- |
+| Android | **9.2.10 (203)** firmada y validada como candidata. Google Play mostraba **9.2.9 (202)** en producción. Firma, SHA-256, 16 KiB, manifiesto y arranque se registran en [la entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md). |
+| Web | La portada, videos, privacidad y eliminación de cuenta respondieron 200 en el dominio de marca. El acceso por `/login` redirige al origen Ubuntu. Los flujos autenticados y su paridad con Android requieren pruebas de recorrido. [Cliente web](../../NoWing-web/README.md) |
+| Ubuntu | El backend propio administra autenticación, PostgreSQL, medios y tiempo real. El ajuste al borrado administrativo está activo. `/ready` conservó 26 capacidades tras su activación. [Operación e identidad de imagen](06-operaciones-runbook.md) |
+| Juegos | Los siete juegos de mesa tienen tres niveles contra Novvin y el acceso es visible desde Juegos. El comportamiento de cada nivel y los ensayos se documentan en [la revisión 312](312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md). |
+| Seguridad de la cuenta | La 203 incorpora enlaces de marca y revocación de sesiones web vinculada a la cuenta activa. La configuración observada en Play y su declaración de ubicación se detallan en [seguridad y privacidad](07-seguridad-legal.md). |
+| Verificación integral | Se mantiene abierta la [revisión de Android](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) antes de la revisión integral web. El rendimiento bajo carga sostenida y los recorridos físicos autenticados siguen pendientes. |
+
+Las correcciones confirmadas se publican en `main` y `feature/live-gifts` con árboles iguales. Sigue vigente la coordinación por `COORDINACION_IA.md` y el alcance de cada rama indicado en los acuerdos del proyecto.
+
+Los apartados siguientes registran mediciones y entregas históricas con su alcance original.
 
 ## Compartidos y documentos del 31/10
 
@@ -256,4 +267,3 @@ Esta escala permite optimizaciones pragmáticas:
   - pantalla;
   - micrófono;
   - reconexión.
-

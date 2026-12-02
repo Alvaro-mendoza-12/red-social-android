@@ -1,5 +1,6 @@
 # 04 — WebRTC: llamadas, salas de voz, cámara y pantalla
 
+El [estado operativo](00-contexto-y-estado.md) identifica el ingreso HTTPS. Para una entrega, comprueba por separado señalización, negociación ICE/TURN y flujo real de audio o video. Una respuesta correcta del ingreso web acredita conectividad HTTP durante la observación.
 Este documento define cómo deben funcionar llamadas privadas, salas de voz, cámara, micrófono, compartir pantalla y reacciones en tiempo real.
 
 ## Objetivo
@@ -278,4 +279,3 @@ El módulo está terminado solo si:
 - errores se muestran sin cerrar app;
 - se probó en Android real;
 - se documentó qué TURN/STUN está activo.
-

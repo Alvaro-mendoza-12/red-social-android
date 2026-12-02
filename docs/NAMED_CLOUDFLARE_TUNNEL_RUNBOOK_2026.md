@@ -1,5 +1,6 @@
 # Runbook: origen público estable con Cloudflare Tunnel
 
+Esta guía describe la opción de un túnel Cloudflare nombrado. El [estado vigente](oficial/00-contexto-y-estado.md) y el [runbook de operación](oficial/06-operaciones-runbook.md) identifican el ingreso público de Novvin.
 **Propósito:** sustituir los Quick Tunnels temporales por un único origen HTTPS
 estable para API, multimedia, Socket.IO y señalización de NOVVIN.
 

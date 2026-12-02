@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T23:01:24.497981+00:00",
-  "baseCommit": "dd9359d57eb53909581fb4c4a0cbd2c6218be22d",
+  "generatedAtUtc": "2026-12-02T01:36:59.706580+00:00",
+  "baseCommit": "3044440ac2d972726fe63293429ec1b270627bc9",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,9 +10,9 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3441,
+    "pending": 3429,
     "code-read": 1150,
-    "partial": 327
+    "partial": 340
   },
   "countsByPhase": {
     "android": {
@@ -21,14 +21,14 @@
       "partial": 148
     },
     "documentation": {
-      "pending": 770,
+      "pending": 761,
       "code-read": 81,
-      "partial": 24
+      "partial": 34
     },
     "server": {
-      "pending": 717,
-      "code-read": 221,
-      "partial": 55
+      "pending": 715,
+      "partial": 57,
+      "code-read": 221
     },
     "tooling-and-other": {
       "code-read": 44,
@@ -36,8 +36,8 @@
       "partial": 11
     },
     "web": {
-      "partial": 89,
-      "pending": 467,
+      "partial": 90,
+      "pending": 466,
       "code-read": 134
     }
   },
@@ -241,8 +241,10 @@
     {
       "file": "NoWing-web/README.md",
       "phase": "web",
-      "gitBlobId": "b53a6bcdbd610ca8e74bb18c278981d151dad806",
-      "reviewStatus": "pending"
+      "gitBlobId": "63f8994674915d56810eed438c74fa9aee6d34fd",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/api/novvin-socket.js",
@@ -4871,9 +4873,9 @@
     {
       "file": "README.md",
       "phase": "documentation",
-      "gitBlobId": "42e18e11eb0fa1dea5c61ee2719bd6729c779197",
+      "gitBlobId": "6e6ef154efb648248c8eaed31e795c055be10fdf",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/122-stickers-monedero-imagenes-y-dominio-2026-11-12.md",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -4981,7 +4983,7 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "2a1ed1e60b02c8e97924f37b4d97e91c8d8b5fa6",
+      "gitBlobId": "c0df3bbe49488fc907f9499f5e02b12c88cdd360",
       "reviewStatus": "pending"
     },
     {
@@ -19959,8 +19961,10 @@
     {
       "file": "docs/CONECTATE_UBUNTU_OFFICIAL_RUNBOOK_2026.md",
       "phase": "documentation",
-      "gitBlobId": "44f1733e714b06f5bfb93406e92069cf181eaf6f",
-      "reviewStatus": "pending"
+      "gitBlobId": "5df8830ee9bfd765c8360559fc4fe783c54f2bd6",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/CROSS_PLATFORM_CONNECTIVITY_AUDIT_2026.md",
@@ -19997,8 +20001,10 @@
     {
       "file": "docs/HOME_SERVER_PUBLIC_ACCESS_UBUNTU_2026.md",
       "phase": "documentation",
-      "gitBlobId": "d09753b25e298b821aab0f5d5eb56bc15790a518",
-      "reviewStatus": "pending"
+      "gitBlobId": "25b8bdd014908e5e29dde3431a6fefa59706283d",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/HOTFIX_CHATS_ESTABILIDAD_2026-07-02.md",
@@ -20075,8 +20081,10 @@
     {
       "file": "docs/NAMED_CLOUDFLARE_TUNNEL_RUNBOOK_2026.md",
       "phase": "documentation",
-      "gitBlobId": "19060c0b701d1b09019646c6435f99017c919a72",
-      "reviewStatus": "pending"
+      "gitBlobId": "9281ece9696dae4f77dcef43a8f0fb848aadc4a9",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/NOTIFICACIONES-Y-RONDAS-2026-09-30.md",
@@ -20363,8 +20371,10 @@
     {
       "file": "docs/TEAM_HANDOFF_UBUNTU_2026.md",
       "phase": "documentation",
-      "gitBlobId": "e93a078e7b047a00aa8f7820738e99b307cb0bd1",
-      "reviewStatus": "pending"
+      "gitBlobId": "ee4c3c9e0ebe4d7e95d077df49a806fbb21fd20f",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/TECHNICAL_DOCUMENTATION.md",
@@ -20381,9 +20391,9 @@
     {
       "file": "docs/UBUNTU_OPERATIONS_BACKUP_RUNBOOK_2026.md",
       "phase": "documentation",
-      "gitBlobId": "a168e5eb3ce3b76ab4109ca4ed76e5c1fd5a3e66",
+      "gitBlobId": "97838aec0c6b3f7da2a49b7fcfffacf2514ab3b6",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/230-coherencia-de-medios-durante-el-respaldo-2026-11-20.md",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -20701,8 +20711,10 @@
     {
       "file": "docs/audit-2026-09-23/AUDITORIA_ANTERIOR.md",
       "phase": "documentation",
-      "gitBlobId": "4d944ad3ac6b7cc1e81d8d122fa5fab883ac65f3",
-      "reviewStatus": "pending"
+      "gitBlobId": "ae0f53ad0a14f09a1f3bb1854a171f115ff0488a",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/audit-2026-09-23/revision-especificacion-60-2026-09-24.md",
@@ -21949,65 +21961,73 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "e4c3b4097264f58a4b0aeedb4cfe39bf89346066",
+      "gitBlobId": "c0ecaab2a626281a1c9c0035559f0d67c9a9b9b5",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/01-arquitectura.md",
       "phase": "documentation",
-      "gitBlobId": "07f2bf59e8d9b102b99b06ec55334a929afedd7a",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "gitBlobId": "ceb905bba353f3882594a864dc08f096dd8eab53",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/02-android.md",
       "phase": "documentation",
-      "gitBlobId": "1dfd216de8526b2e45541049cf9fdeaf201a5688",
+      "gitBlobId": "d8f80c877286e5ce248997dc27a51d6cb8ef2185",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/03-backend-mini-pc.md",
       "phase": "documentation",
-      "gitBlobId": "76afdb4b02f4ed0b819ccea6285a2de731b3e933",
-      "reviewStatus": "pending"
+      "gitBlobId": "b543e3f556e30692b37373b086e1186820094931",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/04-webrtc-llamadas-salas.md",
       "phase": "documentation",
-      "gitBlobId": "8e4fbd44a8dbb45ec6c39477c4811a3d706363ad",
-      "reviewStatus": "pending"
+      "gitBlobId": "a68ebea7e784cc2fc36dfd9324736c8a73e34317",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/05-datos-storage-backups.md",
       "phase": "documentation",
-      "gitBlobId": "d3fec69b485118b4dd8120951b5ddfab759e1cb0",
-      "reviewStatus": "pending"
+      "gitBlobId": "79000d6608df7e9ff315fe35add1737c62958f36",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/06-operaciones-runbook.md",
       "phase": "documentation",
-      "gitBlobId": "3a0dbe315a98a125b843e0f618dec3d2dd44d206",
+      "gitBlobId": "1ecf6548a0ff91fc25b1d86e0ca9b4755b279207",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/06-operaciones-runbook.md",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/07-seguridad-legal.md",
       "phase": "documentation",
-      "gitBlobId": "f5660ee25760d2b1efc66f3c3c40ad591f38f9a4",
-      "reviewStatus": "pending"
+      "gitBlobId": "0f9ab0cb5db43c9cc07550417a05421db844b02a",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/08-pruebas-release-handoff.md",
       "phase": "documentation",
-      "gitBlobId": "d0cd7fddad962ac710994e779935947f12485eda",
+      "gitBlobId": "df8d08b4425602dc5f90cb76793f986a5e9a0fb9",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -22037,9 +22057,9 @@
     {
       "file": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
       "phase": "documentation",
-      "gitBlobId": "e9e6a04043d43a73ea9e4d5bd860e2dc99a9cab1",
+      "gitBlobId": "9c1a1297d03887e609b55111744a78a8072984b4",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23399,6 +23419,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "phase": "documentation",
+      "gitBlobId": "641ee622fd6892b47579dd4ba6a42156ac9af73b",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/32-permisos-stickers-y-cierre-destacados-2026-09-18.md",
       "phase": "documentation",
       "gitBlobId": "a5b6fec921b79bca7fd3d1b7d33695ca62e7e9bf",
@@ -23811,9 +23839,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "d30c33b5284526a946a1d2666dd05594ce24135e",
+      "gitBlobId": "8a121a40eaa4d68ffa9e55b80f7fd98ef532468e",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/296-borradores-independientes-live-2026-11-28.md",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -24997,8 +25025,10 @@
     {
       "file": "infrastructure/local-fallback/README.md",
       "phase": "server",
-      "gitBlobId": "bde119e73af2bcda050a02bd48065b05aba2463f",
-      "reviewStatus": "pending"
+      "gitBlobId": "8d13a6420516fe1a7fe83acdecc3e74384d20d5a",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/ai-chatbot/Dockerfile",
@@ -30601,8 +30631,10 @@
     {
       "file": "sql/README.md",
       "phase": "server",
-      "gitBlobId": "0583562b1bcb96fe7e8bab38af76d994b155c337",
-      "reviewStatus": "pending"
+      "gitBlobId": "a710dcf9e23c2ba9603e0c39af62f185cb62e5df",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "sql/archive/.gitkeep",

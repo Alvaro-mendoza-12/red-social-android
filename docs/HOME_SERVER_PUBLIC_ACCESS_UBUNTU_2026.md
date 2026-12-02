@@ -1,5 +1,6 @@
 # Acceso publico gratis desde Ubuntu en casa
 
+Para diagnosticar el ingreso HTTPS activo consulta [el runbook de producción](oficial/06-operaciones-runbook.md). Los procedimientos de esta guía sirven como referencia para sus escenarios de VM y dominios.
 Fecha de creacion: 2026-06-18
 Fecha de ultima revision: 2026-06-18
 Estado: guia oficial para probar primero en VM Ubuntu y migrar despues a mini PC Ubuntu Server.

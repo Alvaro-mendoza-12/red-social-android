@@ -4,7 +4,7 @@ Conéctate/NOVVIN está compuesto por varios clientes y un backend propio. La
 arquitectura objetivo favorece independencia del proveedor, operación en mini PC
 y un origen HTTPS estable aun detrás de CGNAT.
 
-Estado de referencia: 3 de noviembre de 2026. La [revisión 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene Android abierto y la [operación 102](102-r2-replica-y-entrega-multimedia.md) identifica imágenes desplegadas, réplica R2 y entregas. El runbook de Cloudflare Tunnel nombrado conserva una alternativa operativa; no representa el ingreso activo.
+Consulta [el estado operativo](00-contexto-y-estado.md) antes de cambiar una ruta o proveedor. El dominio web de marca publica las páginas informativas y conduce el acceso autenticado a Ubuntu. La API, PostgreSQL, Nginx, los canales de tiempo real y la señalización se ejecutan en infraestructura propia. La [réplica privada de medios](102-r2-replica-y-entrega-multimedia.md) y Firebase Cloud Messaging cumplen funciones auxiliares. Las especificaciones de Cloudflare Tunnel y Vercel se aplican a sus respectivos entornos.
 
 ## Vista general
 
@@ -256,4 +256,3 @@ Redis Streams ya está integrado en señalización. La configuración parte de
 una réplica; antes de ampliarla deben comprobarse membresías, recuperación,
 servicios auxiliares y cualquier estado que permanezca local al proceso.
 Su presencia no acredita que toda la plataforma soporte varias réplicas.
-

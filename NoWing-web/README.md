@@ -10,17 +10,17 @@ Variables públicas: `VITE_FALLBACK_API_URL` (origen HTTPS del servidor), `VITE_
 
 `/explore/videos` permite entrar como invitado para leer videos, publicaciones, momentos y perfiles públicos. Usa la identidad de invitado del servidor, con el token solo en memoria y archivos autorizados para esa identidad. No crea una cuenta ni permite enviar mensajes o modificar contenido; al iniciar sesión se descartan sus credenciales y sus recursos de multimedia.
 
-## Vercel
+## Entrada web y despliegue
 
-Proyecto existente `red-social-android`, directorio raíz `NoWing-web`, instalación `npm ci --legacy-peer-deps`, compilación `npm run build`, salida `dist`. Las variables se definen en Vercel y se aplican al siguiente despliegue.
+El dominio [novvinapp.com](https://novvinapp.com/) sirve las páginas públicas. En la [comprobación 313](../docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md), `/videos`, `/privacidad` y `/eliminar-cuenta` devolvieron 200 en el dominio de marca. `/login` redirigió con 302 al origen HTTPS de Ubuntu. Comprueba el inicio de sesión real y la conservación del destino al validar el despliegue.
 
-Ejecutar `vercel --prod` desde la raíz del repositorio, o `npm run deploy:production` desde `NoWing-web`. La exclusión de subida impide incluir archivos de entorno y datos locales.
+[La operación 257](../docs/oficial/257-auditoria-produccion-y-entrada-web-2026-11-27.md) documenta la preparación de Firebase Hosting y la resolución del ingreso público. La configuración de Vercel permanece en el repositorio para su entorno. Verifica el proveedor, el destino DNS y el origen efectivo antes de publicar. La opción `npm run deploy:production` publica en Vercel.
 
-En los dominios oficiales de Vercel, `publicBackendTransport.ts` usa el mismo origen público para API y archivos; `middleware.ts` los reenvía al origen lógico firmado y `api/novvin-socket.js` conserva los canales WebSocket. No se debe pedir permiso de red local al visitante. Mantener la lista cerrada de destinos y rutas, autenticación y límites del relé. La [revisión 78](../docs/oficial/78-capacidad-host-y-acceso-web-2026-10-27.md) detalla pruebas y límites.
+## Contenido público y búsqueda
 
-Las 19 páginas informativas se prerenderizan sin JavaScript. `npm run seo:config` registra el contenido realmente modificado, conserva las fechas del resto y actualiza sitemap/hashes CSP. El build genera el sitemap desde ese estado y ejecuta una puerta SEO que rechaza cambios no preparados, bloqueos de rastreo, canonical incorrecto y pérdida de rutas privadas. Después ejecutar `npm run test:node` y la regresión Jest. `npm run check:production-seo` comprueba el despliegue real; no publica.
+Las páginas informativas se generan sin JavaScript de aplicación. Si cambias contenido público, ejecuta `npm run seo:config`, `npm run build` y `npm run test:node`. `npm run check:production-seo` comprueba el despliegue real. `node scripts/submit-indexnow.mjs /ruta --dry-run` prepara un aviso. `--submit` corresponde a una URL ya publicada y un envío autorizado.
 
-`node scripts/submit-indexnow.mjs /ruta --dry-run` prepara un aviso; es también el modo por defecto. `--submit` requiere la autorización y publicación previas. No hay envío automático desde el build. El historial local queda excluido de Git/Vercel. La [revisión 80](../docs/oficial/80-auditoria-seo-y-candidato-local-2026-10-27.md) registra el candidato y sus límites; la [revisión 79](../docs/oficial/79-indexacion-publica-2026-10-27.md) conserva el despliegue anterior. Las ilustraciones se regeneran con `node tools/generate-public-product-images.cjs` desde la raíz, usando Sharp instalado en el backend local.
+El catálogo de Juegos de mesa comparte reglas y rival local con Android. Los archivos y recorridos verificados se registran en [la revisión 312](../docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md). Consulta el estado del servidor y prueba una sala autenticada para validar las partidas en línea.
 
 ## Momentos
 
