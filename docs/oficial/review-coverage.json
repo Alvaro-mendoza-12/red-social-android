@@ -10,7 +10,7 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3429,
+    "pending": 3430,
     "code-read": 1150,
     "partial": 340
   },
@@ -21,7 +21,7 @@
       "partial": 148
     },
     "documentation": {
-      "pending": 761,
+      "pending": 762,
       "code-read": 81,
       "partial": 34
     },
@@ -23427,6 +23427,12 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/315-recuperacion-watchdog-y-respaldos-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "9c8b7b8588e78ed98e5664e130f2147f7b7b66a8",
+      "reviewStatus": "pending"
+    },
+    {
       "file": "docs/oficial/32-permisos-stickers-y-cierre-destacados-2026-09-18.md",
       "phase": "documentation",
       "gitBlobId": "a5b6fec921b79bca7fd3d1b7d33695ca62e7e9bf",
@@ -27723,9 +27729,9 @@
     {
       "file": "infrastructure/local-fallback/api/tests/health-watchdog.test.js",
       "phase": "server",
-      "gitBlobId": "9fc2789d5d51c0e68cf07e56b30fd26158eab12f",
+      "gitBlobId": "b4a05fb199076030675c77c960c76bf7f605eacc",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/260-subidas-reanudables-durante-incidentes-2026-11-27.md",
+      "evidence": "docs/oficial/315-recuperacion-watchdog-y-respaldos-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -29561,9 +29567,9 @@
     {
       "file": "infrastructure/local-fallback/scripts/health-watchdog.sh",
       "phase": "server",
-      "gitBlobId": "d926b13830d071a417e706cdab4e60126870995f",
+      "gitBlobId": "64e7011b2927688ee6bfd7d2699fbcabae6dc688",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/260-subidas-reanudables-durante-incidentes-2026-11-27.md",
+      "evidence": "docs/oficial/315-recuperacion-watchdog-y-respaldos-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

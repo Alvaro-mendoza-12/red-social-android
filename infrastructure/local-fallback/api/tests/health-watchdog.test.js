@@ -36,7 +36,9 @@ case "$*" in
   'inspect --format {{.State.Health.Status}} ai-container') echo healthy ;;
   'inspect --format {{.State.Health.Status}} updater-container') echo "$UPDATER" ;;
   'compose up -d --remove-orphans') touch "$RECOVERED" ;;
-  'compose exec -T edge nginx -t'|'compose exec -T edge nginx -s reload') exit 0 ;;
+  'compose exec -T edge nginx -t') [ "$NGINX_CONFIG" = valid ] ;;
+  'compose exec -T edge nginx -s reload') [ "$NGINX_RELOAD" = ok ] ;;
+  'compose restart edge') exit 0 ;;
   *) exit 11 ;;
 esac`,
     flock: 'touch "$LOCKED"',
@@ -62,6 +64,8 @@ esac`,
       LIVE: '200',
       DATABASE: 'ready',
       UPDATER: 'unhealthy',
+      NGINX_CONFIG: 'valid',
+      NGINX_RELOAD: 'ok',
       ...settings,
     },
   })
@@ -99,4 +103,20 @@ test('readiness can change to a signature incident while waiting for the lock', 
   assert.equal(result.status, 1)
   assert.match(result.stdout, /actualizador de firmas degradado/)
   assert.doesNotMatch(result.trace, /compose up|nginx -s reload|compose restart/)
+})
+
+test('a failed nginx configuration check prevents reloading or restarting edge', { skip: process.platform === 'win32' }, t => {
+  const result = runWatchdog(t, { READY: '502', READY_AFTER_LOCK: '502', NGINX_CONFIG: 'invalid' })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /no se pudo validar la configuracion nginx de edge/)
+  assert.match(result.trace, /nginx -t/)
+  assert.doesNotMatch(result.trace, /nginx -s reload|compose restart edge/)
+  assert.doesNotMatch(result.stdout, /HEALTH_OK=/)
+})
+
+test('a failed reload still restarts edge after a successful nginx configuration check', { skip: process.platform === 'win32' }, t => {
+  const result = runWatchdog(t, { READY: '502', READY_AFTER_LOCK: '502', NGINX_RELOAD: 'failed' })
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.trace, /nginx -t\n.*nginx -s reload\ncompose restart edge/)
+  assert.match(result.stdout, /HEALTH_OK=/)
 })

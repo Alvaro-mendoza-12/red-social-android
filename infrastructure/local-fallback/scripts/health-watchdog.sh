@@ -58,8 +58,11 @@ if [ "$state" -eq 1 ]; then
       docker compose up -d --remove-orphans
       # Recovery can recreate upstream containers; refresh their DNS while
       # the same lock is held, without stopping healthy proxy workers.
-      if ! docker compose exec -T edge nginx -t ||
-         ! docker compose exec -T edge nginx -s reload; then
+      if ! docker compose exec -T edge nginx -t; then
+        echo "ERROR: no se pudo validar la configuracion nginx de edge" >&2
+        exit 1
+      fi
+      if ! docker compose exec -T edge nginx -s reload; then
         docker compose restart edge
       fi
     fi
