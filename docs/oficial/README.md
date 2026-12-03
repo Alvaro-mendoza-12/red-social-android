@@ -4,7 +4,7 @@ Esta es la entrada para desarrollo, operación y traspaso técnico. Actualizaci�
 
 ## Estado vigente
 
-Consulta primero [el estado por plataforma](00-contexto-y-estado.md). La [entrega 318](318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md) identifica Android 9.2.11 (204), los cambios activos en Ubuntu y la capacidad medida con usuarios de prueba. La [entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md) conserva la última observación documentada en Play. La [revisión móvil 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene el alcance de la auditoría.
+La candidata Android 9.2.12 (205) corrige el rechazo de una llamada dirigida a otra cuenta guardada. El informe incluye la actualización sobre 204 y los ensayos a 8, 10 y 12 solicitudes por segundo. [Entrega 321](321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md) · [Estado por plataforma](00-contexto-y-estado.md) · [Revisión móvil 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) · [Última observación de Play](313-entrega-android-203-y-operacion-2026-12-01.md) · [Llamadas y publicaciones compartidas en Ubuntu](324-llamadas-en-dos-dispositivos-y-publicaciones-compartidas-2026-12-02.md)
 
 ## Continuaciones y evidencia histórica
 

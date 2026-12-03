@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-03T03:51:27.722696+00:00",
-  "baseCommit": "23afa934e751e46247304ad2a87d35b3ff682018",
+  "generatedAtUtc": "2026-12-03T04:16:49.128400+00:00",
+  "baseCommit": "ad5875a5b2bf62835e833af3924af6697631d922",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,19 +10,19 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3426,
-    "code-read": 1173,
+    "pending": 3425,
+    "code-read": 1179,
     "partial": 347
   },
   "countsByPhase": {
     "android": {
-      "pending": 1352,
+      "pending": 1351,
       "partial": 149,
-      "code-read": 672
+      "code-read": 674
     },
     "documentation": {
       "pending": 762,
-      "code-read": 93,
+      "code-read": 97,
       "partial": 37
     },
     "server": {
@@ -4999,9 +4999,9 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "ae8a6f5e516f3d7c06bd0a69b949181634eca5ee",
+      "gitBlobId": "7287c6d928a355a6a8e2be22c162ec630a299923",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -8467,9 +8467,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/CallControlClient.kt",
       "phase": "android",
-      "gitBlobId": "6e1e2ba60e1158c4f6fbcfeb1fe243574c92ebb7",
+      "gitBlobId": "00b1c8c741fdd0401cc874ade6c2a8fe49f1782b",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -9543,8 +9543,10 @@
     {
       "file": "app/src/main/java/conectate/com/data/service/IncomingCallAccountRouter.kt",
       "phase": "android",
-      "gitBlobId": "f18f046e124d4ee2d0f1f3cf7aeb8ae08d3576e2",
-      "reviewStatus": "pending"
+      "gitBlobId": "9d66079bfd2fb3f9cd6b630ca3f827273919a0fe",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/service/IncomingCallActionReceiver.kt",
@@ -16369,9 +16371,9 @@
     {
       "file": "app/src/test/java/conectate/com/data/repository/CallControlAccountTest.kt",
       "phase": "android",
-      "gitBlobId": "6f10e132098b2ec22550c547631462c4e4e7055e",
+      "gitBlobId": "36d8d198f1f4801189683e0b143ab0595dd4da56",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -17141,6 +17143,14 @@
       "phase": "android",
       "gitBlobId": "8a159c1bb8af1af54724b9378a953ea6f404ab9a",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "app/src/test/java/conectate/com/data/service/InactiveAccountCallDeclineTest.kt",
+      "phase": "android",
+      "gitBlobId": "408a790c8cb89868a6160d9ac76b26e04c309e58",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/test/java/conectate/com/data/service/IncomingCallAccountTargetTest.kt",
@@ -21995,9 +22005,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "586a32543e309d5d0b4c4913d5aaa86cd4d5d9f4",
+      "gitBlobId": "7795d0b880e90ebf37cb450464c7d04d5c846cc5",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/320-llamadas-fcm-y-recuperacion-del-moto-2026-12-02.md",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -22091,9 +22101,9 @@
     {
       "file": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
       "phase": "documentation",
-      "gitBlobId": "e7f132e3798cdc2ee6a8b74f64b365aa5a34dfbc",
+      "gitBlobId": "4952bea8b7c9890746ba8223d08cbfcf9cba205a",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23521,6 +23531,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "3480dc977157f1b531adfcb28cf287956f0451ea",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/322-descarga-verificada-de-robolectric-en-ci-2026-12-02.md",
       "phase": "documentation",
       "gitBlobId": "71c12e39a7ec828cd97f588117122f4530d5f27a",
@@ -23534,6 +23552,14 @@
       "gitBlobId": "4b0077d28cb3cdc1b141fe5a34fbb24612c06092",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/323-actividad-y-vigencia-de-sesiones-en-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/324-llamadas-en-dos-dispositivos-y-publicaciones-compartidas-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "175c4ce9f1e1f43291d1d49fb3209be6a6b33389",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23943,9 +23969,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "8159dba1a87b9cd3975f73032a781a7d0c7857b0",
+      "gitBlobId": "14857bce0b1d456b8085d4b984c367fd341f4ca2",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -25043,6 +25069,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/quality/evidence/321-rechazo-cuentas-y-entrega.json",
+      "phase": "documentation",
+      "gitBlobId": "a0b29554c6dbab0d022f5d2f8c39a15e39f35e57",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/quality/evidence/323-actividad-sesiones-ubuntu.json",
       "phase": "documentation",
       "gitBlobId": "5243a5f86dd4169433b8bbbe32ac1c2992038bfe",
@@ -25056,6 +25090,14 @@
       "gitBlobId": "5e3569388d5ddbcf914a0c545782cb024d179849",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/323-actividad-y-vigencia-de-sesiones-en-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/324-llamadas-y-compartir-ubuntu.json",
+      "phase": "documentation",
+      "gitBlobId": "ab7aa4236ef81ce9468c0cd169df225b0d12ab74",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
