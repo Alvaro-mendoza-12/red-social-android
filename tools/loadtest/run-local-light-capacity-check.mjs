@@ -653,6 +653,65 @@ async function runTusChunkProbe({ apiUrl, user, chunks = 12, chunkBytes = 64 * 1
   return result
 }
 
+// ---------------------------------------------------------------------------
+// Identity-check storm against the real API: what the realtime gateway does
+// after a reconnect storm, at a given number of checks in flight
+// (REALTIME_API_CHECK_CONCURRENCY). Meanwhile a few workers keep sending
+// direct messages, to see whether the identity burst degrades messaging.
+// ---------------------------------------------------------------------------
+async function runAuthMeStorm({ apiUrl, users, chatIds, inFlight, totalChecks, apiChild }) {
+  const latencies = []
+  const statuses = {}
+  let next = 0
+  const started = performance.now()
+  let stormDone = false
+  // Recipients answer once so each chat is accepted and sends are ordinary.
+  for (let w = 0; w < 5; w++) {
+    await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatIds[w % chatIds.length]}/messages`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${users[w * 2 + 1].token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: 'accept', contentType: 'text', clientMessageId: crypto.randomUUID() }),
+    })
+  }
+
+  const messaging = { latencies: [], statuses: {} }
+  const messagingLoop = Promise.all(Array.from({ length: 5 }, async (_, w) => {
+    const actor = users[w * 2]
+    const chatId = chatIds[w % chatIds.length]
+    while (!stormDone) {
+      const res = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatId}/messages`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${actor.token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: `authme-storm-${w}`, contentType: 'text', clientMessageId: crypto.randomUUID() }),
+      })
+      messaging.latencies.push(res.ms)
+      messaging.statuses[res.status] = (messaging.statuses[res.status] || 0) + 1
+    }
+  }))
+
+  if (inFlight === 0) await new Promise((r) => setTimeout(r, 5_000)) // messaging-only baseline
+  await Promise.all(Array.from({ length: inFlight }, async () => {
+    while (inFlight && next < totalChecks) {
+      const i = next++
+      const user = users[i % users.length]
+      const res = await timedFetch(`${apiUrl}/v1/auth/me`, { headers: { Authorization: `Bearer ${user.token}` }, timeoutMs: 15_000 })
+      latencies.push(res.ms)
+      statuses[res.status] = (statuses[res.status] || 0) + 1
+    }
+  }))
+  const elapsed = (performance.now() - started) / 1000
+  stormDone = true
+  await messagingLoop
+  return {
+    inFlight, totalChecks, statuses,
+    checksPerSecond: inFlight ? Number((totalChecks / elapsed).toFixed(1)) : 0,
+    durationMs: Math.round(elapsed * 1000),
+    latency: percentiles(latencies),
+    messagingDuringStorm: { ...percentiles(messaging.latencies), statuses: messaging.statuses },
+    processExited: Boolean(apiChild && apiChild.exitCode !== null),
+  }
+}
+
 async function main() {
   const minFreeMb = Math.max(200, Number(process.env.NOVVIN_MIN_FREE_MB || 400))
   const apiHeapMb = Math.max(128, Number(process.env.NOVVIN_API_HEAP_MB || 256))
@@ -778,6 +837,15 @@ async function main() {
     }
 
     console.error(`[light] Seeded ${users.length} users / ${chatIds.length} chats. Free mem: ${freeMemMb()} MB. Running ramp waves...`)
+    if (process.env.NOVVIN_AUTHME_STEPS) {
+      report.authMeStorms = []
+      for (const inFlight of process.env.NOVVIN_AUTHME_STEPS.split(',').map(Number).filter((v) => Number.isInteger(v) && v >= 0)) {
+        if (freeMemMb() < minFreeMb) break
+        const storm = await runAuthMeStorm({ apiUrl, users, chatIds, inFlight, totalChecks: Number(process.env.NOVVIN_AUTHME_CHECKS || 6000), apiChild })
+        report.authMeStorms.push(storm)
+        console.error('[light] authme in-flight=' + inFlight + ': ' + JSON.stringify({ rps: storm.checksPerSecond, statuses: storm.statuses, p95: storm.latency.p95Ms, p99: storm.latency.p99Ms, msgP95: storm.messagingDuringStorm.p95Ms, msgP99: storm.messagingDuringStorm.p99Ms, msgStatuses: storm.messagingDuringStorm.statuses, exited: storm.processExited }))
+      }
+    }
     if (process.env.NOVVIN_TUS_CHUNK_PROBE === '1') {
       report.tusChunkProbe = await runTusChunkProbe({ apiUrl, user: users[0], chunks: Number(process.env.NOVVIN_TUS_CHUNKS || 12) })
       console.error('[light] tus probe: ' + JSON.stringify(report.tusChunkProbe))

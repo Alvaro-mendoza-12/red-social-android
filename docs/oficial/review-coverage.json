@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-02T23:21:04.573917+00:00",
-  "baseCommit": "2f3ee416e8273453deee041769f36dd3acf075d5",
+  "generatedAtUtc": "2026-12-03T00:34:57.265664+00:00",
+  "baseCommit": "187d3b4b3d3bdd6f289051189d4e345cc5000732",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -23459,7 +23459,7 @@
     {
       "file": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "9982650c5ddc3017603dea7f5ec8fc407cce0ffe",
+      "gitBlobId": "947c5230b340fa10a01376214148f2644db54273",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -29519,7 +29519,7 @@
     {
       "file": "infrastructure/local-fallback/realtime-gateway/src/server.js",
       "phase": "server",
-      "gitBlobId": "1135be035dc34bd254002182df6aeb7fba5b106a",
+      "gitBlobId": "bbadb6db9eb4d21e3a96a41ceb810992723160a3",
       "reviewStatus": "partial",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -32399,7 +32399,7 @@
     {
       "file": "tools/loadtest/run-local-light-capacity-check.mjs",
       "phase": "tooling-and-other",
-      "gitBlobId": "244c71fc8f792c4421eadc4ec1fd6ae31f64f855",
+      "gitBlobId": "e532647f8cd52a60ddc9de8c9c67b2e5a71511db",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."

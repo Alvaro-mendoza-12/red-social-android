@@ -373,3 +373,65 @@ concurrencia (solo 90 por minuto y por IP) y con plazo de 5 s. Además, en
 - `npm test` de `signaling-server`: 63/63 (2 omitidas por Redis real).
 - **Pendiente para la fase web:** un token realmente inválido sigue llegando a la web como
   texto en inglés por `connect_error`; conviene un código estable y su traducción.
+
+## Estado de publicación y despliegue (2 de diciembre de 2026)
+
+| Cambio | Commit en `main` y `feature/live-gifts` | Ubuntu activo |
+|---|---|---|
+| Límite por bucket en `/v1/storage/upload` | `ca63d7a3` | Activo (imagen API desplegada por Astra) |
+| Gateway: admisión acotada y ventana vencida | `3325e68a` | Activo (imagen gateway) |
+| API: limitador propio de trozos TUS | `3325e68a` | Activo (imagen API) |
+| Señalización: identidad acotada y fallos transitorios como 503 | `2f3ee416` | Activo (imagen señalización) |
+
+- **CI:** con las dependencias de transporte corregidas por Astra (`187d3b4b`, `ws` 8.23.1;
+  antes `ws` 8.0.0–8.22.2 con la vulnerabilidad alta GHSA-37g9-w4hg-h9qr), los trabajos
+  `api`, `realtime`, `signaling`, `chatbot`, `web`, `backend-contracts`,
+  `client-and-realtime-contracts` y `quality-gate` pasaron. El único estado en rojo es
+  Vercel ("cuenta bloqueada"), ajeno al código. Los fallos que mostraban `3325e68a` y su
+  base `cec6926d` venían de `npm audit`, no de las pruebas.
+- **Despliegue:** escalonado por Astra con reversión preparada, tras medir 0 llamadas,
+  0 salas y 0 directos activos antes de cada cambio; 26 capacidades y canario autenticado
+  correcto después de cada etapa.
+- **Verificación pública independiente** (Claude, solo lecturas de baja tasa contra el
+  origen público): API `/health` y `/ready` 200 con 26 capacidades; gateway `/health`
+  200 y un handshake WebSocket con token inválido sintético cerrado con
+  `4401 UNAUTHORIZED` en 56 ms; señalización `/turn-credentials` sin token
+  `401 Missing bearer token`, con token inválido `401 Invalid or expired bearer token`
+  (la API respondió, se conserva el rechazo real) y handshake Socket.IO 200. Que las
+  imágenes activas contienen el código nuevo lo comprueba Astra desde el host (métricas
+  internas del gateway y búsqueda de las funciones nuevas en las imágenes).
+- **Pendiente de esta línea:** fijar con datos el valor por defecto de
+  `REALTIME_API_CHECK_CONCURRENCY` (64, 128 o 256) en el laboratorio Windows cuando quede
+  libre, y con Astra la respuesta del gateway a una suscripción sin turno (hoy cierra el
+  socket con `1013`).
+
+## Quinta ronda — valor por defecto de `REALTIME_API_CHECK_CONCURRENCY`
+
+**Tormenta de 3.000 sockets contra el sustituto de identidad** (cliente que espera 20 s,
+puertos drenados, laboratorio Windows):
+
+| En vuelo | Conectados | Tiempo | Esperas de cola vencidas | Pico hacia la API |
+|---:|---:|---:|---:|---:|
+| 64 | 2.000 / 3.000 (1.000 agotaron su espera) | — | 0 | 722/s |
+| 128 | 3.000 / 3.000 | 16,1 s | 0 | 1.478/s |
+| 256 | 3.000 / 3.000 | 17,6 s | 0 | 1.498/s |
+
+Como bien observó Codex (recuperación), un sustituto no valida la API ni PostgreSQL. Por
+eso se contrastó con la **API real + PostgreSQL 17 efímero** (pool 20, valor por defecto),
+con 6.000 consultas `/v1/auth/me` por escalón y 5 trabajadores enviando mensajes a la vez
+(nueva fase `NOVVIN_AUTHME_STEPS` de `run-local-light-capacity-check.mjs`):
+
+| En vuelo | Identidad/s | p95 identidad | p95 / p99 mensajería durante la tormenta |
+|---:|---:|---:|---:|
+| 0 (base) | — | — | 78 / 96 ms |
+| 64 | 448 | 205 ms | 442 / 874 ms |
+| **128** | **570** | 279 ms | **582 / 591 ms** |
+| 256 | 620 | 510 ms | 1.134 / 1.149 ms |
+
+Sin errores en ningún escalón (6.000/6.000 respuestas 200, todos los mensajes 201) y sin
+caída del proceso. **128** procesa un 27 % más de identidad que 64 con la mensajería por
+debajo de 0,6 s y mejor p99; **256** apenas gana capacidad y duplica la latencia de la
+mensajería. El valor por defecto del gateway pasa a **128**. Son medidas en una laptop, no
+en el Ubuntu: la imagen activa sigue con 64 y Astra decide la activación en producción
+tras su contraste con las imágenes reales; para conservar 64 basta
+`REALTIME_API_CHECK_CONCURRENCY=64` en el entorno del gateway.

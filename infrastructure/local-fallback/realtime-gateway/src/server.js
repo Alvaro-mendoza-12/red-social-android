@@ -102,7 +102,7 @@ function boundedSetting(raw, fallback, minimum, maximum) {
 // into the same storm. Checks therefore take turns: the deadline starts when a
 // check gets its turn, and one that cannot get a turn in time fails as a
 // temporary error, exactly like an API timeout did before.
-const API_CHECK_CONCURRENCY = boundedSetting(process.env.REALTIME_API_CHECK_CONCURRENCY, 64, 1, 1_000)
+const API_CHECK_CONCURRENCY = boundedSetting(process.env.REALTIME_API_CHECK_CONCURRENCY, 128, 1, 1_000)
 const API_CHECK_QUEUE_MS = boundedSetting(process.env.REALTIME_API_CHECK_QUEUE_MS, 15_000, 0, 60_000)
 const apiChecks = { active: 0, waiting: [] }
 
