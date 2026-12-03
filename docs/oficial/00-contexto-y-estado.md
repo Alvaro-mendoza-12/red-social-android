@@ -4,16 +4,16 @@
 
 | Superficie | Última comprobación y alcance |
 | --- | --- |
-| Android | **9.2.10 (203)** firmada y validada como candidata. Google Play mostraba **9.2.9 (202)** en producción. Firma, SHA-256, 16 KiB, manifiesto y arranque se registran en [la entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md). |
+| Android | **9.2.11 (204)** firmada. La actualización sobre 203 y el arranque en Android se comprobaron en emulador. La última observación de Google Play documentó 9.2.9 (202). [Entrega 318](318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md) · [Observación de Play](313-entrega-android-203-y-operacion-2026-12-01.md) |
 | Web | La portada, videos, privacidad y eliminación de cuenta respondieron 200 en el dominio de marca. El acceso por `/login` redirige al origen Ubuntu. Los flujos autenticados y su paridad con Android requieren pruebas de recorrido. [Cliente web](../../NoWing-web/README.md) |
-| Ubuntu | El backend propio administra autenticación, PostgreSQL, medios y tiempo real. El ajuste al borrado administrativo está activo. `/ready` conservó 26 capacidades tras su activación. [Operación e identidad de imagen](06-operaciones-runbook.md) |
+| Ubuntu | Están activas las correcciones de API, tiempo real, señalización y recuperación de Nginx. Tras el cambio las 26 capacidades estuvieron disponibles y el monitor autenticado de Social y Mensajes pasó. [Operación y medición](318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md) |
 | Juegos | Los siete juegos de mesa tienen tres niveles contra Novvin y el acceso es visible desde Juegos. El comportamiento de cada nivel y los ensayos se documentan en [la revisión 312](312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md). |
 | Seguridad de la cuenta | La 203 incorpora enlaces de marca y revocación de sesiones web vinculada a la cuenta activa. La configuración observada en Play y su declaración de ubicación se detallan en [seguridad y privacidad](07-seguridad-legal.md). |
-| Verificación integral | Se mantiene abierta la [revisión de Android](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) antes de la revisión integral web. El rendimiento bajo carga sostenida y los recorridos físicos autenticados siguen pendientes. |
+| Verificación integral | Sigue abierta la [revisión de Android](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) antes de la revisión integral web. Se midieron 15 minutos de carga sostenida. Quedan la llamada con audio entre redes, FCM en segundo plano y recorridos autenticados. [Alcance de los ensayos](318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md) |
 
 Las correcciones confirmadas se publican en `main` y `feature/live-gifts` con árboles iguales. Sigue vigente la coordinación por `COORDINACION_IA.md` y el alcance de cada rama indicado en los acuerdos del proyecto.
 
-La revisión del 2 de diciembre corrigió la reconexión de Android durante cortes de tiempo real. El Moto g04 recuperó las 12 suscripciones del ensayo y alcanzó el servidor público por Wi‑Fi. La red celular quedó sin validar durante la prueba. La APK 203 precede al ajuste. [Resultados de conectividad y alcance](314-reconexion-android-y-redes-del-moto-2026-12-02.md)
+La revisión del 2 de diciembre corrigió la reconexión de Android durante cortes de tiempo real. El Moto g04 recuperó las 12 suscripciones y alcanzó el servidor público por Wi-Fi. La red celular quedó sin validar en esa prueba. La 204 incorpora el ajuste. [Conectividad del Moto g04](314-reconexion-android-y-redes-del-moto-2026-12-02.md) · [Entrega 204](318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md)
 
 Los apartados siguientes registran mediciones y entregas históricas con su alcance original.
 

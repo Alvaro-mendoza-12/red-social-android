@@ -1,0 +1,2282 @@
+{
+  "date": "2026-12-02",
+  "android": {
+    "versionName": "9.2.11",
+    "versionCode": 204,
+    "sourceCommit": "bf1568dff53be18e3463ca2e88db3e99288bcf04",
+    "sourceClosureFiles": 2189,
+    "packages": {
+      "universal": {
+        "name": "Novvin-9.2.11-204-bf1568df-universal.apk",
+        "bytes": 214015015,
+        "sha256": "d85590f1ef0bfc20d0420e35414cb3a717616e73cc1983b681742db8019949e4"
+      },
+      "arm64": {
+        "name": "Novvin-9.2.11-204-bf1568df-arm64-v8a.apk",
+        "bytes": 87685162,
+        "sha256": "1af61d004dc53256d9a8493ad9594a6a5d6e36b19ce3e34c80bda4bd96fde6c3"
+      },
+      "aab": {
+        "name": "Novvin-9.2.11-204-bf1568df.aab",
+        "bytes": 125458176,
+        "sha256": "f24e4d2eca21b6549b6cf81518ce8dc88406e065e60fdd6a11c1988c16f968cc"
+      }
+    },
+    "sameTrustedSigningCertificate": true,
+    "minSdk": 24,
+    "targetSdk": 36,
+    "independentApkVerification": {
+      "universal": {
+        "size": 214015015,
+        "sha256": "d85590f1ef0bfc20d0420e35414cb3a717616e73cc1983b681742db8019949e4",
+        "buildMarkerInDex": "classes3.dex"
+      },
+      "arm64": {
+        "size": 87685162,
+        "sha256": "1af61d004dc53256d9a8493ad9594a6a5d6e36b19ce3e34c80bda4bd96fde6c3",
+        "buildMarkerInDex": "classes3.dex"
+      }
+    },
+    "independentAabVerified": true,
+    "pageAlignmentKiB": 16,
+    "upgrade": {
+      "from": 203,
+      "to": 204,
+      "oldApkSha256": "940f043d6e9e7cecf35fa771e1abebd2b6931900a2144657a4db64fc80df7034",
+      "newApkSha256": "d85590f1ef0bfc20d0420e35414cb3a717616e73cc1983b681742db8019949e4",
+      "uidPreserved": true,
+      "firstInstallTimePreserved": true,
+      "emulatorSdk": "35"
+    },
+    "emulatorStartup": {
+      "recoveredOsDialogs": 0,
+      "versionCode": 204,
+      "commit": "bf1568dff53be18e3463ca2e88db3e99288bcf04",
+      "sdk": "35",
+      "offline": true,
+      "forcedArtCompilation": false,
+      "samples": [
+        {
+          "sample": 1,
+          "totalTimeMs": 2639
+        },
+        {
+          "sample": 2,
+          "totalTimeMs": 2396
+        },
+        {
+          "sample": 3,
+          "totalTimeMs": 2454
+        }
+      ],
+      "novvinNodes": 24,
+      "startupFailures": 0
+    },
+    "guest": {
+      "package": "conectate.com",
+      "net": "emulator",
+      "versionCode": 204,
+      "selectedGuest": true,
+      "temporaryProfile": true,
+      "publicFeedDisplayedPosts": true,
+      "exitedGuest": true,
+      "passed": true
+    },
+    "packageContentPatternMatches": 0,
+    "firstAndroid36Attempt": {
+      "upgrade": {
+        "from": 203,
+        "to": 204,
+        "oldApkSha256": "940f043d6e9e7cecf35fa771e1abebd2b6931900a2144657a4db64fc80df7034",
+        "newApkSha256": "d85590f1ef0bfc20d0420e35414cb3a717616e73cc1983b681742db8019949e4",
+        "uidPreserved": true,
+        "firstInstallTimePreserved": true,
+        "emulatorSdk": "36"
+      },
+      "firstFrameMs": [
+        4908,
+        4014,
+        2794
+      ],
+      "visualCheck": "interrupted by Android System UI dialog"
+    },
+    "webviewExactAssets": {
+      "verifiedAssets": 11,
+      "auxiliaryPackage": "novvin.qa.webview",
+      "result": {
+        "title": "Ajedrez · Imposible",
+        "reply": 0,
+        "errors": 1,
+        "elapsed": 0,
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36"
+      }
+    },
+    "guestGames": {
+      "package": "conectate.com",
+      "signedVersion": 204,
+      "guestGamesRequiresAccount": true,
+      "finished": true
+    }
+  },
+  "ubuntu": {
+    "sourceReference": "187d3b4b3d3bdd6f289051189d4e345cc5000732",
+    "sourceComparisonBefore": {
+      "sourceFiles": 186,
+      "deployedFiles": 198,
+      "matched": 147,
+      "changed": 34,
+      "missing": 5,
+      "extra": 17
+    },
+    "services": {
+      "api": {
+        "baseId": "sha256:7b9549ed192a3ca38fec4f0f80f321889ca1a89141f68188be6e724b4757ca85",
+        "imageId": "sha256:45a3f3917bb6f780f0093b8aaaec3f6e9cdb2f56931e4a9dc9580d551a66cdd6",
+        "sourceSha256": {
+          "src/server.js": "8d5270f11a0ac365995c034d15a02d9e43e97798fc3b2a7d39f516837cc9ab01",
+          "src/request-observability.js": "d8e1fd4409ffc8a0b95b3aeabd3c40375e1ac75480b9da2a0b4173c989f289e7",
+          "src/storage-routes.js": "24a552a9414a9087b9c856f0c030beebd88ceb148ad94a567bb22d8f92cf3a30"
+        },
+        "verifiedSourceFileCount": 202,
+        "unchangedSourceFiles": 199,
+        "changedSourceFiles": [
+          "src/request-observability.js",
+          "src/server.js",
+          "src/storage-routes.js"
+        ],
+        "updatedPackages": {
+          "node_modules/ws": "8.23.1",
+          "node_modules/websocket-extensions": "0.3.0",
+          "node_modules/websocket-driver": "0.8.3",
+          "node_modules/xml-naming": "0.3.1",
+          "node_modules/fast-xml-parser": "5.12.1",
+          "node_modules/engine.io-client": "6.6.8",
+          "node_modules/socket.io-client": "4.8.4",
+          "node_modules/fast-xml-builder": "1.3.2"
+        }
+      },
+      "realtime": {
+        "baseId": "sha256:be7705ac621841ec1207bf3b7eaa2a07c7490a33e120b2f80bb826fe9ff97c06",
+        "imageId": "sha256:aaf1120de3e171afa4a18dcaaa7c259000779d9d52857aba16db9fc0daecdbc8",
+        "sourceSha256": {
+          "src/server.js": "85fe4ba2ad0c41c3c93e30951a777084cc879ac44b26298923b9f039fdfd393f",
+          "src/redis-resp-client.js": "d8070f030dd39bdea46cf807f5b8b2141b84f639d55a894022ad320f8500955d"
+        },
+        "verifiedSourceFileCount": 2,
+        "unchangedSourceFiles": 0,
+        "changedSourceFiles": [
+          "src/redis-resp-client.js",
+          "src/server.js"
+        ],
+        "updatedPackages": {
+          "node_modules/ws": "8.23.1"
+        }
+      },
+      "signaling": {
+        "baseId": "sha256:288e287ef7666d6fbe08d4d27c29ec6a9b12d5edfc5794fed32582bf42274e13",
+        "imageId": "sha256:a9253495d598c05b8d3e97023a367c3d2d58118017fd3fbd9a9bf44938918c56",
+        "sourceSha256": {
+          "index.js": "5bf30ee2dcb34ccedcb0db3c1a8c093b39ff788e46252e7e57b533160767db65"
+        },
+        "verifiedSourceFileCount": 14,
+        "unchangedSourceFiles": 13,
+        "changedSourceFiles": [
+          "index.js"
+        ],
+        "updatedPackages": {
+          "node_modules/socket.io-adapter": "2.5.9",
+          "node_modules/engine.io": "6.6.13",
+          "node_modules/ws": "8.23.1"
+        }
+      }
+    },
+    "privateIntegration": {
+      "metricsAnonymous": 401,
+      "signaling": {
+        "authenticated": 200,
+        "anonymous": 401,
+        "identityUnavailable": 503,
+        "error": "IDENTITY_CHECK_UNAVAILABLE"
+      },
+      "shedding": {
+        "threshold": 10,
+        "observedWaiting": 14,
+        "feed": 503,
+        "retryAfter": "1",
+        "health": 200,
+        "profilesCompleted": 24,
+        "feedAfter": 200,
+        "poolWaitingAfter": 0,
+        "counterDelta": 1
+      },
+      "passed": true
+    },
+    "onImageTestsPassed": {
+      "api": 8,
+      "rt": 5,
+      "sig": 3
+    },
+    "privateIntegrationRequests": {
+      "totalReqs": 180,
+      "total2xx": 180,
+      "total429": 0,
+      "totalLoadShed503": 0,
+      "totalUnexpected5xx": 0,
+      "totalNetworkErrors": 0,
+      "totalFunctionalFailures": 0
+    },
+    "publicChecks": {
+      "antes": {
+        "api": {
+          "status": 200,
+          "ms": 609
+        },
+        "ready": {
+          "status": 200,
+          "ms": 594
+        },
+        "realtime": {
+          "status": 200,
+          "ms": 594
+        },
+        "turn": {
+          "status": 401,
+          "ms": 594
+        },
+        "capy": {
+          "status": 200,
+          "ms": 594
+        }
+      },
+      "previo": {
+        "api": {
+          "status": 200,
+          "ms": 63
+        },
+        "ready": {
+          "status": 200,
+          "ms": 63
+        },
+        "realtime": {
+          "status": 200,
+          "ms": 63
+        },
+        "turn": {
+          "status": 401,
+          "ms": 63
+        },
+        "capy": {
+          "status": 200,
+          "ms": 47
+        }
+      },
+      "api": {
+        "api": {
+          "status": 200,
+          "ms": 31
+        },
+        "ready": {
+          "status": 200,
+          "ms": 62
+        },
+        "realtime": {
+          "status": 200,
+          "ms": 47
+        },
+        "turn": {
+          "status": 401,
+          "ms": 31
+        },
+        "capy": {
+          "status": 200,
+          "ms": 46
+        }
+      },
+      "realtime": {
+        "api": {
+          "status": 200,
+          "ms": 47
+        },
+        "ready": {
+          "status": 200,
+          "ms": 47
+        },
+        "realtime": {
+          "status": 200,
+          "ms": 47
+        },
+        "turn": {
+          "status": 401,
+          "ms": 47
+        },
+        "capy": {
+          "status": 200,
+          "ms": 63
+        }
+      },
+      "signaling": {
+        "api": {
+          "status": 200,
+          "ms": 62
+        },
+        "ready": {
+          "status": 200,
+          "ms": 78
+        },
+        "realtime": {
+          "status": 200,
+          "ms": 78
+        },
+        "turn": {
+          "status": 401,
+          "ms": 78
+        },
+        "capy": {
+          "status": 200,
+          "ms": 78
+        }
+      }
+    },
+    "deploymentEvents": [
+      {
+        "utc": "2026-12-02T23:35:57Z",
+        "event": "previo",
+        "capacidades": 26,
+        "otrasInstancias": 10,
+        "sesiones": {
+          "code": 200,
+          "ok": true,
+          "calls": 0,
+          "rooms": 0,
+          "lives": 0,
+          "turn": true,
+          "bus": true,
+          "required": true
+        }
+      },
+      {
+        "utc": "2026-12-02T23:36:35Z",
+        "event": "metricas",
+        "anonymous": 401,
+        "authorized": 200,
+        "dbPool": {
+          "total": 10,
+          "idle": 10,
+          "waiting": 0
+        }
+      },
+      {
+        "utc": "2026-12-02T23:36:35Z",
+        "event": "servicio",
+        "servicio": "api",
+        "imagen": "sha256:45a3f3917bb6f780f0093b8aaaec3f6e9cdb2f56931e4a9dc9580d551a66cdd6",
+        "salud": "healthy",
+        "segundosHastaVerificar": 34.1,
+        "sesionesAntes": {
+          "code": 200,
+          "ok": true,
+          "calls": 0,
+          "rooms": 0,
+          "lives": 0,
+          "turn": true,
+          "bus": true,
+          "required": true
+        }
+      },
+      {
+        "utc": "2026-12-02T23:37:09Z",
+        "event": "servicio",
+        "servicio": "realtime",
+        "imagen": "sha256:aaf1120de3e171afa4a18dcaaa7c259000779d9d52857aba16db9fc0daecdbc8",
+        "salud": "healthy",
+        "segundosHastaVerificar": 30.2,
+        "sesionesAntes": {
+          "code": 200,
+          "ok": true,
+          "calls": 0,
+          "rooms": 0,
+          "lives": 0,
+          "turn": true,
+          "bus": true,
+          "required": true
+        }
+      },
+      {
+        "utc": "2026-12-02T23:37:38Z",
+        "event": "servicio",
+        "servicio": "signaling",
+        "imagen": "sha256:a9253495d598c05b8d3e97023a367c3d2d58118017fd3fbd9a9bf44938918c56",
+        "salud": "healthy",
+        "segundosHastaVerificar": 23.2,
+        "sesionesAntes": {
+          "code": 200,
+          "ok": true,
+          "calls": 0,
+          "rooms": 0,
+          "lives": 0,
+          "turn": true,
+          "bus": true,
+          "required": true
+        }
+      },
+      {
+        "utc": "2026-12-02T23:37:39Z",
+        "event": "activo",
+        "capacidades": 26,
+        "otrosSinRecrear": 10
+      }
+    ],
+    "rollbackChecked": {
+      "checkedUtc": "2026-12-02T23:43:33Z",
+      "images": {
+        "api": {
+          "currentImage": "sha256:45a3f3917bb6f780f0093b8aaaec3f6e9cdb2f56931e4a9dc9580d551a66cdd6",
+          "previousImagePresent": true,
+          "previousComposeResolves": true,
+          "hostRestoreFilesChecked": 5
+        },
+        "realtime": {
+          "currentImage": "sha256:aaf1120de3e171afa4a18dcaaa7c259000779d9d52857aba16db9fc0daecdbc8",
+          "previousImagePresent": true,
+          "previousComposeResolves": true,
+          "hostRestoreFilesChecked": 4
+        },
+        "signaling": {
+          "currentImage": "sha256:a9253495d598c05b8d3e97023a367c3d2d58118017fd3fbd9a9bf44938918c56",
+          "previousImagePresent": true,
+          "previousComposeResolves": true,
+          "hostRestoreFilesChecked": 3
+        }
+      },
+      "readCanary": {
+        "status": "ok",
+        "checked_at_utc": "2026-12-02T23:42:01Z",
+        "consecutive_failures": "0"
+      },
+      "canaryUnit": [
+        "Result=success",
+        "ExecMainStatus=0"
+      ]
+    },
+    "composeBackup": "~/.local/state/novvin-rollouts/318-KTMptvfJ/rollback",
+    "watchdog": {
+      "ok": true,
+      "sourceCommit": "4dd0b0ff1066a5d2aa43b66568864931222d26b3",
+      "imageOfNginxInFixture": "sha256:f4859e2e072c9d8c9fa4089d141d0eed62438c85cddb5cffa9e466d9d90832fd",
+      "fixtureHttpBefore": 200,
+      "fixtureInvalidConfigurationReturned": 1,
+      "fixtureHttpAfter": 200,
+      "fixtureEdgeProcessPreserved": true,
+      "fixtureContainersRemaining": 0,
+      "installedSha256": "5da61c722f202fed940eb0d019c92961bf466d4093c7b87c05aecd7383a0d000",
+      "previousSha256": "196c995fbc8f6a15707857ff95c14fbb003b0facc51369bf353f4f253511a701",
+      "scheduledExit": 0,
+      "scheduledExitTime": "Wed 2026-12-02 18:50:10 -05",
+      "publicEdgeProcessPreserved": true
+    },
+    "restore": {
+      "snapshot": "20261202T082921Z",
+      "apiImage": "sha256:45a3f3917bb6f780f0093b8aaaec3f6e9cdb2f56931e4a9dc9580d551a66cdd6",
+      "network": "none plus shared loopback",
+      "egress": false,
+      "temporaryData": "tmpfs",
+      "storageScope": "items visible to a new account through ordinary social and profile listings",
+      "backupChecksumsMatched": 5,
+      "postgresImage": "sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+      "restoredTables": 279,
+      "rolesOwnersGrants": true,
+      "readyHttp": 200,
+      "registrationHttp": 201,
+      "selfProfileHttp": 200,
+      "listingHttp": {
+        "feed": 200,
+        "ranking": 200,
+        "videos": 200
+      },
+      "visibleLocalCandidates": {
+        "avatar": 23,
+        "attachment": 65
+      },
+      "publicListingBuckets": [
+        "avatars",
+        "post-media",
+        "thumbnails",
+        "videos"
+      ],
+      "authenticatedMedia": [
+        {
+          "kind": "avatar",
+          "http": 200,
+          "sizeMatchesArchive": true,
+          "sha256MatchesArchive": true,
+          "databaseDigestAvailable": true
+        },
+        {
+          "kind": "attachment",
+          "http": 200,
+          "sizeMatchesArchive": true,
+          "sha256MatchesArchive": true,
+          "databaseDigestAvailable": true
+        }
+      ],
+      "elapsedSeconds": 74.4,
+      "ok": true,
+      "remainingContainers": 0
+    }
+  },
+  "load": {
+    "operations": [
+      "feed",
+      "profile",
+      "notification list",
+      "direct message with recipient WebSocket receipt"
+    ],
+    "closedAtMostOutstanding": 16,
+    "syntheticAccounts": 10,
+    "websocketClients": 5,
+    "deliveryDeadlineMs": 3000,
+    "windowSeconds": 10,
+    "arrivalLateToleranceMs": 25,
+    "productionResourceProfile": {
+      "api": {
+        "cpus": 3,
+        "memoryMiB": 2048,
+        "pgPoolMax": 10
+      },
+      "realtime": {
+        "cpus": 0.75,
+        "memoryMiB": 192
+      },
+      "postgres": {
+        "cpus": 2,
+        "memoryMiB": 1024
+      },
+      "generator": {
+        "cpus": 0.7,
+        "memoryMiB": 256
+      }
+    },
+    "initialReducedResourceProfile": {
+      "apiCpus": 1.5,
+      "apiMemoryMiB": 768,
+      "pgCpus": 1.25,
+      "pgMemoryMiB": 448,
+      "rtCpus": 0.5,
+      "rtMemoryMiB": 256,
+      "pgPoolMax": 12
+    },
+    "initialShortStages": {
+      "alto": {
+        "arrivalRate": 24,
+        "actualDurationSeconds": 60,
+        "passed": false,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 1162,
+          "total2xx": 1162,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 1
+        },
+        "arrivals": {
+          "planned": 1440,
+          "dispatched": 1162,
+          "late": 4,
+          "atCapacity": 274,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 16
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 289,
+          "received": 288,
+          "missed": 1
+        },
+        "maxWindowHttpP95Ms": 2494.99,
+        "maxWindowWsP95Ms": 2969.23,
+        "operations": {
+          "feed": {
+            "attempted": 294,
+            "passed": 294,
+            "statuses": {
+              "200": 294
+            }
+          },
+          "profile": {
+            "attempted": 286,
+            "passed": 286,
+            "statuses": {
+              "200": 286
+            }
+          },
+          "message": {
+            "attempted": 289,
+            "passed": 289,
+            "statuses": {
+              "201": 289
+            }
+          },
+          "notifications": {
+            "attempted": 293,
+            "passed": 293,
+            "statuses": {
+              "200": 293
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 77
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 16
+        }
+      },
+      "bajo": {
+        "arrivalRate": 6,
+        "actualDurationSeconds": 60,
+        "passed": true,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 360,
+          "total2xx": 360,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "arrivals": {
+          "planned": 360,
+          "dispatched": 360,
+          "late": 0,
+          "atCapacity": 0,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 2
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 90,
+          "received": 90,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 166.43,
+        "maxWindowWsP95Ms": 192.31,
+        "operations": {
+          "feed": {
+            "attempted": 90,
+            "passed": 90,
+            "statuses": {
+              "200": 90
+            }
+          },
+          "profile": {
+            "attempted": 90,
+            "passed": 90,
+            "statuses": {
+              "200": 90
+            }
+          },
+          "message": {
+            "attempted": 90,
+            "passed": 90,
+            "statuses": {
+              "201": 90
+            }
+          },
+          "notifications": {
+            "attempted": 90,
+            "passed": 90,
+            "statuses": {
+              "200": 90
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 95
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 16
+        }
+      },
+      "medio": {
+        "arrivalRate": 12,
+        "actualDurationSeconds": 60,
+        "passed": false,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 699,
+          "total2xx": 699,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "arrivals": {
+          "planned": 720,
+          "dispatched": 699,
+          "late": 1,
+          "atCapacity": 20,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 16
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 175,
+          "received": 175,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 2558.05,
+        "maxWindowWsP95Ms": 2596.6,
+        "operations": {
+          "feed": {
+            "attempted": 176,
+            "passed": 176,
+            "statuses": {
+              "200": 176
+            }
+          },
+          "profile": {
+            "attempted": 174,
+            "passed": 174,
+            "statuses": {
+              "200": 174
+            }
+          },
+          "message": {
+            "attempted": 175,
+            "passed": 175,
+            "statuses": {
+              "201": 175
+            }
+          },
+          "notifications": {
+            "attempted": 174,
+            "passed": 174,
+            "statuses": {
+              "200": 174
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 90
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 26
+        }
+      },
+      "recuperacion": {
+        "arrivalRate": 6,
+        "actualDurationSeconds": 60,
+        "passed": true,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 360,
+          "total2xx": 360,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "arrivals": {
+          "planned": 360,
+          "dispatched": 360,
+          "late": 0,
+          "atCapacity": 0,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 2
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 90,
+          "received": 90,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 236.3,
+        "maxWindowWsP95Ms": 187.11,
+        "operations": {
+          "feed": {
+            "attempted": 90,
+            "passed": 90,
+            "statuses": {
+              "200": 90
+            }
+          },
+          "profile": {
+            "attempted": 90,
+            "passed": 90,
+            "statuses": {
+              "200": 90
+            }
+          },
+          "message": {
+            "attempted": 90,
+            "passed": 90,
+            "statuses": {
+              "201": 90
+            }
+          },
+          "notifications": {
+            "attempted": 90,
+            "passed": 90,
+            "statuses": {
+              "200": 90
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 151
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 19
+        }
+      }
+    },
+    "previousImages": {
+      "alto": {
+        "arrivalRate": 24,
+        "actualDurationSeconds": 93,
+        "passed": false,
+        "stopReason": "circuit_breaker_functional_threshold_3",
+        "totals": {
+          "totalReqs": 1519,
+          "total2xx": 1519,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 6
+        },
+        "arrivals": {
+          "planned": 2160,
+          "dispatched": 1519,
+          "late": 4,
+          "atCapacity": 637,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 16
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 398,
+          "received": 392,
+          "missed": 6
+        },
+        "maxWindowHttpP95Ms": 3666.09,
+        "maxWindowWsP95Ms": 2772.43,
+        "operations": {
+          "feed": {
+            "attempted": 386,
+            "passed": 386,
+            "statuses": {
+              "200": 386
+            }
+          },
+          "profile": {
+            "attempted": 365,
+            "passed": 365,
+            "statuses": {
+              "200": 365
+            }
+          },
+          "message": {
+            "attempted": 398,
+            "passed": 398,
+            "statuses": {
+              "201": 398
+            }
+          },
+          "notifications": {
+            "attempted": 370,
+            "passed": 370,
+            "statuses": {
+              "200": 370
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 90
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 17
+        }
+      },
+      "bajo": {
+        "arrivalRate": 8,
+        "actualDurationSeconds": 90,
+        "passed": true,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 720,
+          "total2xx": 720,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "arrivals": {
+          "planned": 720,
+          "dispatched": 720,
+          "late": 0,
+          "atCapacity": 0,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 2
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 180,
+          "received": 180,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 138.33,
+        "maxWindowWsP95Ms": 171.57,
+        "operations": {
+          "feed": {
+            "attempted": 180,
+            "passed": 180,
+            "statuses": {
+              "200": 180
+            }
+          },
+          "profile": {
+            "attempted": 180,
+            "passed": 180,
+            "statuses": {
+              "200": 180
+            }
+          },
+          "message": {
+            "attempted": 180,
+            "passed": 180,
+            "statuses": {
+              "201": 180
+            }
+          },
+          "notifications": {
+            "attempted": 180,
+            "passed": 180,
+            "statuses": {
+              "200": 180
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 81
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 24
+        }
+      },
+      "medio": {
+        "arrivalRate": 12,
+        "actualDurationSeconds": 90,
+        "passed": false,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 1042,
+          "total2xx": 1042,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "arrivals": {
+          "planned": 1080,
+          "dispatched": 1042,
+          "late": 0,
+          "atCapacity": 38,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 16
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 261,
+          "received": 261,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 2808.22,
+        "maxWindowWsP95Ms": 2644.56,
+        "operations": {
+          "feed": {
+            "attempted": 261,
+            "passed": 261,
+            "statuses": {
+              "200": 261
+            }
+          },
+          "profile": {
+            "attempted": 260,
+            "passed": 260,
+            "statuses": {
+              "200": 260
+            }
+          },
+          "message": {
+            "attempted": 261,
+            "passed": 261,
+            "statuses": {
+              "201": 261
+            }
+          },
+          "notifications": {
+            "attempted": 260,
+            "passed": 260,
+            "statuses": {
+              "200": 260
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 93
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 17
+        }
+      },
+      "sostenida": {
+        "arrivalRate": 6,
+        "actualDurationSeconds": 900,
+        "passed": false,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 5399,
+          "total2xx": 5399,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "arrivals": {
+          "planned": 5400,
+          "dispatched": 5399,
+          "late": 1,
+          "atCapacity": 0,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 6
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 1350,
+          "received": 1350,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 609.96,
+        "maxWindowWsP95Ms": 1008.59,
+        "operations": {
+          "feed": {
+            "attempted": 1350,
+            "passed": 1350,
+            "statuses": {
+              "200": 1350
+            }
+          },
+          "profile": {
+            "attempted": 1350,
+            "passed": 1350,
+            "statuses": {
+              "200": 1350
+            }
+          },
+          "message": {
+            "attempted": 1350,
+            "passed": 1350,
+            "statuses": {
+              "201": 1350
+            }
+          },
+          "notifications": {
+            "attempted": 1349,
+            "passed": 1349,
+            "statuses": {
+              "200": 1349
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 87
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 28
+        }
+      }
+    },
+    "releasedImages": {
+      "alto": {
+        "arrivalRate": 24,
+        "actualDurationSeconds": 91,
+        "passed": false,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 1694,
+          "total2xx": 1694,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "arrivals": {
+          "planned": 2160,
+          "dispatched": 1694,
+          "late": 5,
+          "atCapacity": 461,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 16
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 412,
+          "received": 412,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 2557.16,
+        "maxWindowWsP95Ms": 2365.12,
+        "operations": {
+          "feed": {
+            "attempted": 428,
+            "passed": 428,
+            "statuses": {
+              "200": 428
+            }
+          },
+          "profile": {
+            "attempted": 433,
+            "passed": 433,
+            "statuses": {
+              "200": 433
+            }
+          },
+          "message": {
+            "attempted": 412,
+            "passed": 412,
+            "statuses": {
+              "201": 412
+            }
+          },
+          "notifications": {
+            "attempted": 421,
+            "passed": 421,
+            "statuses": {
+              "200": 421
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 85
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 15
+        }
+      },
+      "bajo": {
+        "arrivalRate": 8,
+        "actualDurationSeconds": 90,
+        "passed": false,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 718,
+          "total2xx": 718,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "arrivals": {
+          "planned": 720,
+          "dispatched": 718,
+          "late": 2,
+          "atCapacity": 0,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 3
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 179,
+          "received": 179,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 254.02,
+        "maxWindowWsP95Ms": 353.91,
+        "operations": {
+          "feed": {
+            "attempted": 180,
+            "passed": 180,
+            "statuses": {
+              "200": 180
+            }
+          },
+          "profile": {
+            "attempted": 179,
+            "passed": 179,
+            "statuses": {
+              "200": 179
+            }
+          },
+          "message": {
+            "attempted": 179,
+            "passed": 179,
+            "statuses": {
+              "201": 179
+            }
+          },
+          "notifications": {
+            "attempted": 180,
+            "passed": 180,
+            "statuses": {
+              "200": 180
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 86
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 18
+        }
+      },
+      "medio": {
+        "arrivalRate": 12,
+        "actualDurationSeconds": 90,
+        "passed": false,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 1073,
+          "total2xx": 1073,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "arrivals": {
+          "planned": 1080,
+          "dispatched": 1073,
+          "late": 0,
+          "atCapacity": 7,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 16
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 267,
+          "received": 267,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 2414.31,
+        "maxWindowWsP95Ms": 2330.57,
+        "operations": {
+          "feed": {
+            "attempted": 269,
+            "passed": 269,
+            "statuses": {
+              "200": 269
+            }
+          },
+          "profile": {
+            "attempted": 268,
+            "passed": 268,
+            "statuses": {
+              "200": 268
+            }
+          },
+          "message": {
+            "attempted": 267,
+            "passed": 267,
+            "statuses": {
+              "201": 267
+            }
+          },
+          "notifications": {
+            "attempted": 269,
+            "passed": 269,
+            "statuses": {
+              "200": 269
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 487
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 19
+        }
+      },
+      "sostenida": {
+        "arrivalRate": 6,
+        "actualDurationSeconds": 900,
+        "passed": true,
+        "stopReason": "completed",
+        "totals": {
+          "totalReqs": 5400,
+          "total2xx": 5400,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "arrivals": {
+          "planned": 5400,
+          "dispatched": 5400,
+          "late": 0,
+          "atCapacity": 0,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 3
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 1350,
+          "received": 1350,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 282.82,
+        "maxWindowWsP95Ms": 630.03,
+        "operations": {
+          "feed": {
+            "attempted": 1350,
+            "passed": 1350,
+            "statuses": {
+              "200": 1350
+            }
+          },
+          "profile": {
+            "attempted": 1350,
+            "passed": 1350,
+            "statuses": {
+              "200": 1350
+            }
+          },
+          "message": {
+            "attempted": 1350,
+            "passed": 1350,
+            "statuses": {
+              "201": 1350
+            }
+          },
+          "notifications": {
+            "attempted": 1350,
+            "passed": 1350,
+            "statuses": {
+              "200": 1350
+            }
+          }
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 75
+        },
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 107
+        }
+      }
+    },
+    "redisGatewayVariants": {
+      "profile": "gateway Redis on the isolated loopback, 0.5 CPU and 512 MiB assigned to Redis, API counters in PostgreSQL",
+      "stages": {
+        "alto10": {
+          "arrivalRate": 24,
+          "actualDurationSeconds": 91,
+          "passed": false,
+          "stopReason": "completed",
+          "totals": {
+            "totalReqs": 1835,
+            "total2xx": 1835,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "arrivals": {
+            "planned": 2160,
+            "dispatched": 1835,
+            "late": 11,
+            "atCapacity": 314,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 16
+          },
+          "delivery": {
+            "clients": 5,
+            "expected": 468,
+            "received": 468,
+            "missed": 0
+          },
+          "maxWindowHttpP95Ms": 2635.69,
+          "maxWindowWsP95Ms": 2542.62,
+          "operations": {
+            "feed": {
+              "attempted": 452,
+              "passed": 452,
+              "statuses": {
+                "200": 452
+              }
+            },
+            "profile": {
+              "attempted": 458,
+              "passed": 458,
+              "statuses": {
+                "200": 458
+              }
+            },
+            "message": {
+              "attempted": 468,
+              "passed": 468,
+              "statuses": {
+                "201": 468
+              }
+            },
+            "notifications": {
+              "attempted": 457,
+              "passed": 457,
+              "statuses": {
+                "200": 457
+              }
+            }
+          },
+          "readyAfter": {
+            "valid": 5,
+            "total": 5,
+            "maxMs": 1564
+          },
+          "feedAfter": {
+            "valid": 10,
+            "total": 10,
+            "maxMs": 23
+          }
+        },
+        "alto16": {
+          "arrivalRate": 24,
+          "actualDurationSeconds": 91,
+          "passed": false,
+          "stopReason": "completed",
+          "totals": {
+            "totalReqs": 1583,
+            "total2xx": 1583,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 2
+          },
+          "arrivals": {
+            "planned": 2160,
+            "dispatched": 1583,
+            "late": 6,
+            "atCapacity": 571,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 16
+          },
+          "delivery": {
+            "clients": 5,
+            "expected": 387,
+            "received": 385,
+            "missed": 2
+          },
+          "maxWindowHttpP95Ms": 2966.27,
+          "maxWindowWsP95Ms": 2757.07,
+          "operations": {
+            "feed": {
+              "attempted": 401,
+              "passed": 401,
+              "statuses": {
+                "200": 401
+              }
+            },
+            "profile": {
+              "attempted": 405,
+              "passed": 405,
+              "statuses": {
+                "200": 405
+              }
+            },
+            "message": {
+              "attempted": 387,
+              "passed": 387,
+              "statuses": {
+                "201": 387
+              }
+            },
+            "notifications": {
+              "attempted": 390,
+              "passed": 390,
+              "statuses": {
+                "200": 390
+              }
+            }
+          },
+          "readyAfter": {
+            "valid": 5,
+            "total": 5,
+            "maxMs": 85
+          },
+          "feedAfter": {
+            "valid": 10,
+            "total": 10,
+            "maxMs": 18
+          }
+        },
+        "medio10": {
+          "arrivalRate": 12,
+          "actualDurationSeconds": 13,
+          "passed": false,
+          "stopReason": "circuit_breaker_functional_threshold_3",
+          "totals": {
+            "totalReqs": 118,
+            "total2xx": 118,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 4
+          },
+          "arrivals": {
+            "planned": 1080,
+            "dispatched": 118,
+            "late": 0,
+            "atCapacity": 27,
+            "notScheduledAfterStop": 935,
+            "peakInFlight": 16
+          },
+          "delivery": {
+            "clients": 5,
+            "expected": 32,
+            "received": 28,
+            "missed": 4
+          },
+          "maxWindowHttpP95Ms": 3439.23,
+          "maxWindowWsP95Ms": 2971.34,
+          "operations": {
+            "feed": {
+              "attempted": 27,
+              "passed": 27,
+              "statuses": {
+                "200": 27
+              }
+            },
+            "profile": {
+              "attempted": 31,
+              "passed": 31,
+              "statuses": {
+                "200": 31
+              }
+            },
+            "message": {
+              "attempted": 32,
+              "passed": 32,
+              "statuses": {
+                "201": 32
+              }
+            },
+            "notifications": {
+              "attempted": 28,
+              "passed": 28,
+              "statuses": {
+                "200": 28
+              }
+            }
+          },
+          "readyAfter": {
+            "valid": 5,
+            "total": 5,
+            "maxMs": 103
+          },
+          "feedAfter": {
+            "valid": 10,
+            "total": 10,
+            "maxMs": 199
+          }
+        },
+        "medio16": {
+          "arrivalRate": 12,
+          "actualDurationSeconds": 91,
+          "passed": false,
+          "stopReason": "completed",
+          "totals": {
+            "totalReqs": 1041,
+            "total2xx": 1041,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "arrivals": {
+            "planned": 1080,
+            "dispatched": 1041,
+            "late": 0,
+            "atCapacity": 39,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 16
+          },
+          "delivery": {
+            "clients": 5,
+            "expected": 264,
+            "received": 264,
+            "missed": 0
+          },
+          "maxWindowHttpP95Ms": 3092.57,
+          "maxWindowWsP95Ms": 2625.88,
+          "operations": {
+            "feed": {
+              "attempted": 261,
+              "passed": 261,
+              "statuses": {
+                "200": 261
+              }
+            },
+            "profile": {
+              "attempted": 257,
+              "passed": 257,
+              "statuses": {
+                "200": 257
+              }
+            },
+            "message": {
+              "attempted": 264,
+              "passed": 264,
+              "statuses": {
+                "201": 264
+              }
+            },
+            "notifications": {
+              "attempted": 259,
+              "passed": 259,
+              "statuses": {
+                "200": 259
+              }
+            }
+          },
+          "readyAfter": {
+            "valid": 5,
+            "total": 5,
+            "maxMs": 1843
+          },
+          "feedAfter": {
+            "valid": 10,
+            "total": 10,
+            "maxMs": 87
+          }
+        }
+      }
+    }
+  },
+  "diagnostic": {
+    "interval": "separate 12 requests/s on synthetic data",
+    "cpu": {
+      "processId": 1,
+      "entry": "/usr/src/app/src/server.js",
+      "durationMs": 58186,
+      "samples": 21900,
+      "top": [
+        {
+          "frame": "(idle)  0",
+          "pct": 44.81
+        },
+        {
+          "frame": "(program)  0",
+          "pct": 3.87
+        },
+        {
+          "frame": "writev  0",
+          "pct": 3.71
+        },
+        {
+          "frame": "addFields node_modules/pg/lib/result.js 82",
+          "pct": 2.11
+        },
+        {
+          "frame": "init  0",
+          "pct": 1.51
+        },
+        {
+          "frame": "runMicrotasks  0",
+          "pct": 1.21
+        },
+        {
+          "frame": "match node_modules/path-to-regexp/dist/index.js 233",
+          "pct": 1.04
+        },
+        {
+          "frame": "(garbage collector)  0",
+          "pct": 0.96
+        },
+        {
+          "frame": "createPublicKey node:internal/crypto/keys 699",
+          "pct": 0.84
+        },
+        {
+          "frame": "nextTick node:internal/process/task_queues 111",
+          "pct": 0.79
+        },
+        {
+          "frame": "next node_modules/router/index.js 188",
+          "pct": 0.73
+        },
+        {
+          "frame": "emit node:events 466",
+          "pct": 0.49
+        },
+        {
+          "frame": "writeBuffer  0",
+          "pct": 0.44
+        },
+        {
+          "frame": "slice node:buffer 640",
+          "pct": 0.43
+        },
+        {
+          "frame": "canonicalStorageResponseMiddleware src/storage-url-canonicalization.js 43",
+          "pct": 0.38
+        },
+        {
+          "frame": "parseRow node_modules/pg/lib/result.js 63",
+          "pct": 0.36
+        },
+        {
+          "frame": "canonicalizeStorageUrls src/storage-url-canonicalization.js 19",
+          "pct": 0.34
+        },
+        {
+          "frame": "authRequired src/server.js 1135",
+          "pct": 0.34
+        },
+        {
+          "frame": "parseDate node_modules/postgres-date/index.js 8",
+          "pct": 0.33
+        },
+        {
+          "frame": "<anónimo>  0",
+          "pct": 0.32
+        },
+        {
+          "frame": "<anónimo> node_modules/pg-protocol/dist/index.js 12",
+          "pct": 0.31
+        },
+        {
+          "frame": "utf8Slice  0",
+          "pct": 0.31
+        },
+        {
+          "frame": "processTicksAndRejections node:internal/process/task_queues 71",
+          "pct": 0.3
+        },
+        {
+          "frame": "writevGeneric node:internal/stream_base_commons 121",
+          "pct": 0.27
+        },
+        {
+          "frame": "handle node_modules/router/index.js 149",
+          "pct": 0.27
+        },
+        {
+          "frame": "parse node_modules/pg-protocol/dist/parser.js 26",
+          "pct": 0.26
+        },
+        {
+          "frame": "cacheGet src/data-routes.js 215",
+          "pct": 0.26
+        },
+        {
+          "frame": "query node_modules/pg/lib/client.js 626",
+          "pct": 0.26
+        },
+        {
+          "frame": "Socket._writeGeneric node:net 936",
+          "pct": 0.25
+        },
+        {
+          "frame": "submit node_modules/pg/lib/query.js 152",
+          "pct": 0.25
+        }
+      ]
+    },
+    "sql": [
+      {
+        "calls": 156,
+        "total_ms": 1503.1,
+        "mean_ms": 9.635,
+        "statement": "INSERT INTO fallback_messages (id, chat_id, sender_id, content, content_type, media_url, thumbnail_url, media_size, reply_to_id, poll_id, is_forwarded, forwarded_from_message_id, forwarded_from_user_id) VALUES ($1, $2, $3, $4, $5,"
+      },
+      {
+        "calls": 10,
+        "total_ms": 91.1,
+        "mean_ms": 9.111,
+        "statement": "SELECT fallback_direct_message_request_state($1,$2) AS state"
+      },
+      {
+        "calls": 651,
+        "total_ms": 76.3,
+        "mean_ms": 0.117,
+        "statement": "UPDATE fallback_auth_sessions SET last_used_at = NOW(), ip_address = COALESCE($3, ip_address), user_agent = COALESCE($4, user_agent), updated_at = NOW() WHERE id = $1 AND user_id = $2 AND revoked_at IS NULL AND expires_at > NOW() "
+      },
+      {
+        "calls": 662,
+        "total_ms": 75.9,
+        "mean_ms": 0.115,
+        "statement": "SELECT m.is_suspended, m.suspended_until, m.suspension_end_date, m.suspension_reason, m.updated_at, d.id::text AS decision_id, d.rule_code, d.rule_title, d.explanation, d.evidence, d.severity, d.appeal_deadline, appeal.id::text AS"
+      },
+      {
+        "calls": 312,
+        "total_ms": 58.4,
+        "mean_ms": 0.187,
+        "statement": "SELECT * FROM fallback_messages WHERE lower(chat_id)=$1 AND lower(id::text)=$2 FOR SHARE"
+      },
+      {
+        "calls": 643,
+        "total_ms": 51.6,
+        "mean_ms": 0.08,
+        "statement": "SELECT id, email, display_name, avatar_url, supabase_user_id, sync_source, sync_status, created_at, updated_at, last_login_at FROM fallback_users WHERE id = $1 LIMIT $2"
+      },
+      {
+        "calls": 651,
+        "total_ms": 50.7,
+        "mean_ms": 0.078,
+        "statement": "SELECT $2 FROM fallback_users WHERE id = $1::uuid LIMIT $3"
+      },
+      {
+        "calls": 156,
+        "total_ms": 29.5,
+        "mean_ms": 0.189,
+        "statement": "UPDATE fallback_chats SET last_message=$2, last_message_at=$3, last_message_sender_id=$4, last_message_id=$5, updated_at=NOW() WHERE lower(id::text)=$1 AND (last_message_at IS NULL OR $3::timestamptz IS NULL OR last_message_at <= "
+      },
+      {
+        "calls": 174,
+        "total_ms": 23.2,
+        "mean_ms": 0.133,
+        "statement": "SELECT id::text, participants, participant_key, is_group, group_name, last_message, last_message_at, last_message_sender_id, last_message_id, created_at, updated_at FROM fallback_chats WHERE lower(id::text) = ANY($1::text[]) ORDER"
+      },
+      {
+        "calls": 156,
+        "total_ms": 20.5,
+        "mean_ms": 0.132,
+        "statement": "SELECT * FROM fallback_messages WHERE lower(chat_id)=$1 ORDER BY created_at DESC, id DESC LIMIT $2 FOR SHARE"
+      },
+      {
+        "calls": 174,
+        "total_ms": 13.4,
+        "mean_ms": 0.077,
+        "statement": "SELECT chat_id::text, user_id, joined_at, last_read_at, is_muted, is_pinned, is_archived, is_favorite, cleared_at FROM fallback_chat_participants WHERE ($1::text[] = $2::text[] OR lower(chat_id::text) = ANY($1::text[])) ORDER BY j"
+      },
+      {
+        "calls": 156,
+        "total_ms": 12.8,
+        "mean_ms": 0.082,
+        "statement": "SELECT lower($1::text) AS id UNION SELECT lower(id::text) FROM fallback_users WHERE lower(id::text)=$1 OR lower(supabase_user_id::text)=$1 UNION SELECT lower(supabase_user_id::text) FROM fallback_users WHERE lower(id::text)=$1 OR "
+      },
+      {
+        "calls": 154,
+        "total_ms": 12.5,
+        "mean_ms": 0.081,
+        "statement": "SELECT id::text, user_id, user_name, user_profile_image, content, media_url, media_urls, media_type, survey_id, (SELECT count(*)::int FROM survey_responses r WHERE r.campaign_id=fallback_posts.survey_id AND r.removed_at IS NULL AN"
+      },
+      {
+        "calls": 57,
+        "total_ms": 12.5,
+        "mean_ms": 0.219,
+        "statement": "SELECT u.id::text AS id, u.supabase_user_id::text AS supabase_user_id, u.email AS __admin_email, COALESCE(m.is_admin, $3) AS __admin_flag, COALESCE(m.admin_access_level, CASE WHEN m.is_admin THEN $4 ELSE $5 END) AS __admin_level, "
+      },
+      {
+        "calls": 156,
+        "total_ms": 10.7,
+        "mean_ms": 0.069,
+        "statement": "SELECT COALESCE(o.profile->>$2, o.profile->>$3, $4) AS break_mode FROM fallback_users u LEFT JOIN fallback_profile_overrides o ON o.user_id = u.id WHERE lower(u.id::text) = $1 OR lower(COALESCE(u.supabase_user_id::text, $5)) = $1 "
+      },
+      {
+        "calls": 154,
+        "total_ms": 9.0,
+        "mean_ms": 0.058,
+        "statement": "SELECT id::text, follower_id, following_id, created_at, $3 AS local_only FROM fallback_follows WHERE lower(follower_id) = ANY($1::text[]) OR lower(following_id) = ANY($1::text[]) ORDER BY created_at DESC LIMIT $2"
+      },
+      {
+        "calls": 153,
+        "total_ms": 8.6,
+        "mean_ms": 0.056,
+        "statement": "WITH activity AS ( SELECT id::text, recipient_id, actor_id, actor_name, actor_avatar_url, type, target_id, target_type, content, is_read, extra_data, created_at, updated_at, COALESCE( NULLIF(lower(trim(extra_data->>$7)), $8), NULL"
+      },
+      {
+        "calls": 157,
+        "total_ms": 6.0,
+        "mean_ms": 0.038,
+        "statement": "SELECT id::text, follower_id, following_id, created_at, $3 AS local_only FROM fallback_follows WHERE lower(follower_id) = ANY($1::text[]) ORDER BY created_at DESC LIMIT $2"
+      },
+      {
+        "calls": 312,
+        "total_ms": 5.9,
+        "mean_ms": 0.019,
+        "statement": "SELECT row FROM fallback_compat_rows WHERE table_name=$1 AND lower(row_id)=$2 FOR SHARE"
+      },
+      {
+        "calls": 157,
+        "total_ms": 5.6,
+        "mean_ms": 0.035,
+        "statement": "SELECT id::text, user_id, user_name, user_profile_image, content, media_url, media_urls, media_type, survey_id, (SELECT count(*)::int FROM survey_responses r WHERE r.campaign_id=fallback_posts.survey_id AND r.removed_at IS NULL AN"
+      }
+    ],
+    "stopReason": "circuit_breaker_functional_threshold_3",
+    "durationSeconds": 57,
+    "dispatched": 605,
+    "messages": {
+      "clients": 5,
+      "expected": 151,
+      "received": 144,
+      "missed": 7
+    },
+    "routeTimingAt24": {
+      "activeDatabaseWaits": {
+        "Client ClientRead": 1
+      },
+      "states": {
+        "idle": 1367,
+        "active": 30,
+        "idle in transaction": 158
+      },
+      "operations": {
+        "message": {
+          "httpMs": {
+            "samples": 323,
+            "p50": 85,
+            "p95": 2968,
+            "max": 3242
+          },
+          "poolAcquisitionMs": {
+            "samples": 323,
+            "p50": 1,
+            "p95": 1264,
+            "max": 1551
+          },
+          "queryMs": {
+            "samples": 323,
+            "p50": 30,
+            "p95": 1009,
+            "max": 2804
+          },
+          "queryCount": {
+            "samples": 323,
+            "p50": 19,
+            "p95": 19,
+            "max": 29
+          },
+          "slowest": [
+            {
+              "ms": 3242,
+              "dbMs": 1091,
+              "poolMs": 1551,
+              "queries": 10,
+              "slowStatements": [
+                {
+                  "label": "SELECT fallback_messages",
+                  "ms": 184
+                },
+                {
+                  "label": "UPDATE fallback_chats",
+                  "ms": 144
+                },
+                {
+                  "label": "COMMIT ",
+                  "ms": 138
+                },
+                {
+                  "label": "UPDATE fallback_auth_sessions",
+                  "ms": 102
+                }
+              ]
+            },
+            {
+              "ms": 3150,
+              "dbMs": 1011,
+              "poolMs": 1468,
+              "queries": 10,
+              "slowStatements": [
+                {
+                  "label": "DELETE fallback_chat_hidden",
+                  "ms": 148
+                },
+                {
+                  "label": "BEGIN ",
+                  "ms": 144
+                },
+                {
+                  "label": "UPDATE fallback_chats",
+                  "ms": 122
+                },
+                {
+                  "label": "BEGIN ",
+                  "ms": 121
+                }
+              ]
+            },
+            {
+              "ms": 3138,
+              "dbMs": 939,
+              "poolMs": 1243,
+              "queries": 10,
+              "slowStatements": [
+                {
+                  "label": "SELECT fallback_compat_rows",
+                  "ms": 176
+                },
+                {
+                  "label": "UPDATE fallback_auth_sessions",
+                  "ms": 101
+                },
+                {
+                  "label": "COMMIT ",
+                  "ms": 98
+                },
+                {
+                  "label": "SELECT fallback_messages",
+                  "ms": 96
+                }
+              ]
+            },
+            {
+              "ms": 3111,
+              "dbMs": 760,
+              "poolMs": 1416,
+              "queries": 10,
+              "slowStatements": [
+                {
+                  "label": "UPDATE fallback_chats",
+                  "ms": 104
+                },
+                {
+                  "label": "SELECT fallback_messages",
+                  "ms": 100
+                },
+                {
+                  "label": "SELECT fallback_messages",
+                  "ms": 85
+                },
+                {
+                  "label": "BEGIN ",
+                  "ms": 84
+                }
+              ]
+            }
+          ]
+        },
+        "profile": {
+          "httpMs": {
+            "samples": 323,
+            "p50": 16,
+            "p95": 1276,
+            "max": 1604
+          },
+          "poolAcquisitionMs": {
+            "samples": 323,
+            "p50": 1,
+            "p95": 740,
+            "max": 942
+          },
+          "queryMs": {
+            "samples": 323,
+            "p50": 6,
+            "p95": 93,
+            "max": 718
+          },
+          "queryCount": {
+            "samples": 323,
+            "p50": 7,
+            "p95": 7,
+            "max": 12
+          },
+          "slowest": [
+            {
+              "ms": 1604,
+              "dbMs": 0,
+              "poolMs": 942,
+              "queries": 0,
+              "slowStatements": []
+            },
+            {
+              "ms": 1574,
+              "dbMs": 0,
+              "poolMs": 898,
+              "queries": 0,
+              "slowStatements": []
+            },
+            {
+              "ms": 1516,
+              "dbMs": 0,
+              "poolMs": 867,
+              "queries": 0,
+              "slowStatements": []
+            },
+            {
+              "ms": 1498,
+              "dbMs": 0,
+              "poolMs": 829,
+              "queries": 0,
+              "slowStatements": []
+            }
+          ]
+        },
+        "notifications": {
+          "httpMs": {
+            "samples": 308,
+            "p50": 11,
+            "p95": 1033,
+            "max": 1125
+          },
+          "poolAcquisitionMs": {
+            "samples": 308,
+            "p50": 0,
+            "p95": 496,
+            "max": 642
+          },
+          "queryMs": {
+            "samples": 308,
+            "p50": 5,
+            "p95": 86,
+            "max": 575
+          },
+          "queryCount": {
+            "samples": 308,
+            "p50": 5,
+            "p95": 5,
+            "max": 8
+          },
+          "slowest": [
+            {
+              "ms": 1125,
+              "dbMs": 0,
+              "poolMs": 362,
+              "queries": 0,
+              "slowStatements": []
+            },
+            {
+              "ms": 1113,
+              "dbMs": 0,
+              "poolMs": 642,
+              "queries": 0,
+              "slowStatements": []
+            },
+            {
+              "ms": 1106,
+              "dbMs": 0,
+              "poolMs": 500,
+              "queries": 0,
+              "slowStatements": []
+            },
+            {
+              "ms": 1098,
+              "dbMs": 0,
+              "poolMs": 489,
+              "queries": 0,
+              "slowStatements": []
+            }
+          ]
+        },
+        "feed": {
+          "httpMs": {
+            "samples": 334,
+            "p50": 12,
+            "p95": 1303,
+            "max": 1508
+          },
+          "poolAcquisitionMs": {
+            "samples": 334,
+            "p50": 0,
+            "p95": 624,
+            "max": 820
+          },
+          "queryMs": {
+            "samples": 334,
+            "p50": 5,
+            "p95": 110,
+            "max": 831
+          },
+          "queryCount": {
+            "samples": 334,
+            "p50": 6,
+            "p95": 6,
+            "max": 8
+          },
+          "slowest": [
+            {
+              "ms": 1508,
+              "dbMs": 0,
+              "poolMs": 749,
+              "queries": 0,
+              "slowStatements": []
+            },
+            {
+              "ms": 1491,
+              "dbMs": 0,
+              "poolMs": 820,
+              "queries": 0,
+              "slowStatements": []
+            },
+            {
+              "ms": 1490,
+              "dbMs": 0,
+              "poolMs": 747,
+              "queries": 0,
+              "slowStatements": []
+            },
+            {
+              "ms": 1459,
+              "dbMs": 0,
+              "poolMs": 764,
+              "queries": 0,
+              "slowStatements": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}

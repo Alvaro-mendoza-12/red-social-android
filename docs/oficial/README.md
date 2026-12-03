@@ -1,10 +1,10 @@
 # Novvin — Documentación oficial del proyecto
 
-Esta es la entrada para desarrollo, operación y traspaso técnico. Actualización documental del 1 de diciembre de 2026.
+Esta es la entrada para desarrollo, operación y traspaso técnico. Actualización documental del 2 de diciembre de 2026.
 
 ## Estado vigente
 
-Consulta primero [el estado por plataforma](00-contexto-y-estado.md). La [entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md) identifica Android 9.2.10 (203), el estado observado en Google Play y el ajuste ya activo en Ubuntu para eliminar cuentas suspendidas con archivos escaneados. La [revisión móvil 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene el alcance de la auditoría y enlaza las comprobaciones de cada cambio.
+Consulta primero [el estado por plataforma](00-contexto-y-estado.md). La [entrega 318](318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md) identifica Android 9.2.11 (204), los cambios activos en Ubuntu y la capacidad medida con usuarios de prueba. La [entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md) conserva la última observación documentada en Play. La [revisión móvil 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene el alcance de la auditoría.
 
 ## Continuaciones y evidencia histórica
 

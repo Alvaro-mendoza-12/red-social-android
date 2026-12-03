@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-03T00:34:57.265664+00:00",
-  "baseCommit": "187d3b4b3d3bdd6f289051189d4e345cc5000732",
+  "generatedAtUtc": "2026-12-03T01:08:23.184803+00:00",
+  "baseCommit": "10950cbce9c42df921866b2d63496b19d9763603",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,20 +10,20 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3428,
-    "code-read": 1166,
-    "partial": 342
+    "pending": 3426,
+    "code-read": 1167,
+    "partial": 345
   },
   "countsByPhase": {
     "android": {
-      "pending": 1353,
-      "code-read": 672,
-      "partial": 148
+      "pending": 1352,
+      "partial": 149,
+      "code-read": 672
     },
     "documentation": {
-      "pending": 763,
-      "code-read": 87,
-      "partial": 34
+      "pending": 762,
+      "code-read": 88,
+      "partial": 36
     },
     "server": {
       "pending": 713,
@@ -4983,8 +4983,10 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "c0df3bbe49488fc907f9499f5e02b12c88cdd360",
-      "reviewStatus": "pending"
+      "gitBlobId": "ae8a6f5e516f3d7c06bd0a69b949181634eca5ee",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/lint.xml",
@@ -21977,9 +21979,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "653a9d04ba45886ea35da6807ea0fe5e8a78b5c9",
+      "gitBlobId": "77027d5cac2681bee4c84db1a1aaf0ead2f6fc55",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/314-reconexion-android-y-redes-del-moto-2026-12-02.md",
+      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -22073,9 +22075,9 @@
     {
       "file": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
       "phase": "documentation",
-      "gitBlobId": "9c1a1297d03887e609b55111744a78a8072984b4",
+      "gitBlobId": "e7f132e3798cdc2ee6a8b74f64b365aa5a34dfbc",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23453,8 +23455,10 @@
     {
       "file": "docs/oficial/315-recuperacion-watchdog-y-respaldos-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "9c8b7b8588e78ed98e5664e130f2147f7b7b66a8",
-      "reviewStatus": "pending"
+      "gitBlobId": "65740143660d8061f5f3ab97909a0eaeb3a526db",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
@@ -23471,11 +23475,19 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "0aa4a9ac214ba6625860c98cf6a514f67efeabdc",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "e7b4269b54869ecb8b8bf8793aeed9f9e48973f1",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
+      "gitBlobId": "63b0f5b50b6dce102c3d10a040b99fb5234f3706",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23891,9 +23903,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "8a121a40eaa4d68ffa9e55b80f7fd98ef532468e",
+      "gitBlobId": "8159dba1a87b9cd3975f73032a781a7d0c7857b0",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md",
+      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -24964,6 +24976,14 @@
       "gitBlobId": "a44cb737ade869d900dc0bb37a50a9cb3825154d",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/314-reconexion-android-y-redes-del-moto-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/318-entrega-y-capacidad.json",
+      "phase": "documentation",
+      "gitBlobId": "bd4ac5892b90d1caae687d6720a7241fe0c7b5d2",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
