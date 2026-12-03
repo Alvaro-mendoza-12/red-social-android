@@ -16,7 +16,7 @@ En el emulador Android API 35, la instalación normal de 204 sobre la 203 firmad
 
 En el primer intento, Android 16 conservó la identidad y la fecha de instalación y registró los tres primeros fotogramas. Un diálogo del proceso System UI interrumpió la comprobación visual. El recibo conserva ese intento por separado de la repetición completa.
 
-La sonda de Juegos para Android 15 usó los once recursos extraídos de la APK universal firmada. En WebView 124 el cálculo principal en segundo plano falló y el motor de respaldo completó la jugada de ajedrez en el nivel Imposible. La sonda verificó dos jugadas y el regreso del turno al usuario. El recorrido de invitado en la aplicación firmada también verificó que Juegos solicita una cuenta.
+La sonda de Juegos para Android 15 usó los once recursos extraídos de la APK universal firmada. En WebView 124 el cálculo principal en segundo plano falló y el motor de respaldo completó la jugada de ajedrez en el nivel Imposible. La sonda verificó dos jugadas y el regreso del turno al usuario. Al cronometrar el recorrido con la política de origen original, el turno regresó en 1.375 ms mediante el motor de respaldo. El recorrido de invitado en la aplicación firmada también verificó que Juegos solicita una cuenta.
 
 La comprobación física anterior ejecutó el transporte corregido en un Moto g04. Recuperó 12 de 12 suscripciones y accedió por Wi-Fi al origen público. La red celular del teléfono seguía sin validación de Internet en aquel ensayo. Quedan abiertos el audio bidireccional de una llamada real, la entrega de FCM en segundo plano y el paso entre Wi-Fi y datos móviles. El último estado de Google Play consultado se conserva en [la entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md).
 
@@ -26,7 +26,7 @@ El gateway limita cuántas verificaciones de identidad llegan simultáneamente a
 
 La API desplegada previamente compartía 147 archivos de código con la revisión estable comparada, tenía 34 modificados y 17 adicionales, y carecía de cinco presentes en aquella revisión. La nueva imagen partió de la API en servicio y conservó 199 de los 202 archivos de código cotejados. Entre los consumidores conservados están las integraciones de Capy. Se comprobaron los tres digest previos, los selectores de Compose y los doce archivos necesarios para volver al estado anterior.
 
-El gateway en servicio admite 64 verificaciones simultáneas de identidad por defecto. Las ramas estables pasaron después a 128 con la revisión `10950cbc`. La activación medida aquí corresponde a 64.
+Las tres imágenes entraron inicialmente con 64 verificaciones simultáneas en el gateway. Las ramas estables adoptaron el valor 128 en `10950cbc`. Tras la comparación específica descrita abajo, Ubuntu pasó a 128 en esa misma imagen.
 
 En las imágenes candidatas pasaron 16 pruebas focalizadas. En el ensayo aislado de mantenimiento se acumularon 14 solicitudes en espera, con el umbral de prueba fijado en diez. El feed devolvió 503 con un segundo de espera, salud siguió respondiendo 200 y los 24 perfiles terminaron correctamente al liberar la base. El feed volvió a 200 y la cola a cero. Los valores en operación conservan la configuración ordinaria del servicio.
 
@@ -40,7 +40,7 @@ Se verificaron las cinco sumas de integridad del respaldo de la madrugada del 2 
 
 ## Capacidad medida
 
-Los dos perfiles usaron en el mismo Ubuntu copias de las imágenes respectivas, PostgreSQL nuevo con datos sintéticos, red privada sin puertos publicados y los mismos límites de CPU, memoria y pool que los servicios activos. El laboratorio usó el bus local de tiempo real y el respaldo de cuotas en PostgreSQL. Producción utiliza Redis. Hubo diez cuentas, cinco receptores WebSocket y un máximo de 16 operaciones simultáneas. Cada mensaje necesitaba tanto confirmación HTTP como recepción por el otro cliente en tres segundos. Cada escalón comenzó con una base nueva. El tráfico de carga se dirigió al laboratorio.
+Los dos perfiles usaron en el mismo Ubuntu copias de las imágenes respectivas, PostgreSQL nuevo con datos sintéticos, red privada sin puertos publicados y los mismos límites de CPU, memoria y pool que los servicios activos. El laboratorio usó el bus local de tiempo real y el respaldo de cuotas en PostgreSQL. El gateway de chat en producción también usa el bus local. Señalización sí utiliza Redis Streams. La API tiene las cuotas en PostgreSQL. Hubo diez cuentas, cinco receptores WebSocket y un máximo de 16 operaciones simultáneas. Cada mensaje necesitaba tanto confirmación HTTP como recepción por el otro cliente en tres segundos. Cada escalón comenzó con una base nueva. El tráfico de carga se dirigió al laboratorio.
 
 | Solicitudes/s y duración | Imágenes | HTTP despachadas/previstas | Avisos de chat a tiempo/previstos | Turnos sin cupo | Turnos tardíos | Mayor p95 HTTP de una ventana de 10 s, ms |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -65,6 +65,23 @@ Se repitieron los escalones con la imagen de Redis usada en Ubuntu, con datos fi
 | 10 | 24 | 91 | 1.835/2.160 | 468/468 | 2635,69 |
 | 16 | 12 | 91 | 1.041/1.080 | 264/264 | 3092,57 |
 | 16 | 24 | 91 | 1.583/2.160 | 385/387 | 2966,27 |
+
+Con Redis habilitado en el gateway de laboratorio, a 8 solicitudes/s se despacharon 720/720 y llegaron 180/180 avisos de chat. A 6 solicitudes/s durante 15 minutos se atendieron 5.395/5.400. El generador registró 5 turnos tardíos y cero por el límite de operaciones en vuelo, y llegaron 1.349/1.349 avisos.
+
+### Reconexión de 80 sesiones y configuración activa
+
+En cada repetición diez cuentas de prueba abrieron ocho conexiones cada una. Las conexiones llegaron en cuatro grupos separados por 40 ms y confirmaron su suscripción propia, mientras el laboratorio sostenía lecturas y escrituras normales a seis solicitudes/s. Cada conexión hizo un único intento. Se alternó el límite de identidad en cuatro instancias nuevas con el pool de diez conexiones y el bus local del gateway desplegado. El p95 de suscripción cuenta las sesiones que terminaron correctamente. Los máximos de verificaciones y cola proceden de sondeos y pueden quedar por debajo del pico real.
+
+| Límite | Suscripciones completadas | p95 de suscripción, ms | Máximo observado en curso / en cola | Solicitudes ordinarias despachadas/previstas | Avisos de mensajes a tiempo/previstos |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 73/80 | 4.845 | 64 / 16 | 127/330 | 26/31 |
+| 128 | 80/80 | 389 | 44 / 0 | 330/330 | 83/83 |
+| 128 | 80/80 | 357 | 43 / 0 | 330/330 | 83/83 |
+| 64 | 80/80 | 511 | 50 / 0 | 330/330 | 83/83 |
+
+En la primera repetición con 64 hubo siete cierres temporales 1013 y en la segunda las 80 suscripciones terminaron. Con 128 se completaron las 160 suscripciones y los 166 avisos de chat de ambas repeticiones. La evidencia incluye además la variante con Redis y los turnos omitidos por el generador. El ensayo comparó hasta 80 conexiones simultáneas y conserva la variación entre repeticiones.
+
+A las 20:53 de Bogotá se cambió únicamente `REALTIME_API_CHECK_CONCURRENCY` a 128 en la configuración efectiva de Ubuntu. Antes del cambio se observaron cero sockets, llamadas, salas de voz y directos. Al terminar, el gateway informó 128 y bus local. Las sondas públicas de API, chat y preparación devolvieron 200 con 26 capacidades. Los otros doce servicios conservaron sus contenedores. La configuración anterior está respaldada y se comprobó que Compose la puede volver a cargar.
 
 En otra corrida, el proceso de la API registró 21.900 muestras de CPU. La inserción de mensajes acumuló el mayor tiempo SQL, 1503,10 ms en 156 operaciones. Con los instrumentos activos, 7 de 151 avisos superaron tres segundos y el ensayo se detuvo a los 57 s. La tabla de capacidad corresponde a las corridas sin instrumentación.
 

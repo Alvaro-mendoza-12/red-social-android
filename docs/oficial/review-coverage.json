@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-03T01:08:23.184803+00:00",
-  "baseCommit": "10950cbce9c42df921866b2d63496b19d9763603",
+  "generatedAtUtc": "2026-12-03T01:55:45.462898+00:00",
+  "baseCommit": "a0bd2ead4c2c27f3e5904c20287f30416e9a0201",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -23477,7 +23477,7 @@
     {
       "file": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "0aa4a9ac214ba6625860c98cf6a514f67efeabdc",
+      "gitBlobId": "97852890cfe970ffaa86a96369cf99c07e8e6f65",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -24981,7 +24981,7 @@
     {
       "file": "docs/quality/evidence/318-entrega-y-capacidad.json",
       "phase": "documentation",
-      "gitBlobId": "bd4ac5892b90d1caae687d6720a7241fe0c7b5d2",
+      "gitBlobId": "06c5b8dc91159bc2d86c39ffd3f8f6484ba7156a",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."

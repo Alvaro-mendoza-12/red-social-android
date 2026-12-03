@@ -109,7 +109,21 @@
         "errors": 1,
         "elapsed": 0,
         "userAgent": "Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36"
-      }
+      },
+      "followupTimings": [
+        {
+          "sameOriginCorsHeaderAdded": false,
+          "turnMs": 1375,
+          "workerMessages": 0,
+          "workerErrors": 1
+        },
+        {
+          "sameOriginCorsHeaderAdded": true,
+          "turnMs": 2751,
+          "workerMessages": 0,
+          "workerErrors": 0
+        }
+      ]
     },
     "guestGames": {
       "package": "conectate.com",
@@ -522,6 +536,80 @@
       "elapsedSeconds": 74.4,
       "ok": true,
       "remainingContainers": 0
+    },
+    "observedBusesBeforeGatewayTuning": {
+      "observedUtc": "2026-12-03T01:37:09Z",
+      "gateway": {
+        "bus": "local",
+        "redis": false,
+        "reader": false,
+        "activeSockets": 0,
+        "checksInFlight": 0,
+        "checksQueued": 0,
+        "explicitMax": null
+      },
+      "signaling": {
+        "ok": true,
+        "connected": true,
+        "required": true,
+        "mode": "redis-streams",
+        "calls": 0,
+        "rooms": 0,
+        "lives": 0
+      },
+      "api": {
+        "limitRedisConfigured": false,
+        "limitRedisReady": false,
+        "poolLimit": 10,
+        "pool": {
+          "total": 2,
+          "idle": 2,
+          "waiting": 0
+        }
+      }
+    },
+    "gatewayTuning": {
+      "startedUtc": "2026-12-03T01:53:15Z",
+      "service": "realtime-gateway",
+      "requested": 128,
+      "image": "sha256:aaf1120de3e171afa4a18dcaaa7c259000779d9d52857aba16db9fc0daecdbc8",
+      "changed": true,
+      "backup": "~/.local/state/novvin-rollouts/gateway-settings-uzt3nxwu",
+      "beforePublic": {
+        "api": 200,
+        "ready": 200,
+        "capabilities": 26,
+        "chat": 200
+      },
+      "before": {
+        "bus": "local",
+        "sockets": 0,
+        "queued": 0,
+        "rejections": 0,
+        "configured": null
+      },
+      "signalingBefore": {
+        "ok": true,
+        "bus": true,
+        "calls": 0,
+        "rooms": 0,
+        "lives": 0
+      },
+      "after": {
+        "bus": "local",
+        "sockets": 0,
+        "queued": 0,
+        "rejections": 0,
+        "configured": "128"
+      },
+      "afterPublic": {
+        "api": 200,
+        "ready": 200,
+        "capabilities": 26,
+        "chat": 200
+      },
+      "otherServicesUnchanged": 12,
+      "completedUtc": "2026-12-03T01:53:45Z"
     }
   },
   "load": {
@@ -1709,6 +1797,624 @@
             "total": 10,
             "maxMs": 87
           }
+        }
+      },
+      "steadyStages": {
+        "bajo": {
+          "arrivalRate": 8,
+          "actualDurationSeconds": 90,
+          "passed": true,
+          "stopReason": "completed",
+          "totals": {
+            "totalReqs": 720,
+            "total2xx": 720,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "operations": {
+            "feed": {
+              "attempted": 180,
+              "passed": 180,
+              "statuses": {
+                "200": 180
+              }
+            },
+            "profile": {
+              "attempted": 180,
+              "passed": 180,
+              "statuses": {
+                "200": 180
+              }
+            },
+            "message": {
+              "attempted": 180,
+              "passed": 180,
+              "statuses": {
+                "201": 180
+              }
+            },
+            "notifications": {
+              "attempted": 180,
+              "passed": 180,
+              "statuses": {
+                "200": 180
+              }
+            }
+          },
+          "arrivals": {
+            "planned": 720,
+            "dispatched": 720,
+            "late": 0,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 5
+          },
+          "delivery": {
+            "clients": 5,
+            "expected": 180,
+            "received": 180,
+            "missed": 0
+          },
+          "maxWindowHttpP95Ms": 533.77,
+          "maxWindowWsP95Ms": 543.01,
+          "feedAfter": {
+            "valid": 10,
+            "total": 10,
+            "maxMs": 110
+          },
+          "readyAfter": {
+            "valid": 5,
+            "total": 5,
+            "maxMs": 170
+          }
+        },
+        "sostenida": {
+          "arrivalRate": 6,
+          "actualDurationSeconds": 900,
+          "passed": false,
+          "stopReason": "completed",
+          "totals": {
+            "totalReqs": 5395,
+            "total2xx": 5395,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "operations": {
+            "feed": {
+              "attempted": 1349,
+              "passed": 1349,
+              "statuses": {
+                "200": 1349
+              }
+            },
+            "profile": {
+              "attempted": 1348,
+              "passed": 1348,
+              "statuses": {
+                "200": 1348
+              }
+            },
+            "message": {
+              "attempted": 1349,
+              "passed": 1349,
+              "statuses": {
+                "201": 1349
+              }
+            },
+            "notifications": {
+              "attempted": 1349,
+              "passed": 1349,
+              "statuses": {
+                "200": 1349
+              }
+            }
+          },
+          "arrivals": {
+            "planned": 5400,
+            "dispatched": 5395,
+            "late": 5,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 3
+          },
+          "delivery": {
+            "clients": 5,
+            "expected": 1349,
+            "received": 1349,
+            "missed": 0
+          },
+          "maxWindowHttpP95Ms": 283.32,
+          "maxWindowWsP95Ms": 766.44,
+          "feedAfter": {
+            "valid": 10,
+            "total": 10,
+            "maxMs": 19
+          },
+          "readyAfter": {
+            "valid": 5,
+            "total": 5,
+            "maxMs": 77
+          }
+        }
+      }
+    },
+    "gatewayRejoin": {
+      "scenario": "10 authenticated test accounts, eight sockets each, four groups 40 ms apart, one subscription per socket and no retry, concurrent feed/profile/notification/direct message activities at 6 requests/s",
+      "order": [
+        "lim64a",
+        "lim128a",
+        "lim128b",
+        "lim64b"
+      ],
+      "poolLimit": 10,
+      "liveBusEquivalent": {
+        "lim128a": {
+          "settings": 128,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 80,
+            "p50Ms": 287,
+            "p95Ms": 389,
+            "lastMs": 565,
+            "failures": {},
+            "probes": 6,
+            "maxIdentityInFlight": 44,
+            "maxIdentityQueued": 0,
+            "maxDbWaiting": 13
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 330,
+            "late": 0,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 2
+          },
+          "businessResults": {
+            "totalReqs": 330,
+            "total2xx": 330,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 83,
+            "received": 83,
+            "missed": 0
+          },
+          "worstWindowHttpP95Ms": 149.08
+        },
+        "lim128b": {
+          "settings": 128,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 80,
+            "p50Ms": 287,
+            "p95Ms": 357,
+            "lastMs": 529,
+            "failures": {},
+            "probes": 6,
+            "maxIdentityInFlight": 43,
+            "maxIdentityQueued": 0,
+            "maxDbWaiting": 18
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 330,
+            "late": 0,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 2
+          },
+          "businessResults": {
+            "totalReqs": 330,
+            "total2xx": 330,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 83,
+            "received": 83,
+            "missed": 0
+          },
+          "worstWindowHttpP95Ms": 159.73
+        },
+        "lim64a": {
+          "settings": 64,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 73,
+            "p50Ms": 3114,
+            "p95Ms": 4845,
+            "lastMs": 5697,
+            "failures": {
+              "close_1013": 7
+            },
+            "probes": 26,
+            "maxIdentityInFlight": 64,
+            "maxIdentityQueued": 16,
+            "maxDbWaiting": 21
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 127,
+            "late": 0,
+            "atCapacity": 12,
+            "notScheduledAfterStop": 191,
+            "peakInFlight": 16
+          },
+          "businessResults": {
+            "totalReqs": 127,
+            "total2xx": 127,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 5
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 31,
+            "received": 26,
+            "missed": 5
+          },
+          "worstWindowHttpP95Ms": 5932.38
+        },
+        "lim64b": {
+          "settings": 64,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 80,
+            "p50Ms": 310,
+            "p95Ms": 511,
+            "lastMs": 760,
+            "failures": {},
+            "probes": 7,
+            "maxIdentityInFlight": 50,
+            "maxIdentityQueued": 0,
+            "maxDbWaiting": 32
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 330,
+            "late": 0,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 2
+          },
+          "businessResults": {
+            "totalReqs": 330,
+            "total2xx": 330,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 83,
+            "received": 83,
+            "missed": 0
+          },
+          "worstWindowHttpP95Ms": 271.39
+        }
+      },
+      "redisVariant": {
+        "lim128a": {
+          "settings": 128,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 80,
+            "p50Ms": 404,
+            "p95Ms": 672,
+            "lastMs": 948,
+            "failures": {},
+            "probes": 6,
+            "maxIdentityInFlight": 50,
+            "maxIdentityQueued": 0,
+            "maxDbWaiting": 19
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 330,
+            "late": 0,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 6
+          },
+          "businessResults": {
+            "totalReqs": 330,
+            "total2xx": 330,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 83,
+            "received": 83,
+            "missed": 0
+          },
+          "worstWindowHttpP95Ms": 998.66
+        },
+        "lim128b": {
+          "settings": 128,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 80,
+            "p50Ms": 2790,
+            "p95Ms": 3904,
+            "lastMs": 4068,
+            "failures": {},
+            "probes": 18,
+            "maxIdentityInFlight": 37,
+            "maxIdentityQueued": 0,
+            "maxDbWaiting": 20
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 330,
+            "late": 0,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 4
+          },
+          "businessResults": {
+            "totalReqs": 330,
+            "total2xx": 330,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 1
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 83,
+            "received": 82,
+            "missed": 1
+          },
+          "worstWindowHttpP95Ms": 506.76
+        },
+        "lim64a": {
+          "settings": 64,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 54,
+            "p50Ms": 3554,
+            "p95Ms": 4890,
+            "lastMs": 6430,
+            "failures": {
+              "close_1013": 26
+            },
+            "probes": 25,
+            "maxIdentityInFlight": 64,
+            "maxIdentityQueued": 16,
+            "maxDbWaiting": 24
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 132,
+            "late": 0,
+            "atCapacity": 20,
+            "notScheduledAfterStop": 178,
+            "peakInFlight": 16
+          },
+          "businessResults": {
+            "totalReqs": 132,
+            "total2xx": 132,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 5
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 31,
+            "received": 26,
+            "missed": 5
+          },
+          "worstWindowHttpP95Ms": 7953.13
+        },
+        "lim64b": {
+          "settings": 64,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 80,
+            "p50Ms": 2957,
+            "p95Ms": 3101,
+            "lastMs": 3217,
+            "failures": {},
+            "probes": 17,
+            "maxIdentityInFlight": 64,
+            "maxIdentityQueued": 16,
+            "maxDbWaiting": 10
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 329,
+            "late": 1,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 16
+          },
+          "businessResults": {
+            "totalReqs": 329,
+            "total2xx": 329,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 83,
+            "received": 83,
+            "missed": 0
+          },
+          "worstWindowHttpP95Ms": 2288.34
+        }
+      },
+      "redisPreliminaryWithoutValidCounterSamples": {
+        "lim128a": {
+          "settings": 128,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 80,
+            "p50Ms": 282,
+            "p95Ms": 397,
+            "lastMs": 561,
+            "failures": {}
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 330,
+            "late": 0,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 2
+          },
+          "businessResults": {
+            "totalReqs": 330,
+            "total2xx": 330,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 83,
+            "received": 83,
+            "missed": 0
+          },
+          "worstWindowHttpP95Ms": 294.48
+        },
+        "lim128b": {
+          "settings": 128,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 80,
+            "p50Ms": 250,
+            "p95Ms": 326,
+            "lastMs": 626,
+            "failures": {}
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 330,
+            "late": 0,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 2
+          },
+          "businessResults": {
+            "totalReqs": 330,
+            "total2xx": 330,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 83,
+            "received": 83,
+            "missed": 0
+          },
+          "worstWindowHttpP95Ms": 293.98
+        },
+        "lim64a": {
+          "settings": 64,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 80,
+            "p50Ms": 298,
+            "p95Ms": 415,
+            "lastMs": 589,
+            "failures": {}
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 329,
+            "late": 1,
+            "atCapacity": 0,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 2
+          },
+          "businessResults": {
+            "totalReqs": 329,
+            "total2xx": 329,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 0
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 83,
+            "received": 83,
+            "missed": 0
+          },
+          "worstWindowHttpP95Ms": 200.25
+        },
+        "lim64b": {
+          "settings": 64,
+          "subscribers": {
+            "attempted": 80,
+            "subscribed": 66,
+            "p50Ms": 2737,
+            "p95Ms": 4746,
+            "lastMs": 5407,
+            "failures": {
+              "close_1013": 14
+            }
+          },
+          "businessRequests": {
+            "planned": 330,
+            "dispatched": 316,
+            "late": 0,
+            "atCapacity": 14,
+            "notScheduledAfterStop": 0,
+            "peakInFlight": 16
+          },
+          "businessResults": {
+            "totalReqs": 316,
+            "total2xx": 316,
+            "total429": 0,
+            "totalLoadShed503": 0,
+            "totalUnexpected5xx": 0,
+            "totalNetworkErrors": 0,
+            "totalFunctionalFailures": 2
+          },
+          "chatDelivery": {
+            "clients": 5,
+            "expected": 80,
+            "received": 78,
+            "missed": 2
+          },
+          "worstWindowHttpP95Ms": 5827.63
         }
       }
     }
