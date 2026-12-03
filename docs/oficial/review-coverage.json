@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-03T02:31:38.488355+00:00",
-  "baseCommit": "10805f50814627ffcedee39b8649a3947fc5586f",
+  "generatedAtUtc": "2026-12-03T03:03:04.791527+00:00",
+  "baseCommit": "979a068059706a67dd2dc693e840fe0afa4bee2e",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,8 +11,8 @@
   },
   "counts": {
     "pending": 3426,
-    "code-read": 1168,
-    "partial": 346
+    "code-read": 1170,
+    "partial": 347
   },
   "countsByPhase": {
     "android": {
@@ -22,7 +22,7 @@
     },
     "documentation": {
       "pending": 762,
-      "code-read": 89,
+      "code-read": 90,
       "partial": 37
     },
     "server": {
@@ -31,9 +31,9 @@
       "code-read": 226
     },
     "tooling-and-other": {
-      "code-read": 47,
-      "pending": 133,
-      "partial": 12
+      "code-read": 48,
+      "partial": 13,
+      "pending": 133
     },
     "web": {
       "partial": 90,
@@ -73,11 +73,27 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": ".github/gradle/prime-robolectric-sdks.sh",
+      "phase": "tooling-and-other",
+      "gitBlobId": "b816cfa0dc9d0f3c6358a2043481ef73add0f6ae",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/322-descarga-verificada-de-robolectric-en-ci-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": ".github/gradle/robolectric-sdks.sha512",
+      "phase": "tooling-and-other",
+      "gitBlobId": "f1de05c4baf3f327a98becdaf89e310a74ab9ba1",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/322-descarga-verificada-de-robolectric-en-ci-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": ".github/workflows/android-ci.yml",
       "phase": "tooling-and-other",
-      "gitBlobId": "7ea5c4a3755d758c693bdb9a5aa0bdd61b78bb4e",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/227-espacio-ci-y-carga-de-la-candidata-2026-11-20.md",
+      "gitBlobId": "a48be4f0aa597fce85ae4e25c008fc54d3510762",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/322-descarga-verificada-de-robolectric-en-ci-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23502,6 +23518,14 @@
       "gitBlobId": "18de622c9fa35b354341f8f41d5e690904710fdc",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/320-llamadas-fcm-y-recuperacion-del-moto-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/322-descarga-verificada-de-robolectric-en-ci-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "71c12e39a7ec828cd97f588117122f4530d5f27a",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/322-descarga-verificada-de-robolectric-en-ci-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

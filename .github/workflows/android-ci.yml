@@ -54,6 +54,15 @@ jobs:
       - name: Check requirement source traceability
         run: python tools/audit/check_requirement_traceability.py
 
+      - name: Cache Robolectric Android frameworks
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: robolectric-android-${{ runner.os }}-${{ hashFiles('.github/gradle/robolectric-sdks.sha512') }}
+
+      - name: Prepare verified Robolectric frameworks
+        run: bash .github/gradle/prime-robolectric-sdks.sh
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
