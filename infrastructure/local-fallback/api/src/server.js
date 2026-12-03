@@ -1257,7 +1257,6 @@ function shouldPersistSessionTouch(sessionKey, dbLastTouchedAt) {
   }
   const dbLast = dbLastTouchedAt ? new Date(dbLastTouchedAt).getTime() : 0
   if (Number.isFinite(dbLast) && now - dbLast < sessionTouchIntervalMs) {
-    recentSessionTouchAt.set(sessionKey, dbLast)
     return false
   }
   if (recentSessionTouchAt.size >= 50_000) {

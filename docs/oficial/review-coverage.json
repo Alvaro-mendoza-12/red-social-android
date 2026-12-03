@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-03T03:03:04.791527+00:00",
-  "baseCommit": "979a068059706a67dd2dc693e840fe0afa4bee2e",
+  "generatedAtUtc": "2026-12-03T03:43:36.178258+00:00",
+  "baseCommit": "cb3bcd6aa4f7728817f10d789554d5d4ac18ec60",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,7 +11,7 @@
   },
   "counts": {
     "pending": 3426,
-    "code-read": 1170,
+    "code-read": 1173,
     "partial": 347
   },
   "countsByPhase": {
@@ -22,7 +22,7 @@
     },
     "documentation": {
       "pending": 762,
-      "code-read": 90,
+      "code-read": 93,
       "partial": 37
     },
     "server": {
@@ -23529,6 +23529,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/323-actividad-y-vigencia-de-sesiones-en-ubuntu-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "4b0077d28cb3cdc1b141fe5a34fbb24612c06092",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/323-actividad-y-vigencia-de-sesiones-en-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/33-fluidez-y-auditoria-modulos-2026-09-30.md",
       "phase": "documentation",
       "gitBlobId": "db4885e3bfeaf482c1783e77131098c4104700c1",
@@ -25032,6 +25040,22 @@
       "gitBlobId": "92ede4d5436c2f327ce0647165ff2b8dbd0e579a",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/320-llamadas-fcm-y-recuperacion-del-moto-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/323-actividad-sesiones-ubuntu.json",
+      "phase": "documentation",
+      "gitBlobId": "5243a5f86dd4169433b8bbbe32ac1c2992038bfe",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/323-actividad-y-vigencia-de-sesiones-en-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/323-actividad-sesiones-ubuntu.patch",
+      "phase": "documentation",
+      "gitBlobId": "5e3569388d5ddbcf914a0c545782cb024d179849",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/323-actividad-y-vigencia-de-sesiones-en-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -26925,9 +26949,9 @@
     {
       "file": "infrastructure/local-fallback/api/src/server.js",
       "phase": "server",
-      "gitBlobId": "1876887217f15d128bec1c9633dd2265b6169591",
+      "gitBlobId": "eee7bfa87005b8125cbe9b4cbe737d33eb14dd1a",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "evidence": "docs/oficial/323-actividad-y-vigencia-de-sesiones-en-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
