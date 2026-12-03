@@ -18,7 +18,7 @@ En el primer intento, Android 16 conservó la identidad y la fecha de instalaci�
 
 La sonda de Juegos para Android 15 usó los once recursos extraídos de la APK universal firmada. En WebView 124 el cálculo principal en segundo plano falló y el motor de respaldo completó la jugada de ajedrez en el nivel Imposible. La sonda verificó dos jugadas y el regreso del turno al usuario. Al cronometrar el recorrido con la política de origen original, el turno regresó en 1.375 ms mediante el motor de respaldo. El recorrido de invitado en la aplicación firmada también verificó que Juegos solicita una cuenta.
 
-La comprobación física anterior ejecutó el transporte corregido en un Moto g04. Recuperó 12 de 12 suscripciones y accedió por Wi-Fi al origen público. La red celular del teléfono seguía sin validación de Internet en aquel ensayo. Quedan abiertos el audio bidireccional de una llamada real, la entrega de FCM en segundo plano y el paso entre Wi-Fi y datos móviles. El último estado de Google Play consultado se conserva en [la entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md).
+La comprobación física anterior ejecutó el transporte corregido en un Moto g04. Recuperó 12 de 12 suscripciones y accedió por Wi-Fi al origen público. La red celular del teléfono seguía sin validación de Internet en aquel ensayo. El ensayo posterior verificó las llamadas por Wi-Fi, los paquetes de audio en ambos sentidos y la notificación mediante FCM con el proceso cerrado. Sigue pendiente el paso a datos móviles con Internet. [Prueba con el Moto](320-llamadas-fcm-y-recuperacion-del-moto-2026-12-02.md). El último estado de Google Play consultado se conserva en [la entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md).
 
 ## Cambios activos en Ubuntu
 
@@ -87,4 +87,4 @@ En otra corrida, el proceso de la API registró 21.900 muestras de CPU. La inser
 
 Con trazas por ruta en otro ensayo a 24 solicitudes/s, el p95 de espera acumulada para obtener conexiones PostgreSQL fue de 1.264 ms al enviar un mensaje. La instrumentación suma todas las adquisiciones de cada solicitud, incluidas las concurrentes.
 
-Siguen abiertos los recorridos físicos de llamada, cambio de red y notificaciones, la revisión móvil por módulos y la posterior verificación integral de la web. [Cobertura de revisión](review-coverage.json) · [Recuperación y respaldo](315-recuperacion-watchdog-y-respaldos-2026-12-02.md)
+El [ensayo con el Moto](320-llamadas-fcm-y-recuperacion-del-moto-2026-12-02.md) documenta llamadas, FCM y recuperación después del corte de Wi-Fi. Continúan la prueba con una red celular validada, la revisión móvil por módulos y la posterior verificación integral de la web. [Cobertura de revisión](review-coverage.json) · [Recuperación y respaldo](315-recuperacion-watchdog-y-respaldos-2026-12-02.md)

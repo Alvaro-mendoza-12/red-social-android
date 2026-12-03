@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-03T01:55:45.462898+00:00",
-  "baseCommit": "a0bd2ead4c2c27f3e5904c20287f30416e9a0201",
+  "generatedAtUtc": "2026-12-03T02:31:38.488355+00:00",
+  "baseCommit": "10805f50814627ffcedee39b8649a3947fc5586f",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,8 +11,8 @@
   },
   "counts": {
     "pending": 3426,
-    "code-read": 1167,
-    "partial": 345
+    "code-read": 1168,
+    "partial": 346
   },
   "countsByPhase": {
     "android": {
@@ -22,8 +22,8 @@
     },
     "documentation": {
       "pending": 762,
-      "code-read": 88,
-      "partial": 36
+      "code-read": 89,
+      "partial": 37
     },
     "server": {
       "pending": 713,
@@ -21979,9 +21979,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "77027d5cac2681bee4c84db1a1aaf0ead2f6fc55",
+      "gitBlobId": "586a32543e309d5d0b4c4913d5aaa86cd4d5d9f4",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
+      "evidence": "docs/oficial/320-llamadas-fcm-y-recuperacion-del-moto-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23477,9 +23477,9 @@
     {
       "file": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "97852890cfe970ffaa86a96369cf99c07e8e6f65",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md",
+      "gitBlobId": "52eedc3a9cfc7a79e4e1af42f918ac78c1c29ff4",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/320-llamadas-fcm-y-recuperacion-del-moto-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23495,6 +23495,14 @@
       "phase": "documentation",
       "gitBlobId": "a5b6fec921b79bca7fd3d1b7d33695ca62e7e9bf",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/320-llamadas-fcm-y-recuperacion-del-moto-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "18de622c9fa35b354341f8f41d5e690904710fdc",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/320-llamadas-fcm-y-recuperacion-del-moto-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/33-fluidez-y-auditoria-modulos-2026-09-30.md",
@@ -24992,6 +25000,14 @@
       "gitBlobId": "2a2a7d858fa134ee2b197dda8e69279db4f79ab2",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/320-comunicaciones-android.json",
+      "phase": "documentation",
+      "gitBlobId": "92ede4d5436c2f327ce0647165ff2b8dbd0e579a",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/320-llamadas-fcm-y-recuperacion-del-moto-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
