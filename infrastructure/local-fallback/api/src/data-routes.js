@@ -1014,6 +1014,30 @@ async function updateFallbackChatLastMessage(pool, chatId) {
   return refreshChatSummary(pool, chatId)
 }
 
+// A reaction toggle rewrites the whole JSON map of one message. Concurrent
+// toggles must run one after another on a fresh read, or the later write
+// erases the earlier reaction. The key matches the reaction RPCs in
+// postgrest-compat-routes.js, so both entry points share one lock per message.
+async function withMessageReactionLock(pool, messageId, work) {
+  const client = typeof pool.connect === 'function' ? await pool.connect() : pool
+  const releaseClient = client !== pool && typeof client.release === 'function'
+  let inTransaction = false
+  try {
+    await client.query('BEGIN')
+    inTransaction = true
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [`message-reaction:${messageId}`])
+    const result = await work(client)
+    await client.query('COMMIT')
+    inTransaction = false
+    return result
+  } catch (error) {
+    if (inTransaction) await client.query('ROLLBACK').catch(() => {})
+    throw error
+  } finally {
+    if (releaseClient) client.release()
+  }
+}
+
 function toggleReactionMap(current, emoji, userId, actorAliases = [userId]) {
   const cleanEmoji = String(emoji || '').trim().slice(0, 16)
   const cleanUserId = normalizeId(userId)
@@ -12125,7 +12149,14 @@ function registerDataRoutes(app, {
           ].filter(Boolean)))
           ;({ rows } = await pool.query(
             `UPDATE fallback_room_messages
-             SET deleted_by = $4::jsonb,
+             SET deleted_by = (
+               -- Union with the stored list, not a rewrite: two people hiding the same
+               -- message at once must both stay hidden (same rule as message-deletion-policy).
+               SELECT COALESCE(jsonb_agg(DISTINCT hidden.value), '[]'::jsonb)
+               FROM jsonb_array_elements_text(
+                 CASE WHEN jsonb_typeof(deleted_by) = 'array' THEN deleted_by ELSE '[]'::jsonb END || $4::jsonb
+               ) AS hidden(value)
+             ),
                  updated_at = NOW()
              WHERE room_kind = $1 AND lower(room_id) = $2 AND lower(id::text) = $3
              RETURNING *`,
@@ -14865,7 +14896,14 @@ function registerDataRoutes(app, {
         ].filter(Boolean)))
         const { rows } = await pool.query(
           `UPDATE fallback_messages
-           SET deleted_by = $3::jsonb,
+           SET deleted_by = (
+             -- Union with the stored list, not a rewrite: two people hiding the same
+             -- message at once must both stay hidden (same rule as message-deletion-policy).
+             SELECT COALESCE(jsonb_agg(DISTINCT hidden.value), '[]'::jsonb)
+             FROM jsonb_array_elements_text(
+               CASE WHEN jsonb_typeof(deleted_by) = 'array' THEN deleted_by ELSE '[]'::jsonb END || $3::jsonb
+             ) AS hidden(value)
+           ),
                updated_at = NOW()
            WHERE lower(chat_id) = $1 AND lower(id::text) = $2
            RETURNING
@@ -14926,12 +14964,20 @@ function registerDataRoutes(app, {
       const existing = await getFallbackMessage(pool, chatId, messageId)
       if (!existing || !messageVisibleTo(existing, identity)) return res.status(404).json({ error: 'MESSAGE_NOT_FOUND' })
       if (boolOf(existing, ['deleted_for_all'], false)) return res.status(404).json({ error: 'MESSAGE_NOT_FOUND' })
-      const nextReactions = toggleReactionMap(existing.reactions || {}, emoji, identity.displayUserId, identity.ids)
-      const { rows } = await pool.query(
+      let nextReactions
+      const rows = await withMessageReactionLock(pool, messageId, async (db) => {
+        const current = await db.query(
+          `SELECT reactions FROM fallback_messages
+           WHERE lower(chat_id) = $1 AND lower(id::text) = $2 AND deleted_for_all = FALSE`,
+          [chatId, messageId],
+        )
+        if (!current.rows[0]) return []
+        nextReactions = toggleReactionMap(current.rows[0].reactions || {}, emoji, identity.displayUserId, identity.ids)
+        return (await db.query(
         `UPDATE fallback_messages
          SET reactions = $3::jsonb,
              updated_at = NOW()
-         WHERE lower(chat_id) = $1 AND lower(id::text) = $2
+         WHERE lower(chat_id) = $1 AND lower(id::text) = $2 AND deleted_for_all = FALSE
          RETURNING
             id::text,
             chat_id,
@@ -14954,7 +15000,9 @@ function registerDataRoutes(app, {
             created_at,
             updated_at`,
         [chatId, messageId, JSON.stringify(nextReactions)],
-      )
+      )).rows
+      })
+      if (!rows[0]) return res.status(404).json({ error: 'MESSAGE_NOT_FOUND' })
       const updatedMessage = normalizeMessageRow(rows[0])
       await require('./message-reaction-notifications').notifyMessageReaction(pool, {
         actorId: identity.displayUserId, actorIds: identity.ids, kind: 'chat', scopeId: chatId,
@@ -15388,6 +15436,7 @@ async function processBirthdayNotifications(
 
 module.exports = {
   buildPostReactionState,
+  withMessageReactionLock,
   enrichPost,
   readConversationHistoryPage,
   ownChatParticipant,

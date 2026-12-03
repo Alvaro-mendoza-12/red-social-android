@@ -818,6 +818,67 @@ async function runCallDeclineProbe({ apiUrl, users, chatIds }) {
 // messages route with {id, sharedNote, sharedContent:{kind:'post', id}} and no
 // content/media, then the recipient resolves GET .../shared-content.
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Concurrent reactions: both members of a direct chat react to the same message
+// at the same moment, one through the Android route and the other through the
+// web RPC. Every message must keep both reactions (a lost update erases one).
+// ---------------------------------------------------------------------------
+async function runReactionRaceProbe({ apiUrl, users, chatIds }) {
+  const pairIndex = Math.min(3, chatIds.length - 1)
+  const chatId = chatIds[pairIndex]
+  const a = users[pairIndex * 2]
+  const b = users[pairIndex * 2 + 1]
+  const auth = (user) => ({ Authorization: `Bearer ${user.token}`, 'Content-Type': 'application/json' })
+  const post = (user, path, body) => timedFetch(`${apiUrl}${path}`, { method: 'POST', headers: auth(user), body: JSON.stringify(body) })
+  await post(b, `/v1/data/messages/chats/${chatId}/messages`, { content: 'hola', contentType: 'text', clientMessageId: crypto.randomUUID() })
+  const messageIds = []
+  for (let i = 0; i < 30; i += 1) {
+    const sent = await post(a, `/v1/data/messages/chats/${chatId}/messages`, { content: `reacciona ${i}`, contentType: 'text', clientMessageId: crypto.randomUUID() })
+    const id = sent.json?.message?.id
+    if (id) messageIds.push(String(id).toLowerCase())
+  }
+  const statuses = {}
+  await Promise.all(messageIds.flatMap((id) => [
+    post(a, `/v1/data/messages/chats/${chatId}/messages/${id}/reactions`, { emoji: '👍' }),
+    post(b, '/rest/v1/rpc/secure_toggle_message_reaction', { p_message_id: id, p_emoji: '🔥' }),
+  ]).map((request) => request.then((res) => { statuses[res.status] = (statuses[res.status] || 0) + 1 })))
+  const read = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatId}`, { headers: auth(a) })
+  const byId = new Map((read.json?.messages || []).map((m) => [String(m.id).toLowerCase(), m.reactions || {}]))
+  let bothKept = 0
+  for (const id of messageIds) {
+    const r = byId.get(id) || {}
+    if (Object.values(r).flat().length === 2 && (r['👍'] || []).length === 1 && (r['🔥'] || []).length === 1) bothKept += 1
+  }
+  // A member must not rewrite the whole map through the generic table PATCH (it
+  // would attribute a reaction to the other member). Expect 403 and no change.
+  const target = messageIds[0]
+  const forged = await timedFetch(`${apiUrl}/rest/v1/messages?id=eq.${target}`, {
+    method: 'PATCH', headers: { ...auth(b), Prefer: 'return=representation' }, body: JSON.stringify({ reactions: { '💩': [a.id] } }),
+  })
+  const after = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatId}`, { headers: auth(a) })
+  const afterReactions = (after.json?.messages || []).find((m) => String(m.id).toLowerCase() === target)?.reactions || {}
+  const compatRead = await timedFetch(`${apiUrl}/rest/v1/messages?id=eq.${target}&select=id,reactions`, { headers: auth(a) })
+  const forgedPatch = { status: forged.status, dataRouteShowsForged: Boolean(afterReactions['💩']),
+    restShowsForged: JSON.stringify(compatRead.json || '').includes('💩'), pass: forged.status === 403 && !afterReactions['💩'] }
+  // Both members hide the same messages for themselves at the same moment: each
+  // message must stay hidden for both (a rewrite of deleted_by drops one of them).
+  const hideIds = messageIds.slice(1, 21)
+  const hideStatuses = {}
+  await Promise.all(hideIds.flatMap((id) => [a, b].map((user) =>
+    post(user, `/v1/data/messages/chats/${chatId}/messages/${id}/delete`, { forEveryone: false })
+      .then((res) => { hideStatuses[res.status] = (hideStatuses[res.status] || 0) + 1 }))))
+  const visibleAgain = {}
+  for (const [label, user] of [['a', a], ['b', b]]) {
+    const view = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatId}`, { headers: auth(user) })
+    const seen = new Set((view.json?.messages || []).map((m) => String(m.id).toLowerCase()))
+    visibleAgain[label] = hideIds.filter((id) => seen.has(id)).length
+  }
+  const concurrentHide = { messages: hideIds.length, statuses: hideStatuses, visibleAgain,
+    pass: hideIds.length > 0 && visibleAgain.a === 0 && visibleAgain.b === 0 }
+  return { messages: messageIds.length, statuses, bothKept, lost: messageIds.length - bothKept, forgedPatch, concurrentHide,
+    pass: messageIds.length > 0 && bothKept === messageIds.length && forgedPatch.pass && concurrentHide.pass }
+}
+
 async function runShareProbe({ apiUrl, users, chatIds }) {
   const owner = users[0]
   const recipient = users[1]
@@ -1049,6 +1110,10 @@ async function main() {
     if (process.env.NOVVIN_RATE_LIMIT_PROBE === '1') {
       report.rateLimits = await runRateLimitProbe({ apiUrl, users, chatIds })
       for (const r of report.rateLimits) console.error('[light] rate limit: ' + JSON.stringify(r))
+    }
+    if (process.env.NOVVIN_REACTION_RACE_PROBE === '1') {
+      report.reactionRace = await runReactionRaceProbe({ apiUrl, users, chatIds })
+      console.error('[light] reaction race: ' + JSON.stringify(report.reactionRace))
     }
     if (process.env.NOVVIN_SHARE_PROBE === '1') {
       report.share = await runShareProbe({ apiUrl, users, chatIds })

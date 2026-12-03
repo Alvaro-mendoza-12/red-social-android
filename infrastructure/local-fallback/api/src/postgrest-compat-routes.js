@@ -1983,6 +1983,14 @@ function mutationChangesIdentity(row, patch, identity, tableName) {
   })
 }
 
+// Reactions change only through the secure_toggle_*_message_reaction RPCs and
+// the chat reactions route, which add or remove the caller's own reaction under
+// a per-message lock. A generic PATCH of the whole map would let any member
+// attribute reactions to other people or erase theirs.
+function patchWritesReactions(patch) {
+  return Boolean(patch) && Object.hasOwn(patch, 'reactions')
+}
+
 async function authorizeMutation(pool, tableName, identity, row, patch, action) {
   if (action === 'patch' && mutationChangesIdentity(row, patch, identity, tableName)) return false
   if (SERVER_MUTATION_ONLY_TABLES.has(tableName)) return false
@@ -2025,12 +2033,13 @@ async function authorizeMutation(pool, tableName, identity, row, patch, action) 
   if (tableName === 'messages') {
     if (!(await canAccessChat(pool, identity, row.chat_id))) return false
     if (includesSharedMessageFields(patch)) return false
+    if (patchWritesReactions(patch)) return false
     if (isDeletedForAll(row)) return action === 'delete' ||
       (identityOwnsRow(identity, row, ['sender_id']) && isRecallPatch(patch)) || isHidePatch(row, patch, identity)
     if (identityOwnsRow(identity, row, ['sender_id'])) return true
     if (action === 'delete') return false
     return patchOnlyContains(patch, new Set([
-      'delivered_at', 'read_at', 'reactions', 'status', 'updated_at',
+      'delivered_at', 'read_at', 'status', 'updated_at',
     ]))
   }
   if (tableName === 'group_messages' || tableName === 'community_messages') {
@@ -2038,6 +2047,7 @@ async function authorizeMutation(pool, tableName, identity, row, patch, action) 
     const roomId = row[`${kind}_id`] || row.room_id
     if (!(await canAccessCollection(pool, kind, identity, roomId))) return false
     if (includesSharedMessageFields(patch)) return false
+    if (patchWritesReactions(patch)) return false
     const state = await loadCollectionMembershipState(pool, kind, roomId, identity.values)
     if (!collectionHistoryAllows(state.history,row) || row.content_type === 'system_membership' || String(patch?.content_type || '').toLowerCase().startsWith('system_')) return false
     if (isDeletedForAll(row)) return action === 'delete' ||
@@ -2045,7 +2055,7 @@ async function authorizeMutation(pool, tableName, identity, row, patch, action) 
     if (identityOwnsRow(identity, row, ['sender_id'])) return true
     if (action === 'delete') return false
     return patchOnlyContains(patch, new Set([
-      'delivered_at', 'read_at', 'reactions', 'status', 'updated_at',
+      'delivered_at', 'read_at', 'status', 'updated_at',
     ]))
   }
   if (tableName === 'chat_participants') {
@@ -3179,6 +3189,36 @@ function toggleReactionForIdentity(current, emoji, identity) {
   return next
 }
 
+// Every reaction toggle is a read-modify-write of one JSON map per message.
+// Two members reacting to the same message at once used to read the same old
+// map, and the second write erased the first reaction. Access is checked first
+// with the pool; then a transaction-scoped lock per message (same key for every
+// message kind) re-reads the current map and writes the toggle, so concurrent
+// toggles on one message apply one after another. Other messages are unaffected.
+function messageReactionLockKey(messageId) {
+  return `message-reaction:${messageId}`
+}
+
+async function withMessageReactionLock(pool, messageId, work) {
+  const client = typeof pool.connect === 'function' ? await pool.connect() : pool
+  const releaseClient = client !== pool && typeof client.release === 'function'
+  let inTransaction = false
+  try {
+    await client.query('BEGIN')
+    inTransaction = true
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [messageReactionLockKey(messageId)])
+    const result = await work(client)
+    await client.query('COMMIT')
+    inTransaction = false
+    return result
+  } catch (error) {
+    if (inTransaction) await client.query('ROLLBACK').catch(() => {})
+    throw error
+  } finally {
+    if (releaseClient) client.release()
+  }
+}
+
 async function toggleMessageReaction(pool, auth, body, collectionKind = null) {
   const identity = await getAuthIdentity(pool, auth)
   if (!identity) throw httpError('AUTH_REQUIRED', 401)
@@ -3198,11 +3238,20 @@ async function toggleMessageReaction(pool, auth, body, collectionKind = null) {
     }
     const state = await loadCollectionMembershipState(pool, message.room_kind, message.room_id, identity.values)
     if (!collectionHistoryAllows(state.history,message) || message.content_type === 'system_membership') throw httpError('MESSAGE_NOT_FOUND',404)
-    const reactions = toggleReactionForIdentity(message.reactions, emoji, identity)
-    await pool.query(
-      `UPDATE fallback_room_messages SET reactions = $2::jsonb, updated_at = NOW() WHERE id = $1::uuid`,
-      [messageId, reactions],
-    )
+    const reactions = await withMessageReactionLock(pool, messageId, async (db) => {
+      const { rows } = await db.query(
+        `SELECT reactions, deleted_for_all FROM fallback_room_messages WHERE id = $1::uuid`,
+        [messageId],
+      )
+      if (!rows[0] || isDeletedForAll(rows[0])) throw httpError('MESSAGE_NOT_FOUND', 404)
+      const next = toggleReactionForIdentity(rows[0].reactions, emoji, identity)
+      const updated = await db.query(
+        `UPDATE fallback_room_messages SET reactions = $2::jsonb, updated_at = NOW() WHERE id = $1::uuid AND deleted_for_all IS NOT TRUE`,
+        [messageId, next],
+      )
+      if (!updated.rowCount) throw httpError('MESSAGE_NOT_FOUND', 404)
+      return next
+    })
     await require('./message-reaction-notifications').notifyMessageReaction(pool, {
       actorId: identity.preferredUserId, actorIds: identity.values, kind: message.room_kind, scopeId: message.room_id,
       message, emoji, reactions,
@@ -3224,11 +3273,21 @@ async function toggleMessageReaction(pool, auth, body, collectionKind = null) {
       }
       const state = await loadCollectionMembershipState(pool, collectionKind, roomId, identity.values)
       if (!collectionHistoryAllows(state.history,importedMessage) || importedMessage.content_type === 'system_membership') throw httpError('MESSAGE_NOT_FOUND',404)
-      const reactions = toggleReactionForIdentity(importedMessage.reactions, emoji, identity)
-      await storeCompatRow(pool, tableName, {
-        ...importedMessage,
-        id: messageId,
-        reactions,
+      const reactions = await withMessageReactionLock(pool, messageId, async (db) => {
+        // The compat row overlays the imported one; re-read it under the lock.
+        const { rows } = await db.query(
+          `SELECT row FROM fallback_compat_rows WHERE table_name = $1 AND row_id = $2`,
+          [tableName, normalizeId(rowId({ ...importedMessage, id: messageId }, tableName))],
+        )
+        const current = rows[0]?.row ? { ...importedMessage, ...rows[0].row } : importedMessage
+        if (isDeletedForAll(current)) throw httpError('MESSAGE_NOT_FOUND', 404)
+        const next = toggleReactionForIdentity(current.reactions, emoji, identity)
+        await storeCompatRow(db, tableName, {
+          ...current,
+          id: messageId,
+          reactions: next,
+        })
+        return next
       })
       await require('./message-reaction-notifications').notifyMessageReaction(pool, {
         actorId: identity.preferredUserId, actorIds: identity.values, kind: collectionKind, scopeId: roomId,
@@ -3247,11 +3306,20 @@ async function toggleMessageReaction(pool, auth, body, collectionKind = null) {
   if (!(await canAccessChat(pool, identity, directResult.rows[0].chat_id))) {
     throw httpError('CHAT_ACCESS_DENIED')
   }
-  const reactions = toggleReactionForIdentity(directResult.rows[0].reactions, emoji, identity)
-  await pool.query(
-    `UPDATE fallback_messages SET reactions = $2::jsonb, updated_at = NOW() WHERE id = $1::uuid`,
-    [messageId, reactions],
-  )
+  const reactions = await withMessageReactionLock(pool, messageId, async (db) => {
+    const { rows } = await db.query(
+      `SELECT reactions, deleted_for_all FROM fallback_messages WHERE id = $1::uuid`,
+      [messageId],
+    )
+    if (!rows[0] || isDeletedForAll(rows[0])) throw httpError('MESSAGE_NOT_FOUND', 404)
+    const next = toggleReactionForIdentity(rows[0].reactions, emoji, identity)
+    const updated = await db.query(
+      `UPDATE fallback_messages SET reactions = $2::jsonb, updated_at = NOW() WHERE id = $1::uuid AND deleted_for_all IS NOT TRUE`,
+      [messageId, next],
+    )
+    if (!updated.rowCount) throw httpError('MESSAGE_NOT_FOUND', 404)
+    return next
+  })
   await require('./message-reaction-notifications').notifyMessageReaction(pool, {
     actorId: identity.preferredUserId, actorIds: identity.values, kind: 'chat', scopeId: directResult.rows[0].chat_id,
     message: directResult.rows[0], emoji, reactions,
@@ -6419,6 +6487,7 @@ module.exports = {
     profilePatchRow,
     votePollOption,
     buildPollState,
+    toggleMessageReaction,
     desiredStickerFavoriteState,
     toggleStickerFavoriteRpc,
     DEFAULT_VIRTUAL_GIFTS,

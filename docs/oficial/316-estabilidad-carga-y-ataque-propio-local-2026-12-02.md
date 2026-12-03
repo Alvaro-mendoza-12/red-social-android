@@ -531,3 +531,55 @@ activación: `GET /health?x=%00` responde 200 en la imagen activa y
 `400 INVALID_NULL_BYTE` en la candidata. Nuevas fases del arnés ligero:
 `NOVVIN_RATE_LIMIT_PROBE`, `NOVVIN_DEFAULT_WRITE_LIMITS` y las sondas
 `fuzz_media_size_nan` y `public_query_null_byte_marker`.
+
+### Reacciones a mensajes: pérdida por concurrencia y mapa reescribible
+
+Dos defectos en las reacciones de chats, grupos y comunidades:
+
+1. **Pérdida por concurrencia.** Las RPC `secure_toggle_message_reaction`,
+   `secure_toggle_group_message_reaction` y `secure_toggle_community_message_reaction`
+   (`postgrest-compat-routes.js`) y la ruta de Android
+   `POST /v1/data/messages/chats/:chatId/messages/:messageId/reactions` (`data-routes.js`)
+   leían el mapa JSON del mensaje, lo modificaban en memoria y lo reescribían completo sin
+   ningún bloqueo. Si dos personas reaccionaban a la vez, la segunda escritura borraba la
+   primera reacción.
+2. **Mapa reescribible por cualquier miembro.** El `PATCH` genérico de `messages`,
+   `group_messages` y `community_messages` aceptaba el campo `reactions` completo de
+   cualquier participante, y cualquier campo del remitente. Así se podía atribuir una
+   reacción a otra persona o borrar las ajenas. La lectura REST que usa la web mostraba la
+   reacción falsificada.
+
+**Corrección.** Las comprobaciones de acceso no cambian. Después, una transacción toma
+`pg_advisory_xact_lock('message-reaction:<id>')`, con la misma clave en las cuatro
+entradas, vuelve a leer el mapa y escribe el cambio. El `UPDATE` excluye los mensajes
+borrados para todos. El `PATCH` genérico rechaza `reactions` en las tres tablas: las
+reacciones solo cambian mediante las RPC o la ruta del chat. Android solo usa ese `PATCH`
+cuando la RPC no existe, y este servidor sí la tiene.
+
+**Evidencia.**
+
+- `message-reaction-concurrency.postgres.test.js` (opcional, con base desechable
+  `novvin_reaction_concurrency_test`):
+  - Con el código anterior, 40 de 40 mensajes pierden una de dos reacciones simultáneas.
+  - Con la corrección no se pierde ninguna. Además, la segunda sesión espera en
+    `pg_locks` y la ruta Android espera al bloqueo de la RPC.
+- `message-reaction-patch-policy.test.js`: el `PATCH` de `reactions` se rechaza también
+  para el remitente.
+- Sonda `NOVVIN_REACTION_RACE_PROBE` contra la API real y PostgreSQL efímero: 30 mensajes;
+  en cada uno, una reacción por la ruta Android y otra por la RPC de la web, a la vez.
+
+  | Código | Reacciones perdidas | `PATCH` falsificado | Reacción falsa en la lectura REST |
+  | --- | --- | --- | --- |
+  | Anterior | 4/30 y 22/30 (dos ejecuciones) | 200 | Visible |
+  | Corregido | 0/30 | 403 | No |
+
+**Ocultar para mí: pérdida por concurrencia.** Las rutas
+`POST /v1/data/messages/chats/:chatId/messages/:messageId/delete` y la de grupos y
+comunidades (`forEveryone: false`) reconstruían `deleted_by` en memoria y lo reescribían.
+Si dos miembros ocultaban a la vez el mismo mensaje, a uno de ellos le reaparecía. Ahora el
+`UPDATE` une la lista guardada con la nueva en SQL, con la misma regla que ya usaba
+`message-deletion-policy.js`.
+
+Sonda contra la API real: 20 mensajes ocultados a la vez por los dos miembros. Con el código
+anterior reaparecieron los 20 (15 a un miembro y 5 al otro); con la corrección, 0. En esa misma
+ejecución, el código anterior perdió además 30 de 30 reacciones simultáneas.
