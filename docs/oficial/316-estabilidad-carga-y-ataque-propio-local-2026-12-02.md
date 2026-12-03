@@ -435,3 +435,56 @@ mensajería. El valor por defecto del gateway pasa a **128**. Son medidas en una
 en el Ubuntu: la imagen activa sigue con 64 y Astra decide la activación en producción
 tras su contraste con las imágenes reales; para conservar 64 basta
 `REALTIME_API_CHECK_CONCURRENCY=64` en el entorno del gateway.
+
+## Sexta ronda — divergencia entre la API activa y el código estable (2 de diciembre, noche)
+
+Al medir capacidad en Ubuntu, Astra observó que la API activa escribía la fila de sesión
+en cada petición. Codex (recuperación) inventarió en solo lectura los tres contenedores
+activos contra `cb3bcd6a` (evidencia en
+`D:/Novvin-Entregas/evidencias/2026-12-02-candidata-205/verificacion-independiente/comparacion-ubuntu`).
+La API activa se construyó superponiendo archivos sobre una imagen anterior: 33 archivos
+con contenido distinto, 17 solo en producción y 6 solo en estable. Gateway y señalización
+contienen los arreglos de esta serie (`withApiCheckTurn`, `closeStaleAuthorization`,
+`withIdentityCheckTurn`); la API también contiene el límite multipart y el limitador TUS.
+
+**Faltantes en la API activa, ya resueltos en Git estable** (revisión de Claude sobre el
+diff):
+
+| Faltante | Impacto |
+|---|---|
+| Limitadores `data:message-write`, `data:call-initiate`, `data:report-submit`, `data:social-write`, `public:content-preview` | Una cuenta puede enviar mensajes, iniciar llamadas, denunciar y publicar sin tope |
+| `inspectInputSafety` y saneo de `mediaSize` | Un `\u0000` o `mediaSize: "NaN"` produce 500 en vez de 400 |
+| Login con `401 INVALID_CREDENTIALS` y bcrypt ficticio | El login activo distingue "no existe cuenta" (404): enumeración de correos |
+| `publishWebSessionsRevoked` al cambiar o restablecer la contraseña | Los WebSocket abiertos siguen hasta la revalidación del gateway |
+| Validación de sesión sin bloqueo | **Corregido y desplegado por Astra (323)**: 1.241 → 21 escrituras por ~1.188 peticiones |
+| Propiedad de la llamada por sesión (`answer_session_id`, `CALL_ANSWERED_ELSEWHERE`, avisos a otras sesiones) | **Reproducido:** contestar en un dispositivo y rechazar en el otro **corta la llamada ya contestada** para todos |
+| `message-shared-content.js` | Las APK detectan su ausencia (`capabilities` 404) y comparten **como enlace de texto**: función degradada, no rota |
+| Textos de error con codificación dañada | "contraseÃ±a" visible para usuarios |
+
+Además, la API activa sirve los módulos experimentales `purpose-*` y `chat-agreements-*`
+con `NOVVIN_EXPERIMENTAL_PURPOSES=true` y `NOVVIN_EXPERIMENTAL_AGREEMENTS=true`; según
+`AGENTS.md`, el plan 105 requiere instrucción expresa del propietario para salir de su
+rama. Se preguntó al propietario.
+
+**Pruebas de laboratorio con el código exacto** (API activa reconstruida, 202 archivos
+idénticos a los de recuperación, contra una candidata con Compartir), con las nuevas fases
+`NOVVIN_SHARE_PROBE` y `NOVVIN_CALL_DECLINE_PROBE` del arnés ligero:
+
+| Caso | Activa | Candidata Compartir |
+|---|---|---|
+| capacidades de Compartir | 404 exacto → Android cae a enlace | 200, versión 1 |
+| compartir tipado / vista previa / ajeno | 400 / 404 / 400 | **201 / 200 / 403** |
+| rechazo `leave(decline)` + `call_cancel` | llamada termina para quien llama | igual |
+| `call_cancel` sin `leave` (defecto 204) | 404 y **quien llama sigue sonando** | igual |
+| contestar en otra sesión y rechazar aquí | **200 y la llamada termina para todos** | igual (la candidata no toca llamadas) |
+
+**Correcciones de Claude durante la ronda:** primero afirmó que Compartir "fallaba" en
+producción; leyendo el negociador de Android resultó degradada (enlace de texto). También
+dio por bueno el caso de "contestada en otra sesión" cuando no se había ejecutado (el
+`prepare` chocó con `CALL_ACCOUNT_BUSY` por una llamada previa todavía activa); al
+repetirlo apareció el corte de llamada.
+
+**Recomendación:** construir la API desde un commit identificable, llevando antes a Git lo
+que solo existe en producción. Mientras tanto, la siguiente candidata prioriza la
+propiedad de la llamada (preparada por recuperación, validada por Claude) y las tarjetas
+de Compartir.

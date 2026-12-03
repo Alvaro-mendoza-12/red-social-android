@@ -712,6 +712,142 @@ async function runAuthMeStorm({ apiUrl, users, chatIds, inFlight, totalChecks, a
   }
 }
 
+// ---------------------------------------------------------------------------
+// Call decline contract, end to end against the real API: a recipient declines
+// a direct call. A: leave(decline) then the call_cancel alert (the order the
+// Android fix uses). B: the alert alone (the 204 defect). C: the invitation was
+// answered on another session of the recipient, then declined from this one.
+// ---------------------------------------------------------------------------
+async function runCallDeclineProbe({ apiUrl, users, chatIds }) {
+  const caller = users[0]
+  const recipient = users[1]
+  const chatId = chatIds[0]
+  const auth = (user) => ({ Authorization: `Bearer ${user.token}`, 'Content-Type': 'application/json' })
+  const post = (user, path, body) => timedFetch(`${apiUrl}${path}`, { method: 'POST', headers: auth(user), body: JSON.stringify(body || {}) })
+  const prepare = (callId) => post(caller, '/v1/data/calls/prepare', { callId, contextType: 'dm', contextId: chatId, inviteeIds: [recipient.id] })
+  const cancelAlert = (user, callId) => post(user, '/v1/data/notifications', {
+    recipientId: caller.id, type: 'call_cancel', targetId: callId,
+    title: 'Llamada rechazada', body: 'Llamada rechazada',
+    extraData: { call_id: callId, call_action: 'decline' },
+  })
+  const summary = (res) => ({ status: res.status, body: res.json || res.text?.slice(0, 160) })
+  const results = {}
+
+  // A: correct order.
+  {
+    const callId = crypto.randomUUID()
+    const prepared = await prepare(callId)
+    const leave = await post(recipient, `/v1/data/calls/${callId}/leave`, { action: 'decline' })
+    const alert = await cancelAlert(recipient, callId)
+    const callerAccess = await post(caller, `/v1/data/calls/${callId}/access`, {})
+    results.correctOrder = {
+      prepare: summary(prepared), leave: summary(leave), cancelAlert: summary(alert), callerAccessAfter: summary(callerAccess),
+      pass: prepared.ok && leave.ok && alert.ok && !(callerAccess.ok && callerAccess.json?.allowed === true &&
+        ['ringing', 'active'].includes(callerAccess.json?.state)),
+    }
+  }
+
+  // B: the 204 defect, alert without leave.
+  {
+    const callId = crypto.randomUUID()
+    const prepared = await prepare(callId)
+    const alert = await cancelAlert(recipient, callId)
+    const callerAccess = await post(caller, `/v1/data/calls/${callId}/access`, {})
+    results.alertWithoutLeave = {
+      prepare: summary(prepared), cancelAlert: summary(alert), callerAccessAfter: summary(callerAccess),
+      alertRejected: alert.status === 403 || alert.status === 400 || alert.status === 404,
+      callerStillRinging: callerAccess.ok && ['ringing', 'active'].includes(callerAccess.json?.state),
+    }
+    // One live call per account (CALL_ACCOUNT_BUSY): the caller ends this one before C.
+    const ended = await post(caller, `/v1/data/calls/${callId}/leave`, { action: 'cancel' })
+    results.alertWithoutLeave.callerCancelledAfterwards = ended.status
+  }
+
+  // C: answered on another session of the recipient, declined from this one.
+  {
+    const callId = crypto.randomUUID()
+    const prepared = await prepare(callId)
+    const login = await timedFetch(`${apiUrl}/v1/auth/login`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: recipient.email, password: recipient.password }),
+    })
+    const otherSession = { ...recipient, token: login.json?.accessToken }
+    const accept = await post(otherSession, `/v1/data/calls/${callId}/accept`, {})
+    const leave = await post(recipient, `/v1/data/calls/${callId}/leave`, { action: 'decline' })
+    // Does a decline from this device end the call already answered on the other one?
+    const callerAfter = await post(caller, `/v1/data/calls/${callId}/access`, {})
+    const answeringDeviceAfter = await post(otherSession, `/v1/data/calls/${callId}/access`, {})
+    results.answeredElsewhere = {
+      callerAccessAfterDecline: summary(callerAfter), answeringDeviceAccessAfterDecline: summary(answeringDeviceAfter),
+      prepare: summary(prepared), secondLogin: login.status, acceptOnOtherSession: summary(accept), declineHere: summary(leave),
+      pass: accept.ok && leave.status === 409 && leave.json?.error === 'CALL_ANSWERED_ELSEWHERE',
+    }
+  }
+  return results
+}
+
+// ---------------------------------------------------------------------------
+// Typed post shares, exactly as Android 203+ sends them: POST to the chat
+// messages route with {id, sharedNote, sharedContent:{kind:'post', id}} and no
+// content/media, then the recipient resolves GET .../shared-content.
+// ---------------------------------------------------------------------------
+async function runShareProbe({ apiUrl, users, chatIds }) {
+  const owner = users[0]
+  const recipient = users[1]
+  const outsider = users[4]
+  const chatId = chatIds[0]
+  const auth = (user) => ({ Authorization: `Bearer ${user.token}`, 'Content-Type': 'application/json' })
+  const post = (user, path, body) => timedFetch(`${apiUrl}${path}`, { method: 'POST', headers: auth(user), body: JSON.stringify(body) })
+  const summary = (res) => ({ status: res.status, body: res.json || res.text?.slice(0, 200) })
+  const result = {}
+
+  // Android negotiates first: 404 NOT_FOUND on this exact path makes it send a text link instead.
+  const caps = await timedFetch(`${apiUrl}/v1/data/messages/shared-content/capabilities`, { headers: auth(owner) })
+  result.capabilities = {
+    ...summary(caps),
+    androidFallsBackToLink: caps.status === 404 && caps.json?.error === 'NOT_FOUND' && caps.json?.path === '/v1/data/messages/shared-content/capabilities',
+    typedSharesSupported: caps.ok && caps.json?.version === 1 && Array.isArray(caps.json?.kinds) && caps.json.kinds.includes('post'),
+  }
+
+  // The recipient answers once so the direct chat is accepted.
+  await post(recipient, `/v1/data/messages/chats/${chatId}/messages`, { content: 'hola', contentType: 'text', clientMessageId: crypto.randomUUID() })
+
+  const created = await post(owner, '/v1/data/feed/posts', { content: 'publicación para compartir', visibility: 'public' })
+  const postId = created.json?.post?.id || created.json?.id || created.json?.data?.id
+  result.createPost = { status: created.status, postId: postId || null }
+  if (!postId) return result
+
+  const messageId = crypto.randomUUID()
+  const shared = await post(owner, `/v1/data/messages/chats/${chatId}/messages`, {
+    id: messageId, sharedNote: 'mira esto', sharedContent: { kind: 'post', id: postId },
+  })
+  result.share = {
+    ...summary(shared),
+    // Android reads content_type (@SerialName) and requires the id it sent.
+    pass: shared.ok && (shared.json?.message?.content_type ?? shared.json?.message?.contentType) === 'shared_content' &&
+      String(shared.json?.message?.id || '').toLowerCase() === messageId,
+  }
+
+  const preview = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatId}/messages/${messageId}/shared-content`, { headers: auth(recipient) })
+  result.recipientPreview = { ...summary(preview), pass: preview.status === 200 }
+
+  const intrusion = await post(outsider, `/v1/data/messages/chats/${chatId}/messages`, {
+    id: crypto.randomUUID(), sharedNote: 'x', sharedContent: { kind: 'post', id: postId },
+  })
+  result.outsiderShare = { status: intrusion.status, pass: intrusion.status === 403 || intrusion.status === 404 }
+
+  const text = await post(owner, `/v1/data/messages/chats/${chatId}/messages`, { content: 'texto normal', contentType: 'text', clientMessageId: crypto.randomUUID() })
+  result.plainText = { status: text.status, pass: text.status === 201 || text.status === 200 }
+
+  const malformed = await post(owner, `/v1/data/messages/chats/${chatId}/messages`, {
+    id: crypto.randomUUID(), sharedNote: 'x', sharedContent: { kind: 'video; DROP', id: '../../etc' },
+  })
+  result.malformedShare = { status: malformed.status, pass: malformed.status >= 400 && malformed.status < 500 }
+
+  result.allPass = [result.share, result.recipientPreview, result.outsiderShare, result.plainText, result.malformedShare].every((r) => r.pass)
+  return result
+}
+
 async function main() {
   const minFreeMb = Math.max(200, Number(process.env.NOVVIN_MIN_FREE_MB || 400))
   const apiHeapMb = Math.max(128, Number(process.env.NOVVIN_API_HEAP_MB || 256))
@@ -837,6 +973,14 @@ async function main() {
     }
 
     console.error(`[light] Seeded ${users.length} users / ${chatIds.length} chats. Free mem: ${freeMemMb()} MB. Running ramp waves...`)
+    if (process.env.NOVVIN_SHARE_PROBE === '1') {
+      report.share = await runShareProbe({ apiUrl, users, chatIds })
+      console.error('[light] share: ' + JSON.stringify(report.share))
+    }
+    if (process.env.NOVVIN_CALL_DECLINE_PROBE === '1') {
+      report.callDecline = await runCallDeclineProbe({ apiUrl, users, chatIds })
+      console.error('[light] call decline: ' + JSON.stringify(report.callDecline))
+    }
     if (process.env.NOVVIN_AUTHME_STEPS) {
       report.authMeStorms = []
       for (const inFlight of process.env.NOVVIN_AUTHME_STEPS.split(',').map(Number).filter((v) => Number.isInteger(v) && v >= 0)) {
