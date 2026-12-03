@@ -879,6 +879,42 @@ async function runReactionRaceProbe({ apiUrl, users, chatIds }) {
     pass: messageIds.length > 0 && bothKept === messageIds.length && forgedPatch.pass && concurrentHide.pass }
 }
 
+// ---------------------------------------------------------------------------
+// Sender PATCH of an own message through the generic table route: only the
+// edit fields may change. Rewriting the author, the chat, the date or the media
+// would let a sender impersonate the other member or bypass the send checks.
+// ---------------------------------------------------------------------------
+async function runSenderPatchProbe({ apiUrl, users, chatIds }) {
+  const pairIndex = Math.min(4, chatIds.length - 1)
+  const chatId = chatIds[pairIndex]
+  const a = users[pairIndex * 2]
+  const b = users[pairIndex * 2 + 1]
+  const otherChat = chatIds[0]
+  const auth = (user) => ({ Authorization: `Bearer ${user.token}`, 'Content-Type': 'application/json' })
+  const post = (user, path, body) => timedFetch(`${apiUrl}${path}`, { method: 'POST', headers: auth(user), body: JSON.stringify(body) })
+  await post(b, `/v1/data/messages/chats/${chatId}/messages`, { content: 'hola', contentType: 'text', clientMessageId: crypto.randomUUID() })
+  const attempts = {
+    edit: { content: 'editado', is_edited: true },
+    author: { sender_id: b.id, content: 'mensaje atribuido al otro miembro' },
+    chat: { chat_id: otherChat },
+    date: { created_at: '2020-01-01T00:00:00.000Z' },
+    media: { content_type: 'image', media_url: 'https://example.invalid/x.png' },
+  }
+  const result = {}
+  for (const [name, patch] of Object.entries(attempts)) {
+    const sent = await post(a, `/v1/data/messages/chats/${chatId}/messages`, { content: `original ${name}`, contentType: 'text', clientMessageId: crypto.randomUUID() })
+    const id = String(sent.json?.message?.id || '').toLowerCase()
+    const res = await timedFetch(`${apiUrl}/rest/v1/messages?id=eq.${id}`, {
+      method: 'PATCH', headers: { ...auth(a), Prefer: 'return=representation' }, body: JSON.stringify(patch),
+    })
+    const restRead = await timedFetch(`${apiUrl}/rest/v1/messages?id=eq.${id}&select=*`, { headers: auth(b) })
+    const row = Array.isArray(restRead.json) ? restRead.json[0] : null
+    const changed = Object.fromEntries(Object.keys(patch).map((k) => [k, row ? JSON.stringify(row[k]) === JSON.stringify(patch[k]) : null]))
+    result[name] = { status: res.status, restRowFound: Boolean(row), appliedInRestRead: changed }
+  }
+  return result
+}
+
 async function runShareProbe({ apiUrl, users, chatIds }) {
   const owner = users[0]
   const recipient = users[1]
@@ -1114,6 +1150,10 @@ async function main() {
     if (process.env.NOVVIN_REACTION_RACE_PROBE === '1') {
       report.reactionRace = await runReactionRaceProbe({ apiUrl, users, chatIds })
       console.error('[light] reaction race: ' + JSON.stringify(report.reactionRace))
+    }
+    if (process.env.NOVVIN_SENDER_PATCH_PROBE === '1') {
+      report.senderPatch = await runSenderPatchProbe({ apiUrl, users, chatIds })
+      console.error('[light] sender patch: ' + JSON.stringify(report.senderPatch))
     }
     if (process.env.NOVVIN_SHARE_PROBE === '1') {
       report.share = await runShareProbe({ apiUrl, users, chatIds })

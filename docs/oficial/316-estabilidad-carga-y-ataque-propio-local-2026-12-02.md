@@ -583,3 +583,27 @@ Si dos miembros ocultaban a la vez el mismo mensaje, a uno de ellos le reaparec�
 Sonda contra la API real: 20 mensajes ocultados a la vez por los dos miembros. Con el código
 anterior reaparecieron los 20 (15 a un miembro y 5 al otro); con la corrección, 0. En esa misma
 ejecución, el código anterior perdió además 30 de 30 reacciones simultáneas.
+
+### PATCH del remitente: columnas fijadas al enviar
+
+El `PATCH` genérico de `messages`, `group_messages` y `community_messages` autorizaba
+cualquier columna si quien lo pedía era el remitente. Con la API real, un remitente podía
+convertir su mensaje en una imagen con `media_url` externa o reescribir `created_at`
+(200, visible en la lectura REST de la web). Así se saltaba lo que el envío exige al
+adjunto: que sea un objeto propio y esté limpio según el antivirus. El autor y el chat ya
+estaban protegidos (403).
+
+El remitente puede ahora solo editar el texto (`content`, `is_edited`), retirar el mensaje
+para todos (incluida la forma de la web: `content: ''`, `media_url: null`) u ocultarlo
+para sí mismo. El `DELETE` no cambia. Comprobado con las cargas reales de Android y de la
+web.
+
+Sonda `NOVVIN_SENDER_PATCH_PROBE` (API real):
+
+| Cambio solicitado | Código anterior | Corregido |
+| --- | --- | --- |
+| Editar el texto | 200 | 200 |
+| `sender_id` | 403 | 403 |
+| `chat_id` | 403 | 403 |
+| `created_at` | 200 | 403 |
+| `content_type` y `media_url` | 200 | 403 |

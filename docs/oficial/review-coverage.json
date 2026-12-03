@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-03T05:01:14.682699+00:00",
+  "generatedAtUtc": "2026-12-03T05:07:06.122929+00:00",
   "baseCommit": "f8c16e0086c62c9e4d46774ae721e3fe727411c7",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
@@ -23489,7 +23489,7 @@
     {
       "file": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "a54dd8903d2d40b49a0af3a1113926d67804abe3",
+      "gitBlobId": "f5fc972be401edc76b5a208e4d211b0f365711cd",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -26817,7 +26817,7 @@
     {
       "file": "infrastructure/local-fallback/api/src/postgrest-compat-routes.js",
       "phase": "server",
-      "gitBlobId": "fc313cf2e284056db90459095475672c40f7e5fd",
+      "gitBlobId": "8753b80d40c977ec38a1de2b664f723c8d4d37a9",
       "reviewStatus": "partial",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -28187,7 +28187,7 @@
     {
       "file": "infrastructure/local-fallback/api/tests/message-reaction-patch-policy.test.js",
       "phase": "server",
-      "gitBlobId": "6ac8fdf1f6cc9ee550a7315e9db98b00c610f4de",
+      "gitBlobId": "098192ef9c8df48a7e982b4ff0dbfc0a3c193c1f",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -32587,7 +32587,7 @@
     {
       "file": "tools/loadtest/run-local-light-capacity-check.mjs",
       "phase": "tooling-and-other",
-      "gitBlobId": "d643c93fcade297f1548ae7d69b1e9a37130f311",
+      "gitBlobId": "47327d4d65a88529a7e430e1a178222df4da7019",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."

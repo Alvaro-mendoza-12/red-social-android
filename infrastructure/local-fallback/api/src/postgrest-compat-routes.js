@@ -1983,6 +1983,18 @@ function mutationChangesIdentity(row, patch, identity, tableName) {
   })
 }
 
+// A sender may edit the text, recall the message for everyone or hide it for
+// themselves. Every other column was fixed by the send checks (media ownership
+// and antivirus scan, author, chat, date, reply and forward origin); rewriting
+// it through the generic PATCH bypassed those checks.
+const SENDER_EDIT_FIELDS = new Set(['content', 'is_edited', 'updated_at', 'status', 'delivered_at', 'read_at'])
+const SENDER_RECALL_FIELDS = new Set(['deleted_for_all', 'deletedForAll', 'content', 'media_url', 'updated_at'])
+function senderPatchAllowed(row, patch, identity) {
+  if (patchOnlyContains(patch, SENDER_EDIT_FIELDS)) return true
+  if (isDeletedForAll(patch) && patchOnlyContains(patch, SENDER_RECALL_FIELDS)) return true
+  return isHidePatch(row, patch, identity)
+}
+
 // Reactions change only through the secure_toggle_*_message_reaction RPCs and
 // the chat reactions route, which add or remove the caller's own reaction under
 // a per-message lock. A generic PATCH of the whole map would let any member
@@ -2036,7 +2048,7 @@ async function authorizeMutation(pool, tableName, identity, row, patch, action) 
     if (patchWritesReactions(patch)) return false
     if (isDeletedForAll(row)) return action === 'delete' ||
       (identityOwnsRow(identity, row, ['sender_id']) && isRecallPatch(patch)) || isHidePatch(row, patch, identity)
-    if (identityOwnsRow(identity, row, ['sender_id'])) return true
+    if (identityOwnsRow(identity, row, ['sender_id'])) return senderPatchAllowed(row, patch, identity)
     if (action === 'delete') return false
     return patchOnlyContains(patch, new Set([
       'delivered_at', 'read_at', 'status', 'updated_at',
@@ -2052,7 +2064,7 @@ async function authorizeMutation(pool, tableName, identity, row, patch, action) 
     if (!collectionHistoryAllows(state.history,row) || row.content_type === 'system_membership' || String(patch?.content_type || '').toLowerCase().startsWith('system_')) return false
     if (isDeletedForAll(row)) return action === 'delete' ||
       (identityOwnsRow(identity, row, ['sender_id']) && isRecallPatch(patch)) || isHidePatch(row, patch, identity)
-    if (identityOwnsRow(identity, row, ['sender_id'])) return true
+    if (identityOwnsRow(identity, row, ['sender_id'])) return senderPatchAllowed(row, patch, identity)
     if (action === 'delete') return false
     return patchOnlyContains(patch, new Set([
       'delivered_at', 'read_at', 'status', 'updated_at',
