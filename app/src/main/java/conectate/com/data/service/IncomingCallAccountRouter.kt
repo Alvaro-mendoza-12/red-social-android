@@ -3,6 +3,7 @@ package conectate.com.data.service
 import conectate.com.data.model.CallInvite
 import conectate.com.data.repository.AccountSessionRepository
 import conectate.com.data.repository.AuthRepository
+import conectate.com.data.repository.CallControlClient
 import conectate.com.data.repository.CallRepository
 import conectate.com.data.localfallback.LocalFallbackApiClient
 import conectate.com.data.supabase.AuthService
@@ -10,6 +11,7 @@ import conectate.com.util.NotificationAccountTarget
 import conectate.com.util.resolveStoredAccountForTarget
 import dagger.Lazy
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -20,6 +22,7 @@ class IncomingCallAccountRouter @Inject constructor(
     private val authRepository: Lazy<AuthRepository>,
     private val calls: Lazy<CallRepository>,
     private val api: LocalFallbackApiClient,
+    private val control: CallControlClient,
 ) {
     suspend fun prepareAnswer(target: NotificationAccountTarget?): Result<Unit> {
         if (target == null || target.matches(auth.getCurrentUserId(), auth.getCurrentUserEmail())) {
@@ -46,8 +49,21 @@ class IncomingCallAccountRouter @Inject constructor(
         if (!auth.isLocalFallbackStoredSessionToken(account.access_token, account.refresh_token)) {
             return Result.failure(IllegalStateException("Abre esa cuenta para responder a la llamada."))
         }
+        val token = try {
+            control.declineStoredAccount(invite.callId, account.access_token) {
+                val renewed = accounts.get().prepareLocalAccount(account.id).stored
+                check(target.matches(renewed.user_id, renewed.email)) {
+                    "La cuenta que recibió la llamada cambió."
+                }
+                renewed.access_token
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            return Result.failure(error)
+        }
         return api.createNotification(
-            accessToken = account.access_token,
+            accessToken = token,
             recipientId = invite.callerUserId,
             type = "call_cancel",
             targetId = invite.callId,

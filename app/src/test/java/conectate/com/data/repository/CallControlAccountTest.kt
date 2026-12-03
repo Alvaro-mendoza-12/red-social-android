@@ -126,4 +126,34 @@ class CallControlAccountTest {
         assertEquals(listOf("Bearer token-account-a"), tokens)
         assertEquals(listOf("/v1/data/calls/call-42/invite"), paths)
     }
+
+    @Test fun storedDeclineUsesTheRecipientsTokenAndOnlyRenewsOnUnauthorized() = runBlocking {
+        onResponse = { status = if (paths.size == 1) HttpStatusCode.Unauthorized else HttpStatusCode.OK }
+        var renewals = 0
+        val usedToken = control.declineStoredAccount("call-42", "old-recipient-token") {
+            renewals++
+            "renewed-recipient-token"
+        }
+
+        assertEquals("renewed-recipient-token", usedToken)
+        assertEquals(1, renewals)
+        assertEquals(listOf("Bearer old-recipient-token", "Bearer renewed-recipient-token"), tokens)
+        assertEquals(List(2) { "/v1/data/calls/call-42/leave" }, paths)
+    }
+
+    @Test fun storedDeclineReturnsTheSameTokenWhenAccepted() = runBlocking {
+        val token = control.declineStoredAccount("call-42", "recipient-token") { error("Unexpected renewal") }
+        assertEquals("recipient-token", token)
+        assertEquals(listOf("Bearer recipient-token"), tokens)
+    }
+
+    @Test fun storedDeclinePropagatesAnotherDeviceAnswerWithoutRenewing() = runBlocking {
+        status = HttpStatusCode.Conflict
+        response = """{"error":"CALL_ANSWERED_ELSEWHERE"}"""
+        val error = runCatching {
+            control.declineStoredAccount("call-42", "recipient-token") { error("Unexpected renewal") }
+        }.exceptionOrNull()
+        assertEquals("Llamada respondida en otro dispositivo.", error?.message)
+        assertEquals(listOf("Bearer recipient-token"), tokens)
+    }
 }
