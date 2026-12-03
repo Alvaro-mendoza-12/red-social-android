@@ -383,6 +383,22 @@ async function runSecurityProbes({ apiUrl, users, chatIds }) {
     results.push({ probe: 'fuzz_null_byte_after_inspection_budget', status: res.status, safe: res.status === 400 })
   }
 
+  // 4c. mediaSize must be a finite number; 'NaN' used to reach a BIGINT column.
+  {
+    const res = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatIds[0]}/messages`, {
+      method: 'POST',
+      headers: authHeaders(actor),
+      body: JSON.stringify({ content: 'media-size-probe', contentType: 'text', mediaSize: 'NaN', clientMessageId: crypto.randomUUID() }),
+    })
+    results.push({ probe: 'fuzz_media_size_nan', status: res.status, safe: res.status < 500 })
+  }
+
+  // 4d. Public, token-less marker of the input inspector: a NUL in the query.
+  {
+    const res = await timedFetch(`${apiUrl}/health?x=%00`)
+    results.push({ probe: 'public_query_null_byte_marker', status: res.status, error: res.json?.error || null, safe: res.status === 400 })
+  }
+
   // 5. Fuzzing: deeply nested JSON must be rejected 400, never 500/hang.
   {
     let nested = { v: 1 }
@@ -859,6 +875,52 @@ async function runShareProbe({ apiUrl, users, chatIds }) {
   return result
 }
 
+// ---------------------------------------------------------------------------
+// Write rate limits, one account per limiter, fired sequentially: records the
+// index of the first 429 and its code. Run with NOVVIN_DEFAULT_WRITE_LIMITS=1 so
+// the API keeps its production limits (messages 120/min, calls 30/min, social
+// writes 120/min, reports 20/10 min).
+// ---------------------------------------------------------------------------
+async function runRateLimitProbe({ apiUrl, users, chatIds }) {
+  const auth = (user) => ({ Authorization: `Bearer ${user.token}`, 'Content-Type': 'application/json' })
+  const post = (user, path, body) => timedFetch(`${apiUrl}${path}`, { method: 'POST', headers: auth(user), body: JSON.stringify(body) })
+  async function burst(label, count, send) {
+    const statuses = {}
+    let firstLimited = null
+    let code = null
+    for (let i = 1; i <= count; i += 1) {
+      const res = await send(i)
+      statuses[res.status] = (statuses[res.status] || 0) + 1
+      if (res.status === 429 && firstLimited === null) { firstLimited = i; code = res.json?.error || null }
+    }
+    return { label, sent: count, firstLimitedAt: firstLimited, code, statuses }
+  }
+  const results = []
+  // Messages: accept the chat first so every send is an ordinary message.
+  const sender = users[2]
+  const peer = users[3]
+  const chatId = chatIds[1]
+  await post(peer, `/v1/data/messages/chats/${chatId}/messages`, { content: 'hola', contentType: 'text', clientMessageId: crypto.randomUUID() })
+  results.push(await burst('data:message-write (120/min)', 130, () =>
+    post(sender, `/v1/data/messages/chats/${chatId}/messages`, { content: 'ráfaga', contentType: 'text', clientMessageId: crypto.randomUUID() })))
+  results.push(await burst('data:call-initiate (30/min)', 35, () =>
+    post(users[4], '/v1/data/calls/prepare', { callId: crypto.randomUUID(), contextType: 'dm', contextId: chatIds[2], inviteeIds: [users[5].id] })))
+  results.push(await burst('data:social-write (120/min)', 125, (i) =>
+    post(users[6], '/v1/data/feed/posts', { content: `ráfaga ${i}`, visibility: 'public' })))
+  results.push(await burst('data:report-submit (20/10 min)', 25, () =>
+    post(users[8], '/v1/data/reports/content', { contentType: 'post', contentId: crypto.randomUUID(), reason: 'spam' })))
+  // Public share previews: 60/min per client IP, no token.
+  const shared = await post(users[9], '/v1/data/feed/posts', { content: 'vista previa pública', visibility: 'public' })
+  const sharedId = shared.json?.post?.id || shared.json?.id
+  if (sharedId) {
+    results.push(await burst('public:content-preview (60/min/IP)', 65, () => timedFetch(`${apiUrl}/v1/public/posts/${sharedId}/share`)))
+  }
+  // The limiter is per account: another account must still be able to write.
+  const other = await post(users[0], `/v1/data/messages/chats/${chatIds[0]}/messages`, { content: 'otra cuenta', contentType: 'text', clientMessageId: crypto.randomUUID() })
+  results.push({ label: 'other account still writes', status: other.status })
+  return results
+}
+
 async function main() {
   const minFreeMb = Math.max(200, Number(process.env.NOVVIN_MIN_FREE_MB || 400))
   const apiHeapMb = Math.max(128, Number(process.env.NOVVIN_API_HEAP_MB || 256))
@@ -943,8 +1005,8 @@ async function main() {
       CORS_ORIGIN: 'http://127.0.0.1',
       AUTH_REGISTER_RATE_LIMIT_PER_HOUR: '100',
       AUTH_LOGIN_RATE_LIMIT_PER_15_MINUTES: '5',
-      MESSAGE_WRITE_RATE_LIMIT_PER_MINUTE: '2000',
-      SOCIAL_WRITE_RATE_LIMIT_PER_MINUTE: '2000',
+      // NOVVIN_DEFAULT_WRITE_LIMITS=1 keeps the production write limits.
+      ...(process.env.NOVVIN_DEFAULT_WRITE_LIMITS === '1' ? {} : { MESSAGE_WRITE_RATE_LIMIT_PER_MINUTE: '2000', SOCIAL_WRITE_RATE_LIMIT_PER_MINUTE: '2000' }),
       CALL_INITIATE_RATE_LIMIT_PER_MINUTE: '30',
       PASSWORD_RESET_DELIVERY: 'disabled',
       ...(process.env.NOVVIN_STORAGE_UPLOAD_RATE_LIMIT ? { STORAGE_UPLOAD_RATE_LIMIT_PER_10_MINUTES: process.env.NOVVIN_STORAGE_UPLOAD_RATE_LIMIT } : {}),
@@ -984,6 +1046,10 @@ async function main() {
     }
 
     console.error(`[light] Seeded ${users.length} users / ${chatIds.length} chats. Free mem: ${freeMemMb()} MB. Running ramp waves...`)
+    if (process.env.NOVVIN_RATE_LIMIT_PROBE === '1') {
+      report.rateLimits = await runRateLimitProbe({ apiUrl, users, chatIds })
+      for (const r of report.rateLimits) console.error('[light] rate limit: ' + JSON.stringify(r))
+    }
     if (process.env.NOVVIN_SHARE_PROBE === '1') {
       report.share = await runShareProbe({ apiUrl, users, chatIds })
       console.error('[light] share: ' + JSON.stringify(report.share))

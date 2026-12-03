@@ -515,3 +515,19 @@ sonda `fuzz_null_byte_after_inspection_budget` del arnés ligero).
   0 fallos, 71 omitidas por PostgreSQL.
 - **Producción:** la API activa todavía no tiene `inspectInputSafety`; la candidata de
   entradas y limitadores debe portar esta versión corregida, no la anterior.
+
+### Candidata de entradas y cuotas (preparada por recuperación, validada por Claude)
+
+Sobre la imagen activa `a7937576`: inspector de `d1d1731e`, saneo de `mediaSize` y los
+cinco limitadores con el almacén PostgreSQL que ya usa la imagen. Con los cupos de
+producción, cada limitador corta exactamente en su cupo: mensajes 121
+(`MESSAGE_RATE_LIMITED`), inicio de llamadas 31, publicaciones 121, denuncias 21 y vistas
+previas públicas 61 por IP; otra cuenta sigue escribiendo. En la imagen activa, 130
+mensajes y 125 publicaciones seguidas de una sola cuenta se aceptan sin límite, y
+`mediaSize: "NaN"` devuelve 500. Coste medido con pool 10: la validación de entradas no
+tiene coste apreciable; las cuotas restan ~3 % de capacidad y suman entre +2 % y +18 % de
+p95 según el escalón, sin errores. Marcador público sin token para confirmar la
+activación: `GET /health?x=%00` responde 200 en la imagen activa y
+`400 INVALID_NULL_BYTE` en la candidata. Nuevas fases del arnés ligero:
+`NOVVIN_RATE_LIMIT_PROBE`, `NOVVIN_DEFAULT_WRITE_LIMITS` y las sondas
+`fuzz_media_size_nan` y `public_query_null_byte_marker`.
