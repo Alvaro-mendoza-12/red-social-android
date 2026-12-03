@@ -1222,17 +1222,10 @@ class CommunityChatViewModel @Inject constructor(
         }
     }
 
-    fun deleteMessageForEveryone(message: conectate.com.data.model.Message) {
-        if (!canDeleteSelectionForEveryone(setOf(message.id))) {
-            _errorMessage.value = "Solo puedes eliminar para todos tus propios mensajes disponibles"
-            return
-        }
-        viewModelScope.launch {
-            if (communityRepository.deleteCommunityMessage(message.id, true).isFailure) {
-                _errorMessage.value = "No se pudo eliminar para todos"
-            }
-        }
-    }
+    fun deleteMessageForEveryone(
+        message: conectate.com.data.model.Message,
+        onComplete: (Set<String>) -> Unit = {},
+    ) = deleteMessagesForEveryone(setOf(message.id), onComplete)
 
     private fun canDeleteSelectionForEveryone(ids: Set<String>): Boolean {
         val messages = (_uiState.value as? CommunityChatUiState.Success)?.messages.orEmpty()
@@ -1262,11 +1255,10 @@ class CommunityChatViewModel @Inject constructor(
         }
     }
 
-    fun deleteMessageForMe(message: conectate.com.data.model.Message) {
-        viewModelScope.launch {
-            communityRepository.deleteCommunityMessage(message.id, false)
-        }
-    }
+    fun deleteMessageForMe(
+        message: conectate.com.data.model.Message,
+        onComplete: (Set<String>) -> Unit = {},
+    ) = deleteMessagesForMe(setOf(message.id), onComplete)
 
     fun copyToClipboard(context: android.content.Context, text: String) {
         val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager

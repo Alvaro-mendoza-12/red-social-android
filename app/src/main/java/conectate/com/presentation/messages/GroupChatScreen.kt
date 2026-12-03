@@ -1135,7 +1135,7 @@ fun GroupChatScreen(
                     Row(modifier = Modifier
                         .fillMaxWidth()
                         .clickable { 
-                            viewModel.deleteMessageForMe(selectedMessage!!) 
+                            viewModel.deleteMessageForMe(selectedMessage!!) { deleted -> selectedIds -= deleted }
                             viewModel.dismissMessageActions()
                         }
                         .padding(16.dp),
@@ -1152,7 +1152,7 @@ fun GroupChatScreen(
                         Row(modifier = Modifier
                             .fillMaxWidth()
                             .clickable { 
-                                viewModel.deleteMessageForEveryone(selectedMessage!!) 
+                                viewModel.deleteMessageForEveryone(selectedMessage!!) { deleted -> selectedIds -= deleted }
                                 viewModel.dismissMessageActions()
                             }
                             .padding(16.dp),
@@ -1169,7 +1169,7 @@ fun GroupChatScreen(
                      Row(modifier = Modifier
                         .fillMaxWidth()
                         .clickable { 
-                            viewModel.deleteMessageForMe(selectedMessage!!) 
+                            viewModel.deleteMessageForMe(selectedMessage!!) { deleted -> selectedIds -= deleted }
                             viewModel.dismissMessageActions()
                         }
                         .padding(16.dp),
