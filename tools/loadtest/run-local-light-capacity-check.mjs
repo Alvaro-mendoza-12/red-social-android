@@ -915,6 +915,38 @@ async function runSenderPatchProbe({ apiUrl, users, chatIds }) {
   return result
 }
 
+// ---------------------------------------------------------------------------
+// Author PATCH of an own post through the generic table route. Content may be
+// edited; the displayed author, the media and the dates were fixed by the
+// create checks. Records the status and whether REST and the feed show it.
+// ---------------------------------------------------------------------------
+async function runAuthoredPatchProbe({ apiUrl, users }) {
+  const owner = users[10] || users[0]
+  const viewer = users[11] || users[1]
+  const auth = (user) => ({ Authorization: `Bearer ${user.token}`, 'Content-Type': 'application/json' })
+  const attempts = {
+    content: { content: 'texto editado' },
+    authorName: { user_name: 'Cuenta Oficial', user_profile_image: 'https://example.invalid/a.png' },
+    media: { media_url: 'https://example.invalid/x.png', media_type: 'image' },
+    date: { created_at: '2020-01-01T00:00:00.000Z' },
+  }
+  const result = {}
+  for (const [name, patch] of Object.entries(attempts)) {
+    const created = await timedFetch(`${apiUrl}/v1/data/feed/posts`, { method: 'POST', headers: auth(owner), body: JSON.stringify({ content: `original ${name}`, visibility: 'public' }) })
+    const id = String(created.json?.post?.id || created.json?.id || '').toLowerCase()
+    if (!id) { result[name] = { createStatus: created.status }; continue }
+    const res = await timedFetch(`${apiUrl}/rest/v1/posts?id=eq.${id}`, { method: 'PATCH', headers: { ...auth(owner), Prefer: 'return=representation' }, body: JSON.stringify(patch) })
+    const rest = await timedFetch(`${apiUrl}/rest/v1/posts?id=eq.${id}&select=*`, { headers: auth(viewer) })
+    const row = Array.isArray(rest.json) ? rest.json[0] : null
+    const detail = await timedFetch(`${apiUrl}/v1/data/feed/posts/${id}`, { headers: auth(viewer) })
+    const post = detail.json?.post || detail.json || {}
+    const key = Object.keys(patch)[0]
+    result[name] = { status: res.status, restApplied: row ? JSON.stringify(row[key]) === JSON.stringify(patch[key]) : null,
+      dataRouteStatus: detail.status, dataRouteApplied: JSON.stringify(post[key]) === JSON.stringify(patch[key]) }
+  }
+  return result
+}
+
 async function runShareProbe({ apiUrl, users, chatIds }) {
   const owner = users[0]
   const recipient = users[1]
@@ -1154,6 +1186,10 @@ async function main() {
     if (process.env.NOVVIN_SENDER_PATCH_PROBE === '1') {
       report.senderPatch = await runSenderPatchProbe({ apiUrl, users, chatIds })
       console.error('[light] sender patch: ' + JSON.stringify(report.senderPatch))
+    }
+    if (process.env.NOVVIN_AUTHORED_PATCH_PROBE === '1') {
+      report.authoredPatch = await runAuthoredPatchProbe({ apiUrl, users })
+      console.error('[light] authored patch: ' + JSON.stringify(report.authoredPatch))
     }
     if (process.env.NOVVIN_SHARE_PROBE === '1') {
       report.share = await runShareProbe({ apiUrl, users, chatIds })

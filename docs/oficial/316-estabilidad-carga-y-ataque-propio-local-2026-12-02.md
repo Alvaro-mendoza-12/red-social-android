@@ -607,3 +607,17 @@ Sonda `NOVVIN_SENDER_PATCH_PROBE` (API real):
 | `chat_id` | 403 | 403 |
 | `created_at` | 200 | 403 |
 | `content_type` y `media_url` | 200 | 403 |
+
+### PATCH genérico de autor en publicaciones (pendiente, defensa en profundidad)
+
+Sonda `NOVVIN_AUTHORED_PATCH_PROBE` contra la API real, en `17190f9f`. Con
+`PATCH /rest/v1/posts?id=eq.<propia>`, el autor puede cambiar `user_name` y
+`user_profile_image`, `media_url` y `media_type`, y `created_at` (200). La lectura REST
+muestra esos valores, pero el detalle `/v1/data/feed/posts/:id` no los muestra, y tampoco
+la edición de `content` hecha por esa vía. En modo Ubuntu, Android y la web publican,
+editan y leen publicaciones por `/v1/data`, así que hoy no lo ve ningún cliente actual. Sí
+afectaría a cualquier lector REST, igual que ya se corrigió en los mensajes. Las tablas con
+la misma regla (`AUTHORED_TABLE_FIELDS`: `posts`, `videos`, `moments`, `live_streams`,
+`post_comments`, `video_comments`, `challenge_submissions` y otras) requieren una lista
+explícita de columnas editables antes de cerrarlo. No se ha cambiado: antes hay que
+inventariar qué clientes heredados siguen escribiendo en esas tablas por REST.
