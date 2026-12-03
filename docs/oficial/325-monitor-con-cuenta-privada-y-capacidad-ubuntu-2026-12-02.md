@@ -12,8 +12,8 @@ Se usaron la imagen de API del informe 324, el gateway y PostgreSQL de Ubuntu en
 
 | Ritmo previsto | Duración observada | Solicitudes 2xx / turnos previstos | Avisos a tiempo | Peor p95 HTTP |
 | ---: | ---: | ---: | ---: | ---: |
-| 8/s | 180 s | 1.440 / 1.440 | 360 / 360 | 577.5 ms |
-| 10/s | 180 s | 1.799 / 1.800 | 450 / 450 | 546.34 ms |
-| 12/s | 180 s | 2.138 / 2.160 | 535 / 535 | 2.733.53 ms |
+| 8/s | 180 s | 1.440 / 1.440 | 360 / 360 | 577,5 ms |
+| 10/s | 180 s | 1.799 / 1.800 | 450 / 450 | 546,34 ms |
+| 12/s | 180 s | 2.138 / 2.160 | 535 / 535 | 2.733,53 ms |
 
 A 10/s quedaron turnos sin despachar (1 por retraso del generador). A 12/s quedaron turnos sin despachar (4 por retraso del generador, 18 por concurrencia ocupada). Después de cada escalón pasaron diez lecturas autenticadas del feed y cinco de preparación. El servicio siguió respondiendo y se retiraron todos los contenedores del laboratorio. El perfil de tráfico y su duración importan al estimar usuarios simultáneos. La medición anterior y la prueba sostenida aportan puntos de comparación. [Ensayos anteriores](321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md) · [Prueba de quince minutos](318-entrega-android-204-y-capacidad-ubuntu-2026-12-02.md)

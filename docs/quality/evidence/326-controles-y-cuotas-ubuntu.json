@@ -1,0 +1,666 @@
+{
+  "stableSource": "d1d1731ea26c7bddd161ea4854fa706e64ff88a9",
+  "variantActive": "B",
+  "activeImage": "sha256:00f564659e41c925b379b7bc2f3dbf00082efff0b3be0205790ff4c234a39a79",
+  "previousImage": "sha256:a793757636665ac86b4c9342576df4409d29160bc6103de4c9314870a10030af",
+  "sourceSha256": {
+    "src/server.js": "d8a95dd1883d9bdd9c79c1639fc1c5a225a8938bc63e5b165c402faefe8bcbf7",
+    "src/data-routes.js": "1a62ddeb3a87775562e1ae86ed3d634e4c56867f3832ffe2fa97876269e0a56b"
+  },
+  "sourceFilesAndManifests": 206,
+  "lab": {
+    "A": {
+      "image": "sha256:a793757636665ac86b4c9342576df4409d29160bc6103de4c9314870a10030af",
+      "rate": 8,
+      "seconds": 100,
+      "arrivals": {
+        "planned": 800,
+        "dispatched": 800,
+        "late": 0,
+        "atCapacity": 0,
+        "notScheduledAfterStop": 0,
+        "peakInFlight": 4
+      },
+      "totals": {
+        "totalReqs": 800,
+        "total2xx": 800,
+        "total429": 0,
+        "totalLoadShed503": 0,
+        "totalUnexpected5xx": 0,
+        "totalNetworkErrors": 0,
+        "totalFunctionalFailures": 0
+      },
+      "wsDelivery": {
+        "clients": 5,
+        "expected": 200,
+        "received": 200,
+        "missed": 0
+      },
+      "maxHttpP95Ms": 512.11,
+      "quotaTableWrites": 11,
+      "healthyAfter": 5,
+      "validFeedAfter": 10
+    },
+    "B": {
+      "image": "sha256:00f564659e41c925b379b7bc2f3dbf00082efff0b3be0205790ff4c234a39a79",
+      "rate": 8,
+      "seconds": 100,
+      "arrivals": {
+        "planned": 800,
+        "dispatched": 800,
+        "late": 0,
+        "atCapacity": 0,
+        "notScheduledAfterStop": 0,
+        "peakInFlight": 6
+      },
+      "totals": {
+        "totalReqs": 800,
+        "total2xx": 800,
+        "total429": 0,
+        "totalLoadShed503": 0,
+        "totalUnexpected5xx": 0,
+        "totalNetworkErrors": 0,
+        "totalFunctionalFailures": 0
+      },
+      "wsDelivery": {
+        "clients": 5,
+        "expected": 200,
+        "received": 200,
+        "missed": 0
+      },
+      "maxHttpP95Ms": 376.36,
+      "quotaTableWrites": 11,
+      "healthyAfter": 5,
+      "validFeedAfter": 10
+    },
+    "C": {
+      "image": "sha256:1d5e9ef0a086c0adc9d16fbc4720fc717bb710cd8a6e46eb41a19e85e0b0cc14",
+      "rate": 8,
+      "seconds": 100,
+      "arrivals": {
+        "planned": 800,
+        "dispatched": 800,
+        "late": 0,
+        "atCapacity": 0,
+        "notScheduledAfterStop": 0,
+        "peakInFlight": 6
+      },
+      "totals": {
+        "totalReqs": 800,
+        "total2xx": 800,
+        "total429": 0,
+        "totalLoadShed503": 0,
+        "totalUnexpected5xx": 0,
+        "totalNetworkErrors": 0,
+        "totalFunctionalFailures": 0
+      },
+      "wsDelivery": {
+        "clients": 5,
+        "expected": 200,
+        "received": 200,
+        "missed": 0
+      },
+      "maxHttpP95Ms": 1031.83,
+      "quotaTableWrites": 218,
+      "healthyAfter": 5,
+      "validFeedAfter": 10
+    }
+  },
+  "postgresAndCalls": {
+    "B": {
+      "image": "sha256:00f564659e41c925b379b7bc2f3dbf00082efff0b3be0205790ff4c234a39a79",
+      "counters": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "callCases": 76
+    },
+    "C": {
+      "image": "sha256:1d5e9ef0a086c0adc9d16fbc4720fc717bb710cd8a6e46eb41a19e85e0b0cc14",
+      "counters": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "callCases": 76
+    }
+  },
+  "activeSinceUtc": "2026-12-03T04:48:46Z",
+  "sameOtherInstances": 12,
+  "readinessCapabilities": 26,
+  "rebuildSameRootFsAndRuntimeConfig": true,
+  "previousImageAndComposeVerified": true,
+  "readCanary": {
+    "status": "ok",
+    "checked_at_utc": "2026-12-03T04:49:11Z",
+    "consecutive_failures": "0"
+  },
+  "beforeNormalPrivateFlow": {
+    "variant": "A",
+    "testedImage": "sha256:a793757636665ac86b4c9342576df4409d29160bc6103de4c9314870a10030af",
+    "messageReplay": {
+      "status": 200,
+      "sameMessageId": true,
+      "quota": null
+    },
+    "callPreparationQuota": null,
+    "secondSessionDecline": 409,
+    "activeForBoth": true,
+    "qaSessionsRevoked": 3
+  },
+  "afterNormalPrivateFlow": {
+    "variant": "B",
+    "testedImage": "sha256:00f564659e41c925b379b7bc2f3dbf00082efff0b3be0205790ff4c234a39a79",
+    "messageReplay": {
+      "status": 200,
+      "sameMessageId": true,
+      "quota": null
+    },
+    "callPreparationQuota": null,
+    "secondSessionDecline": 409,
+    "activeForBoth": true,
+    "qaSessionsRevoked": 3
+  },
+  "httpHealth": {
+    "api": {
+      "status": 200,
+      "ms": 47
+    },
+    "ready": {
+      "status": 200,
+      "ms": 47
+    },
+    "realtime": {
+      "status": 200,
+      "ms": 31
+    },
+    "turn": {
+      "status": 401,
+      "ms": 31
+    },
+    "capy": {
+      "status": 200,
+      "ms": 47
+    }
+  },
+  "activeMonitor": "325",
+  "higherRates": [
+    {
+      "name": "cuotas10",
+      "series": "cuotas-margen326",
+      "variant": "C",
+      "image": "sha256:1d5e9ef0a086c0adc9d16fbc4720fc717bb710cd8a6e46eb41a19e85e0b0cc14",
+      "arrivalRate": 10,
+      "actualDurationSeconds": 10,
+      "passed": false,
+      "stopReason": "circuit_breaker_functional_threshold_3",
+      "totals": {
+        "totalReqs": 70,
+        "total2xx": 70,
+        "total429": 0,
+        "totalLoadShed503": 0,
+        "totalUnexpected5xx": 0,
+        "totalNetworkErrors": 0,
+        "totalFunctionalFailures": 7
+      },
+      "operations": {
+        "feed": {
+          "attempted": 17,
+          "passed": 17,
+          "statuses": {
+            "200": 17
+          }
+        },
+        "profile": {
+          "attempted": 18,
+          "passed": 18,
+          "statuses": {
+            "200": 18
+          }
+        },
+        "message": {
+          "attempted": 17,
+          "passed": 17,
+          "statuses": {
+            "201": 17
+          }
+        },
+        "notifications": {
+          "attempted": 18,
+          "passed": 18,
+          "statuses": {
+            "200": 18
+          }
+        }
+      },
+      "arrivals": {
+        "planned": 1800,
+        "dispatched": 70,
+        "late": 0,
+        "atCapacity": 11,
+        "notScheduledAfterStop": 1719,
+        "peakInFlight": 16
+      },
+      "delivery": {
+        "clients": 5,
+        "expected": 17,
+        "received": 10,
+        "missed": 7
+      },
+      "maxWindowHttpP95Ms": 3661.39,
+      "maxWindowWsP95Ms": 2940.45,
+      "feedAfter": {
+        "valid": 10,
+        "total": 10,
+        "maxMs": 23
+      },
+      "readyAfter": {
+        "valid": 5,
+        "total": 5,
+        "maxMs": 82
+      }
+    },
+    {
+      "name": "cuotas12",
+      "series": "cuotas-margen326",
+      "variant": "C",
+      "image": "sha256:1d5e9ef0a086c0adc9d16fbc4720fc717bb710cd8a6e46eb41a19e85e0b0cc14",
+      "arrivalRate": 12,
+      "actualDurationSeconds": 180,
+      "passed": false,
+      "stopReason": "completed",
+      "totals": {
+        "totalReqs": 2103,
+        "total2xx": 2103,
+        "total429": 0,
+        "totalLoadShed503": 0,
+        "totalUnexpected5xx": 0,
+        "totalNetworkErrors": 0,
+        "totalFunctionalFailures": 0
+      },
+      "operations": {
+        "feed": {
+          "attempted": 528,
+          "passed": 528,
+          "statuses": {
+            "200": 528
+          }
+        },
+        "profile": {
+          "attempted": 522,
+          "passed": 522,
+          "statuses": {
+            "200": 522
+          }
+        },
+        "message": {
+          "attempted": 528,
+          "passed": 528,
+          "statuses": {
+            "201": 528
+          }
+        },
+        "notifications": {
+          "attempted": 525,
+          "passed": 525,
+          "statuses": {
+            "200": 525
+          }
+        }
+      },
+      "arrivals": {
+        "planned": 2160,
+        "dispatched": 2103,
+        "late": 2,
+        "atCapacity": 55,
+        "notScheduledAfterStop": 0,
+        "peakInFlight": 16
+      },
+      "delivery": {
+        "clients": 5,
+        "expected": 528,
+        "received": 528,
+        "missed": 0
+      },
+      "maxWindowHttpP95Ms": 2913.9,
+      "maxWindowWsP95Ms": 2912.46,
+      "feedAfter": {
+        "valid": 10,
+        "total": 10,
+        "maxMs": 19
+      },
+      "readyAfter": {
+        "valid": 5,
+        "total": 5,
+        "maxMs": 84
+      }
+    },
+    {
+      "name": "entradas",
+      "series": "pareada326",
+      "variant": "B",
+      "image": "sha256:00f564659e41c925b379b7bc2f3dbf00082efff0b3be0205790ff4c234a39a79",
+      "arrivalRate": 10,
+      "actualDurationSeconds": 120,
+      "passed": false,
+      "stopReason": "completed",
+      "totals": {
+        "totalReqs": 1195,
+        "total2xx": 1195,
+        "total429": 0,
+        "totalLoadShed503": 0,
+        "totalUnexpected5xx": 0,
+        "totalNetworkErrors": 0,
+        "totalFunctionalFailures": 1
+      },
+      "operations": {
+        "feed": {
+          "attempted": 299,
+          "passed": 299,
+          "statuses": {
+            "200": 299
+          }
+        },
+        "profile": {
+          "attempted": 299,
+          "passed": 299,
+          "statuses": {
+            "200": 299
+          }
+        },
+        "message": {
+          "attempted": 299,
+          "passed": 299,
+          "statuses": {
+            "201": 299
+          }
+        },
+        "notifications": {
+          "attempted": 298,
+          "passed": 298,
+          "statuses": {
+            "200": 298
+          }
+        }
+      },
+      "arrivals": {
+        "planned": 1200,
+        "dispatched": 1195,
+        "late": 0,
+        "atCapacity": 5,
+        "notScheduledAfterStop": 0,
+        "peakInFlight": 16
+      },
+      "delivery": {
+        "clients": 5,
+        "expected": 299,
+        "received": 298,
+        "missed": 1
+      },
+      "maxWindowHttpP95Ms": 3113.27,
+      "maxWindowWsP95Ms": 2728.89,
+      "feedAfter": {
+        "valid": 10,
+        "total": 10,
+        "maxMs": 19
+      },
+      "readyAfter": {
+        "valid": 5,
+        "total": 5,
+        "maxMs": 95
+      }
+    },
+    {
+      "name": "cuotas",
+      "series": "pareada326",
+      "variant": "C",
+      "image": "sha256:1d5e9ef0a086c0adc9d16fbc4720fc717bb710cd8a6e46eb41a19e85e0b0cc14",
+      "arrivalRate": 10,
+      "actualDurationSeconds": 11,
+      "passed": false,
+      "stopReason": "circuit_breaker_functional_threshold_3",
+      "totals": {
+        "totalReqs": 82,
+        "total2xx": 82,
+        "total429": 0,
+        "totalLoadShed503": 0,
+        "totalUnexpected5xx": 0,
+        "totalNetworkErrors": 0,
+        "totalFunctionalFailures": 3
+      },
+      "operations": {
+        "feed": {
+          "attempted": 20,
+          "passed": 20,
+          "statuses": {
+            "200": 20
+          }
+        },
+        "profile": {
+          "attempted": 20,
+          "passed": 20,
+          "statuses": {
+            "200": 20
+          }
+        },
+        "message": {
+          "attempted": 21,
+          "passed": 21,
+          "statuses": {
+            "201": 21
+          }
+        },
+        "notifications": {
+          "attempted": 21,
+          "passed": 21,
+          "statuses": {
+            "200": 21
+          }
+        }
+      },
+      "arrivals": {
+        "planned": 1200,
+        "dispatched": 82,
+        "late": 0,
+        "atCapacity": 10,
+        "notScheduledAfterStop": 1108,
+        "peakInFlight": 16
+      },
+      "delivery": {
+        "clients": 5,
+        "expected": 21,
+        "received": 18,
+        "missed": 3
+      },
+      "maxWindowHttpP95Ms": 3360.66,
+      "maxWindowWsP95Ms": 2935.7,
+      "feedAfter": {
+        "valid": 10,
+        "total": 10,
+        "maxMs": 22
+      },
+      "readyAfter": {
+        "valid": 5,
+        "total": 5,
+        "maxMs": 90
+      }
+    },
+    {
+      "name": "redis10",
+      "series": "redis-cuotas326",
+      "variant": "D",
+      "image": "sha256:d6b77d0d93b33d46fab4c0b2f812f1a291cc91c0d6c88e606c52080d26ba230e",
+      "arrivalRate": 10,
+      "actualDurationSeconds": 47,
+      "passed": false,
+      "stopReason": "circuit_breaker_functional_threshold_3",
+      "totals": {
+        "totalReqs": 443,
+        "total2xx": 443,
+        "total429": 0,
+        "totalLoadShed503": 0,
+        "totalUnexpected5xx": 0,
+        "totalNetworkErrors": 0,
+        "totalFunctionalFailures": 5
+      },
+      "operations": {
+        "feed": {
+          "attempted": 110,
+          "passed": 110,
+          "statuses": {
+            "200": 110
+          }
+        },
+        "profile": {
+          "attempted": 112,
+          "passed": 112,
+          "statuses": {
+            "200": 112
+          }
+        },
+        "message": {
+          "attempted": 112,
+          "passed": 112,
+          "statuses": {
+            "201": 112
+          }
+        },
+        "notifications": {
+          "attempted": 109,
+          "passed": 109,
+          "statuses": {
+            "200": 109
+          }
+        }
+      },
+      "arrivals": {
+        "planned": 1200,
+        "dispatched": 443,
+        "late": 1,
+        "atCapacity": 18,
+        "notScheduledAfterStop": 738,
+        "peakInFlight": 16
+      },
+      "delivery": {
+        "clients": 5,
+        "expected": 112,
+        "received": 107,
+        "missed": 5
+      },
+      "maxWindowHttpP95Ms": 4374.1,
+      "maxWindowWsP95Ms": 2950.32,
+      "feedAfter": {
+        "valid": 10,
+        "total": 10,
+        "maxMs": 23
+      },
+      "readyAfter": {
+        "valid": 5,
+        "total": 5,
+        "maxMs": 88
+      }
+    },
+    {
+      "name": "redis12",
+      "series": "redis-cuotas326",
+      "variant": "D",
+      "image": "sha256:d6b77d0d93b33d46fab4c0b2f812f1a291cc91c0d6c88e606c52080d26ba230e",
+      "arrivalRate": 12,
+      "actualDurationSeconds": 131,
+      "passed": false,
+      "stopReason": "circuit_breaker_functional_threshold_3",
+      "totals": {
+        "totalReqs": 1500,
+        "total2xx": 1500,
+        "total429": 0,
+        "totalLoadShed503": 0,
+        "totalUnexpected5xx": 0,
+        "totalNetworkErrors": 0,
+        "totalFunctionalFailures": 5
+      },
+      "operations": {
+        "feed": {
+          "attempted": 381,
+          "passed": 381,
+          "statuses": {
+            "200": 381
+          }
+        },
+        "profile": {
+          "attempted": 376,
+          "passed": 376,
+          "statuses": {
+            "200": 376
+          }
+        },
+        "message": {
+          "attempted": 372,
+          "passed": 372,
+          "statuses": {
+            "201": 372
+          }
+        },
+        "notifications": {
+          "attempted": 371,
+          "passed": 371,
+          "statuses": {
+            "200": 371
+          }
+        }
+      },
+      "arrivals": {
+        "planned": 2160,
+        "dispatched": 1500,
+        "late": 1,
+        "atCapacity": 63,
+        "notScheduledAfterStop": 596,
+        "peakInFlight": 16
+      },
+      "delivery": {
+        "clients": 5,
+        "expected": 372,
+        "received": 367,
+        "missed": 5
+      },
+      "maxWindowHttpP95Ms": 3495.02,
+      "maxWindowWsP95Ms": 2885.77,
+      "feedAfter": {
+        "valid": 10,
+        "total": 10,
+        "maxMs": 82
+      },
+      "readyAfter": {
+        "valid": 5,
+        "total": 5,
+        "maxMs": 92
+      }
+    }
+  ],
+  "isolatedRedisRecovery": {
+    "disponible": {
+      "redis": 117,
+      "postgres": 0
+    },
+    "sin-cache": {
+      "redis": 117,
+      "postgres": 1
+    },
+    "con-cache": {
+      "redis": 118,
+      "postgres": 1
+    },
+    "mensaje-sin-cache": {
+      "messageCreated": true,
+      "quota": 120
+    },
+    "mensaje-con-cache": {
+      "messageCreated": true,
+      "quota": 120
+    }
+  },
+  "variantBHttpP95AfterFirstWindowMs": 342.31,
+  "secondsUntilHealthy": 19.9
+}

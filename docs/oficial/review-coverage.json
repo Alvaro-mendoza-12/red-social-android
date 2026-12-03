@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-03T04:32:02.982740+00:00",
-  "baseCommit": "01e479a5fe240962a3b61a8937856f1817a930fa",
+  "generatedAtUtc": "2026-12-03T04:52:30.901031+00:00",
+  "baseCommit": "ef631dbacfef3105475401d2e3b34b7b00a71ca5",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,7 +11,7 @@
   },
   "counts": {
     "pending": 3423,
-    "code-read": 1184,
+    "code-read": 1186,
     "partial": 347
   },
   "countsByPhase": {
@@ -22,7 +22,7 @@
     },
     "documentation": {
       "pending": 762,
-      "code-read": 99,
+      "code-read": 101,
       "partial": 37
     },
     "server": {
@@ -22005,9 +22005,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "c5ea07fa170777ccb64e6448efdf17fc22fc758a",
+      "gitBlobId": "012aaba718448957fe0a87edd2480ca3ead7d2b7",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/325-monitor-con-cuenta-privada-y-capacidad-ubuntu-2026-12-02.md",
+      "evidence": "docs/oficial/326-controles-de-entrada-y-costo-de-cuotas-en-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23565,9 +23565,17 @@
     {
       "file": "docs/oficial/325-monitor-con-cuenta-privada-y-capacidad-ubuntu-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "40265ca1dbe5e0b08ac835f0077932ea94e0d8ee",
+      "gitBlobId": "afd09b60f13f7373233ab2be0d0e8e2c7a45f751",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/325-monitor-con-cuenta-privada-y-capacidad-ubuntu-2026-12-02.md",
+      "evidence": "docs/oficial/326-controles-de-entrada-y-costo-de-cuotas-en-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/326-controles-de-entrada-y-costo-de-cuotas-en-ubuntu-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "49e25eaa9bf72462162dbdee359823579680997a",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/326-controles-de-entrada-y-costo-de-cuotas-en-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -25114,6 +25122,14 @@
       "gitBlobId": "c864b9673eb7a1db6186d89620d51ec58ddfdbb8",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/325-monitor-con-cuenta-privada-y-capacidad-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/326-controles-y-cuotas-ubuntu.json",
+      "phase": "documentation",
+      "gitBlobId": "e8bf4477216f544f40a08629a3f3b507ea555c28",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/326-controles-de-entrada-y-costo-de-cuotas-en-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
