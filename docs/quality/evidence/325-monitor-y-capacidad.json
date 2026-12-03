@@ -1,0 +1,179 @@
+{
+  "linuxTests": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "skipped": 0
+  },
+  "privateMonitoringAccounts": {
+    "syntheticPrivateProfiles": 2,
+    "privateChatHasMessage": true,
+    "readerSeesChat": true,
+    "setupSessionsRevoked": 2
+  },
+  "ubuntuMonitor": {
+    "script": "36368c8e0f23d99f6e44a09013acce34be90eac83478795925fe9538e6661ad5",
+    "fixedIdentity": true,
+    "rehearsal": {
+      "status": "ok",
+      "checked_at_utc": "2026-12-03T04:22:38Z",
+      "consecutive_failures": "0",
+      "messaging": {
+        "checks": 10
+      },
+      "social": {
+        "checks": 7
+      },
+      "shortSessionsLeft": 0
+    },
+    "service": {
+      "status": "ok",
+      "checked_at_utc": "2026-12-03T04:22:52Z",
+      "consecutive_failures": "0",
+      "messaging": {
+        "checks": 10
+      },
+      "social": {
+        "checks": 7
+      },
+      "shortSessionsLeft": 0
+    },
+    "timer": {
+      "timerActive": true,
+      "checkedAtUtc": "2026-12-03T04:26:43Z",
+      "status": "ok",
+      "newDiagnosticSessionsLeft": 0
+    },
+    "containersWithSameId": 13
+  },
+  "capacity": {
+    "apiImage": "sha256:a793757636665ac86b4c9342576df4409d29160bc6103de4c9314870a10030af",
+    "subscribers": 5,
+    "testUsers": 10,
+    "maxInFlight": 16,
+    "realtimeDeadlineMs": 3000,
+    "remainingContainers": 0,
+    "stages": [
+      {
+        "arrivalRate": 8,
+        "actualDurationSeconds": 180,
+        "passed": true,
+        "stopReason": "completed",
+        "arrivals": {
+          "planned": 1440,
+          "dispatched": 1440,
+          "late": 0,
+          "atCapacity": 0,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 7
+        },
+        "totals": {
+          "totalReqs": 1440,
+          "total2xx": 1440,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 360,
+          "received": 360,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 577.5,
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 21
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 824
+        }
+      },
+      {
+        "arrivalRate": 10,
+        "actualDurationSeconds": 180,
+        "passed": false,
+        "stopReason": "completed",
+        "arrivals": {
+          "planned": 1800,
+          "dispatched": 1799,
+          "late": 1,
+          "atCapacity": 0,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 8
+        },
+        "totals": {
+          "totalReqs": 1799,
+          "total2xx": 1799,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 450,
+          "received": 450,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 546.34,
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 19
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 112
+        }
+      },
+      {
+        "arrivalRate": 12,
+        "actualDurationSeconds": 180,
+        "passed": false,
+        "stopReason": "completed",
+        "arrivals": {
+          "planned": 2160,
+          "dispatched": 2138,
+          "late": 4,
+          "atCapacity": 18,
+          "notScheduledAfterStop": 0,
+          "peakInFlight": 16
+        },
+        "totals": {
+          "totalReqs": 2138,
+          "total2xx": 2138,
+          "total429": 0,
+          "totalLoadShed503": 0,
+          "totalUnexpected5xx": 0,
+          "totalNetworkErrors": 0,
+          "totalFunctionalFailures": 0
+        },
+        "delivery": {
+          "clients": 5,
+          "expected": 535,
+          "received": 535,
+          "missed": 0
+        },
+        "maxWindowHttpP95Ms": 2733.53,
+        "feedAfter": {
+          "valid": 10,
+          "total": 10,
+          "maxMs": 22
+        },
+        "readyAfter": {
+          "valid": 5,
+          "total": 5,
+          "maxMs": 94
+        }
+      }
+    ]
+  }
+}

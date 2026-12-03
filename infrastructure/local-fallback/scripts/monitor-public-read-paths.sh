@@ -95,12 +95,23 @@ run_probe() {
 # This is independent of the host's MagicDNS/private Tailscale route.
 if run_probe public-ingress verify-public-ingress.js; then
   # Bounded separately: a stalled API/DB must still leave a degraded state.
-  access_token="$(timeout "$PROBE_TIMEOUT_SECONDS" docker compose exec -T api node -e \
+  identity_args=()
+  if [[ -n "${SMOKE_USER_ID:-}" ]]; then
+    identity_args=(-e "SMOKE_USER_ID=$SMOKE_USER_ID")
+  fi
+  access_token="$(timeout "$PROBE_TIMEOUT_SECONDS" docker compose exec -T "${identity_args[@]}" api node -e \
     'require("./scripts/verify-social-read-paths").issueDiagnosticToken().then((token) => process.stdout.write(token))' \
     9>&- 2>"$probe_dir/token.log")" || access_token=""
   if [[ "$access_token" =~ ^[^.]+\.[^.]+\.[^.]+$ ]]; then
     run_probe social verify-social-read-paths.js || true
     run_probe messaging verify-messaging-read-paths.js || true
+    if ! printf '%s' "$access_token" | timeout "$PROBE_TIMEOUT_SECONDS" \
+      docker compose exec -T api node -e \
+      'const token = require("node:fs").readFileSync(0, "utf8"); require("./scripts/verify-social-read-paths").revokeDiagnosticToken(token).catch(() => { process.exitCode = 1 })' \
+      9>&- >"$probe_dir/revoke.log" 2>&1; then
+      failed+=("diagnostic-session-revoke")
+      echo "PUBLIC_READ_PATHS_PROBE=diagnostic-session-revoke status=failed"
+    fi
   else
     failed+=("diagnostic-token")
     echo "PUBLIC_READ_PATHS_PROBE=diagnostic-token status=failed"

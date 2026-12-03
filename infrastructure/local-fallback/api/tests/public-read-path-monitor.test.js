@@ -21,7 +21,7 @@ function bashPath(value) {
   return match ? `/mnt/${match[1].toLowerCase()}/${match[2]}` : normalized
 }
 
-function runMonitor(fixture, dockerExit, failedScript = '', tokenUnavailable = false) {
+function runMonitor(fixture, dockerExit, failedScript = '', tokenUnavailable = false, monitorEnv = {}) {
   const bashExecutable = process.platform === 'win32'
     ? path.join(process.env.WINDIR || 'C:\\Windows', 'System32', 'bash.exe')
     : 'bash'
@@ -42,6 +42,7 @@ function runMonitor(fixture, dockerExit, failedScript = '', tokenUnavailable = f
       PUBLIC_MONITOR_PROBE_TIMEOUT_SECONDS: '20',
       PUBLIC_MONITOR_STATE_DIR: bashPath(fixture.state),
       PUBLIC_URL_FILE: bashPath(fixture.url),
+      ...monitorEnv,
     },
   })
 }
@@ -59,7 +60,17 @@ test('public read-path monitor tolerates isolated failures and alerts on the thi
     const docker = path.join(bin, 'docker')
     fs.writeFileSync(docker, `#!/bin/sh
 case "$*" in
+  *"revokeDiagnosticToken"*)
+    [ "$(cat)" = 'header.payload.signature' ] || exit 1
+    if [ -n "\${FAKE_MONITOR_TRACE:-}" ]; then echo revoked >> "$FAKE_MONITOR_TRACE"; fi
+    exit "\${FAKE_REVOKE_EXIT:-0}" ;;
   *"compose exec"*)
+    if [ -n "\${FAKE_MONITOR_TRACE:-}" ]; then
+      case "$*" in
+        *"-e SMOKE_USER_ID=$SMOKE_USER_ID api node"*) echo fixed-identity >> "$FAKE_MONITOR_TRACE" ;;
+        *) exit 1 ;;
+      esac
+    fi
     if [ "\${FAKE_TOKEN_UNAVAILABLE:-0}" = 1 ]; then exit 1; fi
     printf 'header.payload.signature' ;;
   *"compose images"*) printf 'sha256:fake-api-image\\n' ;;
@@ -80,6 +91,15 @@ esac
     assert.match(healthy.stdout, /PUBLIC_READ_PATHS_OK=/)
     assert.equal((healthy.stdout.match(/PUBLIC_READ_PATHS_PROBE=/g) || []).length, 3)
     assert.match(fs.readFileSync(path.join(state, 'public-read-paths.status'), 'utf8'), /status=ok/)
+
+    const trace = path.join(root, 'identity.log')
+    const monitorEnv = { SMOKE_USER_ID: 'cc460eff-d535-44a0-ae69-cd366e6bf916', FAKE_MONITOR_TRACE: bashPath(trace) }
+    const failedRead = runMonitor(fixture, 1, 'verify-messaging-read-paths.js', false, monitorEnv)
+    assert.match(failedRead.stdout, /probes=messaging/)
+    assert.deepEqual(fs.readFileSync(trace, 'utf8').trim().split('\n'), ['fixed-identity', 'revoked'])
+    const failedCleanup = runMonitor(fixture, 0, '', false, { ...monitorEnv, FAKE_REVOKE_EXIT: '1' })
+    assert.match(failedCleanup.stdout, /probes=diagnostic-session-revoke/)
+    assert.equal(runMonitor(fixture, 0).status, 0)
 
     const first = runMonitor(fixture, 1)
     const second = runMonitor(fixture, 1)

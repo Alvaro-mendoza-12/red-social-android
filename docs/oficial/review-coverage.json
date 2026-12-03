@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-03T04:19:53.053250+00:00",
-  "baseCommit": "539a6488a20ab80064cd56f2077cef9574eb8402",
+  "generatedAtUtc": "2026-12-03T04:30:05.581370+00:00",
+  "baseCommit": "d1d1731ea26c7bddd161ea4854fa706e64ff88a9",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,8 +10,8 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3425,
-    "code-read": 1180,
+    "pending": 3423,
+    "code-read": 1184,
     "partial": 347
   },
   "countsByPhase": {
@@ -22,13 +22,13 @@
     },
     "documentation": {
       "pending": 762,
-      "code-read": 97,
+      "code-read": 99,
       "partial": 37
     },
     "server": {
-      "pending": 713,
+      "pending": 711,
       "partial": 58,
-      "code-read": 227
+      "code-read": 229
     },
     "tooling-and-other": {
       "code-read": 48,
@@ -22005,9 +22005,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "7795d0b880e90ebf37cb450464c7d04d5c846cc5",
+      "gitBlobId": "c5ea07fa170777ccb64e6448efdf17fc22fc758a",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
+      "evidence": "docs/oficial/325-monitor-con-cuenta-privada-y-capacidad-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23563,6 +23563,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/325-monitor-con-cuenta-privada-y-capacidad-ubuntu-2026-12-02.md",
+      "phase": "documentation",
+      "gitBlobId": "40265ca1dbe5e0b08ac835f0077932ea94e0d8ee",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/325-monitor-con-cuenta-privada-y-capacidad-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/33-fluidez-y-auditoria-modulos-2026-09-30.md",
       "phase": "documentation",
       "gitBlobId": "db4885e3bfeaf482c1783e77131098c4104700c1",
@@ -25098,6 +25106,14 @@
       "gitBlobId": "ab7aa4236ef81ce9468c0cd169df225b0d12ab74",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/325-monitor-y-capacidad.json",
+      "phase": "documentation",
+      "gitBlobId": "c864b9673eb7a1db6186d89620d51ec58ddfdbb8",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/325-monitor-con-cuenta-privada-y-capacidad-ubuntu-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -28599,8 +28615,10 @@
     {
       "file": "infrastructure/local-fallback/api/tests/public-read-path-monitor.test.js",
       "phase": "server",
-      "gitBlobId": "3279aec25f5d977b21a904927a2e26440f4449ba",
-      "reviewStatus": "pending"
+      "gitBlobId": "d5e98ecee40379d5c4b5d5fc09d2b50af8df2a95",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/325-monitor-con-cuenta-privada-y-capacidad-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/tests/public-search-page.test.js",
@@ -29871,8 +29889,10 @@
     {
       "file": "infrastructure/local-fallback/scripts/monitor-public-read-paths.sh",
       "phase": "server",
-      "gitBlobId": "8c30b82768e3647609b3bb8fdd0ff7df5c8d8a91",
-      "reviewStatus": "pending"
+      "gitBlobId": "75d534f4c352cc2ace4849fc696bb6bf9ef53f03",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/325-monitor-con-cuenta-privada-y-capacidad-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/scripts/public-tunnel-dns.mjs",
