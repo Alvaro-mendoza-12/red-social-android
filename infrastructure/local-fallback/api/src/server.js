@@ -267,7 +267,12 @@ app.use(express.json({ limit: '1mb' }))
 
 // Reject raw NUL bytes (\u0000, which PostgreSQL UTF-8 rejects with 22021) and
 // excessively deep JSON nesting across every route before DB or handler work.
-function inspectInputSafety(value, depth = 0, budget = { remaining: 5_000 }) {
+// The node budget only bounds CPU: a 1 MB JSON body has at most ~500,000 nodes,
+// so a legitimate payload never exhausts it. Exhausting it must reject the
+// request; treating the unexamined remainder as safe let a NUL byte placed after
+// 5,001 array items reach PostgreSQL and fail with 500.
+const INPUT_SAFETY_NODE_BUDGET = 1_000_000
+function inspectInputSafety(value, depth = 0, budget = { remaining: INPUT_SAFETY_NODE_BUDGET }) {
   if (depth > 48) return 'PAYLOAD_TOO_DEEPLY_NESTED'
   if (value === null || value === undefined) return null
   if (typeof value === 'string') {
@@ -276,14 +281,14 @@ function inspectInputSafety(value, depth = 0, budget = { remaining: 5_000 }) {
   if (typeof value !== 'object') return null
   if (Array.isArray(value)) {
     for (let i = 0; i < value.length; i += 1) {
-      if (--budget.remaining < 0) return null
+      if (--budget.remaining < 0) return 'PAYLOAD_TOO_COMPLEX'
       const err = inspectInputSafety(value[i], depth + 1, budget)
       if (err) return err
     }
     return null
   }
   for (const key of Object.keys(value)) {
-    if (--budget.remaining < 0) return null
+    if (--budget.remaining < 0) return 'PAYLOAD_TOO_COMPLEX'
     if (key.includes('\u0000')) return 'INVALID_NULL_BYTE'
     const err = inspectInputSafety(value[key], depth + 1, budget)
     if (err) return err

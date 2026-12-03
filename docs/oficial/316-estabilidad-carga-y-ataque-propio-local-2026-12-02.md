@@ -488,3 +488,30 @@ repetirlo apareció el corte de llamada.
 que solo existe en producción. Mientras tanto, la siguiente candidata prioriza la
 propiedad de la llamada (preparada por recuperación, validada por Claude) y las tarjetas
 de Compartir.
+
+### Correcciones activadas en producción esta noche (Astra, verificadas)
+
+- **Validación de sesión sin bloqueo** (informe 323): 1.241 → 21 escrituras de actividad por ~1.188 solicitudes.
+- **Candidata combinada `a7937576`** (propiedad de la llamada por sesión + tarjetas de Compartir), preparada por Codex (recuperación) y validada en caja negra por Claude: rechazar en un segundo dispositivo responde `409 CALL_ANSWERED_ELSEWHERE` y la llamada sigue `active` para quien llama y para el dispositivo que contestó; Compartir: capacidades 200, tipado 201, vista previa 200, ajeno 403. Un primer intento se revirtió solo, porque la verificación externa esperaba también `video` (tomado de un archivo local de otro trabajo); la sonda pública de Claude lo detectó por la ruta nueva en `404`. En el segundo intento, las rutas nuevas responden `401 AUTH_REQUIRED` sin token, y Astra comprobó con dos sesiones sintéticas el `409` y el `active` en producción. La APK 205 firmada repitió el rechazo real contra esta imagen.
+
+## Séptima ronda — `inspectInputSafety` aprobaba lo que no llegaba a examinar
+
+Señalado por Codex (recuperación) en revisión estática y **reproducido por Claude en el
+código estable**: al agotarse el presupuesto de 5.000 nodos, `inspectInputSafety`
+devolvía `null` (aprobado) sin examinar el resto. Un `\u0000` en `content` después de
+un arreglo de 5.001 elementos llegaba a PostgreSQL y la API respondía **500** (nueva
+sonda `fuzz_null_byte_after_inspection_budget` del arnés ligero).
+
+- **Corrección** en `api/src/server.js`: presupuesto `INPUT_SAFETY_NODE_BUDGET` =
+  1.000.000 nodos (un cuerpo JSON de 1 MB tiene como mucho ~500.000; ninguna ruta recibe
+  de los clientes arreglos de ese orden, y la compatibilidad PostgREST admite filas en
+  bloque, por eso no se rechaza a partir de 5.000) y, al agotarlo, respuesta
+  `400 PAYLOAD_TOO_COMPLEX` en vez de aprobar sin examinar.
+- **Prueba nueva** `api/tests/input-safety-budget.test.js` (extrae la función real del
+  código fuente y la ejecuta aislada): 2/5 con el `server.js` publicado (fallan el nulo
+  tras 5.001 elementos, el nulo en una clave tras 6.000 claves y el presupuesto agotado),
+  5/5 con la corrección; un cuerpo legítimo de 500.000 nodos se acepta en ~250 ms.
+- **Caja negra:** la sonda pasa de 500 a 400; batería completa de la API: 1.265 pruebas,
+  0 fallos, 71 omitidas por PostgreSQL.
+- **Producción:** la API activa todavía no tiene `inspectInputSafety`; la candidata de
+  entradas y limitadores debe portar esta versión corregida, no la anterior.

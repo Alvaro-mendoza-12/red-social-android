@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-03T04:16:49.128400+00:00",
-  "baseCommit": "ad5875a5b2bf62835e833af3924af6697631d922",
+  "generatedAtUtc": "2026-12-03T04:19:53.053250+00:00",
+  "baseCommit": "539a6488a20ab80064cd56f2077cef9574eb8402",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,7 +11,7 @@
   },
   "counts": {
     "pending": 3425,
-    "code-read": 1179,
+    "code-read": 1180,
     "partial": 347
   },
   "countsByPhase": {
@@ -28,7 +28,7 @@
     "server": {
       "pending": 713,
       "partial": 58,
-      "code-read": 226
+      "code-read": 227
     },
     "tooling-and-other": {
       "code-read": 48,
@@ -23489,7 +23489,7 @@
     {
       "file": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "4a4efe8021ebbd3f78af953e3ec5f8a73f9f57fa",
+      "gitBlobId": "44d510cdd685eebf9a518c599eaffb0f7f6dea18",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -26991,9 +26991,9 @@
     {
       "file": "infrastructure/local-fallback/api/src/server.js",
       "phase": "server",
-      "gitBlobId": "eee7bfa87005b8125cbe9b4cbe737d33eb14dd1a",
+      "gitBlobId": "8b07769189a5e5ac3ddc58e469d9bac40b2e6977",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/323-actividad-y-vigencia-de-sesiones-en-ubuntu-2026-12-02.md",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -27941,6 +27941,14 @@
       "phase": "server",
       "gitBlobId": "836ff9df4d6ed9490b49d576694c8113ee128077",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "infrastructure/local-fallback/api/tests/input-safety-budget.test.js",
+      "phase": "server",
+      "gitBlobId": "d7fb46ccd07c5112cca74b8171fdf392725ceb2d",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/tests/isolated-restore-readiness.test.js",
@@ -32525,7 +32533,7 @@
     {
       "file": "tools/loadtest/run-local-light-capacity-check.mjs",
       "phase": "tooling-and-other",
-      "gitBlobId": "b392efa587bd1b5053daf941505bd7d480967503",
+      "gitBlobId": "e4343736099924d81545f5315a25ff5c6e64b243",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."

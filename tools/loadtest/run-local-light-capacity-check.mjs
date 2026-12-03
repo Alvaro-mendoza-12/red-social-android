@@ -372,6 +372,17 @@ async function runSecurityProbes({ apiUrl, users, chatIds }) {
     results.push({ probe: 'fuzz_null_byte', status: res.status, safe: res.status === 400 })
   }
 
+  // 4b. The NUL check must not stop after its inspection budget: 5,001 array
+  //     items first, then a NUL byte in the field that reaches PostgreSQL.
+  {
+    const res = await timedFetch(`${apiUrl}/v1/data/messages/chats/${chatIds[0]}/messages`, {
+      method: 'POST',
+      headers: authHeaders(actor),
+      body: JSON.stringify({ padding: Array.from({ length: 5_001 }, () => 0), content: 'nul-after-budget-\u0000-probe', contentType: 'text', clientMessageId: crypto.randomUUID() }),
+    })
+    results.push({ probe: 'fuzz_null_byte_after_inspection_budget', status: res.status, safe: res.status === 400 })
+  }
+
   // 5. Fuzzing: deeply nested JSON must be rejected 400, never 500/hang.
   {
     let nested = { v: 1 }
