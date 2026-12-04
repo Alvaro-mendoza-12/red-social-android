@@ -632,3 +632,33 @@ Ninguno envía nombre, avatar, adjuntos, fechas ni contadores. En las tablas de
 (`AUTHORED_SERVER_FIELDS`, también en camelCase); esas ediciones y el `DELETE` siguen
 permitidos. Sonda real: editar `content` responde 200; nombre del autor, adjunto y fecha,
 403. Las sondas de reacciones, del PATCH del remitente y de Compartir no cambian.
+
+### Login y revocación todavía antiguos en producción (superposición preparada)
+
+El 3 de diciembre, una única petición pública con un correo `@example.invalid` inexistente a
+`POST /v1/auth/login` devolvió en producción `404 ACCOUNT_NOT_FOUND` («No existe una cuenta
+con ese correo», con el texto dañado «RegÃ­strate»). La versión 327 solo sustituyó los archivos
+de mensajes; el `server.js` activo (sha256 `d8a95dd1…`, el de la etapa 326 B) conserva el
+bloque anterior. Git estable ya lo resolvía.
+
+Con esa copia exacta se preparó una superposición mínima en
+`D:/Novvin-Entregas/evidencias/2026-12-03-login-enumeracion` (scripts reproducibles,
+diferencia y recibo). Cambia tres cosas:
+
+- El login responde `401 INVALID_CREDENTIALS` y el mismo mensaje tanto al correo inexistente
+  como a la contraseña errónea, local o migrada, y compara un bcrypt ficticio del mismo coste.
+- Corrige los seis textos con codificación dañada.
+- Las revocaciones de sesión publican `web_sessions_revoked` en los mismos doce puntos que Git
+  estable. `web-session-events.js` es idéntico en la imagen activa y en Git.
+
+Laboratorio Windows (API real, PostgreSQL efímero y receptor de publicaciones en tiempo real
+con `NOVVIN_REALTIME_CAPTURE=1`; resto del árbol `266d267a`):
+
+| Sonda | `server.js` activo | Superposición |
+| --- | --- | --- |
+| `NOVVIN_LOGIN_ENUM_PROBE` | correo inexistente 404 en 10 ms, contraseña errónea 401 en 296 ms | 401 / 401 en 304 / 300 ms, texto correcto, login válido 200 |
+| `NOVVIN_REVOCATION_PROBE` (cambio de contraseña) | 0 avisos `web_sessions_revoked` | 1 aviso al canal del usuario con la sesión revocada |
+
+En ambos casos, el token anterior recibe 401. Las sondas de reacciones, del PATCH del remitente y
+de Compartir, y la carga ligera (c10: 112 frente a 114 req/s, sin fallos), no cambian. La
+activación corresponde a la ventana de producción del servidor Ubuntu.

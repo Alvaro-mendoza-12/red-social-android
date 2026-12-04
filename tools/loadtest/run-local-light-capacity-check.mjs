@@ -21,6 +21,7 @@ import { spawn, spawnSync } from 'node:child_process'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import net from 'node:net'
+import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -947,6 +948,65 @@ async function runAuthoredPatchProbe({ apiUrl, users }) {
   return result
 }
 
+// ---------------------------------------------------------------------------
+// Login account enumeration: an unknown e-mail and a wrong password must give
+// the same status and body, in similar time; the right password still works.
+// ---------------------------------------------------------------------------
+async function runLoginEnumerationProbe({ apiUrl, users }) {
+  const account = users[5] || users[0]
+  const login = (email, password) => timedFetch(`${apiUrl}/v1/auth/login`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }),
+  })
+  const sample = async (email, password) => {
+    const started = performance.now()
+    const res = await login(email, password)
+    return { status: res.status, error: res.json?.error || null, message: res.json?.message || null, ms: Math.round(performance.now() - started) }
+  }
+  const unknown = []
+  const wrong = []
+  for (let i = 0; i < 3; i += 1) {
+    unknown.push(await sample(`nadie_${i}_${Date.now()}@novvin.test`, 'Incorrecta-123456'))
+    wrong.push(await sample(account.email, 'Incorrecta-123456'))
+  }
+  const ok = await sample(account.email, account.password)
+  const median = (list) => list.map((r) => r.ms).sort((a, b) => a - b)[1]
+  const same = unknown.every((u) => u.status === wrong[0].status && u.error === wrong[0].error && u.message === wrong[0].message) &&
+    wrong.every((w) => w.status === wrong[0].status && w.error === wrong[0].error)
+  return { unknown: unknown[0], wrong: wrong[0], medianMs: { unknown: median(unknown), wrong: median(wrong) }, correctLoginStatus: ok.status,
+    damagedText: [unknown[0].message, wrong[0].message].some((m) => /Ã|Â/.test(m || '')),
+    pass: same && ok.status === 200 && ![unknown[0].message, wrong[0].message].some((m) => /Ã|Â/.test(m || '')) }
+}
+
+// ---------------------------------------------------------------------------
+// Session revocation notice: changing the password revokes every session and
+// must publish web_sessions_revoked to the realtime gateway at once, so open
+// WebSockets close now and not at the next periodic revalidation. Needs
+// NOVVIN_REALTIME_CAPTURE=1, which records the API's realtime publishes.
+// ---------------------------------------------------------------------------
+async function runRevocationNoticeProbe({ apiUrl, realtimeCaptured }) {
+  // Its own account: revoking it must not touch the accounts other probes use.
+  const email = `revocacion_${Date.now()}@novvin.test`
+  const password = 'RevocaPass!2026'
+  const reg = await timedFetch(`${apiUrl}/v1/auth/register`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password, displayName: 'Revocacion', username: `revoca${String(Date.now()).slice(-6)}` }),
+  })
+  if (!reg.ok || !reg.json?.accessToken) return { registerStatus: reg.status, pass: false }
+  const account = { id: reg.json.user.id, email, password, token: reg.json.accessToken }
+  const auth = { Authorization: `Bearer ${account.token}`, 'Content-Type': 'application/json' }
+  const before = realtimeCaptured.length
+  const newPassword = `${account.password}_nueva`
+  const changed = await timedFetch(`${apiUrl}/v1/auth/change-password`, {
+    method: 'POST', headers: auth, body: JSON.stringify({ currentPassword: account.password, newPassword }),
+  })
+  await new Promise((resolve) => setTimeout(resolve, 300))
+  const notices = realtimeCaptured.slice(before).filter((entry) => entry.payload?.event === 'web_sessions_revoked')
+  const oldTokenAfter = await timedFetch(`${apiUrl}/v1/auth/me`, { headers: auth })
+  const ownerChannel = notices.find((entry) => String(entry.channel || '') === `user:${String(account.id).toLowerCase()}`)
+  return { changeStatus: changed.status, notices: notices.length, sessionIds: ownerChannel?.payload?.sessionIds?.length || 0,
+    oldTokenStatus: oldTokenAfter.status, pass: changed.ok && Boolean(ownerChannel) && (ownerChannel.payload.sessionIds || []).length > 0 && oldTokenAfter.status === 401 }
+}
+
 async function runShareProbe({ apiUrl, users, chatIds }) {
   const owner = users[0]
   const recipient = users[1]
@@ -1069,6 +1129,20 @@ async function main() {
   const apiPort = await freePort()
   const deadRealtimePort = await freePort() // nothing listens here: fast ECONNREFUSED for publish
   const deadSignalingPort = await freePort()
+  // NOVVIN_REALTIME_CAPTURE=1 listens on the realtime port and records what the API publishes.
+  const realtimeCaptured = []
+  let realtimeCapture = null
+  if (process.env.NOVVIN_REALTIME_CAPTURE === '1') {
+    realtimeCapture = http.createServer((req, res) => {
+      let body = ''
+      req.on('data', (chunk) => { body += chunk })
+      req.on('end', () => {
+        try { realtimeCaptured.push(JSON.parse(body || '{}')) } catch {}
+        res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"ok":true}')
+      })
+    })
+    await new Promise((resolve) => realtimeCapture.listen(deadRealtimePort, '127.0.0.1', resolve))
+  }
   const jwtSecret = crypto.randomBytes(32).toString('hex')
   const adminToken = crypto.randomBytes(32).toString('hex')
   const pgPass = 'novvin_light_local_pw'
@@ -1175,6 +1249,14 @@ async function main() {
     }
 
     console.error(`[light] Seeded ${users.length} users / ${chatIds.length} chats. Free mem: ${freeMemMb()} MB. Running ramp waves...`)
+    if (process.env.NOVVIN_REVOCATION_PROBE === '1') {
+      report.revocationNotice = await runRevocationNoticeProbe({ apiUrl, realtimeCaptured })
+      console.error('[light] revocation notice: ' + JSON.stringify(report.revocationNotice))
+    }
+    if (process.env.NOVVIN_LOGIN_ENUM_PROBE === '1') {
+      report.loginEnumeration = await runLoginEnumerationProbe({ apiUrl, users })
+      console.error('[light] login enumeration: ' + JSON.stringify(report.loginEnumeration))
+    }
     if (process.env.NOVVIN_RATE_LIMIT_PROBE === '1') {
       report.rateLimits = await runRateLimitProbe({ apiUrl, users, chatIds })
       for (const r of report.rateLimits) console.error('[light] rate limit: ' + JSON.stringify(r))
@@ -1304,6 +1386,7 @@ async function main() {
   } finally {
     console.error('[light] Tearing down...')
     await stopChild(apiChild)
+    if (realtimeCapture) await new Promise((resolve) => realtimeCapture.close(resolve))
     if (pgStarted) {
       spawnSync(path.join(pgBin, `pg_ctl${ext}`), ['-D', pgData, '-m', 'immediate', 'stop'], { stdio: 'ignore' })
     }

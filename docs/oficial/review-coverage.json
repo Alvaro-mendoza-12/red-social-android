@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-04T04:05:11.139420+00:00",
-  "baseCommit": "dbb654fedb589f7b78b0b9fcb65904beca930ff7",
+  "generatedAtUtc": "2026-12-04T04:25:46.084865+00:00",
+  "baseCommit": "266d267a2df15c5d3ae9b7c902abf690be8f5d88",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -23489,7 +23489,7 @@
     {
       "file": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "aabf4b5885fa9f503be04a7cb9666840b29abd15",
+      "gitBlobId": "66b33a2c87de849f14b97f318feee2dbf78ff4e3",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -32587,7 +32587,7 @@
     {
       "file": "tools/loadtest/run-local-light-capacity-check.mjs",
       "phase": "tooling-and-other",
-      "gitBlobId": "e1fc3f6e9c43820305d73526a7c00626478b79d1",
+      "gitBlobId": "3f64ef2530fd79f1384a8813cf4b76aedcef8e3b",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
