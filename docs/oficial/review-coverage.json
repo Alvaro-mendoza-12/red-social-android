@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-04T16:27:32.915367+00:00",
-  "baseCommit": "e99709cb025e86d5cb6730935ead4eeffbd87f6e",
+  "generatedAtUtc": "2026-12-04T17:23:36.351065+00:00",
+  "baseCommit": "584c6a90ab536b207bbb33ecdc72f7e4bdf303a3",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,9 +10,9 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3419,
-    "code-read": 1192,
-    "partial": 351
+    "pending": 3421,
+    "code-read": 1193,
+    "partial": 350
   },
   "countsByPhase": {
     "android": {
@@ -21,9 +21,9 @@
       "code-read": 674
     },
     "documentation": {
-      "pending": 762,
+      "pending": 764,
       "code-read": 105,
-      "partial": 37
+      "partial": 36
     },
     "server": {
       "pending": 710,
@@ -31,7 +31,7 @@
       "code-read": 231
     },
     "tooling-and-other": {
-      "code-read": 48,
+      "code-read": 49,
       "partial": 13,
       "pending": 133
     },
@@ -22011,10 +22011,8 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "fe22c129c320f54350781fb50929a7ad91105707",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "4e3ba21182cd77a0b954dddac6d41f3009567d22",
+      "reviewStatus": "pending"
     },
     {
       "file": "docs/oficial/01-arquitectura.md",
@@ -23495,7 +23493,7 @@
     {
       "file": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "79eeed9bd11b7708b65a307d71a93a072d6c301b",
+      "gitBlobId": "c8dcb1a1ccc1d3a444d2b8b7f443c2adb2223c25",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -23604,6 +23602,12 @@
       "file": "docs/oficial/33-fluidez-y-auditoria-modulos-2026-09-30.md",
       "phase": "documentation",
       "gitBlobId": "db4885e3bfeaf482c1783e77131098c4104700c1",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/330-ubuntu-api329-y-senalizacion-estable-2026-12-04.md",
+      "phase": "documentation",
+      "gitBlobId": "627eeaf02bbbecd59418c4ba943f61a8d432cda4",
       "reviewStatus": "pending"
     },
     {
@@ -32589,6 +32593,14 @@
       "phase": "tooling-and-other",
       "gitBlobId": "55208c315f1502e053fe6c0a307e340f2ba46af1",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "tools/loadtest/public-production-smoke.mjs",
+      "phase": "tooling-and-other",
+      "gitBlobId": "da74229d66c0d40cf93217105f36ec069bd31809",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "tools/loadtest/run-certification-deep-suite.mjs",

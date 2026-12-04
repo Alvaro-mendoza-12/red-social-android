@@ -671,3 +671,29 @@ su SSO de aplicaciones y el plan 105 salen de la API, que se construye desde el 
 y sin token, responden 404 `NOT_FOUND` (24/24), y el resto de las sondas de contrato siguen
 correctas (recibo en `D:/Novvin-Entregas/evidencias/2026-12-04-deriva-api`). Las tablas de Capy
 y del plan 105 quedan en la base sin uso y no se borran.
+
+### Comprobación pública repetible de producción (4 de diciembre)
+`tools/loadtest/public-production-smoke.mjs` hace en producción comprobaciones de solo lectura
+y sin token, enviando pocas peticiones y nunca credenciales reales:
+- salud y preparación, incluido el número de capacidades esperado y que no quede ninguna de
+  Capy;
+- las tres entradas Socket.IO;
+- las rutas protegidas responden 401;
+- la denegación genérica del login, con un único intento con un correo `@example.invalid`;
+- las rutas retiradas responden 404;
+- las rutas internas no están expuestas;
+- se deniegan el almacenamiento y REST;
+- la lista de orígenes CORS;
+- las cabeceras de seguridad de la API y de la web;
+- las páginas legales y `assetlinks.json` en los dos dominios;
+- el respaldo en navegador de los ocho tipos de App Link.
+
+El 4 de diciembre, a las 17:23Z, con la API 329 y la señalización `e99709cb`: **53/53**. Se
+ejecuta después de cada etapa de actualización de servicios:
+`NOVVIN_EXPECT_CAPABILITIES=25 NOVVIN_EXPECT_RELEASE=novvin-api-329 node tools/loadtest/public-production-smoke.mjs`.
+
+Estado de los datos, según la lectura del host: respaldo diario verificado (el último terminó
+el 4 de diciembre a las 03:24 COT, todas las noches desde el 30 de noviembre), simulacro
+semanal de restauración aislada (el 29 de noviembre a las 04:37) y copia externa sincronizada
+el 4 de diciembre a las 10:20. Certificados TLS hasta el 31/01/2027 (servidor), el 25/02/2027
+(web) y el 18/02/2027 (TURN). TURN responde a STUN por UDP y TCP en el 3478.
