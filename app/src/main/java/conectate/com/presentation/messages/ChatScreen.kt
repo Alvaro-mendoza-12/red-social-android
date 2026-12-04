@@ -159,11 +159,11 @@ fun ChatScreen(
             onSend = { viewModel.sendBirthdayCard(it) { showBirthdayGreeting = false } })
     }
     val transfers by conectate.com.core.messaging.MessageUploadProgress.transfers.collectAsStateWithLifecycle()
-    val isSelectionMode by viewModel.isSelectionMode.collectAsStateWithLifecycle()
     val selectedMessages by viewModel.selectedMessages.collectAsStateWithLifecycle()
+    val isSelectionMode = selectedMessages.isNotEmpty()
     var highlightedId by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(highlightedId) { if (highlightedId != null) { kotlinx.coroutines.delay(1400); highlightedId = null } }
-    androidx.activity.compose.BackHandler(isSelectionMode) { viewModel.toggleSelectionMode() }
+    androidx.activity.compose.BackHandler(isSelectionMode) { viewModel.clearMessageSelection() }
     val isBlockedByMe by viewModel.isBlockedByMe.collectAsStateWithLifecycle()
     val isBlockedByOther by viewModel.isBlockedByOther.collectAsStateWithLifecycle()
     var showDeleteDialog by remember { mutableStateOf(false) }
@@ -908,16 +908,16 @@ fun ChatScreen(
              val otherUserReactive by viewModel.otherUserMetadata.collectAsStateWithLifecycle()
              if (isSelectionMode) {
                 MessageSelectionToolbar(selectedMessages.size,
-                    onCancel = { viewModel.toggleSelectionMode() },
+                    onCancel = { viewModel.clearMessageSelection() },
                     onDelete = { showBulkDeleteDialog = true },
                     onForward = {
                         val selected = messages.filter { it.id in selectedMessages && !it.deleted_for_all }
                         if (universalForwardCoordinator != null) {
                             universalForwardCoordinator.openForUi(candidates = selected.map { it.toForwardMessagePayload() }, initiallySelectedIds = selected.map { it.id }.toSet())
-                            viewModel.toggleSelectionMode()
+                            viewModel.clearMessageSelection()
                         }
                     },
-                    onSave = { selectedMessages.forEach { markersViewModel.toggleSaved(it) }; viewModel.toggleSelectionMode() },
+                    onSave = { selectedMessages.forEach { markersViewModel.toggleSaved(it) }; viewModel.clearMessageSelection() },
                     onMore = { messages.firstOrNull { it.id in selectedMessages }?.let(viewModel::onMessageLongClick) },
                 )
              } else {

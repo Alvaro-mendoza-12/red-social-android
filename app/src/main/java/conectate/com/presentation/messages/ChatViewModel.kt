@@ -189,8 +189,6 @@ class ChatViewModel @Inject constructor(
 
     private val _selectedMessages = MutableStateFlow<Set<String>>(emptySet())
     val selectedMessages: StateFlow<Set<String>> = _selectedMessages.asStateFlow()
-    private val _isSelectionMode = MutableStateFlow(false)
-    val isSelectionMode: StateFlow<Boolean> = _isSelectionMode.asStateFlow()
     private val _selectedMessage = MutableStateFlow<Message?>(null)
     val selectedMessage: StateFlow<Message?> = _selectedMessage.asStateFlow()
     private val _replyToMessage = textComposer.reply
@@ -1938,16 +1936,14 @@ class ChatViewModel @Inject constructor(
     }
 
     // Message Actions Implementations
-    fun toggleSelectionMode() {
-        _isSelectionMode.value = !_isSelectionMode.value
-        if (!_isSelectionMode.value) _selectedMessages.value = emptySet()
+    fun clearMessageSelection() {
+        _selectedMessages.value = emptySet()
     }
 
     fun toggleMessageSelection(messageId: String) {
         val current = _selectedMessages.value.toMutableSet()
         if (current.contains(messageId)) current.remove(messageId) else current.add(messageId)
         _selectedMessages.value = current
-        _isSelectionMode.value = current.isNotEmpty()
     }
 
     fun onSwipeToReply(message: Message) { 
@@ -2181,6 +2177,16 @@ class ChatViewModel @Inject constructor(
         Toast.makeText(context, "Copiado al portapapeles", Toast.LENGTH_SHORT).show()
     }
 
+    private suspend fun deleteAndUpdateSelection(id: String, forEveryone: Boolean): Boolean {
+        val owner = getCurrentUserId()
+        val deleted = messageRepository.deleteMessage(id, forEveryone).isSuccess
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (deleted && owner == getCurrentUserId()) {
+            _selectedMessages.update { selected -> selected - id }
+        }
+        return deleted
+    }
+
     fun deleteMessageForEveryone(message: Message) {
         val messages = (_chatState.value as? ChatUiState.Success)?.messages.orEmpty()
         if (!MessageDeletionPolicy.canDeleteForEveryone(messages, setOf(message.id), getCurrentUserId())) {
@@ -2188,8 +2194,7 @@ class ChatViewModel @Inject constructor(
             return
         }
         viewModelScope.launch {
-            val result = messageRepository.deleteMessage(message.id, true)
-            if (result.isFailure) {
+            if (!deleteAndUpdateSelection(message.id, true)) {
                 conectate.com.presentation.common.AppFeedbackBus.showError("No se pudo eliminar para todos")
             }
         }
@@ -2197,8 +2202,7 @@ class ChatViewModel @Inject constructor(
 
     fun deleteMessageForMe(message: Message) {
         viewModelScope.launch {
-            val result = messageRepository.deleteMessage(message.id, false)
-            if (result.isFailure) {
+            if (!deleteAndUpdateSelection(message.id, false)) {
                 conectate.com.presentation.common.AppFeedbackBus.showError("No se pudo eliminar para mí")
             }
         }
@@ -2213,11 +2217,12 @@ class ChatViewModel @Inject constructor(
         }
         viewModelScope.launch {
             var failed = 0
-            selected.forEach { id ->
-                if (messageRepository.deleteMessage(id, forEveryone).isFailure) failed++
+            val owner = getCurrentUserId()
+            for (id in selected) {
+                if (owner != getCurrentUserId()) return@launch
+                if (!deleteAndUpdateSelection(id, forEveryone)) failed++
             }
             if (failed > 0) conectate.com.presentation.common.AppFeedbackBus.showError("No se pudieron eliminar $failed mensajes")
-            toggleSelectionMode()
         }
     }
 

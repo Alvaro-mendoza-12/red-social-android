@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-04T04:25:46.084865+00:00",
-  "baseCommit": "266d267a2df15c5d3ae9b7c902abf690be8f5d88",
+  "generatedAtUtc": "2026-12-04T05:37:35.256518+00:00",
+  "baseCommit": "82a491947d06cac4d71b0379ddfb8294a8cb18b8",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,19 +10,19 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3422,
-    "code-read": 1188,
-    "partial": 348
+    "pending": 3419,
+    "code-read": 1192,
+    "partial": 351
   },
   "countsByPhase": {
     "android": {
-      "pending": 1351,
-      "partial": 149,
+      "pending": 1348,
+      "partial": 152,
       "code-read": 674
     },
     "documentation": {
       "pending": 762,
-      "code-read": 101,
+      "code-read": 105,
       "partial": 37
     },
     "server": {
@@ -4999,9 +4999,9 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "7287c6d928a355a6a8e2be22c162ec630a299923",
+      "gitBlobId": "1670e94663493c1ba1f084d352fbafbe34234544",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11461,15 +11461,17 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/ChatScreen.kt",
       "phase": "android",
-      "gitBlobId": "6ffe839b0bf05e8e631f441ad107a34b9d599005",
-      "reviewStatus": "pending"
+      "gitBlobId": "c94f7a997bc2d85b30a16b8e8fe1baa60e23e2a5",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/ChatViewModel.kt",
       "phase": "android",
-      "gitBlobId": "31b1efbad8a89d2e93fff5bcf52f1f1384065008",
+      "gitBlobId": "5f415e0f52c4fb7dea6b6dbe4bc1d8873602a56c",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11583,15 +11585,17 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/CommunityChatScreen.kt",
       "phase": "android",
-      "gitBlobId": "b95955d0edf6b1a372c22f28c1eec9279bf19f39",
-      "reviewStatus": "pending"
+      "gitBlobId": "c3bb3c42d4f56336f3e35f57aa742a38b4e1c2ff",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/CommunityChatViewModel.kt",
       "phase": "android",
-      "gitBlobId": "498efeda2b61abb48352e24201b96f125c2122ff",
+      "gitBlobId": "71fb88ee43f246a32930184d2d24082535da9948",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11763,15 +11767,17 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/GroupChatScreen.kt",
       "phase": "android",
-      "gitBlobId": "427ee0df3be0bdb08955dd49ffd65f09c311c902",
-      "reviewStatus": "pending"
+      "gitBlobId": "4d76d01b16fe1f5e0402ecef3f097423f4c2234e",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/GroupChatViewModel.kt",
       "phase": "android",
-      "gitBlobId": "f106effa914e4fd5a3c6543c423d29683bfb6550",
+      "gitBlobId": "908f2d8fae9d22a5869f9d3eb82421692409599b",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -22005,9 +22011,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "012aaba718448957fe0a87edd2480ca3ead7d2b7",
+      "gitBlobId": "fe22c129c320f54350781fb50929a7ad91105707",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/326-controles-de-entrada-y-costo-de-cuotas-en-ubuntu-2026-12-02.md",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -22101,9 +22107,9 @@
     {
       "file": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
       "phase": "documentation",
-      "gitBlobId": "4952bea8b7c9890746ba8223d08cbfcf9cba205a",
+      "gitBlobId": "fa5ba6ebc72f51b27de5a06daaa0b67f6a21f593",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23579,6 +23585,22 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/327-reacciones-ocultacion-y-version-api-2026-12-03.md",
+      "phase": "documentation",
+      "gitBlobId": "e55ff1a905cfd08e5b4a43d719d93d2531bea534",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
+      "phase": "documentation",
+      "gitBlobId": "36e394433394494ed9477fed509cf99957c558cb",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/33-fluidez-y-auditoria-modulos-2026-09-30.md",
       "phase": "documentation",
       "gitBlobId": "db4885e3bfeaf482c1783e77131098c4104700c1",
@@ -23985,9 +24007,9 @@
     {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
-      "gitBlobId": "14857bce0b1d456b8085d4b984c367fd341f4ca2",
+      "gitBlobId": "9056793ef7d975e5ddf8d3e572adf0871d004f6d",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -25130,6 +25152,22 @@
       "gitBlobId": "e8bf4477216f544f40a08629a3f3b507ea555c28",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/326-controles-de-entrada-y-costo-de-cuotas-en-ubuntu-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/327-reacciones-ocultacion-y-version-api.json",
+      "phase": "documentation",
+      "gitBlobId": "26a738fa1af91fbb069201b34c58b4c3eb0bbb4c",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/328-seleccion-y-entrega-206.json",
+      "phase": "documentation",
+      "gitBlobId": "187e0cc4654af49e01a25e8509567ab5c39af52a",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

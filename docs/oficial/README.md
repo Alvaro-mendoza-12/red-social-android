@@ -1,10 +1,10 @@
 # Novvin — Documentación oficial del proyecto
 
-Esta es la entrada para desarrollo, operación y traspaso técnico. Actualización documental del 2 de diciembre de 2026.
+Esta es la entrada para desarrollo, operación y traspaso técnico. Actualización documental del 4 de diciembre de 2026.
 
 ## Estado vigente
 
-La candidata Android 9.2.12 (205) corrige el rechazo de una llamada dirigida a otra cuenta guardada. El informe incluye la actualización sobre 204 y los ensayos a 8, 10 y 12 solicitudes por segundo. [Entrega 321](321-rechazo-en-cuenta-guardada-y-entrega-205-2026-12-02.md) · [Estado por plataforma](00-contexto-y-estado.md) · [Revisión móvil 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) · [Última observación de Play](313-entrega-android-203-y-operacion-2026-12-01.md) · [Llamadas y publicaciones compartidas en Ubuntu](324-llamadas-en-dos-dispositivos-y-publicaciones-compartidas-2026-12-02.md)
+La candidata Android 9.2.13 (206) retira de la selección los mensajes cuya eliminación se confirmó. Se comprobó la actualización sobre la 205 y el recorrido en chat, grupo y comunidad. Ubuntu conserva las reacciones simultáneas y la ocultación individual. [Entrega 328](328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md) · [Mensajes y capacidad de Ubuntu](327-reacciones-ocultacion-y-version-api-2026-12-03.md) · [Estado por plataforma](00-contexto-y-estado.md) · [Revisión móvil 101](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) · [Consulta previa de Play Console](313-entrega-android-203-y-operacion-2026-12-01.md)
 
 ## Continuaciones y evidencia histórica
 
