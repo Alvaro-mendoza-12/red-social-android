@@ -1007,6 +1007,30 @@ async function runRevocationNoticeProbe({ apiUrl, realtimeCaptured }) {
     oldTokenStatus: oldTokenAfter.status, pass: changed.ok && Boolean(ownerChannel) && (ownerChannel.payload.sessionIds || []).length > 0 && oldTokenAfter.status === 401 }
 }
 
+// ---------------------------------------------------------------------------
+// Retired routes (Capy Battle, its app SSO and the experimental plan 105) must
+// not exist: every one answers 404 NOT_FOUND, with and without a token.
+// ---------------------------------------------------------------------------
+const RETIRED_ROUTES = [
+  ['GET', '/v1/games/capy-battle/time'], ['GET', '/v1/games/capy-battle/profile'], ['POST', '/v1/games/capy-battle/profile/link'],
+  ['POST', '/v1/games/capy-battle/cloud-save'], ['POST', '/v1/games/capy-battle/purchases/verify'], ['POST', '/v1/games/capy-battle/session/refresh'],
+  ['POST', '/v1/auth/app-sso/authorize'], ['POST', '/v1/auth/app-sso/approve'], ['POST', '/v1/auth/app-sso/token'],
+  ['GET', '/v1/auth/app-sso/status/00000000-0000-4000-8000-000000000000'],
+  ['GET', '/v1/data/messages/agreements/capabilities'], ['GET', '/v1/experimental/purpose'],
+]
+async function runRetiredRoutesProbe({ apiUrl, users }) {
+  const results = []
+  for (const [method, route] of RETIRED_ROUTES) {
+    for (const token of [null, users[0].token]) {
+      const headers = { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }
+      const res = await timedFetch(`${apiUrl}${route}`, { method, headers, ...(method === 'GET' ? {} : { body: '{}' }) })
+      results.push({ method, route, auth: Boolean(token), status: res.status, error: res.json?.error || null })
+    }
+  }
+  const present = results.filter((r) => !(r.status === 404 && r.error === 'NOT_FOUND'))
+  return { checked: results.length, present, pass: present.length === 0 }
+}
+
 async function runShareProbe({ apiUrl, users, chatIds }) {
   const owner = users[0]
   const recipient = users[1]
@@ -1249,6 +1273,10 @@ async function main() {
     }
 
     console.error(`[light] Seeded ${users.length} users / ${chatIds.length} chats. Free mem: ${freeMemMb()} MB. Running ramp waves...`)
+    if (process.env.NOVVIN_RETIRED_ROUTES_PROBE === '1') {
+      report.retiredRoutes = await runRetiredRoutesProbe({ apiUrl, users })
+      console.error('[light] retired routes: ' + JSON.stringify(report.retiredRoutes))
+    }
     if (process.env.NOVVIN_REVOCATION_PROBE === '1') {
       report.revocationNotice = await runRevocationNoticeProbe({ apiUrl, realtimeCaptured })
       console.error('[light] revocation notice: ' + JSON.stringify(report.revocationNotice))

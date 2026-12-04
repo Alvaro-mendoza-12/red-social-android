@@ -662,3 +662,12 @@ con `NOVVIN_REALTIME_CAPTURE=1`; resto del árbol `266d267a`):
 En ambos casos, el token anterior recibe 401. Las sondas de reacciones, del PATCH del remitente y
 de Compartir, y la carga ligera (c10: 112 frente a 114 req/s, sin fallos), no cambian. La
 activación corresponde a la ventana de producción del servidor Ubuntu.
+
+### Retirada de Capy Battle y del plan 105 (decisión del propietario, 4 de diciembre)
+El propietario decidió que el servidor sirva solo a la APK Novvin y a LeeContigo. Capy Battle,
+su SSO de aplicaciones y el plan 105 salen de la API, que se construye desde el commit estable
+`e99709cb`, que no los contiene. Ni Android ni la web los referencian. Sonda nueva
+`NOVVIN_RETIRED_ROUTES_PROBE`: sobre el árbol exacto `e99709cb`, las 12 rutas retiradas, con
+y sin token, responden 404 `NOT_FOUND` (24/24), y el resto de las sondas de contrato siguen
+correctas (recibo en `D:/Novvin-Entregas/evidencias/2026-12-04-deriva-api`). Las tablas de Capy
+y del plan 105 quedan en la base sin uso y no se borran.
