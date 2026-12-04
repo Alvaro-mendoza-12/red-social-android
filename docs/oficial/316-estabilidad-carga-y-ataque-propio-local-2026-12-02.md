@@ -608,7 +608,7 @@ Sonda `NOVVIN_SENDER_PATCH_PROBE` (API real):
 | `created_at` | 200 | 403 |
 | `content_type` y `media_url` | 200 | 403 |
 
-### PATCH genérico de autor en publicaciones (pendiente, defensa en profundidad)
+### PATCH genérico de autor en publicaciones (defensa en profundidad)
 
 Sonda `NOVVIN_AUTHORED_PATCH_PROBE` contra la API real, en `17190f9f`. Con
 `PATCH /rest/v1/posts?id=eq.<propia>`, el autor puede cambiar `user_name` y
@@ -619,5 +619,16 @@ editan y leen publicaciones por `/v1/data`, así que hoy no lo ve ningún client
 afectaría a cualquier lector REST, igual que ya se corrigió en los mensajes. Las tablas con
 la misma regla (`AUTHORED_TABLE_FIELDS`: `posts`, `videos`, `moments`, `live_streams`,
 `post_comments`, `video_comments`, `challenge_submissions` y otras) requieren una lista
-explícita de columnas editables antes de cerrarlo. No se ha cambiado: antes hay que
-inventariar qué clientes heredados siguen escribiendo en esas tablas por REST.
+explícita de columnas editables antes de cerrarlo.
+
+**Corrección.** Inventario de los PATCH REST que los clientes envían sobre filas propias:
+
+- Android heredado: `content` y `visibility` en publicaciones; `content` en comentarios;
+  `title`, `description`, `is_public` y `allow_clip_sharing` en vídeos.
+- Web: `title` y `description` en vídeos; `is_muted` en salas de voz.
+
+Ninguno envía nombre, avatar, adjuntos, fechas ni contadores. En las tablas de
+`AUTHORED_TABLE_FIELDS`, el PATCH rechaza ahora esas columnas reservadas al servidor
+(`AUTHORED_SERVER_FIELDS`, también en camelCase); esas ediciones y el `DELETE` siguen
+permitidos. Sonda real: editar `content` responde 200; nombre del autor, adjunto y fecha,
+403. Las sondas de reacciones, del PATCH del remitente y de Compartir no cambian.

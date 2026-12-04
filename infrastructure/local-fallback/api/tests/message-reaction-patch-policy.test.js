@@ -54,3 +54,32 @@ test('a sender can still edit, recall for everyone, hide for themselves and dele
   // Hiding for someone else is not hiding for oneself.
   assert.equal(await _test.authorizeMutation(memberPool, 'messages', identity, ownMessage, { deleted_by: [peer] }, 'patch'), false)
 })
+
+test('an author cannot rewrite the shown author, media, date or counters of an own post, video or comment', async () => {
+  const noQuery = { query() { throw Error('authored-row policy must not need the database') } }
+  const own = (extra) => ({ id: 'p1', user_id: actor, ...extra })
+  for (const [table, patch] of [
+    ['posts', { user_name: 'Cuenta Oficial' }],
+    ['posts', { user_profile_image: 'https://example.invalid/a.png' }],
+    ['posts', { media_url: 'https://example.invalid/x.png', media_type: 'image' }],
+    ['posts', { created_at: '2020-01-01T00:00:00.000Z' }],
+    ['posts', { content: 'texto', likesCount: 9999 }],
+    ['videos', { like_count: 9999 }],
+    ['videos', { thumbnail_url: 'https://example.invalid/t.png' }],
+    ['post_comments', { content: 'x', created_at: '2020-01-01T00:00:00.000Z' }],
+  ]) assert.equal(await _test.authorizeMutation(noQuery, table, identity, own(), patch, 'patch'), false, `${table} ${JSON.stringify(patch)}`)
+})
+
+test('the edits that clients send to their own posts, videos and comments are still allowed', async () => {
+  const noQuery = { query() { throw Error('authored-row policy must not need the database') } }
+  const own = { id: 'p1', user_id: actor }
+  for (const [table, patch] of [
+    ['posts', { content: 'editado' }],
+    ['posts', { visibility: 'friends' }],
+    ['videos', { title: 't', description: 'd', is_public: true, allow_clip_sharing: false }],
+    ['post_comments', { content: 'editado' }],
+  ]) assert.equal(await _test.authorizeMutation(noQuery, table, identity, own, patch, 'patch'), true, `${table} ${JSON.stringify(patch)}`)
+  assert.equal(await _test.authorizeMutation(noQuery, 'posts', identity, own, {}, 'delete'), true)
+  // Someone else's post stays out of reach as before.
+  assert.equal(await _test.authorizeMutation(noQuery, 'posts', identity, { id: 'p2', user_id: peer }, { content: 'x' }, 'patch'), false)
+})

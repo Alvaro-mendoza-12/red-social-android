@@ -1983,6 +1983,26 @@ function mutationChangesIdentity(row, patch, identity, tableName) {
   })
 }
 
+// Authored rows (posts, videos, comments, moments, live streams...) keep the
+// shown author name and avatar, the media, the creation date and every counter
+// from the create checks and server-side counting. The generic PATCH edits only
+// the text and settings of one's own row; otherwise REST readers would show a
+// forged author name, unscanned or external media, a backdated date or inflated
+// counters. No current or legacy client sends these columns.
+const AUTHORED_SERVER_FIELDS = new Set([
+  'user_name', 'user_profile_image', 'user_avatar', 'user_avatar_url', 'author_name', 'author_avatar',
+  'avatar_url', 'display_name', 'username', 'profile_image',
+  'media_url', 'media_urls', 'media_type', 'thumbnail_url', 'video_url', 'image_url', 'audio_url', 'file_url',
+  'hls_url', 'storage_path', 'created_at',
+  'like_count', 'likes_count', 'comment_count', 'comments_count', 'view_count', 'views_count', 'share_count',
+  'shares_count', 'reaction_count', 'reactions_count', 'total_reactions', 'total_viewers', 'viewer_count',
+  'vote_count', 'votes_count', 'score', 'is_featured', 'is_verified', 'moderation_status', 'moderated_at',
+  'moderated_by', 'reviewed_at', 'reviewed_by',
+])
+function patchWritesAuthoredServerFields(patch) {
+  return Object.keys(patch || {}).some((field) => AUTHORED_SERVER_FIELDS.has(field.replace(/[A-Z]/g, (letter) => '_' + letter.toLowerCase())))
+}
+
 // A sender may edit the text, recall the message for everyone or hide it for
 // themselves. Every other column was fixed by the send checks (media ownership
 // and antivirus scan, author, chat, date, reply and forward origin); rewriting
@@ -2141,7 +2161,10 @@ async function authorizeMutation(pool, tableName, identity, row, patch, action) 
     return action === 'delete' && identityOwnsRow(identity, row, ['profile_id', 'viewer_id'])
   }
   const actorField = AUTHORED_TABLE_FIELDS.get(tableName)
-  if (actorField) return identityOwnsRow(identity, row, [actorField])
+  if (actorField) {
+    if (action === 'patch' && patchWritesAuthoredServerFields(patch)) return false
+    return identityOwnsRow(identity, row, [actorField])
+  }
   const privateFields = PRIVATE_OWNER_FIELDS.get(tableName)
   if (privateFields) return identityOwnsRow(identity, row, privateFields)
   return false

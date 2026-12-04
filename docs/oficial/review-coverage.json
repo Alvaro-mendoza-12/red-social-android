@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-03T07:37:43.798663+00:00",
-  "baseCommit": "17190f9f1d2d10e0c2070daaf443af508402dbb1",
+  "generatedAtUtc": "2026-12-04T04:05:11.139420+00:00",
+  "baseCommit": "dbb654fedb589f7b78b0b9fcb65904beca930ff7",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -23489,7 +23489,7 @@
     {
       "file": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "59bf8e82ee0fd696b997722c0a3ba4a012f74fef",
+      "gitBlobId": "aabf4b5885fa9f503be04a7cb9666840b29abd15",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -26817,7 +26817,7 @@
     {
       "file": "infrastructure/local-fallback/api/src/postgrest-compat-routes.js",
       "phase": "server",
-      "gitBlobId": "8753b80d40c977ec38a1de2b664f723c8d4d37a9",
+      "gitBlobId": "3de1dd324a0bae1a27a07b4bd312d8eceb134a26",
       "reviewStatus": "partial",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
@@ -28187,7 +28187,7 @@
     {
       "file": "infrastructure/local-fallback/api/tests/message-reaction-patch-policy.test.js",
       "phase": "server",
-      "gitBlobId": "098192ef9c8df48a7e982b4ff0dbfc0a3c193c1f",
+      "gitBlobId": "5a5bd523b45824a24d8da66375c336dac98669fc",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
