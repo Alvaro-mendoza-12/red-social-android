@@ -1,0 +1,64 @@
+{
+  "version": "9.2.15",
+  "code": 208,
+  "builtCommit": "e0392e89776b8bfae4bcf2bdfe2f56dde7bfc0fb",
+  "base": "b610f92cc998d4442d67733043c5ac2fbea1a424",
+  "includes": [
+    "81b4c461",
+    "1f137081",
+    "521169d8"
+  ],
+  "verifiedInputs": 2192,
+  "targetSdk": 36,
+  "sameSigningCertificate": true,
+  "artifacts": {
+    "arm64Apk": {
+      "bytes": 87701550,
+      "sha256": "1d7901208790b39ae3d461c40da46aa0b40aae9ef0da252952f5a41f0f605143"
+    },
+    "universalApk": {
+      "bytes": 214031403,
+      "sha256": "71fd53401baf6ba926ed3c9f37f5875eca6e560bb7f9df2df51394a76f347b78"
+    },
+    "aab": {
+      "bytes": 125476447,
+      "sha256": "1eef714d6b50c21fa4493138462a1a45c9d9a92d2fa55f9073f69597cb4dc867"
+    }
+  },
+  "releaseUnitTests": {
+    "classes": 24,
+    "tests": 161,
+    "failures": 0
+  },
+  "upgrade": {
+    "from": 207,
+    "to": 208,
+    "sameAppUid": true,
+    "sameFirstInstallTime": true,
+    "sha256": "71fd53401baf6ba926ed3c9f37f5875eca6e560bb7f9df2df51394a76f347b78"
+  },
+  "coldStarts": [
+    {
+      "attempt": 1,
+      "status": "ok",
+      "totalMilliseconds": "3286"
+    },
+    {
+      "attempt": 2,
+      "status": "ok",
+      "totalMilliseconds": "1946"
+    },
+    {
+      "attempt": 3,
+      "status": "ok",
+      "totalMilliseconds": "1736"
+    }
+  ],
+  "processCrashes": 0,
+  "processANRs": 0,
+  "emulatorNote": "System UI (not Novvin) showed a not-responding dialog after the cold starts",
+  "notVerified": [
+    "QR pairing and web approval on a signed-in device",
+    "Google Play submission"
+  ]
+}
