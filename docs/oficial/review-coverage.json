@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T14:17:27.503549+00:00",
-  "baseCommit": "9822238195fc13f8864f5fb6bedc78e63ab922a2",
+  "generatedAtUtc": "2026-12-05T14:35:49.791262+00:00",
+  "baseCommit": "719c67bab044b4240bf31e6931727f70787a6966",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -5015,9 +5015,9 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "1670e94663493c1ba1f084d352fbafbe34234544",
+      "gitBlobId": "ff6932e14984926193e5f19f7ef1cdad4bbe5c81",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
+      "evidence": "Candidata 207: leídos solo defaultConfig (versión) y la configuración de firma y divisiones ABI",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
