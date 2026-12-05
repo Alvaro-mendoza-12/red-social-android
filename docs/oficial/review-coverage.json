@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T22:27:20.196062+00:00",
-  "baseCommit": "b8ba0c8718d9d1d36af9db5ab25ed2777f34be4e",
+  "generatedAtUtc": "2026-12-05T23:26:35.202593+00:00",
+  "baseCommit": "2a017e2c9d759957100caea2b309d21b88e2d8eb",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,28 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 2546,
-    "code-read": 1255,
-    "partial": 319
+    "pending": 2530,
+    "code-read": 1267,
+    "partial": 330
   },
   "countsByPhase": {
-    "android": {
-      "pending": 1203,
-      "partial": 155,
-      "code-read": 818
-    },
     "documentation": {
-      "pending": 41,
-      "code-read": 20,
+      "pending": 43,
+      "code-read": 19,
       "partial": 1
     },
-    "server": {
-      "pending": 710,
-      "code-read": 231,
-      "partial": 59
-    },
     "tooling-and-other": {
-      "code-read": 50,
+      "code-read": 54,
       "partial": 15,
       "pending": 125
     },
@@ -39,6 +29,16 @@
       "partial": 89,
       "pending": 467,
       "code-read": 136
+    },
+    "android": {
+      "pending": 1199,
+      "partial": 155,
+      "code-read": 824
+    },
+    "server": {
+      "pending": 696,
+      "code-read": 234,
+      "partial": 70
     }
   },
   "files": [
@@ -8639,9 +8639,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/HashtagRepository.kt",
       "phase": "android",
-      "gitBlobId": "8e72f5509399376e72b7cf9eebdad2ad316750da",
+      "gitBlobId": "273515c1a456019a807ec820a8fddcd0ca6c5007",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11111,14 +11111,18 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/live/ActiveLiveSessionBubble.kt",
       "phase": "android",
-      "gitBlobId": "cb142cb56dce3cdf208cf5eaa1f683d2361ed9a3",
-      "reviewStatus": "pending"
+      "gitBlobId": "cfd199a7019d5a1b9a834f4a26c6d6f464b5f902",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/live/ContainedLiveKitVideo.kt",
       "phase": "android",
       "gitBlobId": "1d38803d2bb976a9f14b3a53f8ba437ac2543e92",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/live/FigmaLiveHostScreen.kt",
@@ -11260,7 +11264,9 @@
       "file": "app/src/main/java/conectate/com/presentation/live/LiveGiftSheet.kt",
       "phase": "android",
       "gitBlobId": "704cc6b43608154469cebf12588c8ce4503b6cbb",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/live/LiveHostScreen.kt",
@@ -11400,7 +11406,9 @@
       "file": "app/src/main/java/conectate/com/presentation/live/LiveViewerOverlayLayout.kt",
       "phase": "android",
       "gitBlobId": "6d8445724d9184631b0de74fbf02b0781c1e63ff",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/live/LiveViewerScreen.kt",
@@ -14317,9 +14325,9 @@
     {
       "file": "app/src/main/java/conectate/com/util/CallMessageUi.kt",
       "phase": "android",
-      "gitBlobId": "387d2245d4376bd63b173aec068e83413141ae50",
+      "gitBlobId": "aab5e56c52cd7b767afe9d618379bffb48ef1e3d",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -17971,6 +17979,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "app/src/test/java/conectate/com/presentation/live/LiveBubbleOffsetTest.kt",
+      "phase": "android",
+      "gitBlobId": "41bf27f7929f0f5b3b1686721e8e1fa2169c8cb7",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/test/java/conectate/com/presentation/live/LiveChannelPointsAccountTest.kt",
       "phase": "android",
       "gitBlobId": "6eeab3375d921adbcaf59aeb9c3e1d92dc8d0150",
@@ -19469,6 +19485,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "app/src/test/java/conectate/com/util/CallMessageUiTest.kt",
+      "phase": "android",
+      "gitBlobId": "7beaafdf1afa7d45cd76f516bc087817b5b6d03a",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/test/java/conectate/com/util/CallTonePlayerTest.kt",
       "phase": "android",
       "gitBlobId": "58f4b5c8f06f7c141b15a9164b2cc921748ef43c",
@@ -19961,10 +19985,8 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "ff72cfff1ff4043e818d36b26785d3710b86321e",
-      "reviewStatus": "code-read",
-      "evidence": "Revisión del 5/12/2026: políticas de directos sin defectos; riesgo de sondeo por espectador documentado en 00-contexto-y-estado",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "d7d4d261354b9f9984cfe880dcb8536e9fefe05c",
+      "reviewStatus": "pending"
     },
     {
       "file": "docs/oficial/01-arquitectura.md",
@@ -20099,6 +20121,12 @@
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/344-destino-de-anuncios-validado-en-la-app-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "dcd1e94c36b534586a686f1a587522e572e4d050",
+      "reviewStatus": "pending"
     },
     {
       "file": "docs/oficial/README.md",
@@ -20557,8 +20585,10 @@
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-admin-hard-delete-e2e.js",
       "phase": "server",
-      "gitBlobId": "aa32359baa775a6f80020a9a7003775df9a15078",
-      "reviewStatus": "pending"
+      "gitBlobId": "45b6f756cef028582a237de47a428ae8f3033593",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-admin-panel-e2e.js",
@@ -20581,8 +20611,10 @@
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-auth-refresh-e2e.js",
       "phase": "server",
-      "gitBlobId": "c74821a4462efccfd4c13d6d4c275a2188002edf",
-      "reviewStatus": "pending"
+      "gitBlobId": "20aef84ee7064415c77947d7fd0cc3e042739162",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-billing-config.js",
@@ -20593,8 +20625,10 @@
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-birthday-notifications-e2e.js",
       "phase": "server",
-      "gitBlobId": "b764a59e878fe44b6c1d02233ce9ac21e00150d8",
-      "reviewStatus": "pending"
+      "gitBlobId": "b43225eac0f4ccfc45a1c000afe3a4202d7fcc94",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-bounded-read-load.js",
@@ -20631,8 +20665,10 @@
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-community-channels-e2e.js",
       "phase": "server",
-      "gitBlobId": "132d6b1c42eb04a7023715cc52cec62900b154b8",
-      "reviewStatus": "pending"
+      "gitBlobId": "184dfb97abfc7012a4db84c69bb7469a66ae0eef",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-community-music-processing.js",
@@ -20668,7 +20704,9 @@
       "file": "infrastructure/local-fallback/api/scripts/verify-gift-transaction-e2e.js",
       "phase": "server",
       "gitBlobId": "25e6623848aa96141d40ec4472b7cd9e167c24c9",
-      "reviewStatus": "pending"
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-google-play-rtdn-config.js",
@@ -20693,8 +20731,10 @@
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-live-collaboration-e2e.js",
       "phase": "server",
-      "gitBlobId": "55b4b613320ff6fa6bc28740d38bb3aece9435f8",
-      "reviewStatus": "pending"
+      "gitBlobId": "b0693e884a0b05b83a545c42fd5ae0ad444a5438",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-live-invitation-local.js",
@@ -20730,7 +20770,9 @@
       "file": "infrastructure/local-fallback/api/scripts/verify-message-insert-store.js",
       "phase": "server",
       "gitBlobId": "9e12b145e93c5693cd02f7da707edf6035e78bb5",
-      "reviewStatus": "pending"
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-message-markers-local.js",
@@ -20748,7 +20790,9 @@
       "file": "infrastructure/local-fallback/api/scripts/verify-messaging-media-privacy.js",
       "phase": "server",
       "gitBlobId": "477860ec5c100457405b6faba11424597d1b0278",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-messaging-read-paths.js",
@@ -20759,8 +20803,10 @@
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-migrated-password-security-e2e.js",
       "phase": "server",
-      "gitBlobId": "c79a4c2942113aedd718fd04c4b61e2d15cb2d96",
-      "reviewStatus": "pending"
+      "gitBlobId": "ad5f00558c8c09f466d690bfadf94ead2092a22f",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-moment-feed-timestamps.js",
@@ -20807,8 +20853,10 @@
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-password-reset-e2e.js",
       "phase": "server",
-      "gitBlobId": "da3fcc3303ca3dc0ce7aa26ff4f17f79be611c50",
-      "reviewStatus": "pending"
+      "gitBlobId": "aad1c494e69817fad0546253aef217baf7d03157",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-password-reset-mailbox.py",
@@ -20825,8 +20873,10 @@
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-poll-votes-local.js",
       "phase": "server",
-      "gitBlobId": "33f7bd2d4a6a95ba7bf7594ad4c2b0bc7318ca46",
-      "reviewStatus": "pending"
+      "gitBlobId": "121a2f7c8ecf82d03c4ed050e2b68a68869054bc",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-post-reactions-isolated.js",
@@ -20859,8 +20909,10 @@
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-registration-avatar-e2e.js",
       "phase": "server",
-      "gitBlobId": "29dc4e9d2889ac101ddca6e7b30f975745e92ee9",
-      "reviewStatus": "pending"
+      "gitBlobId": "68624e1a593ba9f5c50787017ca6e9088342834e",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-scheduled-message-read.js",
@@ -20908,7 +20960,9 @@
       "file": "infrastructure/local-fallback/api/scripts/verify-sticker-catalog-read.js",
       "phase": "server",
       "gitBlobId": "bd97039defbd80b3dc60531cbcdbfc406f83f5f4",
-      "reviewStatus": "pending"
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/scripts/verify-system-announcements-local.js",
@@ -20980,7 +21034,9 @@
       "file": "infrastructure/local-fallback/api/scripts/verify-web-device-revocation-e2e.js",
       "phase": "server",
       "gitBlobId": "841f49940a96a407280cfe6c64a535adb2ec088f",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/src/account-recovery-admin-queue.js",
@@ -27585,11 +27641,43 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "tools/loadtest/android-route-contract-exceptions.json",
+      "phase": "tooling-and-other",
+      "gitBlobId": "570966f92bbf38d57143e12cfce0409def8cea10",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "tools/loadtest/isolated-replica.mjs",
+      "phase": "tooling-and-other",
+      "gitBlobId": "3cb4511a8fe189a9b9a3c593a3d1a7c89949ed72",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "tools/loadtest/public-production-smoke.mjs",
       "phase": "tooling-and-other",
       "gitBlobId": "da74229d66c0d40cf93217105f36ec069bd31809",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "tools/loadtest/run-android-route-contract-check.mjs",
+      "phase": "tooling-and-other",
+      "gitBlobId": "462682108e0d4812b181fd87622b6d861fca8458",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "tools/loadtest/run-api-e2e-suite.mjs",
+      "phase": "tooling-and-other",
+      "gitBlobId": "d3360445df51cb5eecefc789943a3571e9306942",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

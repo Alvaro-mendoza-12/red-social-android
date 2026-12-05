@@ -77,10 +77,19 @@ async function cleanupFixture() {
 
 async function run() {
   let fixtureId = ''
+  let actorSessionId = ''
   try {
     const actor = await findAdminActor()
+    // Access tokens must name a live session (`sid`); a token without one is rejected.
+    const { rows: sessionRows } = await pool.query(
+      `INSERT INTO fallback_auth_sessions(user_id, refresh_token_hash, client, user_agent, expires_at)
+       VALUES ($1, $2, 'admin-hard-delete-smoke', 'internal-admin-hard-delete-smoke', NOW() + INTERVAL '5 minutes')
+       RETURNING id`,
+      [actor.id, crypto.createHash('sha256').update(crypto.randomBytes(48)).digest('hex')],
+    )
+    actorSessionId = sessionRows[0].id
     const actorToken = jwt.sign(
-      { email: actor.email, provider: 'local-fallback' },
+      { email: actor.email, provider: 'local-fallback', client: 'admin-hard-delete-smoke', sid: actorSessionId },
       jwtSecret,
       {
         subject: actor.id,
@@ -95,7 +104,7 @@ async function run() {
       body: JSON.stringify({
         email: fixtureEmail,
         password: fixturePassword,
-        displayName: 'Cuenta ficticia de borrado E2E',
+        displayName: 'Prueba de borrado',
       }),
     })
     if (!registration.response.ok) {
@@ -152,6 +161,12 @@ async function run() {
     }))
   } finally {
     await cleanupFixture()
+    if (actorSessionId) {
+      await pool.query(
+        `DELETE FROM fallback_auth_sessions WHERE id=$1::uuid AND client='admin-hard-delete-smoke'`,
+        [actorSessionId],
+      ).catch(() => {})
+    }
     await pool.end()
   }
 }

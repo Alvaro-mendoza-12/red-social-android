@@ -78,7 +78,7 @@ async function cleanup(ids) {
 async function run() {
   const ids = []
   try {
-    const birthdayUser = await register(birthdayEmail, 'Cumpleañera de prueba')
+    const birthdayUser = await register(birthdayEmail, 'Cumpleañera prueba')
     const friendUser = await register(friendEmail, 'Amistad de prueba')
     ids.push(birthdayUser.id, friendUser.id)
 

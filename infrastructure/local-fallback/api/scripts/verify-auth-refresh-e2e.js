@@ -41,7 +41,7 @@ async function run() {
       body: JSON.stringify({
         email: fixtureEmail,
         password: fixturePassword,
-        displayName: 'Cuenta ficticia de renovación',
+        displayName: 'Prueba renovación',
       }),
     })
     if (!registration.response.ok) {

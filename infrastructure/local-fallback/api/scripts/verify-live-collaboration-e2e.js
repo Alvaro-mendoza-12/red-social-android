@@ -55,8 +55,8 @@ async function run() {
   const userIds = []
   let liveId = ''
   try {
-    const host = await register(hostEmail, 'Host Collaboration E2E')
-    const guest = await register(guestEmail, 'Guest Collaboration E2E')
+    const host = await register(hostEmail, 'Host colaboración')
+    const guest = await register(guestEmail, 'Invitada colabora')
     userIds.push(host.id, guest.id)
 
     const capabilities = await jsonRequest('/v1/data/live/capabilities', { token: host.token })

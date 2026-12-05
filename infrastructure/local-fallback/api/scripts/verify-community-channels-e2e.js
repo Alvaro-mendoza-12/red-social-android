@@ -73,8 +73,8 @@ async function cleanup() {
 
 async function run() {
   try {
-    const owner = await register(ownerEmail, 'Propietario de canales')
-    const moderator = await register(moderatorEmail, 'Moderador de canales')
+    const owner = await register(ownerEmail, 'Dueño de canales')
+    const moderator = await register(moderatorEmail, 'Moderador canales')
     const created = await jsonRequest('/v1/data/messages/communities', {
       method: 'POST',
       headers: { authorization: `Bearer ${owner.token}` },

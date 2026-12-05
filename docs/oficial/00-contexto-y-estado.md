@@ -56,6 +56,20 @@ versiones.
 No se han ejecutado pruebas de carga ni de ataque contra producción, por decisión del
 propietario: se hacen sobre la réplica.
 
+## Contrato entre la app y el servidor (5 de diciembre)
+
+Detalle en el [informe 345](345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md).
+
+- **Rutas:** las 539 llamadas HTTP distintas de la app Android tienen ruta en la API. 23 están
+  revisadas a mano: ramas heredadas que no se ejecutan con Ubuntu, constantes y rutas
+  registradas desde listas. Se comprueba con `tools/loadtest/run-android-route-contract-check.mjs`.
+- **Tiempo real:** los 30 eventos que envía la app y los 54 que escucha existen en la
+  señalización y en la pasarela.
+- **Pruebas de punta a punta:** 34 de 34 guiones de la API aprueban sobre una réplica con la
+  misma base, rol restringido y operaciones SQL que producción, más el servicio de IA. Se
+  ejecutan con `tools/loadtest/run-api-e2e-suite.mjs`. Los guiones que dependen de Google Play,
+  SMTP, LiveKit, ffmpeg o de un entorno con nombre fijo no se ejecutan, cada uno con su motivo.
+
 ## Riesgos de escalabilidad conocidos
 
 - **Directos: sondeo por espectador.** `pollLiveCollaboration`
@@ -98,6 +112,13 @@ La revisión integral sigue abierta y ninguna prueba aprobada cierra los módulo
   - hashtags con tildes;
   - «No me interesa» con más de 50 reglas;
   - retirada de código muerto.
+- **Anuncios:** el destino se valida en la app antes de subir imágenes
+  ([344](344-destino-de-anuncios-validado-en-la-app-2026-12-05.md)).
+- **Contrato app-servidor** ([345](345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md)):
+  - la burbuja del directo ya no se pierde fuera de la pantalla;
+  - las duraciones de llamada importadas se muestran bien;
+  - se retiran consultas de hashtags que llamaban a funciones inexistentes.
+- Las correcciones de 344 y 345 irán en la siguiente candidata; la 208 no las contiene.
 
 ## Reglas de trabajo vigentes
 

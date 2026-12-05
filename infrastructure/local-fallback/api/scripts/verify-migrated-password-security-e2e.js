@@ -57,7 +57,7 @@ async function run() {
       body: JSON.stringify({
         email: fixtureEmail,
         password: fixturePassword,
-        displayName: 'Cuenta ficticia de seguridad de contraseña',
+        displayName: 'Prueba contraseña',
       }),
     })
     if (!registration.response.ok) {
@@ -83,7 +83,7 @@ async function run() {
         password: 'This-password-must-not-authorize-migration',
       }),
     })
-    if (rejectedLogin.response.status !== 401 || rejectedLogin.body?.error !== 'INVALID_PASSWORD') {
+    if (rejectedLogin.response.status !== 401 || rejectedLogin.body?.error !== 'INVALID_CREDENTIALS') {
       throw new Error(
         `Migrated account accepted an unverified password: ${rejectedLogin.response.status} ${JSON.stringify(rejectedLogin.body)}`,
       )

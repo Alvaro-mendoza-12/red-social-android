@@ -81,5 +81,5 @@ module.exports = { verifyPollVotes }
 if (require.main === module) {
   verifyPollVotes(require('../src/postgrest-compat-routes')._test)
     .then(result => console.log(JSON.stringify({ ...result, cleanup_verified: true })))
-    .catch(error => { console.error('POLL_QA_FAILED', error.code || error.name); process.exitCode = 1 })
+    .catch(error => { console.error('POLL_QA_FAILED', error.code || error.name, String(error.message || '').slice(0, 200)); process.exitCode = 1 })
 }

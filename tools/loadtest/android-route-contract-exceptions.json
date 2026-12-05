@@ -1,0 +1,29 @@
+{
+  "reviewedOn": "2026-12-05",
+  "note": "Android calls with no API route, reviewed by hand. run-android-route-contract-check.mjs fails on any unmatched call not listed here and reports entries that no longer match as stale.",
+  "exceptions": [
+    { "method": "ANY", "route": "/rest/v1/:p", "reason": "Generic table helper (CollectionMessageReceiptRemoteStore.restUrl). Its callers use group_messages and community_messages, both supported by the compatibility layer." },
+    { "method": "GET", "route": "/rest/v1/:p", "reason": "MultiAccountInboxRepository reads group_members or community_members, both supported." },
+    { "method": "PATCH", "route": "/rest/v1/:p", "reason": "CollectionMessageEngagementStore patches group_messages or community_messages, both supported." },
+    { "method": "POST", "route": "/rest/v1/:p", "reason": "CollectionPollMessageRemoteStore inserts into group_messages or community_messages, both supported." },
+    { "method": "ANY", "route": "/rest/v1/rpc/:p", "reason": "Generic RPC helper. Its receipt functions (secure_get/mark_*_message_receipts, delivered, read) are all supported." },
+    { "method": "POST", "route": "/rest/v1/rpc/:p", "reason": "Chat folder creation tries secure_create_chat_folder and secure_create_folder; both answer PGRST202 and the repository falls back to inserting into chat_folders, which is supported." },
+    { "method": "POST", "route": "/rest/v1/moment_reactions", "reason": "Legacy Supabase branch of MomentRepository.setMomentLiked. It runs only without the Ubuntu backend; with it the app uses /v1/data/moments/:id/reaction." },
+    { "method": "DELETE", "route": "/rest/v1/moment_reactions", "reason": "Legacy Supabase branch of MomentRepository.setMomentLiked; unreachable with the Ubuntu backend." },
+    { "method": "GET", "route": "/rest/v1/rpc/get_challenge_submissions_voted", "reason": "Legacy Supabase branch of ChallengeRepository.getSubmissions; with the Ubuntu backend the app uses loadChallengeSubmissions." },
+    { "method": "ANY", "route": "/storage/v1/object", "reason": "URL prefix constant in StorageReadPolicy, used to recognise storage URLs; not a request." },
+    { "method": "ANY", "route": "/storage/v1/object/public", "reason": "URL prefix constant in ProfileMediaSync; not a request." },
+    { "method": "ANY", "route": "/storage/v1/object/sign", "reason": "URL prefix constant in StorageReadPolicy; not a request." },
+    { "method": "ANY", "route": "/v1/object/public", "reason": "Prefix test in UbuntuStorageUrl ('storage/v1/object/public/'); not a request." },
+    { "method": "ANY", "route": "/v1/object/sign/:p", "reason": "Path built by StorageService and later prefixed with the storage origin; served under /storage/v1/object/sign." },
+    { "method": "POST", "route": "/v1/data/admin/account-recovery/cases/:p/:p", "reason": "The second placeholder is the action (review, contact-code, issue-code, reject); server.js registers each one." },
+    { "method": "POST", "route": "/v1/data/messages/:p/:p/invites", "reason": "Collection membership routes are registered from a path list (collection-membership-policy.js) for groups and communities." },
+    { "method": "POST", "route": "/v1/data/messages/:p/:p/invites/revoke", "reason": "Registered from the path list in collection-membership-policy.js." },
+    { "method": "POST", "route": "/v1/data/messages/:p/:p/join", "reason": "Registered from the path list in collection-membership-policy.js." },
+    { "method": "POST", "route": "/v1/data/messages/:p/:p/join-invite", "reason": "Registered from the path list in collection-membership-policy.js." },
+    { "method": "POST", "route": "/v1/data/messages/:p/:p/leave", "reason": "Registered from the path list in collection-membership-policy.js." },
+    { "method": "PATCH", "route": "/v1/data/messages/:p/:p/membership-policy", "reason": "Registered from the path list in collection-membership-policy.js." },
+    { "method": "ANY", "route": "/v1/data/playmatch/board-games", "reason": "Prefix; PlayMatchApiClient appends the board-game path, served by board-games/routes.js." },
+    { "method": "PUT", "route": "/v1/data/profiles/:p/music/:p", "reason": "The second placeholder is 'reactions' or 'presentation'; profile-music-routes.js builds both from a base path variable." }
+  ]
+}

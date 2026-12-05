@@ -73,7 +73,7 @@ async function run() {
       body: JSON.stringify({
         email: fixtureEmail,
         password: firstPassword,
-        displayName: 'Cuenta ficticia de recuperación de contraseña',
+        displayName: 'Prueba recuperación',
       }),
     })
     if (!registration.response.ok) {

@@ -51,9 +51,9 @@ async function run() {
       method: 'POST',
       body: JSON.stringify({ email: missingEmail, password: fixturePassword }),
     })
-    if (missingLogin.response.status !== 404 || missingLogin.body?.error !== 'ACCOUNT_NOT_FOUND') {
+    if (missingLogin.response.status !== 401 || missingLogin.body?.error !== 'INVALID_CREDENTIALS' || missingLogin.body?.accessToken) {
       throw new Error(
-        `Missing account was not identified: ${missingLogin.response.status} ${JSON.stringify(missingLogin.body)}`,
+        `Unknown account was not answered with the generic credentials error: ${missingLogin.response.status} ${JSON.stringify(missingLogin.body)}`,
       )
     }
 
@@ -62,7 +62,7 @@ async function run() {
       body: JSON.stringify({
         email: fixtureEmail,
         password: fixturePassword,
-        displayName: 'Cuenta ficticia con foto',
+        displayName: 'Prueba con foto',
       }),
     })
     if (!registration.response.ok) {
@@ -77,7 +77,7 @@ async function run() {
       method: 'POST',
       body: JSON.stringify({ email: fixtureEmail, password: `${fixturePassword}-wrong` }),
     })
-    if (wrongPassword.response.status !== 401 || wrongPassword.body?.error !== 'INVALID_PASSWORD') {
+    if (wrongPassword.response.status !== 401 || wrongPassword.body?.error !== 'INVALID_CREDENTIALS') {
       throw new Error(
         `Wrong password was not identified: ${wrongPassword.response.status} ${JSON.stringify(wrongPassword.body)}`,
       )

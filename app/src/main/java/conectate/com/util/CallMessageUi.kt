@@ -29,6 +29,8 @@ fun buildCallEventPreview(contentType: String, rawContent: String): String? {
     }
 }
 
+private val DURATION_LABEL = Regex("duraci[oó]n", RegexOption.IGNORE_CASE)
+
 fun buildCallMessageUiModel(contentType: String, rawContent: String): CallMessageUiModel? {
     if (!contentType.trim().equals("call", ignoreCase = true)) return null
 
@@ -61,8 +63,9 @@ fun buildCallMessageUiModel(contentType: String, rawContent: String): CallMessag
             tone = CallMessageTone.CANCELLED
         )
         normalized.contains("duración") || normalized.contains("duracion") -> {
-            val durationRaw = content
-                .substringAfter("duración", missingDelimiterValue = content.substringAfter("duracion", ""))
+            // Case-insensitive: imported history writes "Duración: 01:05", which used to be shown raw.
+            val label = DURATION_LABEL.find(content)
+            val durationRaw = (if (label == null) "" else content.substring(label.range.last + 1))
                 .trim()
                 .trimStart('•', ':', '-', ' ')
             var subtitle = normalizeCallDurationLabel(durationRaw.ifBlank { content })

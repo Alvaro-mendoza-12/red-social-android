@@ -24,11 +24,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -36,6 +41,23 @@ import androidx.compose.ui.unit.dp
 import conectate.com.data.model.ActiveLiveSession
 import conectate.com.presentation.components.CircularProfileImage
 import kotlin.math.roundToInt
+
+/**
+ * Keeps the whole bubble inside the window. [restingPosition] is where the bubble sits with no
+ * drag offset; dragging it past an edge used to leave it off screen with no way to reopen or
+ * close the live session from it.
+ */
+internal fun clampedLiveBubbleOffset(
+    proposed: IntOffset,
+    restingPosition: IntOffset,
+    bubbleSize: IntSize,
+    windowSize: IntSize,
+): IntOffset {
+    if (bubbleSize.width <= 0 || bubbleSize.height <= 0 || windowSize.width <= 0 || windowSize.height <= 0) return proposed
+    val maxX = (windowSize.width - bubbleSize.width - restingPosition.x).coerceAtLeast(-restingPosition.x)
+    val maxY = (windowSize.height - bubbleSize.height - restingPosition.y).coerceAtLeast(-restingPosition.y)
+    return IntOffset(proposed.x.coerceIn(-restingPosition.x, maxX), proposed.y.coerceIn(-restingPosition.y, maxY))
+}
 
 @Composable
 fun ActiveLiveSessionBubble(
@@ -45,17 +67,31 @@ fun ActiveLiveSessionBubble(
     modifier: Modifier = Modifier
 ) {
     var offset by remember(session.stream.id) { mutableStateOf(IntOffset.Zero) }
+    var restingPosition by remember(session.stream.id) { mutableStateOf(IntOffset.Zero) }
+    var bubbleSize by remember(session.stream.id) { mutableStateOf(IntSize.Zero) }
+    // Read inside the drag callback, which outlives recompositions such as a rotation.
+    val windowSize by rememberUpdatedState(LocalWindowInfo.current.containerSize)
 
     Surface(
         modifier = modifier
             .widthIn(max = 260.dp)
             .offset { offset }
+            .onGloballyPositioned { coordinates ->
+                val position = coordinates.positionInWindow()
+                restingPosition = IntOffset(position.x.roundToInt() - offset.x, position.y.roundToInt() - offset.y)
+                bubbleSize = coordinates.size
+            }
             .pointerInput(session.stream.id) {
                 detectDragGestures { change, dragAmount ->
                     change.consume()
-                    offset = IntOffset(
-                        x = offset.x + dragAmount.x.roundToInt(),
-                        y = offset.y + dragAmount.y.roundToInt()
+                    offset = clampedLiveBubbleOffset(
+                        proposed = IntOffset(
+                            x = offset.x + dragAmount.x.roundToInt(),
+                            y = offset.y + dragAmount.y.roundToInt()
+                        ),
+                        restingPosition = restingPosition,
+                        bubbleSize = bubbleSize,
+                        windowSize = windowSize,
                     )
                 }
             },
