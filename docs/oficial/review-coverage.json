@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T19:53:46.357497+00:00",
-  "baseCommit": "e7399c4dc38ee57ea175c5378113c7cbe17d92ab",
+  "generatedAtUtc": "2026-12-05T19:54:53.188517+00:00",
+  "baseCommit": "891fcc6fda68d52811ea3c71b60feb35de8b16f5",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -4895,9 +4895,9 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "ff6932e14984926193e5f19f7ef1cdad4bbe5c81",
+      "gitBlobId": "49959b5d845867aad4851b5a4dc1e55ee54516fd",
       "reviewStatus": "partial",
-      "evidence": "Candidata 207: leídos solo defaultConfig (versión) y la configuración de firma y divisiones ABI",
+      "evidence": "Candidata 208: leídos solo defaultConfig (versión) y la configuración de firma y divisiones ABI",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
