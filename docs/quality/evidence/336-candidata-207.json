@@ -1,0 +1,67 @@
+{
+  "version": "9.2.14",
+  "code": 207,
+  "builtCommit": "b610f92cc998d4442d67733043c5ac2fbea1a424",
+  "base": "e11dff4d1dc642a5485e4c2ac4200b56262eb85a",
+  "includes": [
+    "f73fef9d",
+    "98222381"
+  ],
+  "verifiedInputs": 2191,
+  "targetSdk": 36,
+  "sameSigningCertificate": true,
+  "artifacts": {
+    "arm64Apk": {
+      "bytes": 87701546,
+      "sha256": "33deec69c781ba04c137edd58faa29b2f5c936372ffc55d0cf5c01097aff48ce"
+    },
+    "universalApk": {
+      "bytes": 214031399,
+      "sha256": "2cba9f2d34bce03db703c6826f63d11a034fa95e077c87be9c01384b36905d06"
+    },
+    "aab": {
+      "bytes": 125481538,
+      "sha256": "1985c0c75a8c8c8b54fcb3536874c5c0e0b1a40db947859678073e9e1135ae86"
+    }
+  },
+  "releaseUnitTests": {
+    "suites": [
+      "conectate.com.presentation.auth.*",
+      "conectate.com.presentation.posts.PostCommentWindowTest"
+    ],
+    "classes": 16,
+    "tests": 131,
+    "failures": 0
+  },
+  "upgrade": {
+    "from": 206,
+    "to": 207,
+    "sameAppUid": true,
+    "sameFirstInstallTime": true,
+    "sha256": "2cba9f2d34bce03db703c6826f63d11a034fa95e077c87be9c01384b36905d06"
+  },
+  "coldStarts": [
+    {
+      "attempt": 1,
+      "status": "ok",
+      "totalMilliseconds": "1759"
+    },
+    {
+      "attempt": 2,
+      "status": "ok",
+      "totalMilliseconds": "877"
+    },
+    {
+      "attempt": 3,
+      "status": "ok",
+      "totalMilliseconds": "810"
+    }
+  ],
+  "processCrashes": 0,
+  "processANRs": 0,
+  "notVerified": [
+    "QR pairing on a signed-in device",
+    "compact comments on the signed release build",
+    "Google Play submission"
+  ]
+}

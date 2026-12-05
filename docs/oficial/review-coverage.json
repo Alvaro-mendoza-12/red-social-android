@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T14:35:49.791262+00:00",
-  "baseCommit": "719c67bab044b4240bf31e6931727f70787a6966",
+  "generatedAtUtc": "2026-12-05T15:19:45.347147+00:00",
+  "baseCommit": "b610f92cc998d4442d67733043c5ac2fbea1a424",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,7 +10,7 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3418,
+    "pending": 3420,
     "code-read": 1201,
     "partial": 355
   },
@@ -21,7 +21,7 @@
       "code-read": 676
     },
     "documentation": {
-      "pending": 767,
+      "pending": 769,
       "code-read": 107,
       "partial": 36
     },
@@ -23681,6 +23681,12 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "docs/oficial/336-candidata-207-comentarios-y-qr-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "d4e7a1f959d2f854f2ba4f08521de51931940854",
+      "reviewStatus": "pending"
+    },
+    {
       "file": "docs/oficial/34-cadencia-live-salas-2026-10-01.md",
       "phase": "documentation",
       "gitBlobId": "a324e8a3176430d8bdd0ff986b794838116e690a",
@@ -25243,6 +25249,12 @@
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/quality/evidence/336-candidata-207.json",
+      "phase": "documentation",
+      "gitBlobId": "0e8b1684b6ac7295fd7788b36f20e0e120cff6af",
+      "reviewStatus": "pending"
     },
     {
       "file": "docs/research/COMPETITIVE_BENCHMARK.md",
