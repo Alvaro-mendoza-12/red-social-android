@@ -256,7 +256,8 @@ jobs:
           for script in $(node -p "Object.keys(require('./package.json').scripts).filter(name => name.startsWith('test:')).join(' ')"); do
             npm run "$script"
           done
-          npm audit --omit=dev --audit-level=low
+          # Same threshold as npm audit; only reviewed, expiring exceptions in tools/ci/npm-audit-exceptions.json pass.
+          node "$GITHUB_WORKSPACE/tools/ci/npm-audit-gate.mjs" --level=low --omit-dev
 
   client-and-realtime-contracts:
     runs-on: ubuntu-latest

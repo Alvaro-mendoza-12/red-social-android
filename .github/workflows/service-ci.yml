@@ -55,7 +55,8 @@ jobs:
         run: npm test
       - name: Audit direct and transitive dependencies
         working-directory: ${{ matrix.directory }}
-        run: npm audit --audit-level=moderate
+        # Same threshold as npm audit; only reviewed, expiring exceptions in tools/ci/npm-audit-exceptions.json pass.
+        run: node "$GITHUB_WORKSPACE/tools/ci/npm-audit-gate.mjs" --level=moderate
 
   points-idempotency:
     name: Channel point redemption transactions
@@ -131,4 +132,5 @@ jobs:
       - name: Public SEO, privacy boundaries, media and socket regressions
         run: npm run test:node
       - name: Audit direct and transitive dependencies
-        run: npm audit --audit-level=moderate
+        # Same threshold as npm audit; only reviewed, expiring exceptions in tools/ci/npm-audit-exceptions.json pass.
+        run: node "$GITHUB_WORKSPACE/tools/ci/npm-audit-gate.mjs" --level=moderate

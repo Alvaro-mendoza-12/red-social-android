@@ -1,0 +1,19 @@
+{
+  "$comment": "Reviewed npm audit exceptions used by tools/ci/npm-audit-gate.mjs. Each one names the packages that may carry the advisory and expires; review it again before that date.",
+  "exceptions": [
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "summary": "Glob: absolute `ignore` pattern silently bypassed when root/cwd path contains braces (patched only in glob 14.0.6+).",
+      "reviewed": "2026-12-05",
+      "expires": "2027-01-31",
+      "reason": "No patched release exists for the glob 7 and 10 lines that these dependencies require, and forcing glob 14 breaks their API. In the API, glob arrives through exceljs (archiver, archiver-utils, zip-stream, unzipper, fstream, rimraf 2), used only to write survey XLSX exports by appending in-memory buffers, and through firebase-admin (google-gax, rimraf 5); none of these calls glob with caller-controlled absolute ignore patterns. In the web it arrives only through the Jest development toolchain, which never ships. Remove this exception when exceljs, google-gax and jest depend on a patched glob.",
+      "allowedPackages": [
+        "glob", "archiver", "archiver-utils", "zip-stream", "exceljs", "rimraf", "unzipper", "fstream", "readdir-glob",
+        "jest", "@jest/core", "@jest/expect", "@jest/globals", "@jest/reporters", "@jest/transform", "babel-jest",
+        "babel-plugin-istanbul", "create-jest", "jest-circus", "jest-cli", "jest-config", "jest-resolve-dependencies",
+        "jest-runner", "jest-runtime", "jest-snapshot", "test-exclude"
+      ]
+    }
+  ]
+}

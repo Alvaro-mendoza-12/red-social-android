@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T13:59:28.447464+00:00",
-  "baseCommit": "f73fef9d35caa07c1718098013aea9e234a98051",
+  "generatedAtUtc": "2026-12-05T14:17:27.503549+00:00",
+  "baseCommit": "9822238195fc13f8864f5fb6bedc78e63ab922a2",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,8 +10,8 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3417,
-    "code-read": 1199,
+    "pending": 3418,
+    "code-read": 1201,
     "partial": 355
   },
   "countsByPhase": {
@@ -21,7 +21,7 @@
       "code-read": 676
     },
     "documentation": {
-      "pending": 766,
+      "pending": 767,
       "code-read": 107,
       "partial": 36
     },
@@ -31,7 +31,7 @@
       "code-read": 231
     },
     "tooling-and-other": {
-      "code-read": 49,
+      "code-read": 51,
       "partial": 13,
       "pending": 133
     },
@@ -91,9 +91,9 @@
     {
       "file": ".github/workflows/android-ci.yml",
       "phase": "tooling-and-other",
-      "gitBlobId": "a48be4f0aa597fce85ae4e25c008fc54d3510762",
+      "gitBlobId": "ceff8791a646df4bdd819bd0a10e80195d987915",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/322-descarga-verificada-de-robolectric-en-ci-2026-12-02.md",
+      "evidence": "docs/oficial/335-excepcion-revisada-glob-en-ci-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -119,9 +119,9 @@
     {
       "file": ".github/workflows/service-ci.yml",
       "phase": "tooling-and-other",
-      "gitBlobId": "202d0dcc999e44d0b9034ed9b5f46a163f3f6d13",
+      "gitBlobId": "36236ea31932d05e007c7830f61914a15d84d171",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/228-pruebas-condicionales-de-postgresql-redis-y-medios-2026-11-20.md",
+      "evidence": "docs/oficial/335-excepcion-revisada-glob-en-ci-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23675,6 +23675,12 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/335-excepcion-revisada-glob-en-ci-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "dbabae1372045181c594ccf5d91f0d468697c0cd",
+      "reviewStatus": "pending"
+    },
+    {
       "file": "docs/oficial/34-cadencia-live-salas-2026-10-01.md",
       "phase": "documentation",
       "gitBlobId": "a324e8a3176430d8bdd0ff986b794838116e690a",
@@ -32611,6 +32617,22 @@
       "phase": "tooling-and-other",
       "gitBlobId": "925bef3917a523bf20c1614f49d107ba2abb3533",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "tools/ci/npm-audit-exceptions.json",
+      "phase": "tooling-and-other",
+      "gitBlobId": "e389e6e1ff2d45db32c4896cbb9a29d790614ff1",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/335-excepcion-revisada-glob-en-ci-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "tools/ci/npm-audit-gate.mjs",
+      "phase": "tooling-and-other",
+      "gitBlobId": "cf0797e8a4fc4d497a7c7f0ae7d07e4d50c7fb5d",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/335-excepcion-revisada-glob-en-ci-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "tools/configure_android_media_origin.py",
