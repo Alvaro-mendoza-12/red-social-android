@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T17:03:53.281067+00:00",
-  "baseCommit": "d70f0c25d7fa13bcffaa277bb30983865a654046",
+  "generatedAtUtc": "2026-12-05T17:29:01.352701+00:00",
+  "baseCommit": "81b4c461e10b4b5037e5a8b778f13ea5e3de7835",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3406,
-    "code-read": 1219,
+    "pending": 3378,
+    "code-read": 1249,
     "partial": 353
   },
   "countsByPhase": {
     "android": {
-      "pending": 1327,
+      "pending": 1298,
       "partial": 155,
-      "code-read": 694
+      "code-read": 724
     },
     "documentation": {
-      "pending": 770,
+      "pending": 771,
       "code-read": 107,
       "partial": 36
     },
@@ -8508,7 +8508,9 @@
       "file": "app/src/main/java/conectate/com/data/repository/BadgeRepository.kt",
       "phase": "android",
       "gitBlobId": "d9da1219652ae9e4f10ea833a0ad03222b367682",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/CallCollisionPolicy.kt",
@@ -8530,19 +8532,25 @@
       "file": "app/src/main/java/conectate/com/data/repository/CallEndSignalTargets.kt",
       "phase": "android",
       "gitBlobId": "2e696c5c428515f1000a31e3f7f120ecd4f1d48c",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/CallHistoryAccountStorage.kt",
       "phase": "android",
       "gitBlobId": "4ee7011f17e5648f3d9385dfbcae1b5b9ace0754",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/CallHistoryRepository.kt",
       "phase": "android",
       "gitBlobId": "e634d47a484cecfe41345f87e6e85ad2184d3ca0",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/CallMediaSessionPolicy.kt",
@@ -8572,13 +8580,17 @@
       "file": "app/src/main/java/conectate/com/data/repository/CallSetupTiming.kt",
       "phase": "android",
       "gitBlobId": "59e5bdbf2c80440e93d8cd9be5dd0b35b80d66aa",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/CallSignalingTransportPlan.kt",
       "phase": "android",
       "gitBlobId": "f35181f3929b9b602cdf9e41674d2053ff2efd7e",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/ChallengeRepository.kt",
@@ -8600,7 +8612,9 @@
       "file": "app/src/main/java/conectate/com/data/repository/CollectionMembershipRepository.kt",
       "phase": "android",
       "gitBlobId": "ffd3fc24ba5298aaf97333247c2933a23f3470d6",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/CommunityRepository.kt",
@@ -8614,19 +8628,25 @@
       "file": "app/src/main/java/conectate/com/data/repository/ConversationPreviewOrdering.kt",
       "phase": "android",
       "gitBlobId": "309c797a19f419a582c96e4a5320ab7f06b42236",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/ConversationRepository.kt",
       "phase": "android",
       "gitBlobId": "cfafa26feafb9f5376427fa6822ace07a4b5011e",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/CreatorAnalyticsRepository.kt",
       "phase": "android",
       "gitBlobId": "393093b1aa78a8d5fb0100895df674460221a7a3",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/CreatorPayoutRepository.kt",
@@ -8648,13 +8668,17 @@
       "file": "app/src/main/java/conectate/com/data/repository/DeviceTokenRepository.kt",
       "phase": "android",
       "gitBlobId": "5998a6dc83f94f9f6ab77abff48587ab2c766d6d",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/FollowRepository.kt",
       "phase": "android",
       "gitBlobId": "6476f166998d8e000da5702a797887ebed576c2c",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/FriendMutationPolicy.kt",
@@ -8684,7 +8708,9 @@
       "file": "app/src/main/java/conectate/com/data/repository/GlobalPostPage.kt",
       "phase": "android",
       "gitBlobId": "5d9beaf09fd429e550c0a3c49797bdd864771ccc",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/GroupRepository.kt",
@@ -8750,25 +8776,33 @@
       "file": "app/src/main/java/conectate/com/data/repository/LiveGiftEventStore.kt",
       "phase": "android",
       "gitBlobId": "680d30f26ce445a5d48a0782f80b456f079914b9",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/LiveGuestCaptureProfile.kt",
       "phase": "android",
       "gitBlobId": "bd5a19686dd1b7eb58cafd7cf47e2c5cd9895409",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/LiveGuestMediaStartCoordinator.kt",
       "phase": "android",
       "gitBlobId": "346d52a04f47238fd8608bd951283882a7eb2753",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/LiveGuestRequestError.kt",
       "phase": "android",
       "gitBlobId": "e3fbd6e8a34370d2dd86998de30861e2267989a1",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/LiveInvitationUpdates.kt",
@@ -8822,13 +8856,17 @@
       "file": "app/src/main/java/conectate/com/data/repository/LiveSocketStartup.kt",
       "phase": "android",
       "gitBlobId": "cbedb37cddf7002ad937d34c555ca55a130609b1",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/LiveStartupPolicy.kt",
       "phase": "android",
       "gitBlobId": "5060407003dee36199e293f4091d04e197599e1a",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/LocalInboxRepository.kt",
@@ -8850,7 +8888,9 @@
       "file": "app/src/main/java/conectate/com/data/repository/MomentDeletionRollback.kt",
       "phase": "android",
       "gitBlobId": "80411184b82e3166396997762951db69af1f90bc",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/MomentHighlightRepository.kt",
@@ -8980,19 +9020,25 @@
       "file": "app/src/main/java/conectate/com/data/repository/PreparedCallSignalingContext.kt",
       "phase": "android",
       "gitBlobId": "12a9d9bf3f261461c71b35077da5d0959a94e748",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/ProfileReadPolicy.kt",
       "phase": "android",
       "gitBlobId": "fb0d89786db085783c1d7026277e402409a3a72c",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/PublicContentSearchPage.kt",
       "phase": "android",
       "gitBlobId": "f1f709d44c547db87c0392b85388aea9862c1053",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/RankingRepository.kt",
@@ -9022,7 +9068,9 @@
       "file": "app/src/main/java/conectate/com/data/repository/ShareRepository.kt",
       "phase": "android",
       "gitBlobId": "3a93e2b5ab0b711802cbb23093f8fa9475957b78",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/SharedMessageRepository.kt",
@@ -9034,13 +9082,17 @@
       "file": "app/src/main/java/conectate/com/data/repository/SocializationRepository.kt",
       "phase": "android",
       "gitBlobId": "911fd157906a227a46db1cfd89fe0938580608e4",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/StickerCatalogPolicy.kt",
       "phase": "android",
       "gitBlobId": "f7389927abd596f0651b1cd5c6fdcdfe17663b50",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/StickerFormatSupport.kt",
@@ -9054,13 +9106,17 @@
       "file": "app/src/main/java/conectate/com/data/repository/StickerIdentity.kt",
       "phase": "android",
       "gitBlobId": "324fe927dffe08d582ad55728114af7a53ccaecd",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/StickerRefreshGate.kt",
       "phase": "android",
       "gitBlobId": "7ad8583628738844d2bb05ddeb00eaa20d95d68a",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/StickerRepository.kt",
@@ -9123,8 +9179,10 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/WebLoginPairingRepository.kt",
       "phase": "android",
-      "gitBlobId": "ded0403f120a69845769fa6be33c019940291a68",
-      "reviewStatus": "pending"
+      "gitBlobId": "dba26a70f029f29a3f4ee9613a089e912d928af3",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/collection/CollectionAdminRemoteStore.kt",
@@ -16951,6 +17009,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "app/src/test/java/conectate/com/data/repository/WebPairingApprovalRefreshTokenTest.kt",
+      "phase": "android",
+      "gitBlobId": "bf96936d69eb1aa47d2aed53dbb421388977e5bc",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/test/java/conectate/com/data/repository/collection/CollectionCreationAccountTest.kt",
       "phase": "android",
       "gitBlobId": "48a42d18ca86de7b65ec57bd1e8b4b661e6e96cc",
@@ -23728,6 +23794,12 @@
       "file": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
       "phase": "documentation",
       "gitBlobId": "46485a8b402520ae0decf913b1e471cf03d914e1",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "b8cc0673772acb3e796a7b5c509c456aa8b71a7f",
       "reviewStatus": "pending"
     },
     {

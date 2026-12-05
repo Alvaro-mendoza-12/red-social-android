@@ -71,6 +71,14 @@ private data class WebLoginRevokeAllResponse(
     val sessions: List<WebLoginManagedSession> = emptyList()
 )
 
+/**
+ * The Ubuntu server approves a browser with the bearer access token alone and mints the
+ * browser's own session. Only the legacy Supabase function needs the phone's refresh token,
+ * so the longest-lived credential on the phone is not sent anywhere else.
+ */
+internal fun webPairingApprovalRefreshToken(refreshToken: String, required: Boolean): String? =
+    refreshToken.trim().takeIf { required && it.isNotBlank() }
+
 @Singleton
 class WebLoginPairingRepository @Inject constructor(
     private val supabaseConfig: SupabaseConfig
@@ -116,7 +124,7 @@ class WebLoginPairingRepository @Inject constructor(
                 action = "approve",
                 pairId = pairId,
                 nonce = nonce,
-                refreshToken = refreshToken
+                refreshToken = webPairingApprovalRefreshToken(refreshToken, requiresRefreshTokenForApproval)
             ),
             accessToken = accessToken
         )
