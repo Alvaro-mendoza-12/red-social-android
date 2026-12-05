@@ -65,7 +65,7 @@ identifica cambios locales que todavía no tengan commit de Git.
 ## Diagnosticar borrado de cuentas suspendidas
 
 1. Comprueba `/health` y `/ready` en el origen. Obtén la etiqueta y el estado del contenedor `conectate-local-fallback-api-main` con `docker inspect`.
-2. Busca en el registro de la API el código del error, sin copiar datos de la cuenta a la documentación. Si aparece `HARD_DELETE_STORAGE_PATH_OUTSIDE_ROOT`, coteja la huella del módulo activo con [la entrega operativa 313](313-entrega-android-203-y-operacion-2026-12-01.md) y comprueba que la ruta de la fila coincida con su revisión escaneada.
+2. Busca en el registro de la API el código del error, sin copiar datos de la cuenta a la documentación. Si aparece `HARD_DELETE_STORAGE_PATH_OUTSIDE_ROOT`, coteja la huella del módulo activo con la entrega operativa 313 (archivado) y comprueba que la ruta de la fila coincida con su revisión escaneada.
 3. Reproduce con cuentas y archivos ficticios en un contenedor aislado. Comprueba el borrado de objetos legados y escaneados y la devolución de los archivos si falla la transacción.
 4. Para un ajuste de Ubuntu aplicado sobre la imagen activa, conserva su digest, el módulo del host y el selector de imagen. Usa el bloqueo de Compose y recrea solo la API si el cambio se limita a ella. Si fallan salud y capacidades, restaura los archivos anteriores y recrea la API con la imagen previa.
 
@@ -99,7 +99,7 @@ sudo systemctl status novvin-cloudflared.service --no-pager
 ```
 
 El servicio requiere que el túnel nombrado haya sido instalado siguiendo el
-[runbook específico](../NAMED_CLOUDFLARE_TUNNEL_RUNBOOK_2026.md). No sustituir
+runbook específico (archivado). No sustituir
 su hostname estable por un `trycloudflare.com` temporal durante un incidente.
 
 Antes del primer despliegue con descubrimiento firmado, desde la laptop:
@@ -633,7 +633,7 @@ de la pausa reportada en el teléfono.
 Se confirmó que un nombre Quick Tunnel podía desaparecer mientras su proceso
 seguía vivo. El supervisor ahora comprueba NXDOMAIN en dos resolutores antes
 de invalidarlo. Incidente, scripts desplegados, respaldo y mediciones posteriores:
-[recuperación de túnel y feed](16-recuperacion-tunel-y-feed-2026-09-09.md).
+recuperación de túnel y feed (archivado).
 Ante un fallo de Tailscale, comprobar la vía LAN documentada antes de concluir
 que el mini-PC o la aplicación están desconectados. No reiniciar contenedores
 saludables como sustituto de diagnosticar DNS/túnel.

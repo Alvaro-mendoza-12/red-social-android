@@ -44,7 +44,7 @@ Primero se revisa Android, junto con los contratos de servidor que necesita. Des
 | 14 | Operación y escalabilidad, fase 13; OPS-01 | Staging con cargas controladas, SLI/SLO medidos, coste, respaldo restaurado en destino aislado, tiempo de recuperación y rollback compatibles con los clientes. |
 | 15 | Entrega y preparación de campaña, fase 17 | Pruebas críticas aprobadas en la versión entregada, riesgos pendientes explícitos, APK identificada y firmada cuando corresponda, huella/firma verificadas, aceptación de los recorridos físicos y estado productivo contrastado. |
 
-Las filas agrupan dependencias para ordenar el trabajo. No eliminan los requisitos individuales de las 17 fases ni convierten propuestas en implementaciones. Cada requisito se resuelve en la trazabilidad y cada criterio de QA en la [matriz de aceptación](../quality/ACCEPTANCE_MATRIX.csv).
+Las filas agrupan dependencias para ordenar el trabajo. No eliminan los requisitos individuales de las 17 fases ni convierten propuestas en implementaciones. Cada requisito se resuelve en la trazabilidad y cada criterio de QA en la matriz de aceptación (archivado).
 
 ## Publicación y convivencia de cambios
 
@@ -54,6 +54,6 @@ La publicación de commits no equivale a actualizar Ubuntu, distribuir una APK n
 
 ## Preparación para marketing masivo
 
-La competencia frente a grandes redes sociales es una meta de producto que requiere pruebas con usuarios, fiabilidad y operación observadas. La [decisión de salida](../operations/PRODUCTION_READINESS.md) y el [registro de riesgos](../risks/RISK_REGISTER.md) mantienen las condiciones abiertas. Ni una suite aprobada, ni una comparación pública de funciones, ni una APK compilada prueban por sí solas esa preparación.
+La competencia frente a grandes redes sociales es una meta de producto que requiere pruebas con usuarios, fiabilidad y operación observadas. La decisión de salida (archivado) y el registro de riesgos (archivado) mantienen las condiciones abiertas. Ni una suite aprobada, ni una comparación pública de funciones, ni una APK compilada prueban por sí solas esa preparación.
 
-La [continuación 129](../oficial/129-web-menu-plegable-e-invitaciones-de-llamada-2026-11-13.md) atiende la prioridad web concreta del propietario del 13 de noviembre: menú plegable e invitaciones durante una llamada. Añade UX-09 y UX-10; CALL-02 permanece parcial por la integración física y Android–web pendientes. La revisión móvil 128 continúa local y sin publicar.
+La continuación 129 (archivado) atiende la prioridad web concreta del propietario del 13 de noviembre: menú plegable e invitaciones durante una llamada. Añade UX-09 y UX-10; CALL-02 permanece parcial por la integración física y Android–web pendientes. La revisión móvil 128 continúa local y sin publicar.

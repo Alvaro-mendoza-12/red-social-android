@@ -47,7 +47,7 @@ def main() -> None:
     parser.add_argument("--from-index", action="store_true", help="Fingerprint the staged candidate, preserving unrelated working-tree edits")
     parser.add_argument("--mark-read-list", help="JSON paths actually read, never a search or test result")
     parser.add_argument("--mark-partial-list", help="JSON paths with only partial code review")
-    parser.add_argument("--evidence", default="docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md")
+    parser.add_argument("--evidence", default="docs/oficial/00-contexto-y-estado.md")
     args = parser.parse_args()
     root = Path(git("rev-parse", "--show-toplevel")).resolve()
     output = root / args.output

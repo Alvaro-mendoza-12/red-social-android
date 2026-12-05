@@ -1,11 +1,11 @@
 # 03 — Backend Ubuntu / servidor mini PC
 
-La [entrega operativa 313](313-entrega-android-203-y-operacion-2026-12-01.md) registra la imagen activa verificada para el ajuste de borrado y la comprobación de `/ready`. Para identificar el servicio usa el [runbook de Ubuntu](06-operaciones-runbook.md). Las mediciones de host y capacidad que siguen están fechadas.
+La entrega operativa 313 (archivado) registra la imagen activa verificada para el ajuste de borrado y la comprobación de `/ready`. Para identificar el servicio usa el [runbook de Ubuntu](06-operaciones-runbook.md). Las mediciones de host y capacidad que siguen están fechadas.
 El backend Ubuntu es el servidor principal de Conéctate. Corre sobre una mini PC con Ubuntu Server, Docker Compose y servicios systemd/watchdog.
 
-El [cierre 90 del 29/10](90-cierre-produccion-red-y-presupuesto-2026-10-29.md) comprueba 14 contenedores operativos, canario público correcto, restauración aislada de 256 tablas del respaldo externo y ausencia de vulnerabilidades npm conocidas en la imagen API activa. Confirma enlace Ethernet a 100 Mbps con NIC gigabit, registra un timeout SMTP transitorio seguido de autenticación correcta y mantiene los retiros desactivados. No despliega la optimización SQL candidata ni modifica el ingreso Funnel; el documento detalla dominio, presupuesto y límites de crecimiento.
+El cierre 90 del 29/10 (archivado) comprueba 14 contenedores operativos, canario público correcto, restauración aislada de 256 tablas del respaldo externo y ausencia de vulnerabilidades npm conocidas en la imagen API activa. Confirma enlace Ethernet a 100 Mbps con NIC gigabit, registra un timeout SMTP transitorio seguido de autenticación correcta y mantiene los retiros desactivados. No despliega la optimización SQL candidata ni modifica el ingreso Funnel; el documento detalla dominio, presupuesto y límites de crecimiento.
 
-Las revisiones del host son la [auditoría 76](76-auditoria-servidor-2026-10-26.md) y su [continuación 78 del 27/10](78-capacidad-host-y-acceso-web-2026-10-27.md): servicios Node en 22.23.4, dependencias corregidas, Ubuntu actualizado y reiniciado, 14 contenedores operativos y transporte público web. La [revisión móvil 85](85-conectividad-cancelacion-y-carga-movil-2026-10-29.md) registra nuevas sondas públicas y la optimización candidata de consultas de perfiles, contrastada con PostgreSQL y carga aislada; todavía no se despliega en producción ni se aprueba capacidad masiva. Los estados escritos debajo corresponden a sus fechas históricas.
+Las revisiones del host son la auditoría 76 (archivado) y su continuación 78 del 27/10 (archivado): servicios Node en 22.23.4, dependencias corregidas, Ubuntu actualizado y reiniciado, 14 contenedores operativos y transporte público web. La revisión móvil 85 (archivado) registra nuevas sondas públicas y la optimización candidata de consultas de perfiles, contrastada con PostgreSQL y carga aislada; todavía no se despliega en producción ni se aprueba capacidad masiva. Los estados escritos debajo corresponden a sus fechas históricas.
 
 ## Ubicación
 
@@ -308,7 +308,7 @@ Responsabilidades:
 La configuración primaria es un hostname HTTPS fijo asociado a un Cloudflare
 Tunnel nombrado. El procedimiento seguro de alta, validación, rollback y
 rotación de token está en
-[`NAMED_CLOUDFLARE_TUNNEL_RUNBOOK_2026.md`](../NAMED_CLOUDFLARE_TUNNEL_RUNBOOK_2026.md).
+`NAMED_CLOUDFLARE_TUNNEL_RUNBOOK_2026.md` (archivado).
 
 El descubrimiento firmado es compatibilidad temporal: si excepcionalmente se
 activa, las rotaciones no deben publicar una URL plana. Configure en

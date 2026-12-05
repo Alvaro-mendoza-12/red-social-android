@@ -12,15 +12,15 @@ Variables públicas: `VITE_FALLBACK_API_URL` (origen HTTPS del servidor), `VITE_
 
 ## Entrada web y despliegue
 
-El dominio [novvinapp.com](https://novvinapp.com/) sirve las páginas públicas. En la [comprobación 313](../docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md), `/videos`, `/privacidad` y `/eliminar-cuenta` devolvieron 200 en el dominio de marca. `/login` redirigió con 302 al origen HTTPS de Ubuntu. Comprueba el inicio de sesión real y la conservación del destino al validar el despliegue.
+El dominio [novvinapp.com](https://novvinapp.com/) sirve las páginas públicas. En la comprobación 313 (archivado), `/videos`, `/privacidad` y `/eliminar-cuenta` devolvieron 200 en el dominio de marca. `/login` redirigió con 302 al origen HTTPS de Ubuntu. Comprueba el inicio de sesión real y la conservación del destino al validar el despliegue.
 
-[La operación 257](../docs/oficial/257-auditoria-produccion-y-entrada-web-2026-11-27.md) documenta la preparación de Firebase Hosting y la resolución del ingreso público. La configuración de Vercel permanece en el repositorio para su entorno. Verifica el proveedor, el destino DNS y el origen efectivo antes de publicar. La opción `npm run deploy:production` publica en Vercel.
+La operación 257 (archivado) documenta la preparación de Firebase Hosting y la resolución del ingreso público. La configuración de Vercel permanece en el repositorio para su entorno. Verifica el proveedor, el destino DNS y el origen efectivo antes de publicar. La opción `npm run deploy:production` publica en Vercel.
 
 ## Contenido público y búsqueda
 
 Las páginas informativas se generan sin JavaScript de aplicación. Si cambias contenido público, ejecuta `npm run seo:config`, `npm run build` y `npm run test:node`. `npm run check:production-seo` comprueba el despliegue real. `node scripts/submit-indexnow.mjs /ruta --dry-run` prepara un aviso. `--submit` corresponde a una URL ya publicada y un envío autorizado.
 
-El catálogo de Juegos de mesa comparte reglas y rival local con Android. Los archivos y recorridos verificados se registran en [la revisión 312](../docs/oficial/312-niveles-y-acceso-a-juegos-de-mesa-2026-11-30.md). Consulta el estado del servidor y prueba una sala autenticada para validar las partidas en línea.
+El catálogo de Juegos de mesa comparte reglas y rival local con Android. Los archivos y recorridos verificados se registran en la revisión 312 (archivado). Consulta el estado del servidor y prueba una sala autenticada para validar las partidas en línea.
 
 ## Momentos
 

@@ -4,7 +4,7 @@ Este documento define cómo probar, publicar y entregar el proyecto a otro equip
 
 ## Referencia de entrega
 
-Consulta [la entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md) para **9.2.10 (203)**. Incluye tres binarios firmados y sus SHA-256, la verificación de Android 16, los resultados del paquete y el estado observado en Play Console. La [revisión móvil](101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md) mantiene los recorridos autenticados y físicos pendientes. El [estado por plataforma](00-contexto-y-estado.md) distingue las pruebas de compilación, el comportamiento de los dispositivos, la configuración de la tienda y las comprobaciones de servicio.
+Consulta la entrega 313 (archivado) para **9.2.10 (203)**. Incluye tres binarios firmados y sus SHA-256, la verificación de Android 16, los resultados del paquete y el estado observado en Play Console. La revisión móvil (archivado) mantiene los recorridos autenticados y físicos pendientes. El [estado por plataforma](00-contexto-y-estado.md) distingue las pruebas de compilación, el comportamiento de los dispositivos, la configuración de la tienda y las comprobaciones de servicio.
 
 ## Estados permitidos
 
@@ -644,7 +644,7 @@ La validación posterior terminó: 498 pruebas en 131 suites, cero fallos,
 assemble aprobado y lint con cero errores/191 advertencias. El observador de
 sesión y los cambios de feed/mezcla de momentos están incluidos en el APK del
 8 de septiembre, 22:54 -05:00. Consulte el hash, incidente DNS, recuperación y
-límites de evidencia en [recuperación de túnel y feed](16-recuperacion-tunel-y-feed-2026-09-09.md).
+límites de evidencia en recuperación de túnel y feed (archivado).
 Las descripciones de conectividad del 5 de septiembre son históricas, no el
 estado actual. Los cambios siguientes de la cola de borrados requieren su
 propia validación y no se atribuyen a ese APK.
@@ -655,12 +655,12 @@ La puerta completa de borrado terminó a las 17:58 -05:00: 520 pruebas, 134 suit
 sin fallos/errores/omitidas; assemble y lint aprobados. APK de las 17:48:
 269.038.775 bytes, SHA-256
 `92131581D537BBADFC34A3AA28DDC88DBD103EAB8C4B15A03B835A38BEBA40EE`.
-Detalle y límites en [borrado por cuenta](17-borrado-durable-por-cuenta-2026-09-09.md).
+Detalle y límites en borrado por cuenta (archivado).
 
 La captura posterior corresponde a una lectura de mensajes programados que
 publicaba su excepción en el chat. La corrección de ese recorrido está en
 validación separada; no está incluida en el APK anterior. Consulte
-[timeout de programados](18-mensajes-programados-timeout-2026-09-09.md) para
+timeout de programados (archivado) para
 las mediciones actuales, monitor desplegado y estado de las pruebas.
 
 ## Programados y bandeja: continuación del 10 de septiembre
@@ -675,5 +675,5 @@ ni el nuevo lector de vistas previas, implementados después.
 La puerta enfocada de renovación de token y vistas previas pasó 60 casos el
 10 de septiembre a las 02:11. Se ejecuta la suite completa y el mismo recorrido
 Room de bandeja con SQLite nativo. Véase
-[visibilidad de bandeja](19-visibilidad-bandeja-2026-09-10.md) para fallos
+visibilidad de bandeja (archivado) para fallos
 encontrados, corrección, límites y resultados finales cuando estén disponibles.

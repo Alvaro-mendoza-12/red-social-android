@@ -35,7 +35,7 @@ Estas decisiones se derivan del encargo del propietario y de las fuentes anterio
 
 ## Estado contrastado y brechas
 
-La [revisión 136](../oficial/136-integracion-api-compartidos-y-mandato-word-2026-11-14.md) identifica la imagen activa en Ubuntu, nueve pruebas HTTP/PostgreSQL de compartidos y las comprobaciones públicas de dos enlaces proporcionados por el propietario. Sirven tarjetas específicas de perfil y publicación; esas respuestas no prueban el caché ni la interfaz de WhatsApp.
+La revisión 136 (archivado) identifica la imagen activa en Ubuntu, nueve pruebas HTTP/PostgreSQL de compartidos y las comprobaciones públicas de dos enlaces proporcionados por el propietario. Sirven tarjetas específicas de perfil y publicación; esas respuestas no prueban el caché ni la interfaz de WhatsApp.
 
 La lectura puntual de `public-profile-share.js` y `public-content-share.js` en 137 detecta revisiones fijas `v=5` y `v=1`. Cambiar el avatar o el contenido puede conservar la misma URL de imagen: se registra como pendiente de corrección y prueba. No se ha demostrado actualización inmediata en aplicaciones externas.
 

@@ -184,7 +184,7 @@ Buenas prácticas:
 
 ## Privacidad
 
-Las rutas públicas vigentes son [Política de privacidad](https://novvinapp.com/privacidad) y [Solicitud de eliminación de cuenta](https://novvinapp.com/eliminar-cuenta). La consulta de Play Console del 1 de diciembre encontró el enlace de privacidad guardado en el origen Ubuntu, con respuesta 200, y una declaración pendiente de permisos de ubicación con plazo mostrado del 28 de enero de 2027. La [entrega 313](313-entrega-android-203-y-operacion-2026-12-01.md) separa esos campos de los enlaces que abre Android. [Política de datos de Google Play](https://support.google.com/googleplay/android-developer/answer/10144311) · [Permisos de ubicación](https://support.google.com/googleplay/android-developer/answer/17033915)
+Las rutas públicas vigentes son [Política de privacidad](https://novvinapp.com/privacidad) y [Solicitud de eliminación de cuenta](https://novvinapp.com/eliminar-cuenta). La consulta de Play Console del 1 de diciembre encontró el enlace de privacidad guardado en el origen Ubuntu, con respuesta 200, y una declaración pendiente de permisos de ubicación con plazo mostrado del 28 de enero de 2027. La entrega 313 (archivado) separa esos campos de los enlaces que abre Android. [Política de datos de Google Play](https://support.google.com/googleplay/android-developer/answer/10144311) · [Permisos de ubicación](https://support.google.com/googleplay/android-developer/answer/17033915)
 
 Conéctate debe tener:
 

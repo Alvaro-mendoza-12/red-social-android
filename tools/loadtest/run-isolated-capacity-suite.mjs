@@ -20,6 +20,9 @@ import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '../..')
+// Optional database profile: NOVVIN_PG_STAT_STATEMENTS=1 records the statements that cost the
+// most during the load ramp (seeding excluded) so each optimization round can be measured.
+const collectStatementStats = process.env.NOVVIN_PG_STAT_STATEMENTS === '1'
 
 const WebSocket = require(path.join(repoRoot, 'infrastructure/local-fallback/realtime-gateway/node_modules/ws'))
 const jwt = require(path.join(repoRoot, 'infrastructure/local-fallback/realtime-gateway/node_modules/jsonwebtoken'))
@@ -625,7 +628,8 @@ async function main() {
     }
     fs.appendFileSync(
       path.join(pgData, 'postgresql.conf'),
-      `\nlisten_addresses = '127.0.0.1'\nport = ${pgPort}\nmax_connections = 120\nshared_buffers = 128MB\n`,
+      `\nlisten_addresses = '127.0.0.1'\nport = ${pgPort}\nmax_connections = 120\nshared_buffers = 128MB\n` +
+        (collectStatementStats ? `shared_preload_libraries = 'pg_stat_statements'\npg_stat_statements.track = all\n` : ''),
     )
     // Use stdio: 'ignore' so background postgres.exe does not hold parent pipes open on Windows!
     const startRes = spawnSync(
@@ -796,6 +800,13 @@ async function main() {
 
     // 4. Progressive Concurrency Ramp (10 -> 50 -> 100 -> 250 -> 500 concurrent users)
     console.error('[loadtest] Running progressive API+Postgres load ramp (10 -> 50 -> 100 -> 250 -> 500)...')
+    let statementPool = null
+    if (collectStatementStats) {
+      const { Pool: StatsPool } = require(path.join(repoRoot, 'infrastructure/local-fallback/api/node_modules/pg'))
+      statementPool = new StatsPool({ connectionString: databaseUrl, max: 1 })
+      await statementPool.query('CREATE EXTENSION IF NOT EXISTS pg_stat_statements')
+      await statementPool.query('SELECT pg_stat_statements_reset()')
+    }
     const loadRamp = []
     for (const stage of [
       { concurrency: 10, requestsPerUser: 10 },
@@ -938,6 +949,20 @@ async function main() {
       realtimeScale,
       signalingMetrics,
       securityChecks,
+    }
+    if (statementPool) {
+      try {
+        const { rows } = await statementPool.query(
+          `SELECT calls, round(total_exec_time::numeric, 1) AS total_ms, round(mean_exec_time::numeric, 2) AS mean_ms,
+                  rows, left(regexp_replace(query, '\\s+', ' ', 'g'), 400) AS query
+           FROM pg_stat_statements
+           WHERE query NOT ILIKE '%pg_stat_statements%'
+           ORDER BY total_exec_time DESC LIMIT 40`,
+        )
+        report.databaseHotspots = rows
+      } finally {
+        await statementPool.end()
+      }
     }
 
     const serialized = JSON.stringify(report, null, 2)

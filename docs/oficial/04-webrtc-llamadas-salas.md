@@ -64,7 +64,7 @@ Infraestructura:
 - coturn local disponible solo si puede exponerse públicamente.
 
 Mediciones, correcciones recientes y límites de certificación están en
-[la auditoría de fluidez](33-fluidez-y-auditoria-modulos-2026-09-30.md).
+la auditoría de fluidez (archivado).
 Solicitar 60 FPS al capturador no demuestra recibir 60 FPS en otro dispositivo.
 
 ## Por qué Cloudflare Tunnel no basta para WebRTC media

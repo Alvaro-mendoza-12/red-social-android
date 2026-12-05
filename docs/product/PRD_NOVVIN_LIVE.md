@@ -11,4 +11,4 @@
 | Recuperar sesión | Cliente y servidor | Comprobar segundo plano, pérdida de red y retorno antes y después de la expiración. |
 | Programación, encuestas y preguntas LIVE | Producto y QA | Verificar por plataforma con dos cuentas antes de ofrecerlas como disponibles. |
 
-Los ensayos de API, navegador y medios físicos tienen registros separados en la [línea base](../quality/BASELINE_TESTS.md).
+Los ensayos de API, navegador y medios físicos tienen registros separados en la línea base (archivado).

@@ -54,7 +54,7 @@ ssh -p 2222 alvaro@127.0.0.1 "umask 077; install -d -m 700 ~/conectate-local-fal
 El contenedor `api` sólo recibe ese archivo como montaje de lectura. No se
 guarda en `.env`, Kotlin, APK, logs ni commits.
 
-Para actualizar el host activo, identifica la imagen en ejecución y compara el código instalado con el cambio revisado. Aplica el proceso del [runbook](../../docs/oficial/06-operaciones-runbook.md#identidad-verificable-del-release). El [incidente 313](../../docs/oficial/313-entrega-android-203-y-operacion-2026-12-01.md#incidente-del-borrado-administrativo) documenta un cambio de un módulo sobre la imagen activa y sus comprobaciones posteriores.
+Para actualizar el host activo, identifica la imagen en ejecución y compara el código instalado con el cambio revisado. Aplica el proceso del [runbook](../../docs/oficial/06-operaciones-runbook.md#identidad-verificable-del-release). El incidente 313 (archivado) documenta un cambio de un módulo sobre la imagen activa y sus comprobaciones posteriores.
 
 ## Levantar en Ubuntu
 
@@ -218,7 +218,7 @@ ofrecen el contrato operativo requerido y pueden cortar multimedia/Socket.IO.
 
 El procedimiento, manejo del token, unidad systemd, verificación y rollback
 están documentados en
-[`docs/NAMED_CLOUDFLARE_TUNNEL_RUNBOOK_2026.md`](../../docs/NAMED_CLOUDFLARE_TUNNEL_RUNBOOK_2026.md).
+`docs/NAMED_CLOUDFLARE_TUNNEL_RUNBOOK_2026.md` (archivado).
 
 ## Conectar sincronizacion con Supabase
 

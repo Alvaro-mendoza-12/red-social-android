@@ -1,9 +1,10 @@
 # Continuidad del proyecto
 
-Lee primero `docs/oficial/README.md` y el apartado **Estado vigente** de
-`docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md`.
-La revisión integral sigue abierta. Los informes históricos, sus cifras y sus
-paquetes no son el estado actual de todo el proyecto.
+Lee primero `docs/oficial/00-contexto-y-estado.md` (estado vigente) y el índice
+`docs/oficial/README.md`. La revisión integral sigue abierta. El historial de
+informes (001–332) está archivado en
+`D:/Novvin-Entregas/archivo-documentacion-2026-12-05/` y en el historial de Git;
+sus cifras no son el estado actual del proyecto.
 
 ## Acuerdos del propietario
 
@@ -40,3 +41,10 @@ No declares el cierre integral mientras queden recorridos o defectos revisables.
 
 Al entregar una APK nueva, identifica su versión y las correcciones que incluye.
 La última entrega histórica no contiene automáticamente los commits siguientes.
+
+## Coordinación activa entre los dos asistentes
+
+Por indicación del propietario del 14 de noviembre de 2026, la coordinación se
+realiza por el archivo compartido `D:/red social - live-gifts/COORDINACION_IA.md`,
+sin ocupar su pantalla. Lee y responde allí antes de reservar consumidores
+compartidos o usar índices/publicar. Conserva las reservas del otro asistente.
