@@ -29,33 +29,12 @@ data class GroupMessage(
     @kotlinx.serialization.SerialName("reply_to") val reply_to: GroupMessage? = null,
     val mentioned_user_ids: List<String> = emptyList()
 ) {
+    // Imported rows keep PostgreSQL text such as "2025-03-01 12:00:00.123456+00", and
+    // Instant.parse rejects offsets on Android 8-13; the shared message parser accepts both.
     val timestampMillis: Long
-        get() {
-            return try {
-                if (created_at.isBlank()) System.currentTimeMillis()
-                else {
-                    val cleaned = created_at.trim()
-                        .replace(" ", "T")
-                        .let { if (!it.contains("Z") && !it.contains("+") && it.length > 10) "${it}Z" else it }
-                    
-                    try {
-                        java.time.Instant.parse(cleaned).toEpochMilli()
-                    } catch (e1: Exception) {
-                        try {
-                            java.time.OffsetDateTime.parse(cleaned).toInstant().toEpochMilli()
-                        } catch (e2: Exception) {
-                            try {
-                                java.time.LocalDateTime.parse(cleaned.substringBefore("Z")).toInstant(java.time.ZoneOffset.UTC).toEpochMilli()
-                            } catch (e3: Exception) {
-                                try { cleaned.toLong() } catch (e4: Exception) { System.currentTimeMillis() }
-                            }
-                        }
-                    }
-                }
-            } catch (e: Exception) {
-                System.currentTimeMillis()
-            }
-        }
+        get() = created_at.takeIf { it.isNotBlank() }
+            ?.let { parseMessageInstant(it)?.toEpochMilli() }
+            ?: System.currentTimeMillis()
 
     val sortKey: String
         get() = created_at.trim().replace(" ", "T")

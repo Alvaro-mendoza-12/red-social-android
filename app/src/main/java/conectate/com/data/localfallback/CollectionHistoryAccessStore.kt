@@ -2,8 +2,8 @@ package conectate.com.data.localfallback
 
 import android.content.Context
 import kotlinx.serialization.encodeToString
+import conectate.com.data.model.parseMessageInstant
 import kotlinx.serialization.json.Json
-import java.time.Instant
 
 /** Account-scoped server grants survive process restart; a later join invalidates an old grant. */
 internal class CollectionHistoryAccessStore(context: Context) {
@@ -26,8 +26,8 @@ internal fun resolveCachedCollectionHistory(
     cached: CollectionHistoryAccess?, joinedAt: String?, isCreator: Boolean, isMember: Boolean
 ): CollectionHistoryAccess {
     if (!isMember) return cached?.takeIf { !it.isMember && it.canReadHistory } ?: CollectionHistoryAccess()
-    val localJoin = joinedAt?.let { runCatching { Instant.parse(it) }.getOrNull() }
-    val cachedJoin = cached?.joinedAt?.let { runCatching { Instant.parse(it) }.getOrNull() }
+    val localJoin = joinedAt?.takeIf { it.isNotBlank() }?.let(::parseMessageInstant)
+    val cachedJoin = cached?.joinedAt?.takeIf { it.isNotBlank() }?.let(::parseMessageInstant)
     if (cached != null && cachedJoin != null && (localJoin == null || !localJoin.isAfter(cachedJoin))) return cached
     if (isCreator) return CollectionHistoryAccess(isMember = true, allHistory = true)
     return CollectionHistoryAccess(isMember = true, joinedAt = joinedAt, retainedRanges = cached?.retainedRanges.orEmpty())

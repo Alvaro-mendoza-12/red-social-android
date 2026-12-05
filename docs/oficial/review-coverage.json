@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T15:19:45.347147+00:00",
-  "baseCommit": "b610f92cc998d4442d67733043c5ac2fbea1a424",
+  "generatedAtUtc": "2026-12-05T17:03:53.281067+00:00",
+  "baseCommit": "d70f0c25d7fa13bcffaa277bb30983865a654046",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3420,
-    "code-read": 1201,
-    "partial": 355
+    "pending": 3406,
+    "code-read": 1219,
+    "partial": 353
   },
   "countsByPhase": {
     "android": {
-      "pending": 1342,
-      "partial": 157,
-      "code-read": 676
+      "pending": 1327,
+      "partial": 155,
+      "code-read": 694
     },
     "documentation": {
-      "pending": 769,
+      "pending": 770,
       "code-read": 107,
       "partial": 36
     },
@@ -7702,52 +7702,64 @@
       "file": "app/src/main/java/conectate/com/data/localfallback/BackendRouteUnavailableException.kt",
       "phase": "android",
       "gitBlobId": "5043bec427ff3acb5d7e4e5691f3966c0be2d440",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/ChatMessageDeleteException.kt",
       "phase": "android",
       "gitBlobId": "85ab9fb5fdd2aeec02448d20b2bb43f97a66f91f",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/CollectionHistoryAccessStore.kt",
       "phase": "android",
-      "gitBlobId": "a83040e74062184d262711679aaf0d3f4db3da78",
+      "gitBlobId": "7297fc0cf4d4bf0541ecba72bfa4e17395827673",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/293-aviso-playstore-y-ciclo-de-vida-2026-11-28.md",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/CollectionInviteQuery.kt",
       "phase": "android",
       "gitBlobId": "781621e2fbb324e44ca7d663446b4dcb410ea1ba",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/CollectionMembershipExit.kt",
       "phase": "android",
       "gitBlobId": "376d0a8f5a2065fed949a8a093a98652804026a6",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/CollectionMembershipPolicy.kt",
       "phase": "android",
-      "gitBlobId": "5c0b5bff2ca51a712d1d7054d7aa4436bbd1b42b",
-      "reviewStatus": "pending"
+      "gitBlobId": "0a310a154a8c6ae6ca20c1dc743d9af06fd2531e",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/EndpointRefreshGate.kt",
       "phase": "android",
       "gitBlobId": "c44521515fd753384f4189331ce7bb3d5cd2181c",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/GuestModeApi.kt",
       "phase": "android",
       "gitBlobId": "3119929b732fc96c67ac9291b62e29a23f571934",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/291-respaldo-portable-y-avisos-android-2026-11-28.md",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7770,7 +7782,9 @@
       "file": "app/src/main/java/conectate/com/data/localfallback/LiveGiftEventsResponse.kt",
       "phase": "android",
       "gitBlobId": "3bdb161c5433fbc050f692fb8030f5d8c74eca4a",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/LocalFallbackApiClient.kt",
@@ -7784,38 +7798,48 @@
       "file": "app/src/main/java/conectate/com/data/localfallback/MessageMarkers.kt",
       "phase": "android",
       "gitBlobId": "cdb4fe65264a99a70ff01d3fdfb6a8b7f8130e36",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/MessageSendHttpException.kt",
       "phase": "android",
       "gitBlobId": "4d273c03f0fcd14259ca7ecb860c217b40f8678c",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/PendingMessagePermissionPolicy.kt",
       "phase": "android",
       "gitBlobId": "e0c039ead71dee14c4a3955944d6033d29105d97",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/ProfileFollowCountMapping.kt",
       "phase": "android",
       "gitBlobId": "0d54456eccb7067c5c6635df11766d256bcdbb32",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/PublicFeedPaging.kt",
       "phase": "android",
       "gitBlobId": "9ffe858c4a6e67075086e7827142846128c4e99c",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/RuntimeBackendEndpoint.kt",
       "phase": "android",
       "gitBlobId": "59299bab041817bb23a9160d582e72a1ef96e814",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/294-live-participacion-ventanas-estrechas-2026-11-28.md",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7854,19 +7878,25 @@
       "file": "app/src/main/java/conectate/com/data/localfallback/VideoCollectionModels.kt",
       "phase": "android",
       "gitBlobId": "4cb69506334673a14b141deee356f3e3f6132844",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/VideoHistoryModels.kt",
       "phase": "android",
       "gitBlobId": "991aafc8a355f74ece336df55f47a96e56d0c676",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/VideoWatchLaterModels.kt",
       "phase": "android",
       "gitBlobId": "21838287952aa45a1bc37106614b1903042e306a",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/AdvancedMessagingModels.kt",
@@ -7939,9 +7969,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/model/Community.kt",
       "phase": "android",
-      "gitBlobId": "023a06a4cf52c80316a95e0cf7aa2c77d1f0960d",
+      "gitBlobId": "b152cfe0466c9f8d6b76708d02a02758e8fcf5b8",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7997,9 +8027,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/model/GroupMessage.kt",
       "phase": "android",
-      "gitBlobId": "53f3e8ed9af81cc2cd870f168cf4189a2bf40f72",
+      "gitBlobId": "f22e0ff3c6a54a28aa09b83f62607211ff7c59aa",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -16037,6 +16067,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "app/src/test/java/conectate/com/data/localfallback/ImportedTimestampParsingTest.kt",
+      "phase": "android",
+      "gitBlobId": "517aa5f3648803c78754c9fb1dacdb45b86e148c",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/test/java/conectate/com/data/localfallback/LocalFallbackMomentMusicRequestTest.kt",
       "phase": "android",
       "gitBlobId": "af2c3952ad9fd0f32f3017229216673b4fe9fd52",
@@ -23684,6 +23722,12 @@
       "file": "docs/oficial/336-candidata-207-comentarios-y-qr-2026-12-05.md",
       "phase": "documentation",
       "gitBlobId": "d4e7a1f959d2f854f2ba4f08521de51931940854",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/337-fechas-importadas-en-grupos-y-comunidades-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "46485a8b402520ae0decf913b1e471cf03d914e1",
       "reviewStatus": "pending"
     },
     {

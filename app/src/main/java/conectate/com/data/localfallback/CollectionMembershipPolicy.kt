@@ -1,5 +1,6 @@
 package conectate.com.data.localfallback
 
+import conectate.com.data.model.parseMessageInstant
 import kotlinx.serialization.Serializable
 import java.time.Instant
 
@@ -30,10 +31,10 @@ data class CollectionHistoryAccess(
         return !at.isBefore(from) && !at.isAfter(until)
     }
 
-    private fun instant(value: String?): Instant? = value?.let {
-        val normalized = it.trim().replaceFirst(' ', 'T').replace(Regex("([+-]\\d{2})$"), "$1:00")
-        runCatching { Instant.parse(normalized) }.getOrNull()
-    }
+    // Imported messages keep PostgreSQL text ("2025-03-01 12:00:00.123456+00"). Instant.parse
+    // only accepts offsets from JDK 12, so on Android 8-13 every such message failed closed and
+    // disappeared, even for the creator. The shared message parser also falls back to OffsetDateTime.
+    private fun instant(value: String?): Instant? = value?.takeIf { it.isNotBlank() }?.let(::parseMessageInstant)
 }
 
 @Serializable
