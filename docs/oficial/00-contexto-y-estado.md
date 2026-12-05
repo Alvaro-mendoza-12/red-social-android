@@ -56,6 +56,21 @@ versiones.
 No se han ejecutado pruebas de carga ni de ataque contra producción, por decisión del
 propietario: se hacen sobre la réplica.
 
+## Riesgos de escalabilidad conocidos
+
+- **Directos: sondeo por espectador.** `pollLiveCollaboration`
+  (`presentation/live/LiveCollaborationPolling.kt`) se arranca en las pantallas de anfitrión y
+  de espectador.
+  - Pide cada 4 segundos las invitaciones, la sala, la batalla, los apoyos y los regalos: unas
+    1,25 peticiones por segundo por persona.
+  - Un directo con 1.000 espectadores generaría unas 1.250 peticiones por segundo solo para
+    mantenerse al día.
+  - Ya existen canales en tiempo real (`observeLiveInvitationUpdates` y los eventos de regalos
+    por socket).
+  - **Propuesta:** empujar sala, batalla, apoyos y regalos por tiempo real y dejar el sondeo
+    como respaldo lento (por ejemplo, cada 30 s) mientras el socket esté conectado.
+  - No se ha cambiado todavía: requiere probar directos reales con varios dispositivos.
+
 ## Revisión de código
 
 La cobertura de lectura está en [review-coverage.json](review-coverage.json): un archivo es
