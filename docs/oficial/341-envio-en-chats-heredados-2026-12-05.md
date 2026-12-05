@@ -1,7 +1,7 @@
 # Envío de mensajes en chats heredados
 
-5 de diciembre de 2026. Es una corrección de servidor. **Queda pendiente su despliegue** en
-producción.
+5 de diciembre de 2026. Es una corrección de servidor, **desplegada en producción como API 330**
+([informe 342](342-api330-en-produccion-y-retiro-de-ferrenorte-y-capy-2026-12-05.md)).
 
 ## Defecto
 
@@ -65,5 +65,4 @@ no se modifican.
 
 ## Pendiente
 
-- **Desplegar la API en Ubuntu con `deploy-stack-safely.sh`.** Requiere acceso SSH al servidor.
-- Después, medir en producción el envío en un chat heredado real, sin generar carga.
+- **Medir en producción** el envío en un chat heredado real, sin generar carga.

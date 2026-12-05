@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T19:13:09.109647+00:00",
-  "baseCommit": "0c40768d32feb1a8c9191542490a798d574caae7",
+  "generatedAtUtc": "2026-12-05T19:53:46.357497+00:00",
+  "baseCommit": "e7399c4dc38ee57ea175c5378113c7cbe17d92ab",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,7 +11,7 @@
   },
   "counts": {
     "pending": 2593,
-    "code-read": 1204,
+    "code-read": 1205,
     "partial": 319
   },
   "countsByPhase": {
@@ -22,7 +22,7 @@
     },
     "documentation": {
       "pending": 40,
-      "code-read": 17,
+      "code-read": 18,
       "partial": 1
     },
     "server": {
@@ -19865,9 +19865,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "6aaef31d5fdfe41ca972343dcf49391452613fe8",
+      "gitBlobId": "88ed70dbd1dac979e66aedf66acb8e9e38657245",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/340-preproduccion-capacidad-seguridad-y-documentacion-2026-12-05.md",
+      "evidence": "docs/oficial/342-api330-en-produccion-y-retiro-de-ferrenorte-y-capy-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -19975,9 +19975,17 @@
     {
       "file": "docs/oficial/341-envio-en-chats-heredados-2026-12-05.md",
       "phase": "documentation",
-      "gitBlobId": "c585f222896237a24020c813c8bb0b2cd3eb2a85",
+      "gitBlobId": "ff7384d75305135120d9e5bda84ea5951d603a7e",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/341-envio-en-chats-heredados-2026-12-05.md",
+      "evidence": "docs/oficial/342-api330-en-produccion-y-retiro-de-ferrenorte-y-capy-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/342-api330-en-produccion-y-retiro-de-ferrenorte-y-capy-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "e45efa1f3a41280c47f49eeffa524a6e46244c05",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/342-api330-en-produccion-y-retiro-de-ferrenorte-y-capy-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
