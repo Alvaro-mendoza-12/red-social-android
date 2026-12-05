@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T20:54:25.418656+00:00",
-  "baseCommit": "e0392e89776b8bfae4bcf2bdfe2f56dde7bfc0fb",
+  "generatedAtUtc": "2026-12-05T20:56:07.075960+00:00",
+  "baseCommit": "4a2b572521d5e4f727d613fd7799df9c24dda8bc",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,15 +10,15 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 2594,
-    "code-read": 1206,
+    "pending": 2574,
+    "code-read": 1226,
     "partial": 319
   },
   "countsByPhase": {
     "android": {
-      "pending": 1251,
+      "pending": 1231,
       "partial": 155,
-      "code-read": 770
+      "code-read": 790
     },
     "documentation": {
       "pending": 41,
@@ -13036,7 +13036,9 @@
       "file": "app/src/main/java/conectate/com/presentation/social/ChallengeMediaKind.kt",
       "phase": "android",
       "gitBlobId": "93d2e985a739d0c2dd10a4bf2ca3935510054750",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/ChallengeViewModel.kt",
@@ -13100,13 +13102,17 @@
       "file": "app/src/main/java/conectate/com/presentation/social/HighlightPlaybackSession.kt",
       "phase": "android",
       "gitBlobId": "eb336dca55ee7ab3855ad425397821561ca48b5f",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentAudienceOption.kt",
       "phase": "android",
       "gitBlobId": "653258ecee2799e1dc9ae5d2fe73be24400cacd2",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentAudioMixDialog.kt",
@@ -13124,7 +13130,9 @@
       "file": "app/src/main/java/conectate/com/presentation/social/MomentDownloadPolicy.kt",
       "phase": "android",
       "gitBlobId": "34aeffc789efcee43627c35ed0388d63ab2391f4",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentDownloadViewModel.kt",
@@ -13136,13 +13144,17 @@
       "file": "app/src/main/java/conectate/com/presentation/social/MomentHighlightContent.kt",
       "phase": "android",
       "gitBlobId": "46bce595598536575a0f6d256d30aa1aaaa68701",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentHighlightLoader.kt",
       "phase": "android",
       "gitBlobId": "6dbb7e1fca3b5b4e19d97eb9efe08e6cfa2f2bd8",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentHighlightViewerScreen.kt",
@@ -13154,13 +13166,17 @@
       "file": "app/src/main/java/conectate/com/presentation/social/MomentHighlightViewerViewModel.kt",
       "phase": "android",
       "gitBlobId": "dc92f0a85ba9b4abe9639b13463c53f2c90e2c60",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentImageLoadState.kt",
       "phase": "android",
       "gitBlobId": "c3e96106f5163ada1dd9a9a428b0ef53381ec2c2",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentLifetimeDialog.kt",
@@ -13172,13 +13188,17 @@
       "file": "app/src/main/java/conectate/com/presentation/social/MomentLocalMusic.kt",
       "phase": "android",
       "gitBlobId": "0c87f99129744877596ed266351f171aabe2e0a8",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentMusicCanvasGeometry.kt",
       "phase": "android",
       "gitBlobId": "6561e170488d31950e468b8acacbaf465b621dbc",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentMusicCanvasOverlay.kt",
@@ -13196,7 +13216,9 @@
       "file": "app/src/main/java/conectate/com/presentation/social/MomentMusicClipOptions.kt",
       "phase": "android",
       "gitBlobId": "3072cac29b1463284e95b8833723ebca070d5155",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentMusicExcerptTimeline.kt",
@@ -13220,31 +13242,41 @@
       "file": "app/src/main/java/conectate/com/presentation/social/MomentMusicTrimPolicy.kt",
       "phase": "android",
       "gitBlobId": "fef8ee556eeb718f6855553ce6da340d0c31b1e5",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentPlaybackLifecycle.kt",
       "phase": "android",
       "gitBlobId": "ea699f9fefa90f355d14d98097827e90392cb854",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentPlaybackPolicy.kt",
       "phase": "android",
       "gitBlobId": "a43783d215e3c8c57dfe093df9273616d7947f08",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentTimestamp.kt",
       "phase": "android",
       "gitBlobId": "2fe0225f7f626bac8f768e04ef37bf9b7780d7a9",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentTimestampLabel.kt",
       "phase": "android",
       "gitBlobId": "980e149256b85b281509391b0dcfdbc0fcc4d477",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentViewModel.kt",
@@ -13282,13 +13314,17 @@
       "file": "app/src/main/java/conectate/com/presentation/social/RankingViewModel.kt",
       "phase": "android",
       "gitBlobId": "cee215e5a8b4c98011651d3e923f6b88a2b23506",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/RecommendedVideoNavigation.kt",
       "phase": "android",
       "gitBlobId": "e12006d37701807276e463bd336d3eee507d4cf5",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/SocialAuthorHydrator.kt",
@@ -13302,13 +13338,17 @@
       "file": "app/src/main/java/conectate/com/presentation/social/SocialCurrentUserLoader.kt",
       "phase": "android",
       "gitBlobId": "9f7749f6720baa3fe45c642137a50f5a66a255ee",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/SocialDiscoveryContinuation.kt",
       "phase": "android",
       "gitBlobId": "75c0ce62e91ee833f197365b43999ad0441658ba",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/SocialFeedPagingPolicy.kt",
