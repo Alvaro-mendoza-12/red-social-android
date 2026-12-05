@@ -697,3 +697,11 @@ el 4 de diciembre a las 03:24 COT, todas las noches desde el 30 de noviembre), s
 semanal de restauración aislada (el 29 de noviembre a las 04:37) y copia externa sincronizada
 el 4 de diciembre a las 10:20. Certificados TLS hasta el 31/01/2027 (servidor), el 25/02/2027
 (web) y el 18/02/2027 (TURN). TURN responde a STUN por UDP y TCP en el 3478.
+
+### Web de `main` en producción y portada de Firebase versionable (5 de diciembre)
+- **Web de aplicación en Ubuntu.** Desde el 5 de diciembre se sirve desde `main` (`02cd0ff4`), con el origen 4213 desplegado por Codex y el 4212 como retorno. `/app/capy-battle/authorize` pasó de 200 a 404, y `public-production-smoke` sigue en 53/53.
+- **Portada `novvinapp.com` (Firebase Hosting, sitio `novvin-entrada-web`).** Su despliegue del 27 de noviembre se preparó a mano, fuera de Git, y `check-production-seo` da 35 de 100 fallos: CSP sin los hashes de JSON-LD, rutas de aplicación sin `noindex` e imágenes de marca con 404.
+  - `npm run firebase:prepare` (`scripts/prepare-firebase-hosting.mjs`) genera desde `dist` la configuración y los 60 archivos públicos. Mantiene las mismas 44 redirecciones y 22 reescrituras del 27 de noviembre, con las rutas de aplicación en 302 hacia Ubuntu. Añade los 22 hashes de JSON-LD a `script-src`, comprobados contra `seo-build.json`, `noindex` en las rutas de aplicación y las imágenes de marca.
+  - `npm run firebase:check` valida la salida en estático: sobre `main`, 0 fallos.
+  - No se despliega solo: lo revisa y lo sube un operador con acceso a Firebase.
+  - Con el modelo de 302, las 7 comprobaciones de `check-production-seo` que esperan la carcasa de la app con 200 en `novvinapp.com` no pueden pasar. Servir la app completa en ese dominio es una decisión pendiente del propietario.

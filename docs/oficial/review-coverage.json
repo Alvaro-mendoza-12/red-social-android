@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-04T17:23:36.351065+00:00",
-  "baseCommit": "584c6a90ab536b207bbb33ecdc72f7e4bdf303a3",
+  "generatedAtUtc": "2026-12-05T12:32:03.705957+00:00",
+  "baseCommit": "02cd0ff43e731a219b697588b3dd0b1d860a754b",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,7 +11,7 @@
   },
   "counts": {
     "pending": 3421,
-    "code-read": 1193,
+    "code-read": 1195,
     "partial": 350
   },
   "countsByPhase": {
@@ -38,7 +38,7 @@
     "web": {
       "partial": 90,
       "pending": 466,
-      "code-read": 134
+      "code-read": 136
     }
   },
   "files": [
@@ -239,7 +239,7 @@
     {
       "file": "NoWing-web/.gitignore",
       "phase": "web",
-      "gitBlobId": "886d901517f0dac6bee84bf886b540b89f5302ad",
+      "gitBlobId": "e3f94a27a7eeff241cb083631e21a426c47d9425",
       "reviewStatus": "pending"
     },
     {
@@ -309,9 +309,9 @@
     {
       "file": "NoWing-web/package.json",
       "phase": "web",
-      "gitBlobId": "fb6f0b22250e5d98c6c63d4558aa3ef4b9724f5f",
+      "gitBlobId": "5e426c3857bc0837974020eb15424a17721f2da9",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/319-dependencias-de-transporte-y-contratos-android-2026-12-02.md",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -739,6 +739,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "NoWing-web/scripts/check-firebase-hosting.mjs",
+      "phase": "web",
+      "gitBlobId": "cd57705f795f972226d7cec194cc3d36a1070515",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "NoWing-web/scripts/check-production-seo.mjs",
       "phase": "web",
       "gitBlobId": "2889a6266ead53e0b6f6dcdc53189e7e25263aa1",
@@ -769,6 +777,14 @@
       "phase": "web",
       "gitBlobId": "4ba52ba2c8df6758685c8f65f490306b5c44eb76",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "NoWing-web/scripts/prepare-firebase-hosting.mjs",
+      "phase": "web",
+      "gitBlobId": "4ce1135b3e8a445770347c9537582b68b044245d",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "NoWing-web/scripts/prepare-spelling-assets.mjs",
@@ -23493,7 +23509,7 @@
     {
       "file": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "phase": "documentation",
-      "gitBlobId": "c8dcb1a1ccc1d3a444d2b8b7f443c2adb2223c25",
+      "gitBlobId": "bfbd9beaef1c13228e074a92301f956ef731d1b3",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."

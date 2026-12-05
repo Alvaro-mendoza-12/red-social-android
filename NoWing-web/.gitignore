@@ -26,3 +26,6 @@ dist-ssr
 
 .playwright-cli/
 .indexnow-state.local.json*
+
+# Output of scripts/prepare-firebase-hosting.mjs (reviewed and deployed by an operator)
+firebase-hosting/

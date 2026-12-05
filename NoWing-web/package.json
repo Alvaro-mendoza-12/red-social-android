@@ -24,7 +24,9 @@
     "test:node": "node --test tests/*.test.mjs",
     "check:built-seo": "node scripts/check-built-seo.mjs",
     "check:production-seo": "node scripts/check-production-seo.mjs",
-    "seo:config": "node scripts/update-public-seo-policy.mjs"
+    "seo:config": "node scripts/update-public-seo-policy.mjs",
+    "firebase:prepare": "node scripts/prepare-firebase-hosting.mjs",
+    "firebase:check": "node scripts/check-firebase-hosting.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.98.0",
