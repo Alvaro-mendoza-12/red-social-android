@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T21:14:33.936397+00:00",
-  "baseCommit": "3305d302aa2656faa1edad4c8961165553937abe",
+  "generatedAtUtc": "2026-12-05T22:24:22.290714+00:00",
+  "baseCommit": "42fa10fa5ab26d88d31fd114d4e3f3da31f2450d",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,15 +10,15 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 2571,
-    "code-read": 1231,
+    "pending": 2554,
+    "code-read": 1247,
     "partial": 319
   },
   "countsByPhase": {
     "android": {
-      "pending": 1228,
+      "pending": 1211,
       "partial": 155,
-      "code-read": 794
+      "code-read": 810
     },
     "documentation": {
       "pending": 41,
@@ -7034,7 +7034,9 @@
       "file": "app/src/main/java/conectate/com/core/testing/TestRuntimeOverrides.kt",
       "phase": "android",
       "gitBlobId": "0050ae70554b4757f8176dc0bf5b8ba402dabd5c",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/algorithm/AlgorithmApiClient.kt",
@@ -7800,7 +7802,9 @@
       "file": "app/src/main/java/conectate/com/data/model/BirthdayCard.kt",
       "phase": "android",
       "gitBlobId": "1f1ea9a57dad6641065b0f8b29b91a80964a7c42",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/CallHistoryModels.kt",
@@ -7832,13 +7836,17 @@
       "file": "app/src/main/java/conectate/com/data/model/ChatWithLastMessage.kt",
       "phase": "android",
       "gitBlobId": "5a8f08219718d86b0e26f45536b68a7482f34644",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/Comment.kt",
       "phase": "android",
       "gitBlobId": "02ca742abba8478a838109cda938a44ec200a4f1",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/Community.kt",
@@ -7852,7 +7860,9 @@
       "file": "app/src/main/java/conectate/com/data/model/Conversation.kt",
       "phase": "android",
       "gitBlobId": "de79cf1bda3634775165d5e7ce3dbead0e09de55",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/CreatorAnalyticsModels.kt",
@@ -7917,12 +7927,6 @@
       "reviewStatus": "pending"
     },
     {
-      "file": "app/src/main/java/conectate/com/data/model/HashtagTrending.kt",
-      "phase": "android",
-      "gitBlobId": "66c90b1e05589765a7ba170d59868fc47640b2e9",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/main/java/conectate/com/data/model/LinkPreview.kt",
       "phase": "android",
       "gitBlobId": "128ec01e99990ee1025cbee415cb3968473eef07",
@@ -7940,7 +7944,9 @@
       "file": "app/src/main/java/conectate/com/data/model/LiveAudienceStats.kt",
       "phase": "android",
       "gitBlobId": "67275d817416671ebc1ae457dbab649501a31f3f",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/LiveChannelPointsModels.kt",
@@ -7988,7 +7994,9 @@
       "file": "app/src/main/java/conectate/com/data/model/MessagePoll.kt",
       "phase": "android",
       "gitBlobId": "28dd8f2c9521e97325eedb7da001be08e8414069",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/Moment.kt",
@@ -8010,13 +8018,17 @@
       "file": "app/src/main/java/conectate/com/data/model/MomentMusicPlacement.kt",
       "phase": "android",
       "gitBlobId": "898239053f22f39369d07fdd45a2fbf659dfcc2e",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/MomentMusicPresentation.kt",
       "phase": "android",
       "gitBlobId": "f98be519a14fe9443c23465d73d61080e614270f",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/Notification.kt",
@@ -8052,13 +8064,17 @@
       "file": "app/src/main/java/conectate/com/data/model/PostReactionUser.kt",
       "phase": "android",
       "gitBlobId": "b4bcec3cfca7d4b159891fcf063af43f41e6e0e9",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/PostThreadSummary.kt",
       "phase": "android",
       "gitBlobId": "ed2e5a806def7707937e9a3c9c2dbddb49660614",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/ProfileIdentity.kt",
@@ -8070,7 +8086,9 @@
       "file": "app/src/main/java/conectate/com/data/model/ProfileMusic.kt",
       "phase": "android",
       "gitBlobId": "74bb91bd626efae1c23ccc41852685dc6819cd3e",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/PublicWebDomain.kt",
@@ -8092,7 +8110,9 @@
       "file": "app/src/main/java/conectate/com/data/model/Report.kt",
       "phase": "android",
       "gitBlobId": "7973002280e2c3515c47ec96f087d72a0e8edef2",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/SavedAccount.kt",
@@ -8118,7 +8138,9 @@
       "file": "app/src/main/java/conectate/com/data/model/SharedVideoReference.kt",
       "phase": "android",
       "gitBlobId": "7bee43f7586559a4680a346573a4454cfd48adae",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/SocialIdentity.kt",
@@ -8138,7 +8160,9 @@
       "file": "app/src/main/java/conectate/com/data/model/Story.kt",
       "phase": "android",
       "gitBlobId": "feba385d8a87c1be34be4f5fcb1fcd36264d04cc",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/TypingParticipant.kt",
@@ -8204,7 +8228,9 @@
       "file": "app/src/main/java/conectate/com/data/model/VideoReport.kt",
       "phase": "android",
       "gitBlobId": "a760b635006e152ac637e425422ead9008cf9155",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "Revisión del 5/12/2026: modelos sin defectos; TestRuntimeOverrides solo actúa en DEBUG; se retira HashtagTrending (sin uso y con datos inventados)",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/VoiceRoom.kt",
