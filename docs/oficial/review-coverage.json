@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T19:02:41.767518+00:00",
-  "baseCommit": "521169d870c24829c9defddb38882906623751c4",
+  "generatedAtUtc": "2026-12-05T19:13:09.109647+00:00",
+  "baseCommit": "0c40768d32feb1a8c9191542490a798d574caae7",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,9 +10,9 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 2594,
-    "code-read": 1202,
-    "partial": 318
+    "pending": 2593,
+    "code-read": 1204,
+    "partial": 319
   },
   "countsByPhase": {
     "android": {
@@ -22,16 +22,16 @@
     },
     "documentation": {
       "pending": 40,
-      "code-read": 16,
+      "code-read": 17,
       "partial": 1
     },
     "server": {
-      "pending": 711,
+      "pending": 710,
       "code-read": 231,
-      "partial": 58
+      "partial": 59
     },
     "tooling-and-other": {
-      "code-read": 49,
+      "code-read": 50,
       "partial": 15,
       "pending": 125
     },
@@ -19973,6 +19973,14 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
+      "file": "docs/oficial/341-envio-en-chats-heredados-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "c585f222896237a24020c813c8bb0b2cd3eb2a85",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/341-envio-en-chats-heredados-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
       "gitBlobId": "f36100a857599e99a662848e2b6261cb61910db5",
@@ -21207,9 +21215,9 @@
     {
       "file": "infrastructure/local-fallback/api/src/direct-message-request-policy.js",
       "phase": "server",
-      "gitBlobId": "1b1f8c5edeecf4c9860b6b2853f0c498f6a68fc0",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/266-indices-y-solicitudes-ubuntu-2026-11-27.md",
+      "gitBlobId": "12c747f1196ff6baf325b6fc21712c58f46920fc",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/341-envio-en-chats-heredados-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -22697,8 +22705,10 @@
     {
       "file": "infrastructure/local-fallback/api/tests/direct-message-request-policy.test.js",
       "phase": "server",
-      "gitBlobId": "aad3063f5472a4b178ea5ed1a559d3d387fafb02",
-      "reviewStatus": "pending"
+      "gitBlobId": "7ead45226cc9dfa8e46e2f4349deb14c69e12f65",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/341-envio-en-chats-heredados-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "infrastructure/local-fallback/api/tests/display-name-policy.test.js",
@@ -27486,6 +27496,14 @@
       "gitBlobId": "5f4b0b2c0842846b5ae93249db5a4a1282325ffb",
       "reviewStatus": "partial",
       "evidence": "docs/oficial/340-preproduccion-capacidad-seguridad-y-documentacion-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "tools/loadtest/run-legacy-chat-send-check.mjs",
+      "phase": "tooling-and-other",
+      "gitBlobId": "60e6a6418a13e4b433fbe797f3bf54fca350130e",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/341-envio-en-chats-heredados-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

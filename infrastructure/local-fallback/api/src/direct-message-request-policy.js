@@ -108,7 +108,9 @@ async function ensureDirectMessageRequestPolicy(pool) {
         sender_ids:=sender_ids||imported_ids;
       END IF;
       SELECT count(DISTINCT s) INTO senders FROM unnest(sender_ids) s WHERE s IN (viewer,other);
-      IF senders>1 THEN RETURN jsonb_build_object('status','open'); END IF;
+      -- 'history' lets the insert guard record this once: the scan above reads the whole
+      -- conversation (and imported tables) and must not repeat on every later message.
+      IF senders>1 THEN RETURN jsonb_build_object('status','open','reason','history'); END IF;
       SELECT s INTO original_sender FROM unnest(sender_ids) s WHERE s IN (viewer,other) LIMIT 1;
       IF original_sender IS NULL THEN RETURN jsonb_build_object('status','new'); END IF;
       RETURN jsonb_build_object('status',CASE WHEN original_sender=viewer THEN 'pending_outgoing' ELSE 'pending_incoming' END,
@@ -152,6 +154,13 @@ async function ensureDirectMessageRequestPolicy(pool) {
             ON CONFLICT(sender_id,receiver_id) DO NOTHING;
         END IF;
       ELSE
+        -- A pre-policy conversation with replies from both people is open by its history.
+        -- Record it so later sends take the accepted fast path instead of rescanning it.
+        IF state->>'reason'='history' AND other IS NOT NULL THEN
+          INSERT INTO fallback_message_requests(chat_id,sender_id,recipient_id,status)
+            VALUES(NEW.chat_id::uuid,actor,other,'accepted')
+            ON CONFLICT(chat_id) DO NOTHING;
+        END IF;
         -- Once a pending conversation becomes trusted, it remains accepted.
         UPDATE fallback_message_requests SET status='accepted',updated_at=NOW()
           WHERE chat_id=NEW.chat_id::uuid AND status='pending';
