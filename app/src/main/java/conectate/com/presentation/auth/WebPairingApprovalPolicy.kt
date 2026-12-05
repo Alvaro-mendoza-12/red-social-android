@@ -6,6 +6,22 @@ import kotlinx.coroutines.CancellationException
 internal fun webPairingApprovalSessionValid(accessToken: String, refreshToken: String, requiresRefreshToken: Boolean): Boolean =
     accessToken.isNotBlank() && (!requiresRefreshToken || refreshToken.isNotBlank())
 
+/**
+ * A scanned QR never approves a browser by itself. Someone could be persuaded to scan
+ * another person's QR ("scan to get coins") and sign that browser into their account,
+ * so a pending pairing always shows which device asks for access and waits for an
+ * explicit "Aprobar acceso" or "Rechazar", also right after scanning.
+ */
+internal fun webPairingShowsApprovalChoice(status: String?): Boolean = status == "pending"
+
+/** The status card stays visible until the user approved; after that the scan flow shows its own progress. */
+internal fun webPairingShowsStatusCard(linkAfterScan: Boolean, status: String?): Boolean =
+    !linkAfterScan || status !in setOf("approved", "consumed")
+
+/** Only a pairing this account already approved continues by itself: it waits for the browser to finish linking. */
+internal fun webPairingContinuesAfterScan(linkAfterScan: Boolean, status: String?): Boolean =
+    linkAfterScan && status == "approved"
+
 /** Resolves approval credentials without importing another account into the app. */
 internal suspend fun resolveWebPairingApprovalSession(
     selectedAccountId: String?,

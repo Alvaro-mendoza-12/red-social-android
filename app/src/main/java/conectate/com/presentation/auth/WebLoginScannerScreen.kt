@@ -213,7 +213,7 @@ fun WebLoginScannerScreen(
             )
 
             uiState.pairing?.let { pairing ->
-                if (!uiState.linkAfterScan || pairing.status !in setOf("pending", "approved", "consumed")) PairingStatusCard(
+                if (webPairingShowsStatusCard(uiState.linkAfterScan, pairing.status)) PairingStatusCard(
                     deviceLabel = pairing.deviceLabel,
                     status = pairing.status,
                     approvedByEmail = pairing.approvedByEmail,
@@ -223,7 +223,12 @@ fun WebLoginScannerScreen(
                     consumedAt = pairing.consumedAt
                 )
 
-                if (pairing.status == "pending" && (!uiState.linkAfterScan || uiState.errorMessage != null)) {
+                if (webPairingShowsApprovalChoice(pairing.status)) {
+                    Text(
+                        text = "Aprueba solo si este navegador es tuyo y lo tienes delante. Si alguien te pidió escanear este QR, recházalo.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)

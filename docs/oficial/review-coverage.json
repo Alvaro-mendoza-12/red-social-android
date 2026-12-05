@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T13:30:24.351839+00:00",
-  "baseCommit": "19c7aaf28c8da49d66305838f603639b03549c74",
+  "generatedAtUtc": "2026-12-05T13:59:28.447464+00:00",
+  "baseCommit": "f73fef9d35caa07c1718098013aea9e234a98051",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,19 +10,19 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3421,
-    "code-read": 1195,
-    "partial": 354
+    "pending": 3417,
+    "code-read": 1199,
+    "partial": 355
   },
   "countsByPhase": {
     "android": {
-      "pending": 1346,
-      "partial": 156,
-      "code-read": 673
+      "pending": 1342,
+      "partial": 157,
+      "code-read": 676
     },
     "documentation": {
       "pending": 766,
-      "code-read": 106,
+      "code-read": 107,
       "partial": 36
     },
     "server": {
@@ -10163,20 +10163,26 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/auth/WebLoginScannerScreen.kt",
       "phase": "android",
-      "gitBlobId": "76d459a2ba3453c3520ba3506feadc981035c7b3",
-      "reviewStatus": "pending"
+      "gitBlobId": "f09cf6e363d829d8e8a1dc98f640dcd7b5131fc6",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/334-confirmacion-al-vincular-web-por-qr-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/auth/WebLoginScannerViewModel.kt",
       "phase": "android",
-      "gitBlobId": "9e822043a8d0b298408286f795ccd24b1acbcd31",
-      "reviewStatus": "pending"
+      "gitBlobId": "f1cdaa36cac84d4e116cf1a51a2e2da93d92455d",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/334-confirmacion-al-vincular-web-por-qr-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/auth/WebPairingApprovalPolicy.kt",
       "phase": "android",
-      "gitBlobId": "ec4db7a67612b5410e78ffaba600f41a70af9694",
-      "reviewStatus": "pending"
+      "gitBlobId": "1c4dcbe91d86a60e8b8b5342770894f387d9d5b4",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/334-confirmacion-al-vincular-web-por-qr-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/calls/ActiveCallSessionBar.kt",
@@ -17511,8 +17517,10 @@
     {
       "file": "app/src/test/java/conectate/com/presentation/auth/WebPairingApprovalPolicyTest.kt",
       "phase": "android",
-      "gitBlobId": "d7c9c19f635e9bba4d42c93673259182080f3f49",
-      "reviewStatus": "pending"
+      "gitBlobId": "88ecd4044fb53af3b14c64faf71637d6f4717435",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/334-confirmacion-al-vincular-web-por-qr-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/test/java/conectate/com/presentation/calls/CallLauncherViewModelCancellationTest.kt",
@@ -23656,6 +23664,14 @@
       "gitBlobId": "98eb28e5af6a5d25450b2a5f8e8fbe9a52f2ab35",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/333-comentarios-compactos-y-respuesta-visible-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/334-confirmacion-al-vincular-web-por-qr-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "04e0b2b18b861d03264780964d5fb5d982e167f8",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/334-confirmacion-al-vincular-web-por-qr-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

@@ -183,8 +183,8 @@ class WebLoginScannerViewModel @Inject constructor(
                     }
                 )
             }
-            if (linkAfterScan && result.getOrNull()?.status == "pending") approvePairing()
-            else if (linkAfterScan && result.getOrNull()?.status == "approved") waitForBrowserLink()
+            // A pending pairing waits for the user's explicit approval on screen.
+            if (webPairingContinuesAfterScan(linkAfterScan, result.getOrNull()?.status)) waitForBrowserLink()
         }
     }
 
