@@ -19,6 +19,24 @@ import conectate.com.data.community.*
 import conectate.com.presentation.messages.rememberCommunityEngagementRepository
 import kotlinx.coroutines.launch
 
+private val inAppPromotionDestinations = listOf("/app/messages", "/app/videos", "/app/social", "/app/games")
+private val privatePromotionHost = Regex("^(localhost|127\\.|0\\.|10\\.|192\\.168\\.|169\\.254\\.)", RegexOption.IGNORE_CASE)
+
+/**
+ * Mirrors the server's promotionDestination: an in-app section, or an https link to a public
+ * host without credentials or port. A bare "https://" used to pass here and only failed after
+ * every card image had been uploaded.
+ */
+internal fun isPromotionDestinationValid(destination: String): Boolean {
+    val value = destination.trim()
+    if (value in inAppPromotionDestinations) return true
+    if (value.length > 2000) return false
+    val uri = runCatching { java.net.URI(value) }.getOrNull() ?: return false
+    val host = uri.host.orEmpty()
+    return uri.scheme.equals("https", ignoreCase = true) && uri.userInfo == null && uri.port == -1 &&
+        host.contains('.') && !privatePromotionHost.containsMatchIn(host)
+}
+
 @Stable
 class PromotionState(val accountId: String?, val repository: CommunityEngagementRepository) {
     var catalog by mutableStateOf<SocialPromotions?>(null)
@@ -62,9 +80,9 @@ fun SocialPromotionManager(state: PromotionState, onClose: () -> Unit) {
     LaunchedEffect(state) { state.refresh(true).onFailure { error = "No se pudieron cargar los anuncios. Cierra y vuelve a intentarlo." }; loaded = true }
     val card = cards[selected.coerceIn(cards.indices)]
     val validCard = card.title.isNotBlank() && card.imageUrl.isNotBlank() && card.cta.isNotBlank() &&
-        (card.destination.startsWith("https://") || card.destination in listOf("/app/messages", "/app/videos", "/app/social", "/app/games"))
+        isPromotionDestinationValid(card.destination)
     val ready = title.isNotBlank() && cards.all { it.title.isNotBlank() && it.imageUrl.isNotBlank() && it.cta.isNotBlank() &&
-        (it.destination.startsWith("https://") || it.destination in listOf("/app/messages", "/app/videos", "/app/social", "/app/games")) }
+        isPromotionDestinationValid(it.destination) }
     ModalBottomSheet(onDismissRequest = { if (!busy) onClose() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().height(with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } * .88f).imePadding().padding(horizontal = 20.dp)) {
             Row { Text(if (creating) "Crear anuncio" else "Publicidad", Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)

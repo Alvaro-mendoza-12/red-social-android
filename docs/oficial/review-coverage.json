@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T20:56:07.075960+00:00",
-  "baseCommit": "4a2b572521d5e4f727d613fd7799df9c24dda8bc",
+  "generatedAtUtc": "2026-12-05T21:14:33.936397+00:00",
+  "baseCommit": "3305d302aa2656faa1edad4c8961165553937abe",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,19 +10,19 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 2574,
-    "code-read": 1226,
+    "pending": 2571,
+    "code-read": 1231,
     "partial": 319
   },
   "countsByPhase": {
     "android": {
-      "pending": 1231,
+      "pending": 1228,
       "partial": 155,
-      "code-read": 790
+      "code-read": 794
     },
     "documentation": {
       "pending": 41,
-      "code-read": 19,
+      "code-read": 20,
       "partial": 1
     },
     "server": {
@@ -13058,7 +13058,9 @@
       "file": "app/src/main/java/conectate/com/presentation/social/CommunityMusicLibraryViewModel.kt",
       "phase": "android",
       "gitBlobId": "a572d396c96285a95c9ea69d8256e69ae7e70bc5",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/344-destino-de-anuncios-validado-en-la-app-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/CommunityMusicUploadDialog.kt",
@@ -13296,7 +13298,9 @@
       "file": "app/src/main/java/conectate/com/presentation/social/MomentViewingTools.kt",
       "phase": "android",
       "gitBlobId": "9927eae06a223aafb95e009358ce46b357b83bfc",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/344-destino-de-anuncios-validado-en-la-app-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/NotificationsScreen.kt",
@@ -13375,8 +13379,10 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/social/SocialPromotionManager.kt",
       "phase": "android",
-      "gitBlobId": "aaaf451d7a3ec545712b5e66451c221078a4836e",
-      "reviewStatus": "pending"
+      "gitBlobId": "cef908877ebe5097c2aae597bcdcc10472265e8f",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/344-destino-de-anuncios-validado-en-la-app-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/SocialReadingTools.kt",
@@ -18865,6 +18871,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "app/src/test/java/conectate/com/presentation/social/PromotionDestinationTest.kt",
+      "phase": "android",
+      "gitBlobId": "86bb0f36d39de0c663979cf617a36c8afb80ed69",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/344-destino-de-anuncios-validado-en-la-app-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/test/java/conectate/com/presentation/social/RankingReadTest.kt",
       "phase": "android",
       "gitBlobId": "c464465f134f377a9d38a0bbcc0585db5c8f9e8a",
@@ -20034,6 +20048,14 @@
       "gitBlobId": "36c8d832858ed5fa154a8abf570099656154b858",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/343-candidata-208-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/344-destino-de-anuncios-validado-en-la-app-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "28871c452e7d8a99c119dfbbf8c5328b40f4928d",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/344-destino-de-anuncios-validado-en-la-app-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
