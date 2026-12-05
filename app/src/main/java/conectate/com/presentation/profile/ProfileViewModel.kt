@@ -54,7 +54,6 @@ class ProfileViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val authService: AuthService,
     val videoRepository: VideoRepository,
-    private val badgeRepository: conectate.com.data.repository.BadgeRepository,
     val postRepository: conectate.com.data.repository.PostRepository,
     val shareRepository: conectate.com.data.repository.ShareRepository,
     private val friendRepository: FriendRepository,
@@ -155,7 +154,6 @@ class ProfileViewModel @Inject constructor(
     fun loadMoreSharedPosts() = sharedPostsPager.load()
 
     private var profileLoadJob: kotlinx.coroutines.Job? = null
-    private var profileBadgeJob: kotlinx.coroutines.Job? = null
 
     init {
         viewModelScope.launch {
@@ -252,7 +250,6 @@ class ProfileViewModel @Inject constructor(
         }
         val ticket = profileReadScope.begin(idToLoad)
         profileLoadJob?.cancel()
-        profileBadgeJob?.cancel()
 
         // Friendship changes when a first message creates a request, even if
         // the profile itself is already cached when returning from the chat.
@@ -296,7 +293,6 @@ class ProfileViewModel @Inject constructor(
                 if (!shouldForceNetwork && cachedUser != null) {
                     profileVisitRecorder.displayed(cachedUser.id, cachedUser.profile_view_history_enabled)
                     if (currentUserId == cachedUser.id) loadProfileViewers(cachedUser.profile_view_history_enabled)
-                    refreshProfileBadges(ticket)
                     subscribeToProfileUpdates(idToLoad)
                     return@launch
                 }
@@ -322,9 +318,8 @@ class ProfileViewModel @Inject constructor(
                     }
                     if (user != null) {
                        profileVisitRecorder.displayed(user.id, user.profile_view_history_enabled)
-                       // Identity and music are usable without waiting for optional badges.
+                       // Badges come inside the profile response.
                        _profileState.value = ProfileUiState.Success(user)
-                       refreshProfileBadges(ticket)
 
                        if (currentUserId == user.id) {
                            loadProfileViewers(user.profile_view_history_enabled)
@@ -363,22 +358,6 @@ class ProfileViewModel @Inject constructor(
                     _profileState.value = ProfileUiState.Error("No se pudo cargar el perfil. Inténtalo de nuevo.")
                 }
             }
-        }
-    }
-
-    private fun refreshProfileBadges(ticket: ProfileReadScope.Ticket) {
-        profileBadgeJob?.cancel()
-        profileBadgeJob = viewModelScope.launch {
-            try {
-                val badges = withTimeoutOrNull(3_000) {
-                    badgeRepository.getUserBadges(ticket.target).getOrNull()
-                } ?: return@launch
-                if (!profileReadScope.isCurrent(ticket)) return@launch
-                val latest = (_profileState.value as? ProfileUiState.Success)?.user
-                    ?.takeIf { it.id == ticket.target } ?: return@launch
-                _profileState.value = ProfileUiState.Success(latest.copy(badges = badges))
-            } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { /* Optional badges do not block the displayed profile. */ }
         }
     }
 
@@ -1000,8 +979,8 @@ class ProfileViewModel @Inject constructor(
                     // Only update if we're still viewing the same user
                     val currentState = _profileState.value
                     if (currentState is ProfileUiState.Success && currentState.user.id.equals(user.id, ignoreCase = true)) {
-                        _profileState.value = ProfileUiState.Success(user.copy(badges = currentState.user.badges))
-                        refreshProfileBadges(ticket)
+                        // A response without the badges field keeps the ones already shown.
+                        _profileState.value = ProfileUiState.Success(user.copy(badges = user.badges ?: currentState.user.badges))
                         android.util.Log.d("ProfileViewModel", "reloadProfileSilently: Updated counters and badges")
                     }
                 }

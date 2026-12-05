@@ -171,7 +171,8 @@ class MomentHighlightRepository @Inject constructor(
             val token = authService.getAccessToken() ?: throw IllegalStateException("No token")
             val cleanTitle = title.trim().take(60)
             if (cleanTitle.isBlank()) throw IllegalArgumentException("Ponle un nombre al destacado.")
-            if (moment.userId != userId) {
+            // Imported rows may carry upper-case UUIDs; ownership compares identities, not casing.
+            if (!moment.userId.trim().equals(userId.trim(), ignoreCase = true)) {
                 throw IllegalArgumentException("Solo puedes guardar tus propios momentos en destacados.")
             }
 
@@ -323,17 +324,6 @@ class MomentHighlightRepository @Inject constructor(
         }
     }
 
-    private suspend fun fetchHighlightCover(token: String, highlightId: String): String? {
-        val response = supabaseConfig.httpClient.get("${supabaseConfig.supabaseUrl}/rest/v1/moment_highlights") {
-            authHeaders(token)
-            parameter("id", "eq.$highlightId")
-            parameter("select", "cover_media_url")
-            parameter("limit", "1")
-        }
-        if (!response.status.isSuccess()) return null
-        return decodeObjects(response.bodyAsText()).firstOrNull()?.string("cover_media_url")
-    }
-
     private fun io.ktor.client.request.HttpRequestBuilder.authHeaders(token: String) {
         header("apikey", supabaseConfig.supabaseAnonKey)
         header("Authorization", "Bearer $token")
@@ -359,40 +349,6 @@ class MomentHighlightRepository @Inject constructor(
     }
 
 
-    private fun JsonObject.toCoverFallbackPreview(coverUrl: String): MomentHighlightItemPreview {
-        val itemId = string("id").orEmpty()
-        val highlightId = string("highlight_id").orEmpty()
-        val momentId = string("moment_id").orEmpty()
-        return MomentHighlightItemPreview(
-            id = itemId,
-            highlightId = highlightId,
-            momentId = momentId,
-            mediaUrl = coverUrl,
-            mediaType = inferMediaType(coverUrl),
-            thumbnailUrl = coverUrl,
-            caption = null,
-            sortOrder = int("sort_order"),
-            createdAt = string("created_at")
-        )
-    }
-
-    private fun inferMediaType(url: String): String {
-        val clean = url.substringBefore('?').lowercase()
-        return if (clean.endsWith(".mp4") || clean.endsWith(".webm") || clean.endsWith(".mov")) {
-            "video"
-        } else {
-            "image"
-        }
-    }
-
-    private fun JsonObject.childObject(key: String): JsonObject? {
-        return when (val value = this[key]) {
-            is JsonObject -> value
-            is JsonArray -> value.firstOrNull() as? JsonObject
-            else -> null
-        }
-    }
-
     private fun JsonObject.string(key: String): String? {
         val element = this[key] ?: return null
         if (element is JsonNull) return null
@@ -401,15 +357,6 @@ class MomentHighlightRepository @Inject constructor(
     }
 
     private fun JsonObject.int(key: String): Int = this[key]?.jsonPrimitive?.intOrNull ?: 0
-
-    private fun JsonObject.float(key: String, default: Float): Float =
-        this[key]?.jsonPrimitive?.contentOrNull?.toFloatOrNull() ?: default
-
-    private fun JsonObject.long(key: String, default: Long): Long =
-        this[key]?.jsonPrimitive?.contentOrNull?.toLongOrNull() ?: default
-
-    private fun JsonObject.longOrNull(key: String): Long? =
-        this[key]?.jsonPrimitive?.contentOrNull?.toLongOrNull()
 
     private fun JsonObject.bool(key: String, default: Boolean): Boolean {
         return this[key]?.jsonPrimitive?.booleanOrNull ?: default

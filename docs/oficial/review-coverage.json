@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T17:29:01.352701+00:00",
-  "baseCommit": "81b4c461e10b4b5037e5a8b778f13ea5e3de7835",
+  "generatedAtUtc": "2026-12-05T18:47:37.244553+00:00",
+  "baseCommit": "1f13708110e529a94ab857ec83a9ec0f81a64809",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,18 +10,18 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 3378,
-    "code-read": 1249,
+    "pending": 3332,
+    "code-read": 1295,
     "partial": 353
   },
   "countsByPhase": {
     "android": {
-      "pending": 1298,
+      "pending": 1251,
       "partial": 155,
-      "code-read": 724
+      "code-read": 770
     },
     "documentation": {
-      "pending": 771,
+      "pending": 772,
       "code-read": 107,
       "partial": 36
     },
@@ -7917,12 +7917,6 @@
       "reviewStatus": "pending"
     },
     {
-      "file": "app/src/main/java/conectate/com/data/model/BadgeAssignment.kt",
-      "phase": "android",
-      "gitBlobId": "0acfa4f92763e026e483f076818c6510f2479f2a",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/main/java/conectate/com/data/model/BirthdayCard.kt",
       "phase": "android",
       "gitBlobId": "1f1ea9a57dad6641065b0f8b29b91a80964a7c42",
@@ -8004,13 +7998,17 @@
       "file": "app/src/main/java/conectate/com/data/model/DirectMessageRequestState.kt",
       "phase": "android",
       "gitBlobId": "9f2eac39ed78a0992df9758bf394b9e7a2818b03",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/DisplayNamePolicy.kt",
       "phase": "android",
       "gitBlobId": "83662a6e104c87b85b1a60516dc959eecb181829",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/GiftCatalog.kt",
@@ -8116,13 +8114,17 @@
       "file": "app/src/main/java/conectate/com/data/model/Moment.kt",
       "phase": "android",
       "gitBlobId": "c18b0b19d3798352bf327b35d1e3a73c4089bc4f",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/MomentHighlight.kt",
       "phase": "android",
       "gitBlobId": "b339cd08dbc9375a36aedaffd3ea73fc9f1b8a2b",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/MomentMusicPlacement.kt",
@@ -8134,12 +8136,6 @@
       "file": "app/src/main/java/conectate/com/data/model/MomentMusicPresentation.kt",
       "phase": "android",
       "gitBlobId": "f98be519a14fe9443c23465d73d61080e614270f",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/data/model/Monetization.kt",
-      "phase": "android",
-      "gitBlobId": "69b9aa9d924b989da366db0eb512274e9f5917d9",
       "reviewStatus": "pending"
     },
     {
@@ -8208,7 +8204,9 @@
       "file": "app/src/main/java/conectate/com/data/model/RegistrationAgePolicy.kt",
       "phase": "android",
       "gitBlobId": "6f2480ce22959b70f29a71130e37b2aced0ae787",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/Report.kt",
@@ -8246,7 +8244,9 @@
       "file": "app/src/main/java/conectate/com/data/model/SocialIdentity.kt",
       "phase": "android",
       "gitBlobId": "e287f0e6eb5556a447fd192da98bc83351532195",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/SocializationModels.kt",
@@ -8275,14 +8275,18 @@
     {
       "file": "app/src/main/java/conectate/com/data/model/User.kt",
       "phase": "android",
-      "gitBlobId": "4ee03aa0f82762255cb8d37b77e8b00f250df404",
-      "reviewStatus": "pending"
+      "gitBlobId": "8f1ee667925b4baf015072ea8bf2f1ddbab73ab3",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/UsernamePolicy.kt",
       "phase": "android",
       "gitBlobId": "a36e5a61839bbbb90dac4897a2178c6d5436b4e2",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/Video.kt",
@@ -8296,7 +8300,9 @@
       "file": "app/src/main/java/conectate/com/data/model/VideoChapterPolicy.kt",
       "phase": "android",
       "gitBlobId": "1139c4219f3bc95676e7cb4f890b242837579573",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/VideoClipPolicy.kt",
@@ -8332,7 +8338,9 @@
       "file": "app/src/main/java/conectate/com/data/model/WalletModels.kt",
       "phase": "android",
       "gitBlobId": "a75fedc28ed3f515e01ff51ae781e355148b5b3d",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/music/CommunityMusicApiClient.kt",
@@ -8493,8 +8501,10 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/AlgorithmRepository.kt",
       "phase": "android",
-      "gitBlobId": "211339972375d60e7174f8e5e8b26859d9446722",
-      "reviewStatus": "pending"
+      "gitBlobId": "54248c1ee3540d3699cbe27a6469140f202c4142",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/AuthRepository.kt",
@@ -8502,14 +8512,6 @@
       "gitBlobId": "8b910fd546697c1565640750286ee24875fe5da6",
       "reviewStatus": "partial",
       "evidence": "docs/oficial/212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
-      "file": "app/src/main/java/conectate/com/data/repository/BadgeRepository.kt",
-      "phase": "android",
-      "gitBlobId": "d9da1219652ae9e4f10ea833a0ad03222b367682",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -8731,8 +8733,10 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/HashtagRepository.kt",
       "phase": "android",
-      "gitBlobId": "5a15242c4c5d3b6d2c6e2b593c682cb94d54ead9",
-      "reviewStatus": "pending"
+      "gitBlobId": "8e72f5509399376e72b7cf9eebdad2ad316750da",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/InboxPreferenceChanges.kt",
@@ -8753,8 +8757,10 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/LinkPreviewRepository.kt",
       "phase": "android",
-      "gitBlobId": "c1f7958e09633308fe405c18c7938a1673794495",
-      "reviewStatus": "pending"
+      "gitBlobId": "2a147a8b035c32037d32c2c96bd30acaa47ad5a4",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/LiveChannelPointsRepository.kt",
@@ -8895,8 +8901,10 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/MomentHighlightRepository.kt",
       "phase": "android",
-      "gitBlobId": "1df26994ad5fa3a50e39d3da2798df1f651e7898",
-      "reviewStatus": "pending"
+      "gitBlobId": "e89d2a50bed39e0e31e77c805517331b72de8e3f",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/MomentImagePayload.kt",
@@ -8913,12 +8921,6 @@
       "reviewStatus": "partial",
       "evidence": "app/src/test/java/conectate/com/presentation/social/MomentPublicationTest.kt",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
-      "file": "app/src/main/java/conectate/com/data/repository/MonetizationRepository.kt",
-      "phase": "android",
-      "gitBlobId": "29fcaa1f206dc505fd3867a48414350e50869711",
-      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/MultiAccountInboxRepository.kt",
@@ -9135,8 +9137,10 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/TypingRepository.kt",
       "phase": "android",
-      "gitBlobId": "404d5820d9f44ecfd80411b772a2456ea2513349",
-      "reviewStatus": "pending"
+      "gitBlobId": "6e69181613f0dd7b5cbb0c9fb86ff98f1d5ff840",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/UserRepository.kt",
@@ -10389,8 +10393,10 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/common/ForcedSuspensionAlertDialog.kt",
       "phase": "android",
-      "gitBlobId": "d3e5183efa8720bc8a8ea593b34b014a1863315a",
-      "reviewStatus": "pending"
+      "gitBlobId": "48000593b9a432d387147c102ee7adaea9638f27",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/common/MainActivityContent.kt",
@@ -11587,9 +11593,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/ChatViewModel.kt",
       "phase": "android",
-      "gitBlobId": "5f415e0f52c4fb7dea6b6dbe4bc1d8873602a56c",
+      "gitBlobId": "b6ae44e24d70d9aa3b0cfe89936ccd90447523b2",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -12897,9 +12903,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/ProfileViewModel.kt",
       "phase": "android",
-      "gitBlobId": "cc18edb2b4db1f7da2140ae8d3954750ffb8a8a9",
+      "gitBlobId": "42fe5babf8fd3bac1a25f063a4ac034b32f4b96f",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/212-auditoria-integral-mensajeria-medios-llamadas-voz-perfil-2026-11-19.md",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -14301,12 +14307,6 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
-      "file": "app/src/main/java/conectate/com/util/AgoraConfig.kt",
-      "phase": "android",
-      "gitBlobId": "eab673f149d8a661ec18b8ab977c46f4e992d0b6",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/main/java/conectate/com/util/AppPerformanceProfile.kt",
       "phase": "android",
       "gitBlobId": "47b0674afec0754794aa06b4939b1a2267383d2b",
@@ -14342,13 +14342,17 @@
       "file": "app/src/main/java/conectate/com/util/CachedVideoPlayback.kt",
       "phase": "android",
       "gitBlobId": "1662d6433f71ce5188ac8a8b0763087f662ffea6",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/CallMessageUi.kt",
       "phase": "android",
       "gitBlobId": "387d2245d4376bd63b173aec068e83413141ae50",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/CallTonePlayer.kt",
@@ -14362,37 +14366,49 @@
       "file": "app/src/main/java/conectate/com/util/ChatAudioPlaybackCache.kt",
       "phase": "android",
       "gitBlobId": "1f0639a95cf0d6eccc459d9fb14861f7eb04c626",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/ChatSoundPlayer.kt",
       "phase": "android",
       "gitBlobId": "9069ade685536c497aa37691a96fb03b55287b95",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/CollectionMembershipNoticePolicy.kt",
       "phase": "android",
       "gitBlobId": "099e8b336fc1982bf7d7487583e0e56c05b587f9",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/CommentDateLabel.kt",
       "phase": "android",
       "gitBlobId": "407502c69ed78f24a8c8fc1783c8dde44e665f93",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/Constants.kt",
       "phase": "android",
-      "gitBlobId": "f06850d76a68380fd6cc3d1cac510bb322f66b57",
-      "reviewStatus": "pending"
+      "gitBlobId": "ecdd27410df53d637eb52f63764503f9ec8c0267",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/ContactPayloadUtils.kt",
       "phase": "android",
       "gitBlobId": "df5368756eab36ae0bb43db6477c9c9b5145e21c",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/ConversationBackgroundCodec.kt",
@@ -14406,7 +14422,9 @@
       "file": "app/src/main/java/conectate/com/util/ConversationListSupport.kt",
       "phase": "android",
       "gitBlobId": "e49fb0eba5b655ea20cc33d4fad0e36ad31f3707",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/ConversationNotificationIdentity.kt",
@@ -14436,13 +14454,17 @@
       "file": "app/src/main/java/conectate/com/util/DateUtils.kt",
       "phase": "android",
       "gitBlobId": "9de50527bab902421030f057ef1d29e1c52ba540",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/DeletedMessageIdentity.kt",
       "phase": "android",
       "gitBlobId": "d8d602b25af2fc314c9687b62511870b4ea64817",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/DeletedMessageStore.kt",
@@ -14464,19 +14486,25 @@
       "file": "app/src/main/java/conectate/com/util/DocumentMessageLabel.kt",
       "phase": "android",
       "gitBlobId": "1aa62706960c1cab14f369fc3884b5c07daca2d9",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/InteractiveAudioBuffer.kt",
       "phase": "android",
       "gitBlobId": "73c6b607b97316592d8b55c206f1c50b15ca9cd8",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/InteractiveMusicPreview.kt",
       "phase": "android",
       "gitBlobId": "546a6771d0aefc55a73e93fe9541b11af50bab22",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/LocalAudioDuration.kt",
@@ -14490,15 +14518,17 @@
       "file": "app/src/main/java/conectate/com/util/LocalNotificationHelper.kt",
       "phase": "android",
       "gitBlobId": "c2174632fbbd47462f2ab94ef36b48420a322ed5",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/180-salas-de-voz-en-grupos-2026-11-17.md",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/MediaMimeResolver.kt",
       "phase": "android",
       "gitBlobId": "0786f401fd09e4cfbb23401f7ae8b5a39c330c78",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/MediaNetworkTrace.kt",
@@ -14512,15 +14542,17 @@
       "file": "app/src/main/java/conectate/com/util/MediaPlaybackDataSources.kt",
       "phase": "android",
       "gitBlobId": "b4b9cbe200d51e5af2b7d53c86add4406f3454be",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/173-google-play-privacidad-y-eliminacion-2026-11-16.md",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/MentionNotificationPreview.kt",
       "phase": "android",
       "gitBlobId": "13bc47162a7a38644075742b179cf9f47489b57b",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/MessageAudioPlayer.kt",
@@ -14550,7 +14582,9 @@
       "file": "app/src/main/java/conectate/com/util/MessageNotificationPreview.kt",
       "phase": "android",
       "gitBlobId": "d7a5883420d63fc9746dfeaabc86211706f23b02",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/NativeAudioDelivery.kt",
@@ -14628,19 +14662,25 @@
       "file": "app/src/main/java/conectate/com/util/QuotedMessagePreview.kt",
       "phase": "android",
       "gitBlobId": "bcbb428191c7f863f64f7a8c1730cbed88b38234",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/ReportEvidenceUpload.kt",
       "phase": "android",
-      "gitBlobId": "d94d64171e3bc82ae7740423d38bca84bb7c8980",
-      "reviewStatus": "pending"
+      "gitBlobId": "70eec9ac371bf746e4d31a7c3ee9cb6e8c545e9c",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/RetiredNotificationPolicy.kt",
       "phase": "android",
       "gitBlobId": "1fbe2f774ab4f0c70a6fcb40e2b59f81c5262349",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/ShortAudioSeekDataSource.kt",
@@ -14654,13 +14694,17 @@
       "file": "app/src/main/java/conectate/com/util/SocialNotificationCopy.kt",
       "phase": "android",
       "gitBlobId": "d7c1d6f83d17464989ece5f92847b6020e086a46",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/SoundPreviewPlayback.kt",
       "phase": "android",
       "gitBlobId": "8ce15b9922b463d7bbb4fb30cd0af187a6e0dbc9",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/StorageReadDataSource.kt",
@@ -14682,7 +14726,9 @@
       "file": "app/src/main/java/conectate/com/util/TimeUtils.kt",
       "phase": "android",
       "gitBlobId": "17e3a507919c3adad4f2b4071bb29d5a219cfcbf",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/TrustedNavigationIntents.kt",
@@ -14728,7 +14774,9 @@
       "file": "app/src/main/java/conectate/com/util/VideoDeliveryFormat.kt",
       "phase": "android",
       "gitBlobId": "3e96f15cb55bb1a4da02d0ed9ef56af8a82a352c",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/VideoPerformanceProfile.kt",
@@ -14742,19 +14790,25 @@
       "file": "app/src/main/java/conectate/com/util/VideoUtils.kt",
       "phase": "android",
       "gitBlobId": "058b58f732d3b196d46a162a57d05e5ae62d571f",
-      "reviewStatus": "pending"
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/VideoWatermarkDetector.kt",
       "phase": "android",
-      "gitBlobId": "1b5b5018bf0fcc1612514216f2a579a3c2be2cf2",
-      "reviewStatus": "pending"
+      "gitBlobId": "16b17ac54cd5b46ec647e20a5e371e1a543b6f4b",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/VideoWatermarkExporter.kt",
       "phase": "android",
-      "gitBlobId": "fbab8f3addf746eacce1b15e3c1834a0a07f8fde",
-      "reviewStatus": "pending"
+      "gitBlobId": "6a426c022b5b4b86c77d6fe7aa917d8a268aaaf1",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/util/VoiceRecordingBackend.kt",
@@ -16391,6 +16445,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "app/src/test/java/conectate/com/data/model/UserSuspensionTimestampTest.kt",
+      "phase": "android",
+      "gitBlobId": "47bb33dfe05d8446500b6e613d6d1ea0347c2b80",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/test/java/conectate/com/data/model/UsernamePolicyTest.kt",
       "phase": "android",
       "gitBlobId": "e9facf014b20d28a8e39cf61a16dfebb00ae924c",
@@ -16626,6 +16688,14 @@
       "gitBlobId": "2797635fc37d6febc3d523acc09c647fdb87f740",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/180-salas-de-voz-en-grupos-2026-11-17.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "app/src/test/java/conectate/com/data/repository/HashtagExtractionTest.kt",
+      "phase": "android",
+      "gitBlobId": "711b8e02a897799146020c04978fa0134287e270",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -16910,6 +16980,14 @@
       "gitBlobId": "479fa36908a8a72af578c89beb4bb1bf47d60a7f",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "app/src/test/java/conectate/com/data/repository/TypingParticipantsTest.kt",
+      "phase": "android",
+      "gitBlobId": "dfd15cf91e31d1feff5accc38078094bfa804e68",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -19690,6 +19768,14 @@
       "gitBlobId": "e250cc8bfe51a2ac6586ed6a9e3a251cbbedb8c5",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/102-r2-replica-y-entrega-multimedia.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "app/src/test/java/conectate/com/util/VideoWatermarkBrandMatchTest.kt",
+      "phase": "android",
+      "gitBlobId": "0aeffc56eec18bc72152e08f3cafbe3f1d44f819",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23800,6 +23886,12 @@
       "file": "docs/oficial/338-token-de-renovacion-al-aprobar-web-y-repositorios-2026-12-05.md",
       "phase": "documentation",
       "gitBlobId": "b8cc0673772acb3e796a7b5c509c456aa8b71a7f",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "b042e689d2cfc758cef7b2494d4878f7faeaabca",
       "reviewStatus": "pending"
     },
     {

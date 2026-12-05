@@ -130,12 +130,10 @@ data class User(
             if (!is_suspended) return false
             val until = effectiveSuspensionEndDate?.trim().orEmpty()
             if (until.isBlank()) return true
-            val parsed = runCatching {
-                val normalized = if (until.contains("T")) until else until.replace(" ", "T")
-                Instant.parse(
-                    if (normalized.endsWith("Z") || normalized.contains("+")) normalized else "${normalized}Z"
-                )
-            }.getOrNull() ?: return true
+            // A "-05:00" or imported "+00" end date used to be unreadable (and any offset on
+            // Android 8-13), which kept an expired suspension active forever. Unreadable
+            // values still fail closed.
+            val parsed = parseMessageInstant(until) ?: return true
             return parsed.isAfter(Instant.now())
         }
 

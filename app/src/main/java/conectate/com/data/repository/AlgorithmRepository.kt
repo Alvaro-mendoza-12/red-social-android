@@ -298,25 +298,13 @@ class AlgorithmRepository @Inject constructor(
                 }?.let {
                     AlgorithmPreferenceInput(it.surface, it.dimension, it.subjectKey, it.subjectLabel, it.score)
                 }
-                val merged = config.preferences
-                    .filterNot {
-                        it.surface == input.surface &&
-                            it.dimension == input.dimension &&
-                            it.subjectKey.equals(input.subjectKey, ignoreCase = true)
-                    }
-                    .map {
-                        AlgorithmPreferenceInput(
-                            surface = it.surface,
-                            dimension = it.dimension,
-                            subjectKey = it.subjectKey,
-                            subjectLabel = it.subjectLabel,
-                            score = it.score,
-                        )
-                    } + input
+                // The server upserts each submitted preference under the revision check, so
+                // only the new one is sent. Re-sending the whole list failed once a profile
+                // held 50 rules (the per-request limit) and blocked every later "No me interesa".
                 return apiClient.replacePreferences(
                     token,
                     config.profile.id,
-                    UpdateAlgorithmPreferencesRequest(config.profile.revision, merged),
+                    UpdateAlgorithmPreferencesRequest(config.profile.revision, listOf(input)),
                 ).flatMapConfig(token) { config.profile.id }.map { saved ->
                     val applied = saved.preferences.firstOrNull {
                         it.surface == input.surface && it.dimension == input.dimension &&

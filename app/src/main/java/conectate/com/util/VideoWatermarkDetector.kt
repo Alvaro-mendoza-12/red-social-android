@@ -33,8 +33,10 @@ object VideoWatermarkDetector {
         listOf("kwai") to "Kwai",
         listOf("likee") to "Likee",
         listOf("snackvideo", "snack video") to "SnackVideo",
-        listOf("youtube shorts", "youtube", "shorts") to "YouTube Shorts"
+        // A bare "shorts" is ordinary Spanish (clothing); only the platform name counts.
+        listOf("youtube shorts", "youtube") to "YouTube Shorts"
     )
+    private const val MAX_FRAME_SIDE = 1_280
 
     suspend fun detect(context: Context, videoUri: Uri): VideoWatermarkDetection? {
         return withContext(Dispatchers.Default) {
@@ -52,25 +54,36 @@ object VideoWatermarkDetector {
         val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         return try {
             val frames = extractCandidateFrames(context, videoUri)
-            for (frame in frames) {
-                for (crop in buildInspectionCrops(frame)) {
-                    val recognizedText = runCatching {
-                        recognizer.processAwait(InputImage.fromBitmap(crop, 0)).text
-                    }.getOrElse { error ->
-                        Log.w("VideoWatermarkDetector", "OCR failed for one crop", error)
-                        ""
-                    }
+            try {
+                for (frame in frames) {
+                    val crops = buildInspectionCrops(frame)
+                    try {
+                        for (crop in crops) {
+                            val recognizedText = try {
+                                recognizer.processAwait(InputImage.fromBitmap(crop, 0)).text
+                            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                Log.w("VideoWatermarkDetector", "OCR failed for one crop", error)
+                                ""
+                            }
 
-                    val brand = findBrand(normalize(recognizedText))
-                    if (brand != null) {
-                        return VideoWatermarkDetection(
-                            brand = brand,
-                            evidence = recognizedText.take(120).ifBlank { "OCR" }
-                        )
+                            val brand = findBrand(normalize(recognizedText))
+                            if (brand != null) {
+                                return VideoWatermarkDetection(
+                                    brand = brand,
+                                    evidence = recognizedText.take(120).ifBlank { "OCR" }
+                                )
+                            }
+                        }
+                    } finally {
+                        crops.forEach { if (it !== frame && !it.isRecycled) it.recycle() }
                     }
                 }
+                null
+            } finally {
+                frames.forEach { if (!it.isRecycled) it.recycle() }
             }
-            null
         } finally {
             recognizer.close()
         }
@@ -91,9 +104,21 @@ object VideoWatermarkDetector {
                 }
                 .distinct()
 
+            val width = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: 0
+            val height = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: 0
+            val scale = if (width > 0 && height > 0) minOf(1.0, MAX_FRAME_SIDE.toDouble() / max(width, height)) else 1.0
+            val frameWidth = max((width * scale).toInt(), 1)
+            val frameHeight = max((height * scale).toInt(), 1)
+            // Bounded frames: three full-resolution 4K frames alone would take about 100 MB.
+            fun frameAt(positionUs: Long, option: Int): Bitmap? =
+                if (android.os.Build.VERSION.SDK_INT >= 27 && width > 0 && height > 0) {
+                    retriever.getScaledFrameAtTime(positionUs, option, frameWidth, frameHeight)
+                } else {
+                    retriever.getFrameAtTime(positionUs, option)
+                }
             positionsUs.mapNotNull { positionUs ->
-                retriever.getFrameAtTime(positionUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
-                    ?: retriever.getFrameAtTime(positionUs, MediaMetadataRetriever.OPTION_CLOSEST)
+                frameAt(positionUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+                    ?: frameAt(positionUs, MediaMetadataRetriever.OPTION_CLOSEST)
             }
         } catch (error: Exception) {
             Log.e("VideoWatermarkDetector", "Error extracting frames", error)
@@ -147,14 +172,20 @@ object VideoWatermarkDetector {
         }
     }
 
-    private fun findBrand(normalizedText: String): String? {
+    /**
+     * A detection blocks the upload, so short tokens must be whole words: a hexadecimal
+     * file name such as "a7fb3c" is not a Facebook watermark. Distinctive brand names still
+     * match inside longer names such as "tiktokdownloader".
+     */
+    internal fun findBrand(normalizedText: String): String? {
         if (normalizedText.isBlank()) return null
+        val padded = " ${normalizedText.replace('@', ' ')} "
         return keywordPatterns.firstOrNull { (tokens, _) ->
-            tokens.any { token -> normalizedText.contains(token) }
+            tokens.any { token -> if (token.length < 4) padded.contains(" $token ") else padded.contains(token) }
         }?.second
     }
 
-    private fun normalize(raw: String?): String {
+    internal fun normalize(raw: String?): String {
         return raw
             .orEmpty()
             .lowercase()

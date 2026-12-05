@@ -1,10 +1,13 @@
 package conectate.com.data.repository
 
 import conectate.com.data.model.LinkPreview
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.getAndUpdate
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jsoup.Jsoup
@@ -42,7 +45,9 @@ internal fun isTrustedPreviewUrl(value: String): Boolean {
 
 @Singleton
 class LinkPreviewRepository @Inject constructor() {
-    private val _previewCache = mutableMapOf<String, LinkPreview>()
+    // Several messages request previews concurrently on Dispatchers.IO; the bounded
+    // insertion-ordered cache is only touched under its own lock.
+    private val _previewCache = LinkedHashMap<String, LinkPreview>()
     private val _loadingUrls = MutableStateFlow<Set<String>>(emptySet())
     val loadingUrls: StateFlow<Set<String>> = _loadingUrls.asStateFlow()
     
@@ -55,33 +60,33 @@ class LinkPreviewRepository @Inject constructor() {
         val normalizedUrl = normalizeUrl(url)
         
         // Check cache first
-        _previewCache[normalizedUrl]?.let { return@withContext it }
-        
-        // Check if already loading
-        if (_loadingUrls.value.contains(normalizedUrl)) {
-            return@withContext null
-        }
-        
-        _loadingUrls.value = _loadingUrls.value + normalizedUrl
-        
+        synchronized(_previewCache) { _previewCache[normalizedUrl] }?.let { return@withContext it }
+
+        // Claim the URL atomically: only one request fetches it at a time.
+        val alreadyLoading = _loadingUrls.getAndUpdate { it + normalizedUrl }.contains(normalizedUrl)
+        if (alreadyLoading) return@withContext null
+
         try {
             val preview = withTimeoutOrNull(PREVIEW_TIMEOUT_MS) {
                 fetchPreview(normalizedUrl)
             }
             
             preview?.let {
-                // Cache the result
-                if (_previewCache.size >= MAX_CACHE_SIZE) {
-                    _previewCache.remove(_previewCache.keys.first())
+                synchronized(_previewCache) {
+                    if (_previewCache.size >= MAX_CACHE_SIZE) {
+                        _previewCache.remove(_previewCache.keys.first())
+                    }
+                    _previewCache[normalizedUrl] = it
                 }
-                _previewCache[normalizedUrl] = it
             }
-            
+
             preview
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (e: Exception) {
             null
         } finally {
-            _loadingUrls.value = _loadingUrls.value - normalizedUrl
+            _loadingUrls.update { it - normalizedUrl }
         }
     }
     
@@ -303,6 +308,6 @@ class LinkPreviewRepository @Inject constructor() {
     }
     
     fun clearCache() {
-        _previewCache.clear()
+        synchronized(_previewCache) { _previewCache.clear() }
     }
 }

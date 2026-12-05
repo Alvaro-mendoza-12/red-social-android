@@ -74,7 +74,6 @@ class ChatViewModel @Inject constructor(
     private val chatSettingsRepository: ChatSettingsRepository,
     private val userRepository: UserRepository,
     private val typingRepository: TypingRepository,
-    private val badgeRepository: conectate.com.data.repository.BadgeRepository,
     private val authService: AuthService,
     private val groupRepository: conectate.com.data.repository.GroupRepository,
     private val communityRepository: conectate.com.data.repository.CommunityRepository,
@@ -500,22 +499,15 @@ class ChatViewModel @Inject constructor(
                     )
                 }
 
-                // 4. Fetch Profiles and Badges in Parallel from Server (Refresh metadata)
+                // 4. Fetch both profiles in parallel from the server (refresh metadata).
+                // Badges arrive inside the profile itself; the Ubuntu server has no separate badge RPC.
                 metadataJob = viewModelScope.launch {
                     val otherUserDeferred = async {
                         optionalConversationData {
                         if (!resolvedChat.is_group && targetUserId != null) {
-                            var u = userRepository.getUserById(targetUserId).getOrNull()
-                            if (u == null) u = messageRepository.getCachedUserProfile(resolvedChat.id)
-                            if (u == null) u = messageRepository.getCachedUserProfileByUserId(targetUserId)
-                            
-                            if (u != null) {
-                                val badgesResult = badgeRepository.getUserBadges(u.id)
-                                if (badgesResult.isSuccess) {
-                                    u = u.copy(badges = badgesResult.getOrThrow())
-                                }
-                            }
-                            u
+                            userRepository.getUserById(targetUserId).getOrNull()
+                                ?: messageRepository.getCachedUserProfile(resolvedChat.id)
+                                ?: messageRepository.getCachedUserProfileByUserId(targetUserId)
                         } else null
                         }
                     }
@@ -524,18 +516,14 @@ class ChatViewModel @Inject constructor(
                         optionalConversationData { userRepository.getUserById(currentId).getOrNull() }
                     }
 
-                    val currentBadgesDeferred = async {
-                        optionalConversationData { badgeRepository.getUserBadges(currentId).getOrNull() } ?: emptyList()
-                    }
-
                     val otherUser = otherUserDeferred.await()
                     val currentUserObj = currentUserDeferred.await()
-                    val currentBadges = currentBadgesDeferred.await()
                     if (ownerAccountId != authService.getCurrentUserId()?.trim()?.lowercase() ||
                         chatId != resolvedChat.id
                     ) return@launch
-                    
-                    val userWithBadges = currentUserObj?.copy(badges = currentBadges)
+
+                    val currentBadges = currentUserObj?.badges.orEmpty()
+                    val userWithBadges = currentUserObj
 
                     _otherUserMetadata.value = otherUser ?: _otherUserMetadata.value
                     _currentUserMetadata.value = userWithBadges

@@ -30,7 +30,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.longOrNull
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -93,24 +92,9 @@ class TypingRepository @Inject constructor(
                     var senderId = payload.userId.trim().lowercase()
                     if (senderId.isBlank() || senderId == currentUserId) return@collect
 
-                    var isTyping = payload.isTyping
-                    var displayName = payload.displayName
-                        .ifBlank { "Alguien" }
-                    var updatedAtMs = payload.timestamp.takeIf { it > 0L } ?: System.currentTimeMillis()
-
                     typingState.update { current ->
-                        val withoutSender = current.filterNot {
-                            it.userId.equals(senderId, ignoreCase = true)
-                        }
-                        if (!isTyping) {
-                            withoutSender.pruneExpired(updatedAtMs)
-                        } else {
-                            (withoutSender + TypingParticipant(
-                                userId = senderId,
-                                displayName = displayName,
-                                updatedAtMs = updatedAtMs
-                            )).pruneExpired(updatedAtMs)
-                        }
+                        typingParticipantsAfterEvent(current, senderId, payload.displayName,
+                            payload.isTyping, System.currentTimeMillis(), TYPING_TTL_MS)
                     }
                 }
             }
@@ -225,27 +209,11 @@ class TypingRepository @Inject constructor(
                     if (senderId.isBlank() || senderId == currentUserId) return@collect
 
                     val isTyping = payload["isTyping"]?.jsonPrimitive?.booleanOrNull ?: false
-                    val displayName = payload["displayName"]?.jsonPrimitive?.contentOrNull
-                        ?.trim()
-                        ?.ifBlank { null }
-                        ?: "Alguien"
-                    val updatedAtMs = payload["timestamp"]?.jsonPrimitive?.longOrNull
-                        ?.takeIf { it > 0L }
-                        ?: System.currentTimeMillis()
+                    val displayName = payload["displayName"]?.jsonPrimitive?.contentOrNull.orEmpty()
 
                     typingState.update { current ->
-                        val withoutSender = current.filterNot {
-                            it.userId.equals(senderId, ignoreCase = true)
-                        }
-                        if (!isTyping) {
-                            withoutSender.pruneExpired(updatedAtMs)
-                        } else {
-                            (withoutSender + TypingParticipant(
-                                userId = senderId,
-                                displayName = displayName,
-                                updatedAtMs = updatedAtMs
-                            )).pruneExpired(updatedAtMs)
-                        }
+                        typingParticipantsAfterEvent(current, senderId, displayName,
+                            isTyping, System.currentTimeMillis(), TYPING_TTL_MS)
                     }
                 }
             }
@@ -321,11 +289,32 @@ class TypingRepository @Inject constructor(
         }
     }
 
-    private fun List<TypingParticipant>.pruneExpired(nowMs: Long = System.currentTimeMillis()): List<TypingParticipant> {
-        return filter { nowMs - it.updatedAtMs <= TYPING_TTL_MS }
-            .sortedBy { it.displayName.lowercase() }
-    }
+    private fun List<TypingParticipant>.pruneExpired(nowMs: Long = System.currentTimeMillis()): List<TypingParticipant> =
+        pruneTypingParticipants(this, nowMs, TYPING_TTL_MS)
 }
+
+/**
+ * Typing is ephemeral, so it expires on this device's clock from the moment the event
+ * arrives. The sender's timestamp is never used: a phone a few seconds behind used to have
+ * every indicator pruned on arrival, and one ahead kept it on screen for too long.
+ */
+internal fun typingParticipantsAfterEvent(
+    current: List<TypingParticipant>,
+    senderId: String,
+    displayName: String,
+    isTyping: Boolean,
+    receivedAtMs: Long,
+    ttlMs: Long,
+): List<TypingParticipant> {
+    val withoutSender = current.filterNot { it.userId.equals(senderId, ignoreCase = true) }
+    val updated = if (isTyping) {
+        withoutSender + TypingParticipant(senderId, displayName.trim().ifBlank { "Alguien" }, receivedAtMs)
+    } else withoutSender
+    return pruneTypingParticipants(updated, receivedAtMs, ttlMs)
+}
+
+internal fun pruneTypingParticipants(participants: List<TypingParticipant>, nowMs: Long, ttlMs: Long): List<TypingParticipant> =
+    participants.filter { nowMs - it.updatedAtMs <= ttlMs }.sortedBy { it.displayName.lowercase() }
 
 
 

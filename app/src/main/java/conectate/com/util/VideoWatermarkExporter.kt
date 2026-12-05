@@ -21,8 +21,10 @@ import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
 import conectate.com.R
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -64,38 +66,48 @@ object VideoWatermarkExporter {
 
             val finished = CompletableDeferred<Unit>()
             var failure: Throwable? = null
-            withContext(Dispatchers.Main.immediate) {
-                val transformer = Transformer.Builder(context)
-                    .setVideoMimeType(MimeTypes.VIDEO_H264)
-                    .setAudioMimeType(MimeTypes.AUDIO_AAC)
-                    .addListener(object : Transformer.Listener {
-                        override fun onCompleted(
-                            composition: androidx.media3.transformer.Composition,
-                            result: ExportResult
-                        ) {
-                            finished.complete(Unit)
-                        }
+            var transformer: Transformer? = null
+            try {
+                withContext(Dispatchers.Main.immediate) {
+                    transformer = Transformer.Builder(context)
+                        .setVideoMimeType(MimeTypes.VIDEO_H264)
+                        .setAudioMimeType(MimeTypes.AUDIO_AAC)
+                        .addListener(object : Transformer.Listener {
+                            override fun onCompleted(
+                                composition: androidx.media3.transformer.Composition,
+                                result: ExportResult
+                            ) {
+                                finished.complete(Unit)
+                            }
 
-                        override fun onError(
-                            composition: androidx.media3.transformer.Composition,
-                            result: ExportResult,
-                            exception: androidx.media3.transformer.ExportException
-                        ) {
-                            failure = exception
-                            finished.complete(Unit)
-                        }
-                    })
-                    .build()
+                            override fun onError(
+                                composition: androidx.media3.transformer.Composition,
+                                result: ExportResult,
+                                exception: androidx.media3.transformer.ExportException
+                            ) {
+                                failure = exception
+                                finished.complete(Unit)
+                            }
+                        })
+                        .build()
 
-                transformer.start(editedMediaItem, outputFile.absolutePath)
-                val progressHolder = ProgressHolder()
-                while (!finished.isCompleted) {
-                    transformer.getProgress(progressHolder)
-                    delay(180)
+                    val running = requireNotNull(transformer)
+                    running.start(editedMediaItem, outputFile.absolutePath)
+                    val progressHolder = ProgressHolder()
+                    while (!finished.isCompleted) {
+                        running.getProgress(progressHolder)
+                        delay(180)
+                    }
                 }
+            } catch (cancelled: CancellationException) {
+                // Leaving the screen must stop the encoder instead of letting it keep writing
+                // an unused file, and the cancellation must not become an ordinary failure.
+                withContext(NonCancellable + Dispatchers.Main.immediate) { transformer?.cancel() }
+                outputFile.delete()
+                throw cancelled
+            } finally {
+                watermarkBitmap.recycle()
             }
-
-            watermarkBitmap.recycle()
 
             if (failure != null) {
                 outputFile.delete()
@@ -108,6 +120,8 @@ object VideoWatermarkExporter {
             }
 
             Result.success(outputFile)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (e: Exception) {
             Result.failure(e)
         }

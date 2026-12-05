@@ -4,7 +4,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -50,13 +49,8 @@ fun ForcedSuspensionAlertDialog(
 private fun formatSuspensionDate(raw: String?): String {
     val value = raw?.trim().orEmpty()
     if (value.isBlank()) return "nuevo aviso"
-    return runCatching {
-        val normalized = if (value.contains("T")) value else value.replace(" ", "T")
-        val instant = Instant.parse(
-            if (normalized.endsWith("Z") || normalized.contains("+")) normalized else "${normalized}Z"
-        )
-        instant.atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
-    }.getOrDefault(value)
+    val instant = conectate.com.data.model.parseMessageInstant(value) ?: return value
+    return instant.atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
 }
 
 

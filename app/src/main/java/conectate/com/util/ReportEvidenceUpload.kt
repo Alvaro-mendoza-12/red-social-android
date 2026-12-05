@@ -7,7 +7,9 @@ import conectate.com.data.localfallback.UbuntuStorageUrl
 import conectate.com.data.supabase.StorageService
 import java.io.ByteArrayOutputStream
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
 private const val REPORT_EVIDENCE_BUCKET = "report-evidence"
@@ -85,11 +87,16 @@ suspend fun uploadReportEvidence(
 
         Result.success(UploadedReportEvidence(publicUrl = publicUrl, objectKey = uploadedKey))
     } catch (error: Throwable) {
+        // Leaving the report screen cancels this coroutine. The orphaned object must still be
+        // removed, and the cancellation must propagate instead of becoming an ordinary error.
         uploadedKey?.let { key ->
-            storageService.deleteFile(REPORT_EVIDENCE_BUCKET, key).onFailure { cleanupError ->
-                Log.w("ReportEvidenceUpload", "Could not remove incomplete evidence upload", cleanupError)
+            withContext(NonCancellable) {
+                storageService.deleteFile(REPORT_EVIDENCE_BUCKET, key).onFailure { cleanupError ->
+                    Log.w("ReportEvidenceUpload", "Could not remove incomplete evidence upload", cleanupError)
+                }
             }
         }
+        if (error is CancellationException) throw error
         Result.failure(error)
     }
 }

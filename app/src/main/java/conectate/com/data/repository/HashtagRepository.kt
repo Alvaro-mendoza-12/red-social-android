@@ -32,9 +32,31 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
+import java.text.Normalizer
+import java.util.Locale
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
+
+// Letters of any script with their accents: "#[a-zA-Z0-9_]+" cut "#fútbol" to "#f" and
+// stored "#canción" as "canci", which is wrong for a Spanish-speaking community.
+private val HASHTAG_PATTERN = Regex("#[\\p{L}\\p{M}\\p{N}_]+")
+
+/** Composed (NFC) and lower-cased so "Canción", "canción" and a decomposed "canción" are one tag. */
+internal fun normalizeHashtagName(raw: String?): String =
+    Normalizer.normalize(raw?.trim()?.removePrefix("#").orEmpty(), Normalizer.Form.NFC)
+        .lowercase(Locale.ROOT)
+        .filter { it.isLetterOrDigit() || it == '_' }
+
+internal fun extractHashtagNames(text: String, max: Int): List<String> {
+    if (text.isBlank()) return emptyList()
+    return HASHTAG_PATTERN.findAll(text)
+        .map { normalizeHashtagName(it.value) }
+        .filter { it.length in 2..50 }
+        .distinct()
+        .take(max.coerceAtLeast(0))
+        .toList()
+}
 
 @Singleton
 class HashtagRepository @Inject constructor(
@@ -48,16 +70,7 @@ class HashtagRepository @Inject constructor(
         private const val MAX_HASHTAGS_PER_POST = 5
     }
 
-    fun extractHashtagsFromText(text: String): List<String> {
-        if (text.isBlank()) return emptyList()
-        return Regex("#[a-zA-Z0-9_]+")
-            .findAll(text)
-            .map { normalizeHashtag(it.value) }
-            .filter { it.length in 2..50 }
-            .distinct()
-            .take(MAX_HASHTAGS_PER_POST)
-            .toList()
-    }
+    fun extractHashtagsFromText(text: String): List<String> = extractHashtagNames(text, MAX_HASHTAGS_PER_POST)
 
     suspend fun attachHashtagsToPost(postId: String, hashtags: List<String>) = withContext(Dispatchers.IO) {
         val normalizedTags = hashtags.map(::normalizeHashtag).filter { it.isNotBlank() }.distinct()
@@ -315,12 +328,7 @@ class HashtagRepository @Inject constructor(
         isVerified = row.booleanValue("is_verified")
     )
 
-    private fun normalizeHashtag(raw: String?): String = raw
-        ?.trim()
-        ?.removePrefix("#")
-        ?.lowercase()
-        ?.filter { it.isLetterOrDigit() || it == '_' }
-        .orEmpty()
+    private fun normalizeHashtag(raw: String?): String = normalizeHashtagName(raw)
 
     private fun JsonObject.stringValue(vararg keys: String): String? {
         keys.forEach { key ->
