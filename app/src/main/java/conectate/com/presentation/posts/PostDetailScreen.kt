@@ -419,10 +419,11 @@ fun PostDetailScreen(
                         val isCurrentUserPostOwner = state.post.userId
                             .trim()
                             .equals(viewModel.currentUserId?.trim(), ignoreCase = true)
-                        items(threadedComments, key = { it.first.id }) { (comment, level) ->
+                        items(threadedComments, key = { it.comment.id }) { (comment, level, replyingToUserName) ->
                             CommentItem(
                                 comment = comment,
                                 level = level,
+                                replyingToUserName = replyingToUserName,
                                 isPostOwner = isCurrentUserPostOwner,
                                 onProfileClick = {
                                     navController.navigate(conectate.com.presentation.navigation.Screen.UserProfile.createRoute(comment.userId))

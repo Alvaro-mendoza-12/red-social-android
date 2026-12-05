@@ -114,10 +114,11 @@ fun CommentsSheet(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    items(window.rows, key = { it.first.id }) { (comment, level) ->
+                    items(window.rows, key = { it.comment.id }) { (comment, level, replyingToUserName) ->
                         CommentItem(
                             comment = comment,
                             level = level,
+                            replyingToUserName = replyingToUserName,
                             isPostOwner = isPostOwner,
                             onReplyClick = { draftRevision.changed(); replyingTo = comment },
                             onDeleteClick = { onDeleteComment(comment.id) },

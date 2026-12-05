@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T12:32:03.705957+00:00",
-  "baseCommit": "02cd0ff43e731a219b697588b3dd0b1d860a754b",
+  "generatedAtUtc": "2026-12-05T13:30:24.351839+00:00",
+  "baseCommit": "19c7aaf28c8da49d66305838f603639b03549c74",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -12,17 +12,17 @@
   "counts": {
     "pending": 3421,
     "code-read": 1195,
-    "partial": 350
+    "partial": 354
   },
   "countsByPhase": {
     "android": {
-      "pending": 1348,
-      "partial": 152,
-      "code-read": 674
+      "pending": 1346,
+      "partial": 156,
+      "code-read": 673
     },
     "documentation": {
-      "pending": 764,
-      "code-read": 105,
+      "pending": 766,
+      "code-read": 106,
       "partial": 36
     },
     "server": {
@@ -5385,6 +5385,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "app/src/androidTest/java/conectate/com/presentation/components/CommentItemLayoutDeviceTest.kt",
+      "phase": "android",
+      "gitBlobId": "407cf360d4c82a0b69237c14e224fb68f77a3a3c",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/333-comentarios-compactos-y-respuesta-visible-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/androidTest/java/conectate/com/presentation/components/ImageCropOrientationDeviceTest.kt",
       "phase": "android",
       "gitBlobId": "f15be09340001fcbc499fa8c5453bcbfa308b8fd",
@@ -10485,17 +10493,17 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/components/CommentItem.kt",
       "phase": "android",
-      "gitBlobId": "f8f957b226c62c12dcb65762fcd272534e765f87",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "gitBlobId": "8100024ac2d21bba4ceb52abef2d6956e8653e3c",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/333-comentarios-compactos-y-respuesta-visible-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/components/CommentsSheet.kt",
       "phase": "android",
-      "gitBlobId": "241f6382e2f22a404c709d985473de094988c55c",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "gitBlobId": "06a112c8b71c5d10fbe05cf0671500530c32fbec",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/333-comentarios-compactos-y-respuesta-visible-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -12489,15 +12497,17 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/posts/PostCommentWindow.kt",
       "phase": "android",
-      "gitBlobId": "32efcbd0bba6b64078a008e968286cd8613cdcce",
-      "reviewStatus": "pending"
+      "gitBlobId": "608c87a5a392b9907a9d4dfc72b4c9830706f96d",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/333-comentarios-compactos-y-respuesta-visible-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/posts/PostDetailScreen.kt",
       "phase": "android",
-      "gitBlobId": "3b11d17ce2a3bcd04afe0309afc72616fc1a69c5",
+      "gitBlobId": "867d2159a2f047c8a27f008f05cace6bcb6eb01f",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/333-comentarios-compactos-y-respuesta-visible-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -18389,8 +18399,10 @@
     {
       "file": "app/src/test/java/conectate/com/presentation/posts/PostCommentWindowTest.kt",
       "phase": "android",
-      "gitBlobId": "ec7f3c8d9d1a078f51093b565048df14121b0874",
-      "reviewStatus": "pending"
+      "gitBlobId": "5aab0bfb30f26f771aad256a48fe089fb3260641",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/333-comentarios-compactos-y-respuesta-visible-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/test/java/conectate/com/presentation/posts/PostReactionStateTest.kt",
@@ -22027,7 +22039,7 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "4e3ba21182cd77a0b954dddac6d41f3009567d22",
+      "gitBlobId": "5bac4d1ff8f66a8b55f5eb88d7483764e2fa23a9",
       "reviewStatus": "pending"
     },
     {
@@ -23625,6 +23637,26 @@
       "phase": "documentation",
       "gitBlobId": "627eeaf02bbbecd59418c4ba943f61a8d432cda4",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/331-web-estable-y-servicios-ubuntu-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "05dfc3076d1422a3963c833f2273e445e73f8b34",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/332-salida-play-206-y-turn-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "303017fa99f3151c8670fd86174903ca58d2b535",
+      "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/oficial/333-comentarios-compactos-y-respuesta-visible-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "98eb28e5af6a5d25450b2a5f8e8fbe9a52f2ab35",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/333-comentarios-compactos-y-respuesta-visible-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/34-cadencia-live-salas-2026-10-01.md",
