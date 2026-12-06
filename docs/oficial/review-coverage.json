@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-05T23:26:35.202593+00:00",
-  "baseCommit": "2a017e2c9d759957100caea2b309d21b88e2d8eb",
+  "generatedAtUtc": "2026-12-06T01:15:27.251625+00:00",
+  "baseCommit": "a1e49edf059e203b65714f6937988350b5da5984",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,13 +11,13 @@
   },
   "counts": {
     "pending": 2530,
-    "code-read": 1267,
-    "partial": 330
+    "code-read": 1270,
+    "partial": 329
   },
   "countsByPhase": {
     "documentation": {
-      "pending": 43,
-      "code-read": 19,
+      "pending": 42,
+      "code-read": 22,
       "partial": 1
     },
     "tooling-and-other": {
@@ -31,9 +31,9 @@
       "code-read": 136
     },
     "android": {
-      "pending": 1199,
-      "partial": 155,
-      "code-read": 824
+      "pending": 1200,
+      "code-read": 824,
+      "partial": 154
     },
     "server": {
       "pending": 696,
@@ -4895,10 +4895,8 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "49959b5d845867aad4851b5a4dc1e55ee54516fd",
-      "reviewStatus": "partial",
-      "evidence": "Candidata 208: leídos solo defaultConfig (versión) y la configuración de firma y divisiones ABI",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "f45b4b09160bcb496461db80867d5feab59fece4",
+      "reviewStatus": "pending"
     },
     {
       "file": "app/lint.xml",
@@ -19985,8 +19983,10 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "d7d4d261354b9f9984cfe880dcb8536e9fefe05c",
-      "reviewStatus": "pending"
+      "gitBlobId": "cb8b8175804fdc4b5cf499ae8b7422797ba8b2ec",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/346-candidata-209-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/01-arquitectura.md",
@@ -20129,6 +20129,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "docs/oficial/346-candidata-209-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "bb3db4aba893bf9503a646fc036c439b3e1b7921",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/346-candidata-209-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "docs/oficial/README.md",
       "phase": "documentation",
       "gitBlobId": "f36100a857599e99a662848e2b6261cb61910db5",
@@ -20227,6 +20235,14 @@
       "phase": "documentation",
       "gitBlobId": "fb8467d0132dd0913dd3df689a8525465c7328c8",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "docs/quality/evidence/346-candidata-209.json",
+      "phase": "documentation",
+      "gitBlobId": "454695fe30dec36dc56d7287ece820e3fa7f78a3",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/346-candidata-209-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "gradle.properties",

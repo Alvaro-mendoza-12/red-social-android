@@ -21,7 +21,7 @@ servidor propio en Ubuntu.
 | Superficie | Estado comprobado | Pendiente |
 | --- | --- | --- |
 | Android en Google Play | La pista de producción publica **9.2.10 (203)**. | Enviar la candidata: la cuenta de servicio recibe HTTP 403 al validar, así que el envío requiere la sesión del propietario en Play Console. |
-| Android, candidata | **9.2.15 (208)**, firmada con el certificado de referencia y compilada desde `e0392e89` ([informe 343](343-candidata-208-2026-12-05.md)). Lleva todas las correcciones Android del 5 de diciembre, informes 333–339. Pasan 161 pruebas de publicación y se actualiza sobre la 207 en el emulador sin cierres ni ANR de Novvin. | Probar el QR y la aprobación web en un teléfono con una cuenta real. Enviar a Play. |
+| Android, candidata | **9.2.16 (209)**, firmada con el certificado de referencia y compilada desde `a1e49edf` ([informe 346](346-candidata-209-2026-12-05.md)). Lleva todas las correcciones Android del 5 de diciembre, informes 333–345. Pasan 169 pruebas de publicación y se actualiza sobre la 208 en el emulador sin cierres ni ANR de Novvin. | Probar el QR y la aprobación web en un teléfono con una cuenta real. Enviar a Play (lo hace el propietario). |
 | Web | `novvinapp.com` sirve en Firebase Hosting la portada pública. Las rutas de la aplicación redirigen al origen de Ubuntu. | Revisar de punta a punta los flujos autenticados. |
 | Servidor Ubuntu | **API 330** (`e7399c4d`), activa desde el 5 de diciembre con 25 capacidades ([informe 342](342-api330-en-produccion-y-retiro-de-ferrenorte-y-capy-2026-12-05.md)). Están activos PostgreSQL, Redis, Nginx, la pasarela de tiempo real, la señalización (`e99709cb`), los antivirus y la vista previa de documentos. LeeContigo sigue disponible. **Ferrenorte y Capy Battle están borrados**, con copia final en el disco de respaldo. Elara, los experimentos del plan 105 y `conectate-live` se conservan por decisión del propietario. | Desactivar `ferrenorte-sshd` (sigue activo) y borrar `/opt/ferrenorte-*`, ambos con sudo del propietario. Llevar a un secreto la contraseña de PostgreSQL del override. Revisar los parches del VPS de TURN. |
 | TURN | VPS `turn.198-251-72-174.sslip.io`. Se comprobó el relé WebRTC por TURN/TLS en el puerto 443. | Probar una llamada de voz real sobre datos móviles. |
@@ -118,7 +118,7 @@ La revisión integral sigue abierta y ninguna prueba aprobada cierra los módulo
   - la burbuja del directo ya no se pierde fuera de la pantalla;
   - las duraciones de llamada importadas se muestran bien;
   - se retiran consultas de hashtags que llamaban a funciones inexistentes.
-- Las correcciones de 344 y 345 irán en la siguiente candidata; la 208 no las contiene.
+- **Candidata 209** ([346](346-candidata-209-2026-12-05.md)): incluye las correcciones de 344 y 345.
 
 ## Reglas de trabajo vigentes
 

@@ -1,0 +1,62 @@
+{
+  "version": "9.2.16",
+  "code": 209,
+  "builtCommit": "a1e49edf059e203b65714f6937988350b5da5984",
+  "base": "e0392e89776b8bfae4bcf2bdfe2f56dde7bfc0fb",
+  "includes": [
+    "42fa10fa",
+    "2edcd1df"
+  ],
+  "verifiedInputs": 2194,
+  "targetSdk": 36,
+  "sameSigningCertificate": true,
+  "artifacts": {
+    "arm64Apk": {
+      "bytes": 87701546,
+      "sha256": "f1322326e5d4b556a0b1b5e75dd5e3bb692b357f1b45f9515a048f0bd62d0655"
+    },
+    "universalApk": {
+      "bytes": 214031399,
+      "sha256": "27626d821f3702af5f95c7577461d2b62261dd3ed1472be30be66852d58330e0"
+    },
+    "aab": {
+      "bytes": 125479925,
+      "sha256": "44faec6e56305ece813e7fac653b5663ab5db7f8df9448c495edcb10cb083900"
+    }
+  },
+  "releaseUnitTests": {
+    "classes": 27,
+    "tests": 169,
+    "failures": 0
+  },
+  "upgrade": {
+    "from": 208,
+    "to": 209,
+    "sameAppUid": true,
+    "sameFirstInstallTime": true,
+    "sha256": "27626d821f3702af5f95c7577461d2b62261dd3ed1472be30be66852d58330e0"
+  },
+  "coldStarts": [
+    {
+      "attempt": 1,
+      "status": "ok",
+      "totalMilliseconds": "2028"
+    },
+    {
+      "attempt": 2,
+      "status": "ok",
+      "totalMilliseconds": "1042"
+    },
+    {
+      "attempt": 3,
+      "status": "ok",
+      "totalMilliseconds": "1263"
+    }
+  ],
+  "processCrashes": 0,
+  "processANRs": 0,
+  "notVerified": [
+    "QR web approval on a physical phone with a real account",
+    "Google Play submission (owner)"
+  ]
+}
