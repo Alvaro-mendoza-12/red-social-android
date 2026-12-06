@@ -6,6 +6,9 @@ import java.time.Instant
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.JsonPrimitive
 
+/** Room-wide collaboration channel; the server publishes it with the lower-case live UUID. */
+internal fun liveCollaborationChannel(liveId: String): String = "live-collaboration:${liveId.trim().lowercase()}"
+
 internal fun isLiveInvitationChannelReady(
     envelope: UbuntuRealtimeEnvelope,
     expectedUserId: String,

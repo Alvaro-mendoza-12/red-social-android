@@ -896,6 +896,45 @@ class LiveRepository @Inject constructor(
         }
     }
 
+    /**
+     * Room-wide collaboration changes (guests, battles, battle scores) that the server publishes
+     * on `live-collaboration:<liveId>`, as Novvin Web already uses. Each event, and the moment
+     * the subscription is confirmed, is signalled through [onChange]; the caller coalesces them.
+     * The subscription ends with the collector.
+     */
+    suspend fun observeLiveCollaborationChanges(liveId: String, onChange: () -> Unit) {
+        if (!usesUbuntuPersistence()) return
+        val normalizedId = normalizeLiveSessionId(liveId) ?: return
+        val userId = authService.getCurrentUserId()?.trim().orEmpty()
+        val token = localAccessToken()
+        if (userId.isBlank() || token.isBlank()) return
+        val channel = liveCollaborationChannel(normalizedId)
+        try {
+            ubuntuRealtimeClient.eventsOnSubscription {
+                currentCoroutineContext().ensureActive()
+                if (!userId.equals(authService.getCurrentUserId()?.trim(), ignoreCase = true)) {
+                    throw CancellationException("The active account changed before LIVE subscription")
+                }
+                ubuntuRealtimeClient.updateAccessToken(token)
+                ubuntuRealtimeClient.subscribe(channel)
+            }.collect { envelope ->
+                if (envelope.channel.equals(channel, ignoreCase = true)) onChange()
+            }
+        } finally {
+            ubuntuRealtimeClient.unsubscribe(channel)
+        }
+    }
+
+    /** True while the room-wide collaboration push is confirmed for [liveId]. */
+    fun isLiveCollaborationPushActive(liveId: String): Boolean =
+        normalizeLiveSessionId(liveId)?.let { ubuntuRealtimeClient.isSubscriptionActive(liveCollaborationChannel(it)) } == true
+
+    /** True while the user channel that carries private guest invitations is confirmed. */
+    fun isLiveInvitationPushActive(): Boolean {
+        val userId = authService.getCurrentUserId()?.trim()?.lowercase().orEmpty()
+        return userId.isNotBlank() && ubuntuRealtimeClient.isSubscriptionActive("user:$userId")
+    }
+
     suspend fun inviteLiveGuest(liveId: String, inviteeUserId: String): Result<LiveGuestInvitation> =
         withContext(dispatchers.io) {
             val token = localAccessToken()

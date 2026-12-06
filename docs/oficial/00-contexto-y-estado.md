@@ -72,18 +72,13 @@ Detalle en el [informe 345](345-contrato-app-servidor-y-pruebas-de-punta-a-punta
 
 ## Riesgos de escalabilidad conocidos
 
-- **Directos: sondeo por espectador.** `pollLiveCollaboration`
-  (`presentation/live/LiveCollaborationPolling.kt`) se arranca en las pantallas de anfitrión y
-  de espectador.
-  - Pide cada 4 segundos las invitaciones, la sala, la batalla, los apoyos y los regalos: unas
-    1,25 peticiones por segundo por persona.
-  - Un directo con 1.000 espectadores generaría unas 1.250 peticiones por segundo solo para
-    mantenerse al día.
-  - Ya existen canales en tiempo real (`observeLiveInvitationUpdates` y los eventos de regalos
-    por socket).
-  - **Propuesta:** empujar sala, batalla, apoyos y regalos por tiempo real y dejar el sondeo
-    como respaldo lento (por ejemplo, cada 30 s) mientras el socket esté conectado.
-  - No se ha cambiado todavía: requiere probar directos reales con varios dispositivos.
+- **Directos: sondeo por espectador (corregido en código, pendiente de candidata).** Android
+  pedía cada 4 s cinco datos por espectador (unos 1,25 por segundo). Ahora se suscribe al canal
+  `live-collaboration:<directo>` que el servidor ya publicaba, lee al recibir cada aviso y
+  sondea cada 15–30 s mientras la suscripción está activa; si se pierde, vuelve a 4 s
+  ([informe 347](347-directos-actualizados-por-tiempo-real-2026-12-05.md)). Estimación: unas
+  300 peticiones por segundo para 1.000 espectadores en lugar de 1.250. No se ha probado con
+  varios dispositivos reales.
 
 ## Revisión de código
 
@@ -119,6 +114,7 @@ La revisión integral sigue abierta y ninguna prueba aprobada cierra los módulo
   - las duraciones de llamada importadas se muestran bien;
   - se retiran consultas de hashtags que llamaban a funciones inexistentes.
 - **Candidata 209** ([346](346-candidata-209-2026-12-05.md)): incluye las correcciones de 344 y 345.
+- **Directos por tiempo real** ([347](347-directos-actualizados-por-tiempo-real-2026-12-05.md)): irá en la siguiente candidata.
 
 ## Reglas de trabajo vigentes
 

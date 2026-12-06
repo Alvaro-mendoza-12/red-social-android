@@ -22,6 +22,7 @@ import conectate.com.presentation.common.toUserFacingMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import conectate.com.core.concurrency.DispatcherProvider
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.coroutineScope
@@ -228,14 +229,20 @@ class LiveSessionViewModel @Inject constructor(
             previousPolling?.join()
             ensureActive()
             coroutineScope {
+                // Conflated: a burst of server pushes becomes one refresh.
+                val roomChanges = Channel<Unit>(Channel.CONFLATED)
                 launch { liveRepository.observeLiveInvitationUpdates(normalizedId) }
+                launch { liveRepository.observeLiveCollaborationChanges(normalizedId) { roomChanges.trySend(Unit) } }
                 pollLiveCollaboration(
                     refreshInvitations = { liveRepository.refreshGuestInvitations(normalizedId) },
                     refreshCapabilities = { liveRepository.getLiveCollaborationCapabilities() },
                     refreshRoom = { liveRepository.refreshActiveLiveStream(normalizedId) },
                     refreshBattle = { liveRepository.refreshActiveBattle(normalizedId) },
                     refreshSupporters = { liveRepository.refreshLiveSupporters(normalizedId) },
-                    refreshGifts = { liveRepository.refreshLiveGiftEvents(normalizedId) }
+                    refreshGifts = { liveRepository.refreshLiveGiftEvents(normalizedId) },
+                    invitationsPushed = { liveRepository.isLiveInvitationPushActive() },
+                    roomPushed = { liveRepository.isLiveCollaborationPushActive(normalizedId) },
+                    roomChanges = roomChanges,
                 )
             }
         }

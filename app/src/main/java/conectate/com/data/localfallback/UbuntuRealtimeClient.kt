@@ -182,6 +182,9 @@ class UbuntuRealtimeClient internal constructor(
         }
     }
 
+    /** True while the gateway has confirmed [channel] on the current connection. */
+    fun isSubscriptionActive(channel: String): Boolean = synchronized(this) { channel.trim() in activeSubscriptions }
+
     fun subscribe(channel: String) {
         val owner = captureOwner()
         val clean = channel.trim()

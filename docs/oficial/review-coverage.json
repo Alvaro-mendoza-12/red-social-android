@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-06T01:15:27.251625+00:00",
-  "baseCommit": "a1e49edf059e203b65714f6937988350b5da5984",
+  "generatedAtUtc": "2026-12-06T01:33:54.769036+00:00",
+  "baseCommit": "47ff6b34282158b2262af8ea1a8a4b1149661bc0",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,14 +10,14 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 2530,
-    "code-read": 1270,
-    "partial": 329
+    "pending": 2529,
+    "code-read": 1271,
+    "partial": 330
   },
   "countsByPhase": {
     "documentation": {
       "pending": 42,
-      "code-read": 22,
+      "code-read": 23,
       "partial": 1
     },
     "tooling-and-other": {
@@ -31,9 +31,9 @@
       "code-read": 136
     },
     "android": {
-      "pending": 1200,
+      "pending": 1199,
       "code-read": 824,
-      "partial": 154
+      "partial": 155
     },
     "server": {
       "pending": 696,
@@ -7741,9 +7741,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/UbuntuRealtimeClient.kt",
       "phase": "android",
-      "gitBlobId": "e0910c9c069a21ee50760b721de525272cf75acf",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/314-reconexion-android-y-redes-del-moto-2026-12-02.md",
+      "gitBlobId": "6328cdd66610d552e8e4957c889d17ebef154d1a",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -8717,9 +8717,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/LiveInvitationUpdates.kt",
       "phase": "android",
-      "gitBlobId": "b2dc3aa63a2fc4bc50bb8f1310cbac7a659cc72c",
+      "gitBlobId": "b4d337bec7128986cdd7a41d3861a4da0da01e9a",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/127-android-participacion-pausa-y-trazabilidad-2026-11-13.md",
+      "evidence": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -8733,9 +8733,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/LiveRepository.kt",
       "phase": "android",
-      "gitBlobId": "4c57141562c93e9b232a691d30d83c4381d597f5",
+      "gitBlobId": "052d3cfa83116f2744eda42072f881ec44de92b3",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/174-comentarios-busqueda-y-medios-android-2026-11-17.md",
+      "evidence": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11181,9 +11181,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/live/LiveCollaborationPolling.kt",
       "phase": "android",
-      "gitBlobId": "2d48d2631e000d0b1b862fea84b5ed873f2d6563",
+      "gitBlobId": "62e31a71132692a1d836944dcf44aa6cecc4712c",
       "reviewStatus": "code-read",
-      "evidence": "Revisión del 5/12/2026: políticas de directos sin defectos; riesgo de sondeo por espectador documentado en 00-contexto-y-estado",
+      "evidence": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11337,9 +11337,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/live/LiveSessionViewModel.kt",
       "phase": "android",
-      "gitBlobId": "ada2ee8cfb1c5304214b25a46d20fe3808bc51d8",
+      "gitBlobId": "75285f401fe59f44bd67a0ae63a7403dd6cfdf57",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/174-comentarios-busqueda-y-medios-android-2026-11-17.md",
+      "evidence": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -17995,8 +17995,10 @@
     {
       "file": "app/src/test/java/conectate/com/presentation/live/LiveCollaborationPollingTest.kt",
       "phase": "android",
-      "gitBlobId": "1a78038b4c07cd5b72fbd8809f9d49377be21a0a",
-      "reviewStatus": "pending"
+      "gitBlobId": "a36a6d8e79fd6fd202d5fc95796988189cc72090",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/test/java/conectate/com/presentation/live/LiveCollaborationRetryStateTest.kt",
@@ -19983,9 +19985,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "cb8b8175804fdc4b5cf499ae8b7422797ba8b2ec",
+      "gitBlobId": "492f41ece13bd820170b106ef94bd836ec08d38e",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/346-candidata-209-2026-12-05.md",
+      "evidence": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -20134,6 +20136,14 @@
       "gitBlobId": "bb3db4aba893bf9503a646fc036c439b3e1b7921",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/346-candidata-209-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
+      "phase": "documentation",
+      "gitBlobId": "7298a6dfec04abb5864e17eaf5a71733f34e49ff",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
