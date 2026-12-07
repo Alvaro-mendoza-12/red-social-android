@@ -64,7 +64,7 @@ Pruebas JVM, sin fallos en las de idioma:
   - el aviso se escribe en el idioma del teléfono o, si no está disponible, en inglés;
   - el idioma del teléfono aparece primero en la lista.
 
-La comprobación en el emulador de la candidata 212 figura en su registro de entrega.
+La comprobación en el emulador de la candidata 212 está en el [informe 352](352-candidata-212-2026-12-07.md).
 
 ## No verificado
 

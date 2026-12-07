@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-07T04:55:53.318603+00:00",
-  "baseCommit": "c3faec2cb5c44d7d8a18666d4faef92fcc4fe042",
+  "generatedAtUtc": "2026-12-07T06:08:17.230473+00:00",
+  "baseCommit": "c3f23e4d0427d49342317b010958b754b88d258e",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -11,13 +11,13 @@
   },
   "counts": {
     "pending": 2502,
-    "code-read": 1282,
+    "code-read": 1283,
     "partial": 332
   },
   "countsByPhase": {
     "documentation": {
       "pending": 42,
-      "code-read": 27,
+      "code-read": 28,
       "partial": 1
     },
     "tooling-and-other": {
@@ -19887,9 +19887,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "88db69f767517427d1eceebce1983247be3410eb",
+      "gitBlobId": "aed4ec7edade15a5f5a3b76bf0a93bf5e7702766",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/350-arranque-del-primer-video-2026-12-06.md",
+      "evidence": "docs/oficial/352-candidata-212-2026-12-07.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -20067,17 +20067,25 @@
     {
       "file": "docs/oficial/350-arranque-del-primer-video-2026-12-06.md",
       "phase": "documentation",
-      "gitBlobId": "f5baf93959d8aca6aef8be5eef02493b8b191818",
+      "gitBlobId": "70d857e3208f0d3cbe21c66e0125b16bbf2f6235",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/350-arranque-del-primer-video-2026-12-06.md",
+      "evidence": "docs/oficial/352-candidata-212-2026-12-07.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "docs/oficial/351-espanol-por-defecto-y-aviso-de-idioma-2026-12-06.md",
       "phase": "documentation",
-      "gitBlobId": "0b0c5c4410728d7627d306b3ffb58e3f8a88adee",
+      "gitBlobId": "86003b4cbce0f68f5534ae7ce61332319c277a23",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/350-arranque-del-primer-video-2026-12-06.md",
+      "evidence": "docs/oficial/352-candidata-212-2026-12-07.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/352-candidata-212-2026-12-07.md",
+      "phase": "documentation",
+      "gitBlobId": "7dc015f37dba7378da952b2078bfce60f2a81016",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/352-candidata-212-2026-12-07.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

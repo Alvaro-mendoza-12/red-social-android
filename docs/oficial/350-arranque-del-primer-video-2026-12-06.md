@@ -91,4 +91,4 @@ Pruebas JVM en el árbol de pruebas local, con los cambios de los informes 350 y
   - En el informe 349 se atribuyeron a Windows; la causa real es esta configuración.
   - Pasan en el CI de Linux.
 
-La comprobación en el emulador de la candidata 212 figura en su registro de entrega.
+La comprobación en el emulador de la candidata 212 está en el [informe 352](352-candidata-212-2026-12-07.md).

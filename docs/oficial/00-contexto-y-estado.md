@@ -21,7 +21,7 @@ servidor propio en Ubuntu.
 | Superficie | Estado comprobado | Pendiente |
 | --- | --- | --- |
 | Android en Google Play | La pista de producción publica **9.2.10 (203)**. | Enviar la candidata: la cuenta de servicio recibe HTTP 403 al validar, así que el envío requiere la sesión del propietario en Play Console. |
-| Android, candidata | **9.2.18 (211)**, firmada con el certificado de referencia y compilada desde `c3faec2c` (`D:/Novvin-Entregas/evidencias/2026-12-06-candidata-211`, AAB SHA-256 `fd3996c7…b66e`). Lleva los informes 347–349. Pasan 199 pruebas de publicación y se actualiza sobre la 209 en el emulador sin cierres ni ANR. El código 210 ya está usado en Play. La **212** (informes 350 y 351) está en preparación. | Probar en un teléfono con una cuenta real. Enviar a Play (lo hace el propietario). |
+| Android, candidata | **9.2.18 (211)**, firmada con el certificado de referencia y compilada desde `c3faec2c` (`D:/Novvin-Entregas/evidencias/2026-12-06-candidata-211`, AAB SHA-256 `fd3996c7…b66e`). Lleva los informes 347–349. Pasan 199 pruebas de publicación y se actualiza sobre la 209 en el emulador sin cierres ni ANR. El código 210 ya está usado en Play. **9.2.19 (212)**, compilada desde `c3f23e4d` ([informe 352](352-candidata-212-2026-12-07.md)), añade los informes 350 y 351: 223 pruebas de publicación, actualización 211→212 y aviso de idioma comprobados en el emulador. **La 212 sustituye a la 211 para Play.** | Probar en un teléfono con una cuenta real. Enviar a Play (lo hace el propietario). Traducir al menos la bienvenida y el inicio de sesión. |
 | Web | `novvinapp.com` sirve en Firebase Hosting la portada pública. Las rutas de la aplicación redirigen al origen de Ubuntu. | Revisar de punta a punta los flujos autenticados. |
 | Servidor Ubuntu | **API 331** (`c3faec2c`), activa desde el 6 de diciembre con 25 capacidades: momentos de texto, menciones y destacados del informe 348. Rollout `331-sDPcssiM`, con retorno preparado a la 330; smoke público 53/53. Están activos PostgreSQL, Redis, Nginx, la pasarela de tiempo real, la señalización (`e99709cb`), los antivirus y la vista previa de documentos. LeeContigo sigue disponible. **Ferrenorte y Capy Battle están borrados**, con copia final en el disco de respaldo. Elara, los experimentos del plan 105 y `conectate-live` se conservan por decisión del propietario. | Desactivar `ferrenorte-sshd` (sigue activo) y borrar `/opt/ferrenorte-*`, ambos con sudo del propietario. Llevar a un secreto la contraseña de PostgreSQL del override. Revisar los parches del VPS de TURN. |
 | TURN | VPS `turn.198-251-72-174.sslip.io`. Se comprobó el relé WebRTC por TURN/TLS en el puerto 443. | Probar una llamada de voz real sobre datos móviles. |
@@ -143,7 +143,8 @@ La revisión integral sigue abierta y ninguna prueba aprobada cierra los módulo
   - español por defecto hasta que la persona elija otro idioma;
   - fuera de países hispanohablantes, un aviso único en el idioma del teléfono ofrece
     cambiarlo.
-- Los informes 350 y 351 irán en la candidata 212 (9.2.19).
+- Los informes 350 y 351 van en la candidata 212 (9.2.19,
+  [informe 352](352-candidata-212-2026-12-07.md)).
 
 ## Reglas de trabajo vigentes
 
