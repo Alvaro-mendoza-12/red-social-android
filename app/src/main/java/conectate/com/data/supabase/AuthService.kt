@@ -1795,8 +1795,32 @@ class AuthService @Inject constructor(
         ) && !prefs.getString(KEY_LOCAL_FALLBACK_EMAIL, null).isNullOrBlank()
     }
 
+    /** A still-valid token is usable while the refresh runs; see [LocalSessionRefreshPolicy]. */
+    private fun storedLocalAccessTokenWithoutWaiting(): String? {
+        if (!isLocalFallbackModeEnabled() || !isLocalFallbackSession()) return null
+        val accessToken = authPrefsOrNull?.getString(KEY_ACCESS_TOKEN, null)?.trim()
+            ?.takeIf { it.isNotBlank() } ?: return null
+        val usable = LocalSessionRefreshPolicy.mayUseStoredToken(
+            force = false,
+            accessNeedsRefresh = isTokenExpiredOrExpiringSoon(
+                accessToken, withinSeconds = LocalSessionRefreshPolicy.REFRESH_MARGIN_SECONDS),
+            nowMs = System.currentTimeMillis(),
+            lastSuccessAtMs = localSessionRefreshLastSuccessAtMs,
+            lastAttemptAtMs = localSessionRefreshLastAttemptAtMs,
+            refreshInProgress = localSessionRefreshMutex.isLocked,
+        )
+        return accessToken.takeIf { usable }
+    }
+
     private suspend fun refreshPersistedLocalFallbackSessionIfNeeded(
         force: Boolean = false
+    ): Result<String> {
+        if (!force) storedLocalAccessTokenWithoutWaiting()?.let { return Result.success(it) }
+        return refreshPersistedLocalFallbackSessionLocked(force)
+    }
+
+    private suspend fun refreshPersistedLocalFallbackSessionLocked(
+        force: Boolean
     ): Result<String> = localSessionRefreshMutex.withLock {
         val requestGeneration = localSessionMutationGuard.snapshot()
         if (!isLocalFallbackModeEnabled() || !isLocalFallbackSession()) {
@@ -1813,10 +1837,17 @@ class AuthService @Inject constructor(
         }
 
         val now = System.currentTimeMillis()
-        val accessNeedsRefresh = isTokenExpiredOrExpiringSoon(accessToken, withinSeconds = 10 * 60L)
-        val recentlyValidated = now - localSessionRefreshLastSuccessAtMs < 12 * 60 * 60_000L
-        val recentlyAttempted = now - localSessionRefreshLastAttemptAtMs < 60_000L
-        if (!force && !accessNeedsRefresh && (recentlyValidated || recentlyAttempted)) {
+        val accessNeedsRefresh = isTokenExpiredOrExpiringSoon(
+            accessToken, withinSeconds = LocalSessionRefreshPolicy.REFRESH_MARGIN_SECONDS)
+        if (LocalSessionRefreshPolicy.mayUseStoredToken(
+                force = force,
+                accessNeedsRefresh = accessNeedsRefresh,
+                nowMs = now,
+                lastSuccessAtMs = localSessionRefreshLastSuccessAtMs,
+                lastAttemptAtMs = localSessionRefreshLastAttemptAtMs,
+                // This caller holds the lock; only an earlier validation counts here.
+                refreshInProgress = false,
+            )) {
             return@withLock Result.success(accessToken)
         }
 

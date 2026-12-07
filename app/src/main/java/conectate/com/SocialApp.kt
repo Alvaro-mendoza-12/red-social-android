@@ -76,6 +76,8 @@ class SocialApp : Application(), ImageLoaderFactory, Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        // Apply the Spanish default before the first activity reads its configuration.
+        runCatching { conectate.com.data.local.prefs.AppLocalePreferences.applyDefaultIfUnset(this) }
 
         RuntimeBackendEndpoint.initialize(this)
         

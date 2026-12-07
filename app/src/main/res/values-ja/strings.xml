@@ -115,4 +115,7 @@
     <string name="auth_email_cleanup_continue">続行</string>
     <string name="auth_email_cleanup_working">保存された進行状況を削除中…</string>
     <string name="auth_email_operation_interrupted">処理の結果を確認できませんでした。再試行する前に現在の状態を確認してください。</string>
+    <string name="language_suggestion_title">Novvin はスペイン語です</string>
+    <string name="language_suggestion_body">Novvin はスペイン語で表示されています。ほかの言語を選ぶこともできます。一部の画面は翻訳中のため、スペイン語で表示される場合があります。</string>
+    <string name="language_suggestion_keep">スペイン語のままにする</string>
 </resources>

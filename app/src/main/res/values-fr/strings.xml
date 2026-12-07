@@ -115,4 +115,7 @@
     <string name="auth_email_cleanup_continue">Continuer</string>
     <string name="auth_email_cleanup_working">Effacement des étapes enregistrées…</string>
     <string name="auth_email_operation_interrupted">Le résultat n’a pas pu être confirmé. Vérifiez l’état actuel avant de réessayer.</string>
+    <string name="language_suggestion_title">Novvin est en espagnol</string>
+    <string name="language_suggestion_body">Novvin s\'affiche en espagnol. Choisissez une autre langue si vous préférez. Certains écrans sont encore en cours de traduction et peuvent apparaître en espagnol.</string>
+    <string name="language_suggestion_keep">Garder l\'espagnol</string>
 </resources>

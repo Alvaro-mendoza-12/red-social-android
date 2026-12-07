@@ -115,4 +115,7 @@
     <string name="auth_email_cleanup_continue">Fortfahren</string>
     <string name="auth_email_cleanup_working">Gespeicherter Fortschritt wird gelöscht…</string>
     <string name="auth_email_operation_interrupted">Wir konnten das Ergebnis nicht bestätigen. Prüfe den aktuellen Status, bevor du es erneut versuchst.</string>
+    <string name="language_suggestion_title">Novvin ist auf Spanisch</string>
+    <string name="language_suggestion_body">Novvin wird auf Spanisch angezeigt. Wähle bei Bedarf eine andere Sprache. Einige Bildschirme werden noch übersetzt und können auf Spanisch erscheinen.</string>
+    <string name="language_suggestion_keep">Spanisch beibehalten</string>
 </resources>

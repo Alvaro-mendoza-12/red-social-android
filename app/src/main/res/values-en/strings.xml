@@ -115,4 +115,7 @@
     <string name="auth_email_cleanup_continue">Continue</string>
     <string name="auth_email_cleanup_working">Removing saved progress…</string>
     <string name="auth_email_operation_interrupted">We could not confirm the outcome. Check the current state before trying again.</string>
+    <string name="language_suggestion_title">Novvin is in Spanish</string>
+    <string name="language_suggestion_body">Novvin is shown in Spanish. Choose another language if you prefer. Some screens are still being translated and may appear in Spanish.</string>
+    <string name="language_suggestion_keep">Keep Spanish</string>
 </resources>

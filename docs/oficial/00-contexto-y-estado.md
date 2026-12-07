@@ -21,9 +21,9 @@ servidor propio en Ubuntu.
 | Superficie | Estado comprobado | Pendiente |
 | --- | --- | --- |
 | Android en Google Play | La pista de producción publica **9.2.10 (203)**. | Enviar la candidata: la cuenta de servicio recibe HTTP 403 al validar, así que el envío requiere la sesión del propietario en Play Console. |
-| Android, candidata | **9.2.16 (209)**, firmada con el certificado de referencia y compilada desde `a1e49edf` ([informe 346](346-candidata-209-2026-12-05.md)). Lleva todas las correcciones Android del 5 de diciembre, informes 333–345. Pasan 169 pruebas de publicación y se actualiza sobre la 208 en el emulador sin cierres ni ANR de Novvin. | Probar el QR y la aprobación web en un teléfono con una cuenta real. Enviar a Play (lo hace el propietario). |
+| Android, candidata | **9.2.18 (211)**, firmada con el certificado de referencia y compilada desde `c3faec2c` (`D:/Novvin-Entregas/evidencias/2026-12-06-candidata-211`, AAB SHA-256 `fd3996c7…b66e`). Lleva los informes 347–349. Pasan 199 pruebas de publicación y se actualiza sobre la 209 en el emulador sin cierres ni ANR. El código 210 ya está usado en Play. La **212** (informes 350 y 351) está en preparación. | Probar en un teléfono con una cuenta real. Enviar a Play (lo hace el propietario). |
 | Web | `novvinapp.com` sirve en Firebase Hosting la portada pública. Las rutas de la aplicación redirigen al origen de Ubuntu. | Revisar de punta a punta los flujos autenticados. |
-| Servidor Ubuntu | **API 330** (`e7399c4d`), activa desde el 5 de diciembre con 25 capacidades ([informe 342](342-api330-en-produccion-y-retiro-de-ferrenorte-y-capy-2026-12-05.md)). Están activos PostgreSQL, Redis, Nginx, la pasarela de tiempo real, la señalización (`e99709cb`), los antivirus y la vista previa de documentos. LeeContigo sigue disponible. **Ferrenorte y Capy Battle están borrados**, con copia final en el disco de respaldo. Elara, los experimentos del plan 105 y `conectate-live` se conservan por decisión del propietario. | Desactivar `ferrenorte-sshd` (sigue activo) y borrar `/opt/ferrenorte-*`, ambos con sudo del propietario. Llevar a un secreto la contraseña de PostgreSQL del override. Revisar los parches del VPS de TURN. |
+| Servidor Ubuntu | **API 331** (`c3faec2c`), activa desde el 6 de diciembre con 25 capacidades: momentos de texto, menciones y destacados del informe 348. Rollout `331-sDPcssiM`, con retorno preparado a la 330; smoke público 53/53. Están activos PostgreSQL, Redis, Nginx, la pasarela de tiempo real, la señalización (`e99709cb`), los antivirus y la vista previa de documentos. LeeContigo sigue disponible. **Ferrenorte y Capy Battle están borrados**, con copia final en el disco de respaldo. Elara, los experimentos del plan 105 y `conectate-live` se conservan por decisión del propietario. | Desactivar `ferrenorte-sshd` (sigue activo) y borrar `/opt/ferrenorte-*`, ambos con sudo del propietario. Llevar a un secreto la contraseña de PostgreSQL del override. Revisar los parches del VPS de TURN. |
 | TURN | VPS `turn.198-251-72-174.sslip.io`. Se comprobó el relé WebRTC por TURN/TLS en el puerto 443. | Probar una llamada de voz real sobre datos móviles. |
 | CI | «Web and service quality» y «Android Quality Gate» pasan en `1f137081` (20 de 20 trabajos). | — |
 
@@ -134,8 +134,16 @@ La revisión integral sigue abierta y ninguna prueba aprobada cierra los módulo
   - errores comprensibles;
   - mayúsculas coherentes;
   - 29 archivos sin uso retirados.
-  - Pendiente de decisión: la interfaz mezcla idiomas en teléfonos que no están en español.
-- Todo irá en la siguiente candidata, junto con el 347.
+- Los informes 347–349 van en la candidata 211.
+- **Primer vídeo** ([350](350-arranque-del-primer-video-2026-12-06.md)):
+  - las lecturas ya no esperan a la renovación de sesión de arranque si el token sigue siendo
+    válido;
+  - el feed abre la caché y las conexiones del reproductor mientras carga la lista.
+- **Idioma** ([351](351-espanol-por-defecto-y-aviso-de-idioma-2026-12-06.md)):
+  - español por defecto hasta que la persona elija otro idioma;
+  - fuera de países hispanohablantes, un aviso único en el idioma del teléfono ofrece
+    cambiarlo.
+- Los informes 350 y 351 irán en la candidata 212 (9.2.19).
 
 ## Reglas de trabajo vigentes
 

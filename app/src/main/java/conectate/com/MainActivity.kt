@@ -106,6 +106,8 @@ class MainActivity : ComponentActivity() {
         }
         WindowCompat.setDecorFitsSystemWindows(window, false)
         val restoredIntent = intent
+        val launchedFromLauncher = restoredIntent?.action == Intent.ACTION_MAIN &&
+            restoredIntent.hasCategory(Intent.CATEGORY_LAUNCHER)
         val replayedShare = isIncomingShareIntent(restoredIntent) && !shouldAcceptRestoredShare(
             fromHistory = restoredIntent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0,
             alreadyConsumed = savedInstanceState?.getBoolean(SHARE_CONSUMED_KEY, false) == true,
@@ -171,6 +173,8 @@ class MainActivity : ComponentActivity() {
                         activityScope = lifecycleScope,
                         onAuthenticationFlowChanged = { authenticationJourneyPending = it },
                     )
+                    // Never over an incoming call, a notification or shared content.
+                    conectate.com.presentation.settings.LanguageSuggestionHost(enabled = launchedFromLauncher)
                 }
             }
         }

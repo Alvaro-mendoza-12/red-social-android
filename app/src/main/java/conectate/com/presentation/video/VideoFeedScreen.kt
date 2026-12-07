@@ -683,6 +683,8 @@ fun VideoFeedScreen(
         }
     }
     
+    // Open the media connections and disk cache while the feed list loads.
+    LaunchedEffect(Unit) { conectate.com.util.MediaNetworkWarmup.start(context) }
     val exoPlayer = remember { createFeedVideoPlayer(context, performanceProfile) }
 
     val automaticPlaybackAttempts = remember { mutableMapOf<String, Int>() }

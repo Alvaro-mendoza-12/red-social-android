@@ -115,4 +115,7 @@
     <string name="auth_email_cleanup_continue">繼續</string>
     <string name="auth_email_cleanup_working">正在清除已儲存的進度…</string>
     <string name="auth_email_operation_interrupted">無法確認操作結果。請先檢查目前狀態，再重試。</string>
+    <string name="language_suggestion_title">Novvin 目前為西班牙文</string>
+    <string name="language_suggestion_body">Novvin 以西班牙文顯示。你可以選擇其他語言。部分頁面仍在翻譯中，可能仍以西班牙文顯示。</string>
+    <string name="language_suggestion_keep">保留西班牙文</string>
 </resources>

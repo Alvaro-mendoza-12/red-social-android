@@ -52,6 +52,14 @@ object VideoCache {
         }
     }
 
+    /**
+     * Opens the disk cache and loads its index off the playback path. Reading the keys waits
+     * for SimpleCache's initialisation, which otherwise ran on the first video's loader thread.
+     */
+    internal fun prepare(context: Context) {
+        getOrCreateCache(context.applicationContext)?.keys
+    }
+
     fun getCacheDataSourceFactory(context: Context): DataSource.Factory =
         createCacheDataSourceFactory(context, requireStorageCacheAdmission = false)
 
