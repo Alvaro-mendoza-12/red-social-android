@@ -157,7 +157,7 @@ class LocalNotificationHelper(private val context: Context) {
                     }
                     senderId?.trim()?.takeIf { it.isNotBlank() }?.let { putExtra("host_id", it) }
                 }
-                "new_moment", "like_moment" -> (getExtraDataValue(extraData, "moment_id") ?: targetId)
+                "new_moment", "like_moment", "mention_moment" -> (getExtraDataValue(extraData, "moment_id") ?: targetId)
                     .takeIf(String::isNotBlank)?.let { putExtra("moment_id", it) }
             }
             if (normalizedType == "mention" && !resolvedVideoId.isNullOrBlank()) {
@@ -193,7 +193,7 @@ class LocalNotificationHelper(private val context: Context) {
             .setCategory(if (isLiveStarted || normalizedType in socialTypes) NotificationCompat.CATEGORY_SOCIAL else NotificationCompat.CATEGORY_SYSTEM)
 
         if (normalizedType == "birthday") notificationBuilder.addAction(0, "Felicítalo ahora", pendingIntent)
-        if (normalizedType == "new_moment" || normalizedType == "like_moment") {
+        if (normalizedType == "new_moment" || normalizedType == "like_moment" || normalizedType == "mention_moment") {
             val expiry = runCatching {
                 getExtraDataValue(extraData, "expires_at")
                     ?.let { java.time.Instant.parse(it).toEpochMilli() }

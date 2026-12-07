@@ -19,7 +19,7 @@ fun EditPostDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Editar Publicación") },
+        title = { Text("Editar publicación") },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 OutlinedTextField(

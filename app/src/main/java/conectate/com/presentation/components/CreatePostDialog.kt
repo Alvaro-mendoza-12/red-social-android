@@ -190,7 +190,7 @@ fun CreatePostDialog(
 
     AlertDialog(
         onDismissRequest = ::requestDismiss,
-        title = { Text("Crear Publicación") },
+        title = { Text("Crear publicación") },
         text = {
             Column(modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState())) {
                 if (draftMessage != null) {
@@ -261,7 +261,7 @@ fun CreatePostDialog(
                     ) {
                         Icon(Icons.Default.AddPhotoAlternate, null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Agregar Fotos (Máx 7)")
+                        Text("Agregar fotos (máx. 7)")
                     }
                 }
 

@@ -3,8 +3,7 @@ package conectate.com.data.repository
 import conectate.com.data.model.Moment
 import conectate.com.data.model.MomentHighlight
 import conectate.com.data.model.MomentHighlightItemPreview
-import conectate.com.data.model.isActiveAt
-import conectate.com.data.repository.moment.toHighlightItemPreview
+import conectate.com.data.repository.moment.highlightItemPreviews
 import conectate.com.data.supabase.AuthService
 import conectate.com.data.supabase.SupabaseConfig
 import io.ktor.client.request.get
@@ -120,10 +119,12 @@ class MomentHighlightRepository @Inject constructor(
     suspend fun getHighlightItems(highlightId: String): Result<List<MomentHighlightItemPreview>> = withContext(Dispatchers.IO) {
         runCatching {
             val token = authService.getAccessToken() ?: throw IllegalStateException("No token")
+            // Every item carries a snapshot of its Moment. The server returns only items whose
+            // Moment still exists and that this viewer may see; a highlight is meant to outlive
+            // the Moment's 24 hours, so an expired Moment is shown from its snapshot.
             val response = supabaseConfig.httpClient.get("${supabaseConfig.supabaseUrl}/rest/v1/moment_highlight_items") {
                 authHeaders(token)
                 parameter("highlight_id", "eq.$highlightId")
-                parameter("select", "id,highlight_id,moment_id,sort_order,created_at")
                 parameter("order", "sort_order.asc,created_at.asc")
             }
 
@@ -137,28 +138,17 @@ class MomentHighlightRepository @Inject constructor(
                 .distinct()
             if (momentIds.isEmpty()) return@runCatching emptyList()
 
-            // Resolve every Moment explicitly. The compatibility endpoint does not
-            // expand nested relations, and expired/deleted Moments must not survive
-            // as orphaned highlights on the profile.
+            // A Moment that is still live is shown as it is now; otherwise its snapshot.
             val momentResponse = supabaseConfig.httpClient.get("${supabaseConfig.supabaseUrl}/rest/v1/moments") {
                 authHeaders(token)
                 parameter("id", momentIds.joinToString(prefix = "in.(", postfix = ")"))
                 parameter("select", "id,user_id,media_url,media_type,thumbnail_url,caption,overlay_text,overlay_color,overlay_font,overlay_scale,overlay_x,overlay_y,music_url,music_audio_url,music_id,music_title,music_artist,music_presentation,music_artwork_url,music_overlay_x,music_overlay_y,music_overlay_scale,music_overlay_rotation,music_lyrics,music_source,music_source_url,music_license,music_license_url,music_start_ms,music_duration_ms,music_end_ms,music_volume,original_audio_volume,music_fade_in_ms,music_fade_out_ms,duck_original_audio,music_embedded,display_duration_ms,expires_at,created_at")
             }
-            if (!momentResponse.status.isSuccess()) {
-                throw IllegalStateException("No se pudieron cargar los momentos del destacado: ${momentResponse.status}")
-            }
-            val momentsById = decodeObjects(momentResponse.bodyAsText())
-                .associateBy { it.string("id").orEmpty().lowercase() }
+            val liveMomentsById = if (momentResponse.status.isSuccess()) {
+                decodeObjects(momentResponse.bodyAsText()).associateBy { it.string("id").orEmpty().lowercase() }
+            } else emptyMap()
 
-            itemRows.mapNotNull { row ->
-                val momentId = row.string("moment_id") ?: return@mapNotNull null
-                val original = momentsById[momentId.lowercase()] ?: return@mapNotNull null
-                row.toHighlightItemPreview(original)
-            }
-                .filter { it.isActiveAt() }
-                .distinctBy { it.id.ifBlank { "${it.highlightId}:${it.momentId}" } }
-                .sortedBy { it.sortOrder }
+            highlightItemPreviews(itemRows, liveMomentsById)
         }
     }
 
@@ -237,6 +227,7 @@ class MomentHighlightRepository @Inject constructor(
         }
     }
 
+    /** Items per highlight that this viewer may see; the server already drops deleted Moments. */
     private suspend fun fetchActiveItemCounts(token: String, highlightIds: List<String>): Map<String, Int> {
         val filter = highlightIds.joinToString(prefix = "in.(", postfix = ")")
         val response = supabaseConfig.httpClient.get("${supabaseConfig.supabaseUrl}/rest/v1/moment_highlight_items") {
@@ -245,36 +236,8 @@ class MomentHighlightRepository @Inject constructor(
             parameter("select", "highlight_id,moment_id")
         }
         if (!response.status.isSuccess()) return emptyMap()
-        val itemRows = decodeObjects(response.bodyAsText())
-        val momentIds = itemRows.mapNotNull { it.string("moment_id") }.distinct()
-        if (momentIds.isEmpty()) return emptyMap()
-
-        val momentsResponse = supabaseConfig.httpClient.get("${supabaseConfig.supabaseUrl}/rest/v1/moments") {
-            authHeaders(token)
-            parameter("id", momentIds.joinToString(prefix = "in.(", postfix = ")"))
-            parameter("select", "id,expires_at")
-        }
-        if (!momentsResponse.status.isSuccess()) return emptyMap()
-        val activeMomentIds = decodeObjects(momentsResponse.bodyAsText())
-            .mapNotNull { moment ->
-                val id = moment.string("id") ?: return@mapNotNull null
-                val probe = MomentHighlightItemPreview(
-                    id = id,
-                    highlightId = "",
-                    momentId = id,
-                    mediaUrl = "active-check",
-                    mediaType = "image",
-                    expiresAt = moment.string("expires_at"),
-                )
-                id.lowercase().takeIf { probe.isActiveAt() }
-            }
-            .toSet()
-
-        return itemRows
-            .mapNotNull { row ->
-                val momentId = row.string("moment_id")?.lowercase() ?: return@mapNotNull null
-                row.string("highlight_id")?.takeIf { momentId in activeMomentIds }
-            }
+        return decodeObjects(response.bodyAsText())
+            .mapNotNull { row -> row.string("highlight_id")?.takeIf { row.string("moment_id") != null } }
             .groupingBy { it }
             .eachCount()
     }

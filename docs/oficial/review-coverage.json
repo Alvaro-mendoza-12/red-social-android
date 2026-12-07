@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-12-06T01:33:54.769036+00:00",
-  "baseCommit": "47ff6b34282158b2262af8ea1a8a4b1149661bc0",
+  "generatedAtUtc": "2026-12-07T03:10:41.291076+00:00",
+  "baseCommit": "d0625571e3c9613a9779b418f3baa3d9d8c5521a",
   "hashPolicy": "Git clean-filtered blob identity; equivalent LF/CRLF checkouts have the same review hash.",
   "scope": "Candidate Git index; unrelated working-tree edits and ignored files excluded.",
   "workflow": "Android first, then web and shared backend; no phase is closed by inventory generation.",
@@ -10,14 +10,14 @@
     "code-read": "Full source read at this hash; follow-ups, integration and runtime validation may still be open."
   },
   "counts": {
-    "pending": 2529,
-    "code-read": 1271,
+    "pending": 2505,
+    "code-read": 1272,
     "partial": 330
   },
   "countsByPhase": {
     "documentation": {
       "pending": 42,
-      "code-read": 23,
+      "code-read": 25,
       "partial": 1
     },
     "tooling-and-other": {
@@ -31,14 +31,14 @@
       "code-read": 136
     },
     "android": {
-      "pending": 1199,
-      "code-read": 824,
-      "partial": 155
+      "pending": 1175,
+      "code-read": 823,
+      "partial": 154
     },
     "server": {
       "pending": 696,
       "code-read": 234,
-      "partial": 70
+      "partial": 71
     }
   },
   "files": [
@@ -4895,7 +4895,7 @@
     {
       "file": "app/build.gradle.kts",
       "phase": "android",
-      "gitBlobId": "f45b4b09160bcb496461db80867d5feab59fece4",
+      "gitBlobId": "9be2a129dffbeaadc08d8b81a5fb5a47e5ff7cfd",
       "reviewStatus": "pending"
     },
     {
@@ -7669,9 +7669,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/localfallback/LocalFallbackApiClient.kt",
       "phase": "android",
-      "gitBlobId": "72808370a52e380053067538ea52602cf54c988b",
+      "gitBlobId": "86f23a25792e50981ae11d99cf1fcc49967762d4",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/317-rechazo-de-tamano-en-subidas-android-2026-12-02.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -7999,17 +7999,17 @@
     {
       "file": "app/src/main/java/conectate/com/data/model/Moment.kt",
       "phase": "android",
-      "gitBlobId": "c18b0b19d3798352bf327b35d1e3a73c4089bc4f",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "gitBlobId": "db6b482726066153b450765567bbb06a1dd74496",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/model/MomentHighlight.kt",
       "phase": "android",
-      "gitBlobId": "b339cd08dbc9375a36aedaffd3ea73fc9f1b8a2b",
+      "gitBlobId": "99e4c347a7914d43fac2ce261d4ac5bc45e36848",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -8659,14 +8659,6 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
-      "file": "app/src/main/java/conectate/com/data/repository/LinkPreviewRepository.kt",
-      "phase": "android",
-      "gitBlobId": "2a147a8b035c32037d32c2c96bd30acaa47ad5a4",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
       "file": "app/src/main/java/conectate/com/data/repository/LiveChannelPointsRepository.kt",
       "phase": "android",
       "gitBlobId": "dd064c0b4b759572909499366212b043fef132ae",
@@ -8805,9 +8797,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/MomentHighlightRepository.kt",
       "phase": "android",
-      "gitBlobId": "e89d2a50bed39e0e31e77c805517331b72de8e3f",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "gitBlobId": "16cbb278c5b3c4912c067a61e7380f06f21096dc",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -8821,9 +8813,9 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/MomentRepository.kt",
       "phase": "android",
-      "gitBlobId": "f12f692e2d1784fc3c748ed47793b21c647a76d2",
+      "gitBlobId": "9783540dc700e32d4754f5b5da95f6253b95260e",
       "reviewStatus": "partial",
-      "evidence": "app/src/test/java/conectate/com/presentation/social/MomentPublicationTest.kt",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -9049,15 +9041,17 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/UserRepository.kt",
       "phase": "android",
-      "gitBlobId": "3ff92c13a42d064d2849c87e81f460165c1c2432",
-      "reviewStatus": "pending"
+      "gitBlobId": "478e84f7466532349ba5946abdb75b9d068dba80",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/VideoRepository.kt",
       "phase": "android",
-      "gitBlobId": "6b4e8db9f0a14fb67cd8940003dd4130933ce307",
+      "gitBlobId": "22f05afa348f0697b7997343327b1bddfaf4066d",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/178-auditoria-movil-sesion-red-y-plazos-2026-11-17.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -9525,8 +9519,10 @@
     {
       "file": "app/src/main/java/conectate/com/data/repository/moment/MomentHighlightMapper.kt",
       "phase": "android",
-      "gitBlobId": "794197525fdb716418cefcd94e9723a4a1bbc20c",
-      "reviewStatus": "pending"
+      "gitBlobId": "89c5abe2e0b8b03e68a29a6d57b1b179f856c71a",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/data/repository/user/ConfirmedBlockRelationship.kt",
@@ -9985,12 +9981,6 @@
       "reviewStatus": "pending"
     },
     {
-      "file": "app/src/main/java/conectate/com/presentation/algorithm/RecommendationFeedbackSheet.kt",
-      "phase": "android",
-      "gitBlobId": "210a3e7ef1c1317a49347db617e37cfc97e3670e",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/main/java/conectate/com/presentation/analytics/CreatorAnalyticsPeriod.kt",
       "phase": "android",
       "gitBlobId": "7f5f4ad538bffc13eccad7a831e454ed4e60cfae",
@@ -10081,9 +10071,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/auth/GuestScreen.kt",
       "phase": "android",
-      "gitBlobId": "e68f12f4733a4f7650bfe1c39f301a22374d65b8",
+      "gitBlobId": "2c209c196b9247fb4d2d99bd1561a01e0f349622",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/276-android-195-busqueda-invitados.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -10397,12 +10387,6 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
-      "file": "app/src/main/java/conectate/com/presentation/components/ActiveVoiceBar.kt",
-      "phase": "android",
-      "gitBlobId": "cb884a8504f9db9dec4e181c5d3aefdc8205cf35",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/main/java/conectate/com/presentation/components/AdaptiveInsets.kt",
       "phase": "android",
       "gitBlobId": "60c04fb743db621efcfb242c818175be8f7ec371",
@@ -10435,19 +10419,13 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/components/BatteryOptimizationDialog.kt",
       "phase": "android",
-      "gitBlobId": "97980a8e31518d9c531012409b25107a5f897f7a",
+      "gitBlobId": "a7d8dc68f4430eb3edee94cd6e79fe2d0a3fb87e",
       "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/components/BirthdayLetter.kt",
       "phase": "android",
       "gitBlobId": "d6dd397f7288e55dd64b4ca624f3361af0a7a437",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/components/CallStartMessageCard.kt",
-      "phase": "android",
-      "gitBlobId": "7760d7b9b489562698b4ae2e8687810a6863ebca",
       "reviewStatus": "pending"
     },
     {
@@ -10483,12 +10461,6 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
-      "file": "app/src/main/java/conectate/com/presentation/components/CommentDialog.kt",
-      "phase": "android",
-      "gitBlobId": "dc125f4bfac1ca3cb1c284f7189e5ad9fc5bc7e7",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/main/java/conectate/com/presentation/components/CommentEditDialog.kt",
       "phase": "android",
       "gitBlobId": "2c7fd974afefbd4d9a8fc6dd9930c0253c24974a",
@@ -10519,7 +10491,7 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/components/CreatePostDialog.kt",
       "phase": "android",
-      "gitBlobId": "0d38695ecf5f3ed56bd4aa21bb4ea5b8f3c0cc9a",
+      "gitBlobId": "335f83660b4e373dfc344fd146ee4aa4c8f40eec",
       "reviewStatus": "pending"
     },
     {
@@ -10539,32 +10511,16 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/components/EditPostDialog.kt",
       "phase": "android",
-      "gitBlobId": "821982c19fe148103f325b2541e0a48a2985b749",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/components/EphemeralMessageComponents.kt",
-      "phase": "android",
-      "gitBlobId": "9b2e03dc7a62c96bee7527660de758574796e382",
+      "gitBlobId": "7775166ed425992a7689268a041267271ab43b7c",
       "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/components/ExpandableMessageText.kt",
       "phase": "android",
-      "gitBlobId": "11e7c6d42c9d689f14289e4efbfa8bb0c842f4b8",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/components/FeatureStateCard.kt",
-      "phase": "android",
-      "gitBlobId": "ddbd95a100d4968d65a16a93706ccb9daa9a05e3",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/components/FloatingEmojiReactionOverlay.kt",
-      "phase": "android",
-      "gitBlobId": "155df4b1974066fb99a9298c0f8f228736edf92a",
-      "reviewStatus": "pending"
+      "gitBlobId": "f1fcec84edc54a5f5c4100db897a183ee7f79403",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/components/FullScreenImageDialog.kt",
@@ -10604,12 +10560,6 @@
       "file": "app/src/main/java/conectate/com/presentation/components/LegacyStickerContent.kt",
       "phase": "android",
       "gitBlobId": "329e00aaaf0e2e68f9d3be258391a51acd235afd",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/components/LinkPreviewCard.kt",
-      "phase": "android",
-      "gitBlobId": "4e17abd669a5a8dc7144a1b3280c8557977982c5",
       "reviewStatus": "pending"
     },
     {
@@ -10671,12 +10621,6 @@
       "reviewStatus": "pending"
     },
     {
-      "file": "app/src/main/java/conectate/com/presentation/components/MessageMediaClusterGrid.kt",
-      "phase": "android",
-      "gitBlobId": "800cfabe07044d884c23969553ebd4be73af282b",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/main/java/conectate/com/presentation/components/MessageSelectionTap.kt",
       "phase": "android",
       "gitBlobId": "12a168d20e32a3b1a141a7816434edb391d3a201",
@@ -10691,7 +10635,7 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/components/MomentComponents.kt",
       "phase": "android",
-      "gitBlobId": "a9e42f232087a6ce9f5d4ce513ed2401d187d487",
+      "gitBlobId": "6e4dd4c6ad99fc8fcaaec386ce4fecadedceb0da",
       "reviewStatus": "pending"
     },
     {
@@ -10829,23 +10773,9 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
-      "file": "app/src/main/java/conectate/com/presentation/components/ThreadedComments.kt",
-      "phase": "android",
-      "gitBlobId": "59db4ab11cac2bc7821d7bd3543420410d48f02d",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
       "file": "app/src/main/java/conectate/com/presentation/components/TypingIndicator.kt",
       "phase": "android",
       "gitBlobId": "e8aa5e75d78c195aa72313a578bb661c28e8d405",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/components/UnifiedMediaPicker.kt",
-      "phase": "android",
-      "gitBlobId": "1477469eff4943e1e83cae797f2da178067ac108",
       "reviewStatus": "pending"
     },
     {
@@ -10926,12 +10856,6 @@
       "file": "app/src/main/java/conectate/com/presentation/documents/DocumentReader.kt",
       "phase": "android",
       "gitBlobId": "5cd1f924428b95c5f6251f352082a351aced68f0",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/documents/DocumentSearch.kt",
-      "phase": "android",
-      "gitBlobId": "a9282c0cceeafb6e063a492b816d653539867f7a",
       "reviewStatus": "pending"
     },
     {
@@ -11209,7 +11133,7 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/live/LiveDiscoveryScreen.kt",
       "phase": "android",
-      "gitBlobId": "b21200ebfcb55eb6d434e363a4f5853b7f063fda",
+      "gitBlobId": "b9f9d8daad92e36ffc2a4604f36ade8152010511",
       "reviewStatus": "pending"
     },
     {
@@ -11247,10 +11171,8 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/live/LiveFigmaAuxiliaryScreens.kt",
       "phase": "android",
-      "gitBlobId": "d3517b089e355b2cd222d471f9da98865dd59174",
-      "reviewStatus": "partial",
-      "evidence": "app/src/main/java/conectate/com/presentation/live/LiveExperienceScaffold.kt",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "4b5a30f51d7bbc1b43ad8ca5b800674603af2e54",
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/live/LiveFloatingChatWindow.kt",
@@ -11264,14 +11186,6 @@
       "gitBlobId": "704cc6b43608154469cebf12588c8ce4503b6cbb",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/345-contrato-app-servidor-y-pruebas-de-punta-a-punta-2026-12-05.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/live/LiveHostScreen.kt",
-      "phase": "android",
-      "gitBlobId": "4d7f9ba915761c121237edf71c9ef08d004b4398",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/141-cuentas-motor-y-pantallas-live-2026-11-14.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11360,12 +11274,6 @@
       "file": "app/src/main/java/conectate/com/presentation/live/LiveStreamsCarousel.kt",
       "phase": "android",
       "gitBlobId": "81f89e0f572c38d7fa67c9bf3cf1325887f65664",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/live/LiveStreamsScreen.kt",
-      "phase": "android",
-      "gitBlobId": "d675c8d2e2ef0f0800b7e51e071a4c676a3a5941",
       "reviewStatus": "pending"
     },
     {
@@ -11469,9 +11377,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/ChatCameraCapture.kt",
       "phase": "android",
-      "gitBlobId": "6d0231e9a10ad214296c7fe0f26b37058ae0b4fc",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/104-camara-y-reacciones-android.md",
+      "gitBlobId": "aa197c1e83b47a311a9e973ef74447da313095ae",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11516,6 +11424,14 @@
       "gitBlobId": "c94f7a997bc2d85b30a16b8e8fe1baa60e23e2a5",
       "reviewStatus": "partial",
       "evidence": "docs/oficial/328-seleccion-tras-eliminar-y-entrega-206-2026-12-03.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "app/src/main/java/conectate/com/presentation/messages/ChatVideoCompression.kt",
+      "phase": "android",
+      "gitBlobId": "60169ec8bd26579ff3253cc0ba66c8108b9f72d0",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -11659,7 +11575,7 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/CommunityDetailScreen.kt",
       "phase": "android",
-      "gitBlobId": "ee8d25e9b84ee1e10250bcc0ac9e9168c913cdef",
+      "gitBlobId": "78f4700605106caf4272e4d0d9bff8e8aa5e4329",
       "reviewStatus": "pending"
     },
     {
@@ -11749,10 +11665,8 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/CreateCommunityScreen.kt",
       "phase": "android",
-      "gitBlobId": "1cfd67413acca20267dfd7bd1370bb73c68515d7",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "593e10862b7ff142c51fc1b2305de7ff96f082e6",
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/CreateCommunityViewModel.kt",
@@ -11781,7 +11695,7 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/CreateVoiceRoomScreen.kt",
       "phase": "android",
-      "gitBlobId": "9c3932b8d4306f2629c7f672d2ad9aac1ac6f295",
+      "gitBlobId": "a440a1e15994e8e82788cd2acbebd5034d775f65",
       "reviewStatus": "pending"
     },
     {
@@ -11841,7 +11755,7 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/GroupDetailScreen.kt",
       "phase": "android",
-      "gitBlobId": "b6329cf1ad867769c1bc2ab3c7c641077d406a3c",
+      "gitBlobId": "f67374fb4b1474351cc995f15334782db6c99b80",
       "reviewStatus": "pending"
     },
     {
@@ -11937,14 +11851,6 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
-      "file": "app/src/main/java/conectate/com/presentation/messages/MediaCaptionPreviewDialog.kt",
-      "phase": "android",
-      "gitBlobId": "3d9e440d76a8ab8dff9673508395d915cfbecbf2",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/104-camara-y-reacciones-android.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
       "file": "app/src/main/java/conectate/com/presentation/messages/MessageAccountsDialog.kt",
       "phase": "android",
       "gitBlobId": "0ef9e9773cbbcd476fcf2101fd3daa81a0027a93",
@@ -11979,17 +11885,17 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/MessageMediaComposer.kt",
       "phase": "android",
-      "gitBlobId": "cd85a0abb003a64ea5738a4ae327bf75bd8fd88e",
+      "gitBlobId": "6ddaf73577ac066560dcf01c1cd259144e0e7aa8",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/171-cierres-precarga-avatares-y-fondos-2026-11-16.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/MessagePhotoRendering.kt",
       "phase": "android",
-      "gitBlobId": "53b125ecc480c67e4f21c2b1b74aad04dd066397",
+      "gitBlobId": "bdd85a66dcd06fc3792c7856a5b95d4cee976b53",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/104-camara-y-reacciones-android.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -12016,18 +11922,6 @@
       "file": "app/src/main/java/conectate/com/presentation/messages/MessageWebScannerButton.kt",
       "phase": "android",
       "gitBlobId": "f42e34eff1c22f7ba7bbac072b9a050f3ae3128a",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/messages/MessagesScreen.kt",
-      "phase": "android",
-      "gitBlobId": "5a3bbf805340d0a8958981fe09b9180cd0b4e4a1",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/messages/MessagesViewModel.kt",
-      "phase": "android",
-      "gitBlobId": "deda00530fa5baa640f77431621471eef7e277e2",
       "reviewStatus": "pending"
     },
     {
@@ -12301,14 +12195,18 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/VoiceRoomsTab.kt",
       "phase": "android",
-      "gitBlobId": "3f068f55ccd3c99b485054a87168fd32d5863f4e",
-      "reviewStatus": "pending"
+      "gitBlobId": "d52f142c7aad97c23ac576c16321d10fd039599a",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/VoiceRoomsViewModel.kt",
       "phase": "android",
-      "gitBlobId": "84faf58e88a9675b76d9e78c38cf4e63075012a1",
-      "reviewStatus": "pending"
+      "gitBlobId": "ca1f4f0c8dd148a747c3c1f2572d459e0ac74699",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/messages/WorkspaceCalendarExport.kt",
@@ -12377,12 +12275,6 @@
       "reviewStatus": "pending"
     },
     {
-      "file": "app/src/main/java/conectate/com/presentation/messages/stickers/StickerSocket.kt",
-      "phase": "android",
-      "gitBlobId": "e43a70a3babef77b6b61885004dbbf81f580606b",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/main/java/conectate/com/presentation/messages/stickers/StickerTypes.kt",
       "phase": "android",
       "gitBlobId": "1e0bbe91826285d8c52fb98bfd6ac17547d40247",
@@ -12421,9 +12313,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/navigation/IntentRouter.kt",
       "phase": "android",
-      "gitBlobId": "54ba5ba1394b970d3aee449625061bcc66f378dc",
+      "gitBlobId": "2ca409da7014e6acf3138ca4fad4eb88c5f9b47d",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/180-salas-de-voz-en-grupos-2026-11-17.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -12591,10 +12483,8 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/AdminPanelScreen.kt",
       "phase": "android",
-      "gitBlobId": "d070c4d28a4876dcc392c009d52b422aae5d3dd5",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/305-portapapeles-de-recuperacion-android-2026-11-30.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "7993b01c3f3917a6f7287d64bac1a0d5190c94c9",
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/AdminPanelViewModel.kt",
@@ -12645,7 +12535,7 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/FriendRequestsScreen.kt",
       "phase": "android",
-      "gitBlobId": "5be98fc8ac3f68e150a90531f7be4758b2c0789c",
+      "gitBlobId": "15f1131f7dc1511b25ba56cd0598adad4929cc51",
       "reviewStatus": "pending"
     },
     {
@@ -12657,10 +12547,8 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/MyReportsScreen.kt",
       "phase": "android",
-      "gitBlobId": "a2a9b017f1ea02c9c736e73ea6995b3a86970546",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/181-reportes-cargas-parciales-y-confirmaciones-2026-11-17.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "3f551515f33cf1745d770c6a9f0ee17013f7677d",
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/MyReportsViewModel.kt",
@@ -12673,9 +12561,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/NotificationNavigation.kt",
       "phase": "android",
-      "gitBlobId": "32d588acf07da6809fad55447fd954773f6f1e50",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/249-aviso-invitacion-de-juegos-2026-11-26.md",
+      "gitBlobId": "97bca3c404652e174b851af2dc864685c55d854e",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -12697,9 +12585,9 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/NotificationScreen.kt",
       "phase": "android",
-      "gitBlobId": "311ec0fbdd5cc6d0b36428de6cadb5b546243c04",
+      "gitBlobId": "e945eba605b093e22a2204ea74e5cb6099fb421d",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/180-salas-de-voz-en-grupos-2026-11-17.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -12801,10 +12689,8 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/ProfileScreen.kt",
       "phase": "android",
-      "gitBlobId": "878549e6f7ba211ffae79786e455abe4f2b6c2e7",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/244-juegos-de-mesa-perfil-rondas-2026-11-25.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "9eaa01e3992bb160cd6acbffb36ab03f245f06a0",
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/ProfileShareContent.kt",
@@ -12877,10 +12763,8 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/SettingsScreen.kt",
       "phase": "android",
-      "gitBlobId": "cc0e7d375be79bdd199ba1e4faab73fe51c4043c",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/306-soporte-y-salida-de-ajustes-android-2026-11-30.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "799a451350eb0a796d8040b8a87c9d8b64a0312e",
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/profile/SettingsViewModel.kt",
@@ -13113,23 +12997,23 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/social/CommunityMusicUploadDialog.kt",
       "phase": "android",
-      "gitBlobId": "a8b8fb398947aff9e56a97118be2d8e3f519e168",
+      "gitBlobId": "7f02b5357ecb2018058e9e2222c2893f00d90351",
       "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/CreateMomentScreen.kt",
       "phase": "android",
-      "gitBlobId": "89738773a6cc9d987d1e9bfdafb3d172a0e313cd",
+      "gitBlobId": "8eb4d781f1ff0ed3fb2bda1e8c1141d7b0f7c22a",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/104-camara-y-reacciones-android.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/CreateMomentViewModel.kt",
       "phase": "android",
-      "gitBlobId": "27148a47eb5326e0c9fc02e223e2edf445707f46",
+      "gitBlobId": "c13beb2cc07b3a8dc6c586314bb63cf4e2f56cd6",
       "reviewStatus": "partial",
-      "evidence": "app/src/test/java/conectate/com/presentation/social/MomentPublicationTest.kt",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -13331,16 +13215,18 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentViewModel.kt",
       "phase": "android",
-      "gitBlobId": "d835d1a0e77b93b9a5754315ac358f0594bd83be",
-      "reviewStatus": "code-read",
-      "evidence": "app/src/test/java/conectate/com/presentation/social/MomentPublicationTest.kt",
+      "gitBlobId": "1ebc9997a17a9fe27d111c94032ca94700ceaed3",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentViewerScreen.kt",
       "phase": "android",
-      "gitBlobId": "e301d4e35207f1b6ac6ab468861c28ca8aec044e",
-      "reviewStatus": "pending"
+      "gitBlobId": "1af9f29d9080433140a9445418c368257dc386d3",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/MomentViewingTools.kt",
@@ -13348,26 +13234,6 @@
       "gitBlobId": "9927eae06a223aafb95e009358ce46b357b83bfc",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/344-destino-de-anuncios-validado-en-la-app-2026-12-05.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/social/NotificationsScreen.kt",
-      "phase": "android",
-      "gitBlobId": "e81684789c0210ddccc886a7936e3a687824765a",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/social/RankingScreen.kt",
-      "phase": "android",
-      "gitBlobId": "53a639d15c9f6a25c748d13d9c25a2cb232dcdf0",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/social/RankingViewModel.kt",
-      "phase": "android",
-      "gitBlobId": "cee215e5a8b4c98011651d3e923f6b88a2b23506",
-      "reviewStatus": "code-read",
-      "evidence": "Revisión de presentation/social del 5/12/2026 sin defectos (ver 00-contexto-y-estado)",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -13451,10 +13317,8 @@
     {
       "file": "app/src/main/java/conectate/com/presentation/social/SocialScreen.kt",
       "phase": "android",
-      "gitBlobId": "d20639208d70560b8e6c54dd986e006cd43106fc",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/146-conectividad-rondas-y-asistente-2026-11-14.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
+      "gitBlobId": "6feb57fb8350b45995a34a58647e0b4fbaac2b8b",
+      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/social/SocialViewModel.kt",
@@ -13465,11 +13329,19 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
-      "file": "app/src/main/java/conectate/com/presentation/social/components/ChallengeTimer.kt",
+      "file": "app/src/main/java/conectate/com/presentation/social/TextMomentComposer.kt",
       "phase": "android",
-      "gitBlobId": "33024127b91989bfb88fda9f018b5316e0b17beb",
+      "gitBlobId": "eaf97d08dc0c0ef4f4d8deebd3a148defda863ca",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "app/src/main/java/conectate/com/presentation/social/TextMomentRenderer.kt",
+      "phase": "android",
+      "gitBlobId": "259ca9f3bbfa648bd412ee73f01cc1e8075f128b",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -13923,14 +13795,6 @@
       "reviewStatus": "pending"
     },
     {
-      "file": "app/src/main/java/conectate/com/presentation/videos/VideoPlayerScreen.kt",
-      "phase": "android",
-      "gitBlobId": "667bddc4b2b4ceac52fe42b19ef08a46a3f3840d",
-      "reviewStatus": "partial",
-      "evidence": "docs/oficial/104-camara-y-reacciones-android.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
       "file": "app/src/main/java/conectate/com/presentation/videos/VideoReportDialog.kt",
       "phase": "android",
       "gitBlobId": "e45494bb4ab4559ea05fb7f40b1f09de7e4808d3",
@@ -14001,12 +13865,6 @@
       "reviewStatus": "pending"
     },
     {
-      "file": "app/src/main/java/conectate/com/presentation/voicerooms/RestrictedAccessScreen.kt",
-      "phase": "android",
-      "gitBlobId": "30f399dd7d1c4d4c21787c4ff416d2c6cdc8d787",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/main/java/conectate/com/presentation/voicerooms/RoomChatPhoto.kt",
       "phase": "android",
       "gitBlobId": "8283579bb0f68d92ba998b7a2aea1370c2b58d7e",
@@ -14043,32 +13901,6 @@
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/298-juegos-de-mesa-y-recuperacion-de-vistas-2026-11-29.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/voicerooms/VoiceRoomSearchScreen.kt",
-      "phase": "android",
-      "gitBlobId": "56ebd8aaefa0df0e4a8af09b98806f6d793fa4d1",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/voicerooms/VoiceRoomSearchViewModel.kt",
-      "phase": "android",
-      "gitBlobId": "6a39606e1d81da6eb45475ee9e3825ff231b469d",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/auditoria-integral-busqueda-android-2026-11-16.md",
-      "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/voicerooms/VoiceRoomsScreen.kt",
-      "phase": "android",
-      "gitBlobId": "bad8c133984adb653021108e7ed1aed497dc6332",
-      "reviewStatus": "pending"
-    },
-    {
-      "file": "app/src/main/java/conectate/com/presentation/voicerooms/VoiceRoomsViewModel.kt",
-      "phase": "android",
-      "gitBlobId": "19a08fafb1f1e69e4da2354029211bd9b6a09b22",
-      "reviewStatus": "pending"
     },
     {
       "file": "app/src/main/java/conectate/com/presentation/wallet/CoinsAndPaymentsScreen.kt",
@@ -14267,9 +14099,9 @@
     {
       "file": "app/src/main/java/conectate/com/util/ActivityNotificationPolicy.kt",
       "phase": "android",
-      "gitBlobId": "09a1b3310fa8c24d40f1afc1848ab8a77a306cec",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/180-salas-de-voz-en-grupos-2026-11-17.md",
+      "gitBlobId": "bfa63f58f1420b3f773c0680c3447f0ac933d11e",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -14491,9 +14323,9 @@
     {
       "file": "app/src/main/java/conectate/com/util/LocalNotificationHelper.kt",
       "phase": "android",
-      "gitBlobId": "c2174632fbbd47462f2ab94ef36b48420a322ed5",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/339-insignias-suspension-subidas-y-concurrencia-2026-12-05.md",
+      "gitBlobId": "e5a190add73ecab06cf3ce3e4713b33759485a99",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -16353,12 +16185,6 @@
       "reviewStatus": "pending"
     },
     {
-      "file": "app/src/test/java/conectate/com/data/model/MomentHighlightExpiryTest.kt",
-      "phase": "android",
-      "gitBlobId": "2acb2ed79b55fca877605ec9747b6324651e9186",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/test/java/conectate/com/data/model/MomentMusicPlaybackTest.kt",
       "phase": "android",
       "gitBlobId": "1c017911834475ae51c07f5ce260299d02a78da4",
@@ -16687,12 +16513,6 @@
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/101-mobile-inicio-cuentas-y-comentarios-2026-10-31.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
-    },
-    {
-      "file": "app/src/test/java/conectate/com/data/repository/LinkPreviewRepositoryTest.kt",
-      "phase": "android",
-      "gitBlobId": "40f47a2ef8bfb5d306c907c892e8ddca66ba46cc",
-      "reviewStatus": "pending"
     },
     {
       "file": "app/src/test/java/conectate/com/data/repository/LiveAccountFixtures.kt",
@@ -17311,8 +17131,10 @@
     {
       "file": "app/src/test/java/conectate/com/data/repository/moment/MomentHighlightMapperTest.kt",
       "phase": "android",
-      "gitBlobId": "e2bc90bb842468421c53a5e41c46c1a2d5c8fd34",
-      "reviewStatus": "pending"
+      "gitBlobId": "cf9c3b092023cca03d79997ebde67ba2815fbf59",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/test/java/conectate/com/data/repository/user/CachedProfileAvatarTest.kt",
@@ -17807,6 +17629,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "app/src/test/java/conectate/com/presentation/components/MessageLinkSummaryTest.kt",
+      "phase": "android",
+      "gitBlobId": "baecf3899118b08cdf4a4e5e96c3f602aba53144",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "app/src/test/java/conectate/com/presentation/components/MessageTimeFormattingTest.kt",
       "phase": "android",
       "gitBlobId": "3a2a9ad1747c60aefcd3dbe551b9cf4175fb09bb",
@@ -18097,6 +17927,14 @@
       "phase": "android",
       "gitBlobId": "ea826204ed745c0447f95581e5ebf2e166e145ba",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "app/src/test/java/conectate/com/presentation/messages/ChatVideoCompressionTest.kt",
+      "phase": "android",
+      "gitBlobId": "92ef5d3a6b7a47e11bcc88068abf72bdda6f747b",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/test/java/conectate/com/presentation/messages/ChatWorkspaceTest.kt",
@@ -18639,9 +18477,9 @@
     {
       "file": "app/src/test/java/conectate/com/presentation/profile/NotificationNavigationTest.kt",
       "phase": "android",
-      "gitBlobId": "b2c2abb2b7a3f0cb64d69aa831096a8a4d4de4d1",
+      "gitBlobId": "a127aaaf8036e43116f51526a9284c19f71ff252",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/249-aviso-invitacion-de-juegos-2026-11-26.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -18937,12 +18775,6 @@
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
-      "file": "app/src/test/java/conectate/com/presentation/social/RankingReadTest.kt",
-      "phase": "android",
-      "gitBlobId": "c464465f134f377a9d38a0bbcc0585db5c8f9e8a",
-      "reviewStatus": "pending"
-    },
-    {
       "file": "app/src/test/java/conectate/com/presentation/social/RecommendedVideoNavigationTest.kt",
       "phase": "android",
       "gitBlobId": "f091fd93401a4eb191cb99991afdbebfdeee61be",
@@ -18991,6 +18823,14 @@
       "phase": "android",
       "gitBlobId": "9ebda524a724c6b747aa293d6d7476dde1c9e8fe",
       "reviewStatus": "pending"
+    },
+    {
+      "file": "app/src/test/java/conectate/com/presentation/social/TextMomentRendererTest.kt",
+      "phase": "android",
+      "gitBlobId": "dbd8fd07afc5668036c50f5316b7426687a650fd",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
       "file": "app/src/test/java/conectate/com/presentation/social/components/RoundRemainingSecondsTest.kt",
@@ -19985,9 +19825,9 @@
     {
       "file": "docs/oficial/00-contexto-y-estado.md",
       "phase": "documentation",
-      "gitBlobId": "492f41ece13bd820170b106ef94bd836ec08d38e",
+      "gitBlobId": "1bae6c169e6c0b638018974a419d6608a42b94bf",
       "reviewStatus": "code-read",
-      "evidence": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -20144,6 +19984,22 @@
       "gitBlobId": "7298a6dfec04abb5864e17eaf5a71733f34e49ff",
       "reviewStatus": "code-read",
       "evidence": "docs/oficial/347-directos-actualizados-por-tiempo-real-2026-12-05.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "phase": "documentation",
+      "gitBlobId": "e2583bec31b961d887f98cb9a58d3732f5f4ff33",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
+      "file": "docs/oficial/349-revision-visual-invitados-enlaces-y-limpieza-2026-12-06.md",
+      "phase": "documentation",
+      "gitBlobId": "4d4e22724ec2fbdf61a8b86e85a1b1b28df06015",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -21393,9 +21249,9 @@
     {
       "file": "infrastructure/local-fallback/api/src/data-routes.js",
       "phase": "server",
-      "gitBlobId": "8005142da92ce0c030adb17248701f148f9ccfcf",
+      "gitBlobId": "c1e030a09d25864c9f2a53f2b3ad604eb734c9e4",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -21771,9 +21627,9 @@
     {
       "file": "infrastructure/local-fallback/api/src/moments-routes.js",
       "phase": "server",
-      "gitBlobId": "110b07788f618d1085cd76e79e92e6e2fce92149",
+      "gitBlobId": "2978c2458cee32f6e4b5c73a1bdf437f367ad827",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/224-certificacion-independiente-2026-11-20.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -21913,9 +21769,9 @@
     {
       "file": "infrastructure/local-fallback/api/src/postgrest-compat-routes.js",
       "phase": "server",
-      "gitBlobId": "3de1dd324a0bae1a27a07b4bd312d8eceb134a26",
+      "gitBlobId": "afebc323366cdcc05041a6e3f4ed45d6c71736f8",
       "reviewStatus": "partial",
-      "evidence": "docs/oficial/316-estabilidad-carga-y-ataque-propio-local-2026-12-02.md",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {
@@ -23341,6 +23197,14 @@
       "reviewStatus": "pending"
     },
     {
+      "file": "infrastructure/local-fallback/api/tests/moment-highlight-items.test.js",
+      "phase": "server",
+      "gitBlobId": "f7c050c9cf07bc370331dfa2902710db4720095d",
+      "reviewStatus": "code-read",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
+      "note": "Code read is not complete flow validation or a production-readiness certificate."
+    },
+    {
       "file": "infrastructure/local-fallback/api/tests/moment-interaction-privacy.test.js",
       "phase": "server",
       "gitBlobId": "90ba9a71106a5c8b037c7e3a3e6f32863ff1d92f",
@@ -23395,9 +23259,9 @@
     {
       "file": "infrastructure/local-fallback/api/tests/moments-routes.test.js",
       "phase": "server",
-      "gitBlobId": "074cbe19281ef911953f4038d549ecd90f2808d4",
-      "reviewStatus": "code-read",
-      "evidence": "docs/oficial/221-223-fortalecimiento-seguridad-rehidratacion-live-rendimiento-soak-release-2026-11-20.md",
+      "gitBlobId": "20b3fc4bce49b98ff29edfb0ac57c64330e10482",
+      "reviewStatus": "partial",
+      "evidence": "docs/oficial/348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md",
       "note": "Code read is not complete flow validation or a production-readiness certificate."
     },
     {

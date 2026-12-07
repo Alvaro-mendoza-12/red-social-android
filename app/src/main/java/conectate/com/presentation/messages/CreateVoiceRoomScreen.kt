@@ -51,7 +51,7 @@ fun CreateVoiceRoomScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text("Crear Sala de Voz") },
+                title = { Text("Crear sala de voz") },
                 navigationIcon = {
                     if (createdRoomId == null) {
                         IconButton(onClick = { navController.popBackStack() }) {
@@ -213,7 +213,7 @@ fun CreateVoiceRoomScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                        Text("Sala Pública", style = MaterialTheme.typography.bodyLarge)
+                        Text("Sala pública", style = MaterialTheme.typography.bodyLarge)
                         Text(
                             "Cualquiera puede unirse a escuchar",
                             style = MaterialTheme.typography.bodySmall,
@@ -268,7 +268,7 @@ fun CreateVoiceRoomScreen(
                     } else {
                         Icon(Icons.Default.Check, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Crear Sala")
+                        Text("Crear sala")
                     }
                 }
             }

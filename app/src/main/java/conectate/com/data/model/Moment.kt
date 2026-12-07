@@ -62,6 +62,8 @@ data class Moment(
     @SerialName("music_overlay_scale") val musicOverlayScale: Float = 1f,
     @SerialName("music_overlay_rotation") val musicOverlayRotation: Float = 0f,
     @SerialName("music_lyrics") val musicLyrics: String? = null,
+    /** Written text of a text Moment. The image already shows it; this keeps its @mentions usable. */
+    @SerialName("text_body") val textBody: String? = null,
 )
 
 val Moment.resolvedMusicAudioUrl: String?

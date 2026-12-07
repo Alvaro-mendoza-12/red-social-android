@@ -49,7 +49,7 @@ internal fun notificationDestination(notice: Notification): String? {
         }
         "group_member_added" -> (group ?: target)?.let { Screen.GroupChat.createRoute(it) }
         "community_member_added" -> (community ?: target)?.let { Screen.CommunityChat.createRoute(it) }
-        "view_moment", "new_moment", "like_moment" -> moment?.let(Screen.MomentViewer::createRoute)
+        "view_moment", "new_moment", "like_moment", "mention_moment" -> moment?.let(Screen.MomentViewer::createRoute)
         "live_started", "new_live" -> (extra("live_id") ?: target)?.let(Screen.LiveViewer::createRoute)
             ?: Screen.LiveDiscovery.route
         "voice_invite", "voice_return", "group_voice_room_invite" -> (extra("room_id") ?: target)?.let(Screen.RoomDetail::createRoute)

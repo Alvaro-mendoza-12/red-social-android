@@ -25,6 +25,29 @@ class MomentHighlightMapperTest {
         assertEquals("author", moment.userId)
     }
 
+    @Test fun `an expired moment stays in its highlight from the stored snapshot`() {
+        val snapshot = Json.parseToJsonElement("""{"id":"item-1","highlight_id":"highlight","moment_id":"Gone",
+            "user_id":"author","media_url":"https://example.test/old.jpg","media_type":"image",
+            "caption":"Recuerdo","sort_order":1}""").jsonObject
+        val live = Json.parseToJsonElement("""{"id":"item-2","highlight_id":"highlight","moment_id":"live",
+            "sort_order":0,"media_url":"https://example.test/stale.jpg"}""").jsonObject
+        val liveMoment = Json.parseToJsonElement("""{"id":"live","user_id":"author",
+            "media_url":"https://example.test/now.jpg","media_type":"image"}""").jsonObject
+        val previews = highlightItemPreviews(listOf(snapshot, live), mapOf("live" to liveMoment))
+        assertEquals(listOf("item-2", "item-1"), previews.map { it.id })
+        assertEquals("https://example.test/now.jpg", previews[0].mediaUrl)
+        assertEquals("https://example.test/old.jpg", previews[1].mediaUrl)
+        assertEquals("Recuerdo", previews[1].caption)
+        assertEquals("author", previews[1].userId)
+        assertNull(previews[1].expiresAt)
+    }
+
+    @Test fun `items without a moment or any media are left out`() {
+        val noMoment = Json.parseToJsonElement("""{"id":"a","media_url":"https://example.test/a.jpg"}""").jsonObject
+        val noMedia = Json.parseToJsonElement("""{"id":"b","moment_id":"m"}""").jsonObject
+        assertTrue(highlightItemPreviews(listOf(noMoment, noMedia), emptyMap()).isEmpty())
+    }
+
     @Test fun `missing original timestamp is not replaced with highlight creation`() {
         val original = Json.parseToJsonElement("""{"media_url":"media"}""").jsonObject
         assertNull(requireNotNull(item.toHighlightItemPreview(original)).createdAt)

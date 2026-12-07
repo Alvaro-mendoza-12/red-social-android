@@ -444,7 +444,7 @@ fun EditGroupDialog(
                 }
 
                 Button(onClick = { launcher.launch("image/*") }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Cambiar Foto")
+                    Text("Cambiar foto")
                 }
             }
         },
@@ -514,9 +514,9 @@ fun GroupMemberItem(
                 }
                 DropdownMenu(expanded = showOptions, onDismissRequest = { showOptions = false }) {
                     if (role == "member") {
-                        DropdownMenuItem(text = { Text("Subir a Admin") }, onClick = { showOptions = false; onPromote() })
+                        DropdownMenuItem(text = { Text("Hacer administrador") }, onClick = { showOptions = false; onPromote() })
                     } else if (role == "admin") {
-                        DropdownMenuItem(text = { Text("Quitar Admin") }, onClick = { showOptions = false; onDemote() })
+                        DropdownMenuItem(text = { Text("Quitar administrador") }, onClick = { showOptions = false; onDemote() })
                     }
                     DropdownMenuItem(
                         text = { Text("Eliminar del grupo") },

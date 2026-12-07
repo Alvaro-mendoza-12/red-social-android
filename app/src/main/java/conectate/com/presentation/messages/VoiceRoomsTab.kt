@@ -25,11 +25,8 @@ import androidx.navigation.NavController
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import conectate.com.presentation.voicerooms.RestrictedAccessScreen
 
-/**
- * Tab de Salas de Voz (NUEVO - Fase 4)
- */
+/** Voice rooms tab of Conversations: live rooms, search by ID and room creation. */
 @Composable
 fun VoiceRoomsTab(
     navController: NavController,
@@ -38,17 +35,12 @@ fun VoiceRoomsTab(
     onNavigateToRoomDetail: (String) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val hasAccess by viewModel.hasAccess.collectAsState()
-    val requestStatus by viewModel.accessRequestStatus.collectAsState()
     val context = LocalContext.current
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) {
-                viewModel.refreshStatus()
-                viewModel.refreshRooms()
-            }
+            if (event == Lifecycle.Event.ON_RESUME) viewModel.refreshRooms()
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
@@ -67,159 +59,143 @@ fun VoiceRoomsTab(
     val searchState by viewModel.searchState.collectAsState()
 
     Column(modifier = Modifier.fillMaxSize()) {
-        if (!hasAccess) {
-            RestrictedAccessScreen(
-                requestStatus = requestStatus ?: "",
-                onRequestAccess = { viewModel.requestAccess() },
-                onRefresh = { viewModel.refreshStatus() }
-            )
-        } else {
-            // Header Card
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
-                    .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.medium)
-                    .padding(16.dp)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+                .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.medium)
+                .padding(16.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
             ) {
-                // ... (el contenido original del Row que estaba en las líneas 53-102)
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                        Icon(
-                            imageVector = Icons.Default.Mic,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.size(24.dp)
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                    Icon(
+                        imageVector = Icons.Default.Mic,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column {
+                        Text(
+                            "Salas de voz en vivo",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                "Salas de Voz en Vivo",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                            Text(
-                                "Únete a conversaciones en tiempo real",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
-                            )
-                        }
+                        Text(
+                            "Únete a conversaciones en tiempo real",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+                        )
                     }
-                    
-                    Row {
-                        IconButton(onClick = { 
-                            viewModel.refreshRooms()
-                        }) {
-                            Icon(
-                                imageVector = Icons.Default.Refresh,
-                                contentDescription = "Refrescar",
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                        }
-                        
-                        IconButton(onClick = { 
-                            viewModel.resetSearch()
-                            showSearchDialog = true
-                        }) {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = "Buscar por ID",
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                        }
+                }
+
+                Row {
+                    IconButton(onClick = { viewModel.refreshRooms() }) {
+                        Icon(
+                            imageVector = Icons.Default.Refresh,
+                            contentDescription = "Actualizar salas",
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
+
+                    IconButton(onClick = {
+                        viewModel.resetSearch()
+                        showSearchDialog = true
+                    }) {
+                        Icon(
+                            imageVector = Icons.Default.Search,
+                            contentDescription = "Buscar sala por ID",
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
                     }
                 }
             }
+        }
 
-            if (showSearchDialog) {
-                VoiceRoomSearchDialog(
-                    id = searchId,
-                    state = searchState,
-                    onIdChange = { searchId = it; viewModel.resetSearch() },
-                    onSearch = { viewModel.searchRoomById(searchId) },
-                    onDismiss = { showSearchDialog = false; viewModel.resetSearch() },
-                )
+        if (showSearchDialog) {
+            VoiceRoomSearchDialog(
+                id = searchId,
+                state = searchState,
+                onIdChange = { searchId = it; viewModel.resetSearch() },
+                onSearch = { viewModel.searchRoomById(searchId) },
+                onDismiss = { showSearchDialog = false; viewModel.resetSearch() },
+            )
+        }
+
+        LaunchedEffect(searchState, showSearchDialog) {
+            val found = searchState as? VoiceRoomSearchState.Found
+            if (showSearchDialog && found != null) {
+                showSearchDialog = false
+                viewModel.resetSearch()
+                onNavigateToRoomDetail(found.room.id)
             }
+        }
 
-            LaunchedEffect(searchState, showSearchDialog) {
-                val found = searchState as? VoiceRoomSearchState.Found
-                if (showSearchDialog && found != null) {
-                    showSearchDialog = false
-                    viewModel.resetSearch()
-                    onNavigateToRoomDetail(found.room.id)
+        when (val state = uiState) {
+            is VoiceRoomsUiState.Loading -> {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
                 }
             }
-
-            when (val state = uiState) {
-                is VoiceRoomsUiState.Loading -> {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
-                    }
-                }
-                is VoiceRoomsUiState.Success -> {
-                    if (state.rooms.isEmpty()) {
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(16.dp),
-                                modifier = Modifier.padding(32.dp)
-                            ) {
-                                Text(
-                                    "No hay salas disponibles",
-                                    style = MaterialTheme.typography.titleLarge,
-                                    textAlign = TextAlign.Center
-                                )
-                                Text(
-                                    "Crea una ahora y empieza a hablar.",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    textAlign = TextAlign.Center,
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                                )
-                                Button(onClick = {
-                                    onNavigateToCreateRoom()
-                                }) {
-                                    Icon(Icons.Default.Add, contentDescription = null)
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text("Crear Sala")
-                                }
-                            }
-                        }
-                    } else {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(bottom = 80.dp) // Space for FAB
-                        ) {
-                            items(state.rooms, key = { it.id }) { room ->
-                                val isCreator = room.creatorId == viewModel.getCurrentUserId()
-                                VoiceRoomItem(
-                                    room = room,
-                                    onClick = {
-                                        onNavigateToRoomDetail(room.id)
-                                    },
-                                    onDelete = if (isCreator) { { viewModel.deleteRoom(room.id) } } else null
-                                )
-                            }
-                        }
-                    }
-                }
-                is VoiceRoomsUiState.Error -> {
+            is VoiceRoomsUiState.Success -> {
+                if (state.rooms.isEmpty()) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                            modifier = Modifier.padding(24.dp)
+                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                            modifier = Modifier.padding(32.dp)
                         ) {
-                            Text(text = state.message, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
-                            Button(onClick = viewModel::refreshRooms) {
-                                Icon(Icons.Default.Refresh, contentDescription = null)
-                                Spacer(Modifier.width(8.dp))
-                                Text("Reintentar")
+                            Text(
+                                "No hay salas abiertas ahora",
+                                style = MaterialTheme.typography.titleLarge,
+                                textAlign = TextAlign.Center
+                            )
+                            Text(
+                                "Crea una y empieza a hablar.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                textAlign = TextAlign.Center,
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                            )
+                            Button(onClick = onNavigateToCreateRoom) {
+                                Icon(Icons.Default.Add, contentDescription = null)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Crear sala")
                             }
+                        }
+                    }
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = 80.dp) // Space for the create button
+                    ) {
+                        items(state.rooms, key = { it.id }) { room ->
+                            val isCreator = room.creatorId == viewModel.getCurrentUserId()
+                            VoiceRoomItem(
+                                room = room,
+                                onClick = { onNavigateToRoomDetail(room.id) },
+                                onDelete = if (isCreator) { { viewModel.deleteRoom(room.id) } } else null
+                            )
+                        }
+                    }
+                }
+            }
+            is VoiceRoomsUiState.Error -> {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.padding(24.dp)
+                    ) {
+                        Text(text = state.message, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+                        Button(onClick = viewModel::refreshRooms) {
+                            Icon(Icons.Default.Refresh, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Reintentar")
                         }
                     }
                 }

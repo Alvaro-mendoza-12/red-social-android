@@ -75,7 +75,7 @@ fun LiveDiscoveryScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Transmisiones en Vivo", fontWeight = FontWeight.Bold) },
+                title = { Text("Transmisiones en vivo", fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")

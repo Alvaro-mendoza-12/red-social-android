@@ -1,8 +1,5 @@
 package conectate.com.data.model
 
-import java.time.Instant
-import java.time.OffsetDateTime
-
 data class MomentHighlight(
     val id: String,
     val userId: String,
@@ -63,12 +60,3 @@ data class MomentHighlightItemPreview(
     val musicOverlayRotation: Float = 0f,
     val musicLyrics: String? = null,
 )
-
-fun MomentHighlightItemPreview.isActiveAt(now: Instant = Instant.now()): Boolean {
-    val expiration = expiresAt?.trim()?.takeIf { it.isNotEmpty() } ?: return true
-    val instant = runCatching { Instant.parse(expiration) }
-        .recoverCatching { OffsetDateTime.parse(expiration).toInstant() }
-        .getOrNull()
-        ?: return false
-    return instant.isAfter(now)
-}

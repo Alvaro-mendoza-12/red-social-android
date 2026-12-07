@@ -33,7 +33,7 @@ fun BatteryOptimizationDialog(
                 onOpenSettings()
                 onDismiss()
             }) {
-                Text("Abrir Configuración")
+                Text("Abrir configuración")
             }
         },
         dismissButton = {

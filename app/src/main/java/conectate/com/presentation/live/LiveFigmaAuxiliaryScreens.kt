@@ -377,7 +377,7 @@ internal fun FigmaBattleInvitationDialog(
                 Icon(Icons.Filled.EmojiEvents, null, tint = Color.White, modifier = Modifier.size(38.dp))
             }
             Spacer(Modifier.height(14.dp))
-            Text("Solicitud de Batalla", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
+            Text("Solicitud de batalla", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
             Text(
                 "${battle.opponentName.ifBlank { "Un creador" }} te desafía a una batalla LIVE",
                 color = LivePalette.Muted,

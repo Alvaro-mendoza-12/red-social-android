@@ -417,7 +417,7 @@ private fun AdminPanelContent(
     if (userToSuspend != null) {
         AlertDialog(
             onDismissRequest = { userToSuspend = null },
-            title = { Text("Suspender Usuario") },
+            title = { Text("Suspender usuario") },
             text = {
                 val rules = listOf(
                     "harassment_abuse" to "Acoso o abuso",
@@ -700,7 +700,7 @@ private fun AdminPanelContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Panel de Administrador") },
+                title = { Text("Panel de administración") },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Atrás")

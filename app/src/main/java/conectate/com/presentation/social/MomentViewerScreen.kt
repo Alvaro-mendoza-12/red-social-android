@@ -6,6 +6,8 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -38,6 +40,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,591 +76,6 @@ private const val IMAGE_MOMENT_DURATION_MS = 6_000
 private const val MAX_VIDEO_MOMENT_DURATION_MS = 25_000L
 private const val DEFAULT_VIDEO_MOMENT_DURATION_MS = 25_000L
 
-/*
- * Legacy all-in-one implementation kept temporarily as source reference.
- * It generated a single oversized Compose method that Android rejected with
- * VerifyError on real navigation. The active implementation below is split
- * into small verifier-safe composables.
- *
-@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
-@Composable
-fun MomentViewerScreen(
-    navController: NavController,
-    momentId: String,
-    viewModel: MomentViewModel = hiltViewModel()
-) {
-    val reliableBottomPadding = rememberReliableBottomSafePadding()
-    android.util.Log.d("MomentDebug", "Entering MomentViewerScreen for momentId: $momentId")
-
-    val moments by viewModel.moments.collectAsState()
-    val isRefreshing by viewModel.isRefreshing.collectAsState()
-    val viewers by viewModel.viewers.collectAsState()
-    val visibleMoments = remember(moments, momentId) {
-        val selectedMoment = moments.firstOrNull { it.id == momentId }
-        val selectedUserId = selectedMoment?.userId
-        if (!selectedUserId.isNullOrBlank()) {
-            moments.filter { it.userId == selectedUserId }
-        } else {
-            emptyList()
-        }
-    }
-    val pagerState = rememberPagerState(initialPage = 0, pageCount = { visibleMoments.size })
-    val coroutineScope = rememberCoroutineScope()
-    val context = LocalContext.current
-
-    if (visibleMoments.isEmpty()) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Color.Black),
-            contentAlignment = Alignment.Center
-        ) {
-            if (isRefreshing) {
-                CircularProgressIndicator(color = Color.White)
-            } else {
-                Column(
-                    modifier = Modifier.padding(32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    Icon(
-                        Icons.Default.HistoryToggleOff,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(52.dp)
-                    )
-                    Text(
-                        "Este estado ya venció o fue eliminado.",
-                        color = Color.White,
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Button(onClick = { navController.popBackStack() }) {
-                        Text("Volver")
-                    }
-                }
-            }
-        }
-        return
-    }
-
-    var showViewersSheet by remember { mutableStateOf(false) }
-    var showHighlightDialog by remember { mutableStateOf(false) }
-    var highlightTitle by remember { mutableStateOf("") }
-    var highlightSaving by remember { mutableStateOf(false) }
-    var paused by remember { mutableStateOf(false) }
-    var verticalDragTotal by remember { mutableStateOf(0f) }
-    val videoDurationsMs = remember { mutableStateMapOf<String, Long>() }
-    val videoReadyMomentIds = remember { mutableStateMapOf<String, Boolean>() }
-    val videoProgressByMomentId = remember { mutableStateMapOf<String, Float>() }
-
-    // Track view for the current moment
-    LaunchedEffect(pagerState.currentPage, visibleMoments.size) {
-        android.util.Log.d("MomentDebug", "Page Changed: ${pagerState.currentPage}, Moments: ${visibleMoments.size}")
-
-        if (visibleMoments.isNotEmpty() && pagerState.currentPage in visibleMoments.indices) {
-            val currentMoment = visibleMoments[pagerState.currentPage]
-            if (currentMoment.userId == viewModel.currentUserId) {
-                viewModel.loadViewers(currentMoment.id)
-            } else {
-                viewModel.recordView(currentMoment.id)
-            }
-        }
-    }
-
-    // Ensure we start at the right index once moments load
-    var hasScrolledToInitial by remember { mutableStateOf(false) }
-    LaunchedEffect(visibleMoments.size, momentId) {
-        android.util.Log.d("MomentDebug", "Initial Scroll Check: moments=${visibleMoments.size}, hasScrolled=$hasScrolledToInitial")
-        if (visibleMoments.isNotEmpty() && !hasScrolledToInitial) {
-
-            val startIndex = visibleMoments.indexOfFirst { it.id == momentId }
-            val safeIndex = if (startIndex != -1) startIndex else 0
-            if (safeIndex != pagerState.currentPage) {
-                pagerState.scrollToPage(safeIndex)
-            }
-            hasScrolledToInitial = true
-        }
-    }
-
-    // Auto-advance logic using Animatable for smooth progress
-    val activeMomentId = visibleMoments.getOrNull(pagerState.currentPage)?.id
-    val currentProgress = remember(activeMomentId) { Animatable(0f) }
-    var lastAdvancedMomentId by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(activeMomentId) {
-        lastAdvancedMomentId = null
-        val activeMoment = visibleMoments.getOrNull(pagerState.currentPage)
-        if (activeMoment?.isVideoMoment() == true) {
-            videoReadyMomentIds[activeMoment.id] = false
-        }
-    }
-    val advanceToNextMoment: () -> Unit = {
-        val momentToAdvance = visibleMoments.getOrNull(pagerState.currentPage)?.id
-        if (momentToAdvance != null && lastAdvancedMomentId != momentToAdvance) {
-            lastAdvancedMomentId = momentToAdvance
-            coroutineScope.launch {
-                if (pagerState.currentPage < visibleMoments.size - 1) {
-                    pagerState.animateScrollToPage(pagerState.currentPage + 1)
-                } else {
-                    navController.popBackStack()
-                }
-            }
-        }
-    }
-    
-    // Reset progress when page changes
-    val activeMoment = visibleMoments.getOrNull(pagerState.currentPage)
-    val activeMomentDurationMs = activeMoment
-        ?.let { moment -> moment.playbackDurationMs(videoDurationsMs[moment.id]) }
-        ?: IMAGE_MOMENT_DURATION_MS.toLong()
-    val activeMomentReady = activeMoment
-        ?.let { moment -> !moment.isVideoMoment() || videoReadyMomentIds[moment.id] == true }
-        ?: false
-
-    LaunchedEffect(
-        hasScrolledToInitial,
-        pagerState.currentPage,
-        visibleMoments.getOrNull(pagerState.currentPage)?.id,
-        paused,
-        activeMomentDurationMs,
-        activeMomentReady
-    ) {
-        if (!hasScrolledToInitial) return@LaunchedEffect
-        // Video lifetime is owned by ExoPlayer. A metadata/timer race must never close a video.
-        if (activeMoment?.isVideoMoment() == true) {
-            currentProgress.stop()
-            return@LaunchedEffect
-        }
-        if (!activeMomentReady) {
-            currentProgress.stop()
-            return@LaunchedEffect
-        }
-        if (!paused) {
-            val currentMoment = visibleMoments.getOrNull(pagerState.currentPage)
-            val currentMomentId = currentMoment?.id ?: return@LaunchedEffect
-            val durationMs = currentMoment.playbackDurationMs(videoDurationsMs[currentMoment.id])
-            if (currentProgress.value <= 0.001f || currentProgress.value >= 1f) {
-                currentProgress.snapTo(0f)
-            }
-            val remainingDurationMs = (durationMs * (1f - currentProgress.value))
-                .roundToInt()
-                .coerceAtLeast(250)
-            currentProgress.animateTo(
-                targetValue = 1f,
-                animationSpec = tween(durationMillis = remainingDurationMs, easing = LinearEasing)
-            )
-            if (paused || visibleMoments.getOrNull(pagerState.currentPage)?.id != currentMomentId) {
-                return@LaunchedEffect
-            }
-            advanceToNextMoment()
-        } else {
-            currentProgress.stop() // Stop animation if paused
-        }
-    }
-
-    // Root container replacing Scaffold for absolute control
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black)
-    ) {
-        HorizontalPager(
-            state = pagerState,
-            modifier = Modifier.fillMaxSize(),
-            beyondBoundsPageCount = 1,
-            pageSpacing = 0.dp, // Ensure no gaps
-            contentPadding = PaddingValues(0.dp), // Ensure no padding
-            key = { index -> visibleMoments.getOrNull(index)?.id ?: index }
-        ) { pageIndex ->
-            visibleMoments.getOrNull(pageIndex)?.let { moment ->
-                // STRICT VISIBILITY CONTROL
-                val isVisible = (pageIndex == pagerState.currentPage)
-                MomentContent(
-                    moment = moment,
-                    isVisible = isVisible,
-                    paused = paused,
-                    onVideoDurationKnown = { momentId, durationMs ->
-                        videoDurationsMs[momentId] = clampMomentVideoDuration(durationMs)
-                    },
-                    onVideoReady = { momentId ->
-                        videoReadyMomentIds[momentId] = true
-                    },
-                    onVideoProgress = { momentId, progress ->
-                        videoProgressByMomentId[momentId] = progress.coerceIn(0f, 1f)
-                    },
-                    onVideoEnded = { momentId ->
-                        if (momentId == visibleMoments.getOrNull(pagerState.currentPage)?.id && !paused) {
-                            videoProgressByMomentId[momentId] = 1f
-                            advanceToNextMoment()
-                        }
-                    }
-                )
-            }
-        }
-
-        // Overlay UI
-        val currentMoment = visibleMoments.getOrNull(pagerState.currentPage)
-        if (currentMoment != null) {
-             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .windowInsetsPadding(WindowInsets.statusBars) // Respect status bar
-                    .padding(top = 8.dp) // Little extra padding
-                    .padding(horizontal = 12.dp)
-            ) {
-                // Progress Bars
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    repeat(visibleMoments.size) { index ->
-                        val progressValue = when {
-                            index < pagerState.currentPage -> 1f
-                            index == pagerState.currentPage && visibleMoments[index].isVideoMoment() ->
-                                videoProgressByMomentId[visibleMoments[index].id] ?: 0f
-                            index == pagerState.currentPage -> currentProgress.value
-                            else -> 0f
-                        }
-                        
-                        LinearProgressIndicator(
-                            progress = { progressValue },
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(3.dp)
-                                .clip(RoundedCornerShape(2.dp)),
-                            color = Color.White,
-                            trackColor = Color.White.copy(alpha = 0.3f)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // User Info
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    CircularProfileImage(ownerId = currentMoment.userId, 
-                        imageUrl = currentMoment.userAvatarUrl,
-                        size = 40.dp,
-                        showBorder = false
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column {
-                        Text(
-                            text = currentMoment.userDisplayName ?: currentMoment.username ?: "Usuario",
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp
-                        )
-                        Text(
-                            text = formatMomentTimestamp(currentMoment.createdAt),
-                            color = Color.White.copy(alpha = 0.7f),
-                            fontSize = 12.sp
-                        )
-                    }
-                    Spacer(modifier = Modifier.weight(1f))
-                }
-            }
-        }
-
-        // Swipe Down to close, Swipe Up to reply
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .pointerInput(Unit) {
-                    detectVerticalDragGestures(
-                        onDragStart = {
-                            verticalDragTotal = 0f
-                        },
-                        onVerticalDrag = { _, dragAmount ->
-                            verticalDragTotal += dragAmount
-                        },
-                        onDragEnd = {
-                            val moment = visibleMoments.getOrNull(pagerState.currentPage)
-                            if (verticalDragTotal < -120f && moment?.userId == viewModel.currentUserId) {
-                                moment?.let {
-                                    paused = true
-                                    viewModel.loadViewers(it.id)
-                                    showViewersSheet = true
-                                }
-                            } else if (verticalDragTotal > 160f) {
-                                navController.popBackStack()
-                            }
-                            verticalDragTotal = 0f
-                        },
-                        onDragCancel = {
-                            verticalDragTotal = 0f
-                        }
-                    )
-                }
-                .pointerInput(Unit) {
-                    detectTapGestures(
-                        onTap = { offset ->
-                            val width = size.width
-                            val leftZone = width * 0.25f
-                            val rightZone = width * 0.75f
-                            coroutineScope.launch {
-                                if (offset.x < leftZone) {
-                                    if (pagerState.currentPage > 0) {
-                                        pagerState.animateScrollToPage(pagerState.currentPage - 1)
-                                    }
-                                } else if (offset.x > rightZone) {
-                                    if (pagerState.currentPage < visibleMoments.size - 1) {
-                                        pagerState.animateScrollToPage(pagerState.currentPage + 1)
-                                    } else {
-                                        navController.popBackStack()
-                                    }
-                                }
-                            }
-                        },
-                        onLongPress = { paused = true },
-                        onPress = {
-                            tryAwaitRelease()
-                            paused = false
-                        }
-                    )
-                }
-        )
-
-        // Close button - rendered on top layer to ensure it works
-        IconButton(
-            onClick = { navController.popBackStack() },
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .windowInsetsPadding(WindowInsets.statusBars)
-                .padding(top = 16.dp, end = 12.dp)
-        ) {
-            Icon(
-                Icons.Default.Close, 
-                contentDescription = "Cerrar",
-                tint = Color.White,
-                modifier = Modifier
-                    .size(28.dp)
-                    .background(Color.Black.copy(alpha = 0.3f), CircleShape)
-                    .padding(4.dp)
-            )
-        }
-
-        // Bottom Actions (Viewers or Reply)
-        if (currentMoment != null) {
-            val isMyMoment = currentMoment.userId == viewModel.currentUserId
-            Column(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .offset(y = -reliableBottomPadding)
-                    .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .padding(bottom = reliableBottomPadding)
-                    .fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                 // Caption display
-                if (!currentMoment.caption.isNullOrBlank()) {
-                    Text(
-                        text = currentMoment.caption,
-                        color = Color.White,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 24.dp, vertical = 8.dp)
-                            .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
-                            .padding(8.dp),
-                        textAlign = TextAlign.Center,
-                        fontSize = 14.sp
-                    )
-                }
-                
-                Spacer(modifier = Modifier.height(8.dp))
-
-                if (isMyMoment) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(32.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .clickable {
-                                    paused = true
-                                    showViewersSheet = true
-                                }
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                        ) {
-                            Icon(Icons.Default.KeyboardArrowUp, null, tint = Color.White)
-                            Text(
-                                text = "${viewers.size} vistos",
-                                color = Color.White,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .clickable {
-                                    paused = true
-                                    highlightTitle = ""
-                                    showHighlightDialog = true
-                                }
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                        ) {
-                            Icon(Icons.Default.StarBorder, contentDescription = null, tint = Color.White)
-                            Text(
-                                text = "Destacar",
-                                color = Color.White,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                } else {
-                    // Reply UI
-                    var replyText by remember { mutableStateOf("") }
-                    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
-                    
-                    OutlinedTextField(
-                        value = replyText,
-                        onValueChange = { replyText = it },
-                        placeholder = { Text("Responder...", color = Color.White.copy(alpha = 0.6f)) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .onFocusChanged { focusState ->
-                                if (focusState.isFocused) {
-                                    paused = true
-                                } else {
-                                    // Optionally resume when focus lost, or keep paused?
-                                    // User said "until you send", but if they cancel (back press), 
-                                    // it should probably resume. Let's resume on focus lost.
-                                    paused = false
-                                }
-                            },
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = Color.White,
-                            unfocusedBorderColor = Color.White.copy(alpha = 0.5f),
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White
-                        ),
-                        shape = RoundedCornerShape(24.dp),
-                        trailingIcon = {
-                            if (replyText.isNotBlank()) {
-                                IconButton(onClick = { 
-                                    // Send Message
-                                    viewModel.sendReply(
-                                        momentId = currentMoment.id, 
-                                        text = replyText, 
-                                        receiverId = currentMoment.userId
-                                    )
-                                    replyText = ""
-                                    // Resume playback
-                                    paused = false
-                                    focusManager.clearFocus() 
-                                    android.widget.Toast.makeText(context, "Respuesta enviada", android.widget.Toast.LENGTH_SHORT).show()
-                                }) {
-                                    Icon(Icons.AutoMirrored.Filled.Send, null, tint = Color.White)
-                                }
-                            }
-                        }
-                    )
-                }
-            }
-        }
-    }
-
-    if (showHighlightDialog) {
-        AlertDialog(
-            onDismissRequest = {
-                if (!highlightSaving) {
-                    showHighlightDialog = false
-                    paused = false
-                }
-            },
-            title = { Text("Destacar momento") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("El momento seguirá visible en tu perfil después de vencer.")
-                    OutlinedTextField(
-                        value = highlightTitle,
-                        onValueChange = { highlightTitle = it.take(60) },
-                        label = { Text("Nombre del destacado") },
-                        placeholder = { Text("Viajes, amigos, música…") },
-                        singleLine = true,
-                        enabled = !highlightSaving
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val moment = visibleMoments.getOrNull(pagerState.currentPage)
-                            ?: return@Button
-                        highlightSaving = true
-                        viewModel.saveMomentToHighlight(moment, highlightTitle) { result ->
-                            highlightSaving = false
-                            result.onSuccess {
-                                showHighlightDialog = false
-                                paused = false
-                                android.widget.Toast.makeText(
-                                    context,
-                                    "Momento destacado en tu perfil",
-                                    android.widget.Toast.LENGTH_SHORT
-                                ).show()
-                            }.onFailure { error ->
-                                android.widget.Toast.makeText(
-                                    context,
-                                    error.message ?: "No se pudo destacar el momento",
-                                    android.widget.Toast.LENGTH_LONG
-                                ).show()
-                            }
-                        }
-                    },
-                    enabled = highlightTitle.isNotBlank() && !highlightSaving,
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
-                ) {
-                    if (highlightSaving) {
-                        CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-                    } else {
-                        Text("Guardar")
-                    }
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        showHighlightDialog = false
-                        paused = false
-                    },
-                    enabled = !highlightSaving
-                ) { Text("Cancelar") }
-            }
-        )
-    }
-
-    if (showViewersSheet) {
-        ModalBottomSheet(
-            onDismissRequest = { 
-                showViewersSheet = false 
-                paused = false
-            },
-            sheetState = rememberModalBottomSheetState()
-        ) {
-            ViewersList(
-                viewers = viewers,
-                onDeleteMoment = {
-                    visibleMoments.getOrNull(pagerState.currentPage)?.let { moment ->
-                        viewModel.deleteMoment(moment.id) {
-                            navController.popBackStack()
-                        }
-                    } ?: navController.popBackStack()
-                },
-                isOwner = true
-            )
-        }
-    }
-}
-*/
-
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun MomentViewerScreen(
@@ -680,6 +98,7 @@ fun MomentViewerScreen(
 
     val pagerState = rememberPagerState(pageCount = { visibleMoments.size })
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val reliableBottomPadding = rememberReliableBottomSafePadding()
     val videoDurationsMs = remember { mutableStateMapOf<String, Long>() }
     val videoReadyMomentIds = remember { mutableStateMapOf<String, Boolean>() }
@@ -807,6 +226,22 @@ fun MomentViewerScreen(
                 launchSingleTop = true
             }
         },
+        onOpenMention = { handle ->
+            paused = true
+            scope.launch {
+                val account = viewModel.currentUserId
+                val mentioned = viewModel.resolveMention(handle)
+                if (account != viewModel.currentUserId) return@launch
+                if (mentioned != null) {
+                    navController.navigate(conectate.com.presentation.navigation.Screen.UserProfile.createRoute(mentioned.id)) {
+                        launchSingleTop = true
+                    }
+                } else {
+                    paused = false
+                    android.widget.Toast.makeText(context, "No encontramos a @$handle", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+        },
         onPrevious = {
             scope.launch { if (pagerState.currentPage > 0) pagerState.animateScrollToPage(pagerState.currentPage - 1) }
         },
@@ -925,6 +360,7 @@ private fun MomentViewerCanvas(
     onImageZoomChanged: (String, Boolean) -> Unit,
     onClose: () -> Unit,
     onOpenProfile: (String) -> Unit,
+    onOpenMention: (String) -> Unit,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onOpenViewers: (Moment) -> Unit,
@@ -1001,6 +437,7 @@ private fun MomentViewerCanvas(
                 onPauseChanged = onPauseChanged,
                 onOpenViewers = { onOpenViewers(currentMoment) },
                 onOpenHighlight = onOpenHighlight,
+                onOpenMention = onOpenMention,
                 onReply = { text, callback -> onReply(currentMoment, text, callback) },
                 onToggleLike = { callback -> onToggleLike(currentMoment, callback) }
             )
@@ -1118,6 +555,7 @@ private fun MomentViewerBottomActions(
     onPauseChanged: (Boolean) -> Unit,
     onOpenViewers: () -> Unit,
     onOpenHighlight: () -> Unit,
+    onOpenMention: (String) -> Unit,
     onReply: (String, (Result<Unit>) -> Unit) -> Unit,
     onToggleLike: ((Result<Unit>) -> Unit) -> Unit
 ) {
@@ -1133,14 +571,32 @@ private fun MomentViewerBottomActions(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         if (!moment.caption.isNullOrBlank()) {
-            Text(
-                moment.caption,
-                color = Color.White,
+            MomentCaptionText(
+                caption = moment.caption,
+                onOpenMention = onOpenMention,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp)
                     .background(Color.Black.copy(alpha = 0.38f), RoundedCornerShape(10.dp)).padding(9.dp),
-                textAlign = TextAlign.Center,
-                fontSize = 14.sp
             )
+        }
+        // The written text is drawn in the image; its mentions are offered here as tappable chips.
+        val textMentions = remember(moment.textBody, moment.caption) {
+            momentMentionHandles(moment.textBody) - momentMentionHandles(moment.caption).toSet()
+        }
+        if (textMentions.isNotEmpty()) {
+            Row(
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 24.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            ) {
+                textMentions.forEach { handle ->
+                    AssistChip(
+                        onClick = { onOpenMention(handle) },
+                        label = { Text("@$handle", color = Color.White) },
+                        leadingIcon = { Icon(Icons.Default.AlternateEmail, null, tint = Color.White, modifier = Modifier.size(16.dp)) },
+                        colors = AssistChipDefaults.assistChipColors(containerColor = Color.Black.copy(alpha = .38f)),
+                        border = null,
+                    )
+                }
+            }
         }
         Spacer(Modifier.height(6.dp))
         if (isOwner) {
@@ -1205,6 +661,36 @@ private fun MomentViewerBottomActions(
             }
         }
     }
+}
+
+/** Caption with tappable @mentions, in the viewer's white-on-dark style. */
+@Composable
+private fun MomentCaptionText(caption: String, onOpenMention: (String) -> Unit, modifier: Modifier = Modifier) {
+    val listener = remember(onOpenMention) {
+        androidx.compose.ui.text.LinkInteractionListener { link ->
+            (link as? androidx.compose.ui.text.LinkAnnotation.Clickable)?.tag?.let(onOpenMention)
+        }
+    }
+    val annotated = remember(caption, listener) {
+        androidx.compose.ui.text.buildAnnotatedString {
+            var offset = 0
+            conectate.com.data.model.publicMentionPattern.findAll(caption).forEach { match ->
+                append(caption.substring(offset, match.range.first))
+                withLink(
+                    androidx.compose.ui.text.LinkAnnotation.Clickable(
+                        tag = match.groupValues[1],
+                        styles = androidx.compose.ui.text.TextLinkStyles(
+                            style = androidx.compose.ui.text.SpanStyle(color = Color(0xFFBFDBFE), fontWeight = FontWeight.Bold),
+                        ),
+                        linkInteractionListener = listener,
+                    ),
+                ) { append(match.value) }
+                offset = match.range.last + 1
+            }
+            append(caption.substring(offset))
+        }
+    }
+    Text(annotated, color = Color.White, modifier = modifier, textAlign = TextAlign.Center, fontSize = 14.sp)
 }
 
 @Composable

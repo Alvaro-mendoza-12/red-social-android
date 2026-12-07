@@ -195,7 +195,7 @@ object IntentRouter {
                 }
             }
 
-            "new_moment", "view_moment", "like_moment" -> {
+            "new_moment", "view_moment", "like_moment", "mention_moment" -> {
                 val momentId = incomingIntent.getStringExtra("moment_id")
                     ?: incomingIntent.getStringExtra("target_id")
                 if (!momentId.isNullOrBlank()) {

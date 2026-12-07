@@ -668,12 +668,7 @@ fun MessageMediaComposer(
                                             prepareComposerGif(context, source).also { preparedOutputs += it }
                                         item.type == "image" ->
                                             exportMessagePhoto(context, source, edit.photoState()).also { preparedOutputs += it }
-                                        item.type == "video" && shouldTrimVideo(item, edit) -> trimComposerVideo(
-                                            context = context,
-                                            sourceUri = item.uri,
-                                            startMs = edit.trimStartMs,
-                                            endMs = edit.trimEndMs.coerceAtMost(item.durationMs)
-                                        )
+                                        item.type == "video" -> prepareComposerVideo(context, item, edit)
                                         else -> item.uri
                                     }
                                     if (outputUri != item.uri && outputUri !in preparedOutputs) preparedOutputs += outputUri
@@ -1610,6 +1605,31 @@ private suspend fun prepareComposerGif(context: Context, source: Uri): Uri {
             file.toUri()
         }
     } catch (failure: Throwable) { output?.delete(); throw failure }
+}
+
+/**
+ * A heavy video is re-encoded (and trimmed in the same pass) so it is sent and received faster; a
+ * light one keeps the previous path. If re-encoding fails on this device, the video is sent as
+ * before, never lost.
+ */
+private suspend fun prepareComposerVideo(context: Context, item: DeviceMedia, edit: ComposerEditState): Uri {
+    val trim = shouldTrimVideo(item, edit)
+    val trimEndMs = edit.trimEndMs.coerceAtMost(item.durationMs)
+    val source = withContext(Dispatchers.IO) { readChatVideoSource(context, item.uri) }
+    if (source != null && chatVideoNeedsCompression(source)) {
+        try {
+            return compressChatVideo(
+                context, item.uri,
+                clipStartMs = edit.trimStartMs.takeIf { trim },
+                clipEndMs = trimEndMs.takeIf { trim },
+            )
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            android.util.Log.w("MessageMediaComposer", "Video compression failed; sending the original", error)
+        }
+    }
+    return if (trim) trimComposerVideo(context, item.uri, edit.trimStartMs, trimEndMs) else item.uri
 }
 
 private fun shouldTrimVideo(item: DeviceMedia, edit: ComposerEditState): Boolean {

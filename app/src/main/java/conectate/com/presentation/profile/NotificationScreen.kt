@@ -453,7 +453,7 @@ private fun notificationEventStyle(type: String): Pair<ImageVector, Color> = whe
     "like", "like_post", "like_video", "like_moment" -> Icons.Default.Favorite to Color(0xFFF44336)
     "comment", "comment_post", "comment_video", "reply_post", "reply_video" ->
         Icons.Default.ChatBubble to Color(0xFF1687F8)
-    "mention", "mention_post", "mention_video", "mention_video_description" ->
+    "mention", "mention_post", "mention_video", "mention_video_description", "mention_moment" ->
         Icons.Default.AlternateEmail to Color(0xFF1687F8)
     "follow", "friend_request", "friend_request_accepted" ->
         Icons.Default.PersonAdd to Color(0xFF18A66A)
@@ -569,6 +569,7 @@ internal fun buildNotificationText(n: Notification): androidx.compose.ui.text.An
         "view_moment" -> " vio tu estado"
         "new_moment" -> " subió un nuevo estado"
         "like_moment" -> " le dio like a tu momento"
+        "mention_moment" -> " te mencionó en un momento"
         "challenge_invite" -> {
             val title = extractNotificationExtra(n, "challenge_title")
             if (title.isNullOrBlank()) " te invitó a participar en un reto"

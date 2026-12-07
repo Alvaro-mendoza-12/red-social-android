@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import conectate.com.data.model.VoiceRoom
 import conectate.com.data.repository.VoiceRoomRepository
+import conectate.com.presentation.common.toUserFacingMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,10 +28,6 @@ class VoiceRoomsViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow<VoiceRoomsUiState>(VoiceRoomsUiState.Loading)
     val uiState: StateFlow<VoiceRoomsUiState> = _uiState.asStateFlow()
-    private val _hasAccess = MutableStateFlow(true)
-    val hasAccess: StateFlow<Boolean> = _hasAccess.asStateFlow()
-    private val _accessRequestStatus = MutableStateFlow<String?>(null)
-    val accessRequestStatus: StateFlow<String?> = _accessRequestStatus.asStateFlow()
     private val _errorEvents = Channel<String>(Channel.CONFLATED)
     val errorEvents = _errorEvents.receiveAsFlow()
     val currentRoom = voiceRoomRepository.currentRoom
@@ -62,7 +59,7 @@ class VoiceRoomsViewModel @Inject constructor(
                     _uiState.value = VoiceRoomsUiState.Success(rooms)
                 }
                 .onFailure { error ->
-                    val message = error.message ?: "No se pudieron cargar las salas de voz"
+                    val message = error.toUserFacingMessage("No se pudieron cargar las salas de voz.")
                     val cachedRooms = voiceRoomRepository.activeRooms.value
                     _uiState.value = if (cachedRooms.isNotEmpty()) {
                         VoiceRoomsUiState.Success(cachedRooms)
@@ -72,16 +69,6 @@ class VoiceRoomsViewModel @Inject constructor(
                     _errorEvents.trySend(message)
                 }
         }
-    }
-
-    fun refreshStatus() {
-        _hasAccess.value = true
-    }
-
-    fun requestAccess() {
-        _hasAccess.value = true
-        _accessRequestStatus.value = null
-        refreshRooms()
     }
 
     fun searchRoomById(id: String) {
@@ -96,7 +83,7 @@ class VoiceRoomsViewModel @Inject constructor(
         viewModelScope.launch {
             voiceRoomRepository.deleteRoom(roomId)
                 .onFailure { error ->
-                    _errorEvents.trySend(error.message ?: "No se pudo eliminar la sala")
+                    _errorEvents.trySend(error.toUserFacingMessage("No se pudo eliminar la sala."))
                 }
             refreshRooms()
         }

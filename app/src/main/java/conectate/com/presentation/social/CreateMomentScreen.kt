@@ -79,6 +79,14 @@ fun CreateMomentScreen(
     val isSearchingAudience by viewModel.isSearchingAudience.collectAsState()
     val musicCatalogState by viewModel.musicCatalogState.collectAsState()
     val communityMusicUploadState by viewModel.communityMusicUploadState.collectAsState()
+    val mentionUsers by viewModel.mentionUsers.collectAsState()
+    val isPreparingTextMoment by viewModel.isPreparingTextMoment.collectAsState()
+    // Written Moment: the draft survives going back from the editor, and its text travels with
+    // the rendered image only while that image is the selected media.
+    var textMomentDraft by rememberSaveable { mutableStateOf("") }
+    var textMomentBackground by rememberSaveable { mutableStateOf(TextMomentBackground.NOVVIN) }
+    var textMomentFont by rememberSaveable { mutableStateOf(TextMomentFont.CLASSIC) }
+    var publishedTextBody by rememberSaveable { mutableStateOf<String?>(null) }
     var showCommunityMusicUpload by remember { mutableStateOf(false) }
     var showDeviceMusicPicker by remember { mutableStateOf(false) }
     var pendingDeviceAudioUri by remember { mutableStateOf<Uri?>(null) }
@@ -146,6 +154,7 @@ fun CreateMomentScreen(
         }
     }
     fun selectMomentMedia(media: GalleryMedia) {
+        publishedTextBody = null
         selectedMediaUri = media.uri.toString()
         selectedMediaIsVideo = media.type == MediaType.VIDEO
         selectedMediaDuration = media.duration
@@ -175,7 +184,8 @@ fun CreateMomentScreen(
         if (isUploading) return@BackHandler
         when (currentStep) {
             "CAMERA" -> navController.popBackStack()
-            "GALLERY" -> currentStep = "CAMERA"
+            "GALLERY", "TEXT" -> currentStep = "CAMERA"
+            "EDITOR" -> currentStep = if (publishedTextBody != null) "TEXT" else "GALLERY"
             else -> currentStep = "GALLERY"
         }
     }
@@ -258,9 +268,9 @@ fun CreateMomentScreen(
 
     // Main Content
     Scaffold(
-        containerColor = if (currentStep == "CAMERA") Color.Black else MaterialTheme.colorScheme.background,
+        containerColor = if (currentStep == "CAMERA" || currentStep == "TEXT") Color.Black else MaterialTheme.colorScheme.background,
         topBar = {
-            if (currentStep != "EDITOR" && currentStep != "CAMERA") {
+            if (currentStep != "EDITOR" && currentStep != "CAMERA" && currentStep != "TEXT") {
                 TopAppBar(
                     title = { Text(if (currentStep == "TRIMMER") "Recortar Video" else "Nuevo Momento") },
                     navigationIcon = {
@@ -278,12 +288,40 @@ fun CreateMomentScreen(
         }
     ) { padding ->
         Box(modifier = Modifier.padding(padding)
-            .then(if (currentStep == "CAMERA") Modifier.consumeWindowInsets(padding) else Modifier)
+            .then(if (currentStep == "CAMERA" || currentStep == "TEXT") Modifier.consumeWindowInsets(padding) else Modifier)
             .fillMaxSize()) {
             when (currentStep) {
+                "TEXT" -> TextMomentComposer(
+                    initialText = textMomentDraft,
+                    initialBackground = textMomentBackground,
+                    initialFont = textMomentFont,
+                    mentionSuggestions = mentionUsers,
+                    isPreparing = isPreparingTextMoment,
+                    onMentionQuery = viewModel::searchMentionUsers,
+                    onClose = { currentStep = "CAMERA" },
+                    onNext = { text, background, font ->
+                        textMomentDraft = text
+                        textMomentBackground = background
+                        textMomentFont = font
+                        viewModel.prepareTextMoment(
+                            context, text, background, font,
+                            onReady = { rendered ->
+                                finalUriValue = rendered.toString()
+                                finalMediaType = "image"
+                                finalMediaDurationMs = null
+                                publishedTextBody = text
+                                currentStep = "EDITOR"
+                            },
+                            onError = { message ->
+                                android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_LONG).show()
+                            },
+                        )
+                    },
+                )
                 "CAMERA" -> ChatCameraCapture(
                     onClose = { navController.popBackStack() },
                     onGallery = { currentStep = "GALLERY" },
+                    onText = { currentStep = "TEXT" },
                     onCaptured = { captured, durationMs ->
                         selectMomentMedia(GalleryMedia(
                             id = captured.uri.hashCode().toLong(), uri = captured.uri,
@@ -381,7 +419,7 @@ fun CreateMomentScreen(
                                 onOpenDeviceMusic = { showDeviceMusicPicker = true },
                                 onMusicSelected = { musicSelection = it },
                                 onRemoveMusic = { musicSelection = null },
-                                onBack = { currentStep = "GALLERY" },
+                                onBack = { currentStep = if (publishedTextBody != null) "TEXT" else "GALLERY" },
                                 onPost = {
                                 viewModel.uploadMoment(
                                     context = context,
@@ -448,6 +486,7 @@ fun CreateMomentScreen(
                                     musicFadeInMs = musicSelection?.fadeInMs ?: 0L,
                                     musicFadeOutMs = musicSelection?.fadeOutMs ?: 0L,
                                     duckOriginalAudio = musicSelection?.duckOriginalAudio ?: false,
+                                    textBody = publishedTextBody,
                                     onSuccess = {
                                         android.widget.Toast.makeText(context, "Momento compartido!", android.widget.Toast.LENGTH_SHORT).show()
                                         navController.popBackStack()
@@ -455,7 +494,7 @@ fun CreateMomentScreen(
                                     onError = { error ->
                                         android.widget.Toast.makeText(
                                             context,
-                                            "Error al publicar: $error",
+                                            "No se pudo publicar: $error",
                                             android.widget.Toast.LENGTH_LONG
                                         ).show()
                                     }

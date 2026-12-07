@@ -781,6 +781,7 @@ class MomentRepository @Inject constructor(
         musicOverlayScale: Float = 1f,
         musicOverlayRotation: Float = 0f,
         musicLyrics: String? = null,
+        textBody: String? = null,
         publicationSession: AuthSessionLease = authService.captureAccountLease(),
     ): Result<Moment> = withContext(Dispatchers.IO) {
         val uploadedObjects = mutableListOf<Pair<String, String>>()
@@ -1076,6 +1077,7 @@ class MomentRepository @Inject constructor(
                     musicFadeOutMs = musicFadeOutMs.coerceIn(0L, 5_000L),
                     duckOriginalAudio = duckOriginalAudio,
                     musicEmbedded = musicEmbedded && normalizedMediaType == "video" && hasMusic,
+                    textBody = textBody?.takeIf { normalizedMediaType == "image" },
                 ).getOrThrow()
                 metadataPersisted = true
                 refreshAfterPublication(publicationSession)

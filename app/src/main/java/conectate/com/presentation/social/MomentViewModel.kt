@@ -17,10 +17,20 @@ class MomentViewModel @Inject constructor(
     private val repository: MomentRepository,
     private val highlightRepository: MomentHighlightRepository,
     private val messageRepository: conectate.com.data.repository.MessageRepository,
-    private val authService: AuthService
+    private val authService: AuthService,
+    private val userRepository: conectate.com.data.repository.UserRepository,
 ) : ViewModel() {
 
     val currentUserId: String? get() = authService.getCurrentUserId()
+
+    /** The profile behind an @mention in a Moment, or null when the handle is unknown or ambiguous. */
+    suspend fun resolveMention(handle: String): conectate.com.data.model.User? = try {
+        userRepository.resolvePublicMention(handle)
+    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
+    }
 
     private val _moments = MutableStateFlow<List<Moment>>(emptyList())
     val moments: StateFlow<List<Moment>> = _moments.asStateFlow()

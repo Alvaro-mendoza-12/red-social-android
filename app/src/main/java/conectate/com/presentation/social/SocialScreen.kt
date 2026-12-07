@@ -1489,7 +1489,7 @@ fun SocialScreen(
         val friends by viewModel.friends.collectAsStateWithLifecycle()
         AlertDialog(
             onDismissRequest = { if (!challengeState.mutating) showPassTorchDialog = false },
-            title = { Text("Pasar la Antorcha 🔥") },
+            title = { Text("Pasar la antorcha 🔥") },
             text = {
                 if (friends.isEmpty()) {
                     Text("Aún no tienes amigos a quienes desafiar.")
@@ -2191,7 +2191,7 @@ fun SocialScreen(
         var editContent by remember { mutableStateOf(postToEdit?.content ?: "") }
         AlertDialog(
             onDismissRequest = { postToEdit = null },
-            title = { Text("Editar Publicación") },
+            title = { Text("Editar publicación") },
             text = {
                 OutlinedTextField(
                     value = editContent,

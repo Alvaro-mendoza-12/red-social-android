@@ -332,7 +332,7 @@ fun SettingsScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Cuenta Privada", style = MaterialTheme.typography.bodyLarge)
+                        Text("Cuenta privada", style = MaterialTheme.typography.bodyLarge)
                         Text(
                             "Solo tus seguidores podrán ver tus fotos y videos.",
                             style = MaterialTheme.typography.bodySmall,
@@ -411,7 +411,7 @@ fun SettingsScreen(
                             }
                         }
                     )
-                    Text("Solo Conexiones") // o "Amigos"
+                    Text("Solo conexiones") // o "Amigos"
                 }
             }
 
@@ -849,7 +849,7 @@ fun SettingsScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Modo Oscuro", style = MaterialTheme.typography.bodyLarge)
+                    Text("Modo oscuro", style = MaterialTheme.typography.bodyLarge)
                     Switch(
                         checked = isDarkMode,
                         onCheckedChange = { viewModel.setDarkMode(it) }
@@ -977,7 +977,7 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
                 ) {
-                    Text("Contactar Soporte")
+                    Text("Contactar soporte")
                 }
 
                 if (showSupportDialog) {
@@ -1256,7 +1256,7 @@ fun SettingsScreen(
                     ) {
                         Icon(Icons.Default.Settings, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Panel de Administrador")
+                        Text("Panel de administración")
                     }
                     adminNavigationError?.let { message ->
                         Text(

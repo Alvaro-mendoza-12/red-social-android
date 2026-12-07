@@ -116,6 +116,27 @@ La revisión integral sigue abierta y ninguna prueba aprobada cierra los módulo
 - **Candidata 209** ([346](346-candidata-209-2026-12-05.md)): incluye las correcciones de 344 y 345.
 - **Directos por tiempo real** ([347](347-directos-actualizados-por-tiempo-real-2026-12-05.md)): irá en la siguiente candidata.
 
+## Cambios del 6 de diciembre
+
+[Informe 348](348-momentos-de-texto-menciones-destacados-y-envio-de-medios-2026-12-06.md):
+
+- **Momentos de texto:** se escriben sobre un fondo, con música y menciones, y se publican como
+  imagen para que todo lo existente los muestre.
+- **Menciones en momentos:** avisan solo a quien ya puede ver el momento.
+- **Destacados:** conservan los momentos vencidos, nunca los borrados ni fuera de su audiencia.
+- **Envío de medios:**
+  - la detección de marca de agua y la miniatura corren mientras se sube el vídeo;
+  - los vídeos pesados de chat se comprimen a 720p;
+  - las fotos de chat pesan la mitad.
+- **Revisión visual** ([349](349-revision-visual-invitados-enlaces-y-limpieza-2026-12-06.md)):
+  - modo invitado rediseñado;
+  - tarjeta de enlaces en chats sin visitar la página;
+  - errores comprensibles;
+  - mayúsculas coherentes;
+  - 29 archivos sin uso retirados.
+  - Pendiente de decisión: la interfaz mezcla idiomas en teléfonos que no están en español.
+- Todo irá en la siguiente candidata, junto con el 347.
+
 ## Reglas de trabajo vigentes
 
 - **Publicación:** las correcciones se publican en `main` y `feature/live-gifts` con árboles

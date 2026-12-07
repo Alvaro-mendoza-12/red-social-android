@@ -91,6 +91,12 @@ internal fun messagePhotoDisplayPoint(sourcePoint: Offset, rotateQuarterTurns: I
         else -> sourcePoint
     }
 
+// A sent photo stays sharp full screen on any phone at 2048 px and JPEG quality 85, and weighs
+// roughly half of the previous 2560 px / 92, so it is sent and received sooner. The chat bubble
+// itself already loads a 1080 px WebP preview from the server.
+private const val SENT_PHOTO_MAX_DIMENSION = 2048
+private const val SENT_PHOTO_JPEG_QUALITY = 85
+
 /** Deletes incomplete output, including cancellation when returning from the dispatcher. */
 internal suspend fun exportMessagePhoto(
     context: Context,
@@ -101,7 +107,7 @@ internal suspend fun exportMessagePhoto(
     try {
         return withContext(Dispatchers.Default) {
             currentCoroutineContext().ensureActive()
-            val source = decodeMessagePhoto(context, sourceUri, 2560)
+            val source = decodeMessagePhoto(context, sourceUri, SENT_PHOTO_MAX_DIMENSION)
             var rendered: Bitmap? = null
             try {
                 currentCoroutineContext().ensureActive()
@@ -111,7 +117,7 @@ internal suspend fun exportMessagePhoto(
                 val file = File(context.cacheDir, "message_media_${UUID.randomUUID()}.jpg")
                 output = file
                 file.outputStream().use { stream ->
-                    if (!image.compress(Bitmap.CompressFormat.JPEG, 92, stream)) {
+                    if (!image.compress(Bitmap.CompressFormat.JPEG, SENT_PHOTO_JPEG_QUALITY, stream)) {
                         throw IOException("IMAGE_ENCODE_FAILED")
                     }
                 }

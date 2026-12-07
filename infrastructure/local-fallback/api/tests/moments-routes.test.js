@@ -235,3 +235,54 @@ test('local Moment music is accepted only when its storage object belongs to the
     /MOMENT_MUSIC_STORAGE_OWNERSHIP_REQUIRED/,
   )
 })
+
+const { momentTextBody, notifyMomentMentions } = require('../src/moments-routes')
+
+test('written moment text is trimmed, keeps line breaks and is capped at 300 characters', () => {
+  assert.equal(momentTextBody({ textBody: '  Hola\r\nmundo\u0007 ' }), 'Hola\nmundo')
+  assert.equal(momentTextBody({ text_body: '😀'.repeat(400) }), '😀'.repeat(300))
+  assert.equal(momentTextBody({ textBody: '   ' }), null)
+  assert.equal(momentTextBody({ textBody: 42 }), null)
+  assert.equal(momentTextBody({}), null)
+})
+
+test('moment mentions notify only people who can already see it, never the author or blocked users', async () => {
+  const profiles = {
+    ana: { id: 'ana-id', display_name: 'Ana' },
+    luis: { id: 'luis-id', display_name: 'Luis' },
+    bloqueado: { id: 'blocked-id', display_name: 'B' },
+    yo: { id: 'author-id', display_name: 'Yo' },
+  }
+  const notifications = []
+  const delivered = await notifyMomentMentions({}, {
+    moment: { id: 'moment-1', text_body: 'Con @ana, @luis, @bloqueado, @yo y @nadie', caption: 'otra vez @ana', expires_at: '2026-12-07T00:00:00.000Z' },
+    user: { display_name: 'correo@ejemplo.com' },
+    identity: { ids: new Set(['author-id']), displayUserId: 'author-id' },
+    createLocalNotification: async (_pool, notification) => notifications.push(notification),
+  }, {
+    publicMentionHandles: (content) => [...new Set([...content.matchAll(/@([a-z]+)/g)].map((match) => match[1]))],
+    findUniquePublicMention: async (_pool, handle) => profiles[handle] || null,
+    blockRelationshipForPair: async (_pool, _identity, otherId) => ({ isBlocked: otherId === 'blocked-id' }),
+    // Luis is outside the moment audience.
+    canSeeMoment: async (_pool, viewer) => !viewer.ids.has('luis-id'),
+  })
+  assert.deepEqual(delivered, ['ana-id'])
+  assert.equal(notifications.length, 1)
+  assert.equal(notifications[0].type, 'mention_moment')
+  assert.equal(notifications[0].targetType, 'moment')
+  assert.equal(notifications[0].targetId, 'moment-1')
+  assert.equal(notifications[0].actorName, 'Usuario')
+  assert.deepEqual(notifications[0].extraData, {
+    moment_id: 'moment-1', expires_at: '2026-12-07T00:00:00.000Z', mention_handle: 'ana',
+  })
+})
+
+test('a moment without an @ does no mention lookups', async () => {
+  const delivered = await notifyMomentMentions({}, {
+    moment: { id: 'moment-2', caption: 'sin menciones' },
+    user: {}, identity: { ids: new Set(['author-id']) }, createLocalNotification: async () => assert.fail('no notification'),
+  }, {
+    publicMentionHandles: () => assert.fail('no parsing'),
+  })
+  assert.deepEqual(delivered, [])
+})

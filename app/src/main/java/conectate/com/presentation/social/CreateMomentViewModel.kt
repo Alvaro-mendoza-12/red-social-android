@@ -14,6 +14,7 @@ import conectate.com.data.music.MomentMusicCompositionExporter
 import conectate.com.data.music.MomentMusicMixRequest
 import conectate.com.data.supabase.AuthService
 import conectate.com.util.UbuntuMedia
+import conectate.com.presentation.common.toUserFacingMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
@@ -279,6 +280,7 @@ class CreateMomentViewModel @Inject constructor(
         musicOverlayScale: Float = 1f,
         musicOverlayRotation: Float = 0f,
         musicLyrics: String? = null,
+        textBody: String? = null,
         onSuccess: () -> Unit,
         onError: (String) -> Unit
     ) {
@@ -391,8 +393,11 @@ class CreateMomentViewModel @Inject constructor(
                     musicFadeOutMs = musicFadeOutMs,
                     duckOriginalAudio = duckOriginalAudio,
                     musicEmbedded = musicEmbedded,
+                    textBody = textBody?.takeIf { mediaType.equals("image", ignoreCase = true) },
                     publicationSession = publicationSession,
                 ).getOrThrow()
+                // The rendered image of a written Moment is no longer needed once published.
+                if (textBody != null) discardRenderedTextMoment()
                 Result.success(Unit)
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -407,7 +412,7 @@ class CreateMomentViewModel @Inject constructor(
             try {
                 if (publicationSession.accountId != null) publicationSession.requireCurrent()
                 outcome.fold(onSuccess = { onSuccess() }, onFailure = { error ->
-                    onError(error.message ?: "No se pudo publicar el momento")
+                    onError(error.toUserFacingMessage("No se pudo publicar el momento. Inténtalo de nuevo."))
                 })
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -415,6 +420,74 @@ class CreateMomentViewModel @Inject constructor(
                 android.util.Log.e("CreateMomentViewModel", "Falló la actualización del editor", error)
             }
         }.invokeOnCompletion { _isUploading.value = false }
+    }
+
+    // Written Moments: @mention suggestions and the rendered image that is published.
+    private val _mentionUsers = MutableStateFlow<List<User>>(emptyList())
+    val mentionUsers = _mentionUsers.asStateFlow()
+    private val _isPreparingTextMoment = MutableStateFlow(false)
+    val isPreparingTextMoment = _isPreparingTextMoment.asStateFlow()
+    private var mentionSearch: kotlinx.coroutines.Job? = null
+    private var mentionRevision = 0L
+    @Volatile private var renderedTextMoment: java.io.File? = null
+
+    /** Suggests people for the @mention being typed; ambiguous handles are never offered. */
+    fun searchMentionUsers(query: String?) {
+        mentionSearch?.cancel()
+        val revision = ++mentionRevision
+        val clean = query?.trim()?.take(24).orEmpty()
+        if (clean.length < 2) {
+            _mentionUsers.value = emptyList()
+            return
+        }
+        val owner = authService.getCurrentUserId()
+        mentionSearch = viewModelScope.launch {
+            kotlinx.coroutines.delay(250)
+            val found = conectate.com.core.network.runReadWithDeadline(10_000) {
+                userRepository.searchUsers(clean).getOrThrow()
+            }.getOrDefault(emptyList())
+            if (revision != mentionRevision || owner != authService.getCurrentUserId()) return@launch
+            _mentionUsers.value = conectate.com.data.model.roomMentionCandidates(found, clean, owner)
+        }
+    }
+
+    /** Renders the written Moment as an image off the main thread, replacing any previous render. */
+    internal fun prepareTextMoment(
+        context: android.content.Context,
+        text: String,
+        background: TextMomentBackground,
+        font: TextMomentFont,
+        onReady: (Uri) -> Unit,
+        onError: (String) -> Unit,
+    ) {
+        if (!_isPreparingTextMoment.compareAndSet(expect = false, update = true)) return
+        val appContext = context.applicationContext
+        viewModelScope.launch {
+            try {
+                val file = withContext(kotlinx.coroutines.Dispatchers.Default) {
+                    renderTextMomentImage(appContext, text, background, font, previous = renderedTextMoment)
+                }
+                renderedTextMoment = file
+                onReady(Uri.fromFile(file))
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                android.util.Log.e("CreateMomentViewModel", "No se pudo preparar el momento escrito", error)
+                onError(error.message ?: "No se pudo preparar el momento escrito.")
+            } finally {
+                _isPreparingTextMoment.value = false
+            }
+        }
+    }
+
+    private fun discardRenderedTextMoment() {
+        renderedTextMoment?.delete()
+        renderedTextMoment = null
+    }
+
+    override fun onCleared() {
+        discardRenderedTextMoment()
+        super.onCleared()
     }
 
     private var audienceSearch: kotlinx.coroutines.Job? = null
@@ -482,8 +555,10 @@ class CreateMomentViewModel @Inject constructor(
 
                         override fun onError(composition: androidx.media3.transformer.Composition, result: androidx.media3.transformer.ExportResult, exception: androidx.media3.transformer.ExportException) {
                             outputFile.delete()
-                            _trimmingState.value = TrimmingState.Error(exception.message ?: "Error trimming")
-                            onError(exception.message ?: "Error trimming")
+                            // Encoder errors are technical; the person only needs to know what to try next.
+                            android.util.Log.e("CreateMomentViewModel", "Video trim failed", exception)
+                            _trimmingState.value = TrimmingState.Error(VIDEO_TRIM_FAILED_MESSAGE)
+                            onError(VIDEO_TRIM_FAILED_MESSAGE)
                         }
                     })
                     .build()
@@ -491,12 +566,15 @@ class CreateMomentViewModel @Inject constructor(
                 transformer.start(mediaItem, outputFile.absolutePath)
                 
             } catch (e: Exception) {
-                _trimmingState.value = TrimmingState.Error(e.message ?: "Unknown error")
-                onError(e.message ?: "Unknown error")
+                android.util.Log.e("CreateMomentViewModel", "Video trim could not start", e)
+                _trimmingState.value = TrimmingState.Error(VIDEO_TRIM_FAILED_MESSAGE)
+                onError(VIDEO_TRIM_FAILED_MESSAGE)
             }
         }
     }
 }
+
+private const val VIDEO_TRIM_FAILED_MESSAGE = "No se pudo recortar el video. Prueba con otro tramo o con otro video."
 
 data class GalleryMedia(
     val id: Long,

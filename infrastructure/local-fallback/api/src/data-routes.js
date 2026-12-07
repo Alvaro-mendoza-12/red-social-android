@@ -2960,7 +2960,7 @@ async function localActivityNotificationsByRecipientIds(
        AND lower(trim(COALESCE(extra_data->>'notification_type', ''))) <> 'view_moment'
        AND lower(trim(COALESCE(extra_data->>'notificationType', ''))) <> 'view_moment'
        AND (
-         effective_type <> 'new_moment'
+         effective_type NOT IN ('new_moment', 'mention_moment')
          OR EXISTS (
            SELECT 1 FROM fallback_moments moment
            WHERE moment.id::text = activity.target_id

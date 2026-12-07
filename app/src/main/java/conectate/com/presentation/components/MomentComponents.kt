@@ -414,7 +414,7 @@ fun StoryCardV2(
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(Icons.Default.Lock, null, tint = Color.White)
-                        Text("Límite Alcanzado", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text("Límite alcanzado", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }

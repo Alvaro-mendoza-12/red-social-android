@@ -7,7 +7,23 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 
-// Requires a readable original Moment; never resurrect an orphaned snapshot.
+/**
+ * Highlight items in their order: each shows its Moment as it is now while it is live, and its
+ * stored snapshot once the Moment has expired. Deleted Moments and Moments outside the viewer's
+ * audience never reach here: the server leaves their items out.
+ */
+internal fun highlightItemPreviews(
+    itemRows: List<JsonObject>,
+    liveMomentsById: Map<String, JsonObject>,
+): List<MomentHighlightItemPreview> =
+    itemRows.mapNotNull { row ->
+        val momentId = row.string("moment_id") ?: return@mapNotNull null
+        row.toHighlightItemPreview(liveMomentsById[momentId.lowercase()] ?: row)
+    }
+        .distinctBy { it.id.ifBlank { "${it.highlightId}:${it.momentId}" } }
+        .sortedBy { it.sortOrder }
+
+/** [moment] is the live Moment or, after it expires, the item's own snapshot of it. */
 internal fun JsonObject.toHighlightItemPreview(moment: JsonObject): MomentHighlightItemPreview? {
     val mediaUrl = moment.string("media_url").orEmpty()
     if (mediaUrl.isBlank()) return null

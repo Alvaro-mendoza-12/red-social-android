@@ -1083,7 +1083,7 @@ fun EditCommunityDialog(
                     })
                 }
                 Button(onClick = { launcher.launch("image/*") }) {
-                    Text("Cambiar Foto")
+                    Text("Cambiar foto")
                 }
             }
         },
@@ -1158,19 +1158,19 @@ fun CommunityMemberItem(
                     if (canAssignRole) {
                     if (normalizedRole != "admin") {
                         DropdownMenuItem(
-                            text = { Text("Asignar Administrador") },
+                            text = { Text("Asignar administrador") },
                             onClick = { showOptions = false; onRoleChange("admin") }
                         )
                     }
                     if (normalizedRole != "moderator") {
                         DropdownMenuItem(
-                            text = { Text("Asignar Moderador") },
+                            text = { Text("Asignar moderador") },
                             onClick = { showOptions = false; onRoleChange("moderator") }
                         )
                     }
                     if (normalizedRole != "member") {
                         DropdownMenuItem(
-                            text = { Text("Asignar Miembro") },
+                            text = { Text("Asignar miembro") },
                             onClick = { showOptions = false; onRoleChange("member") }
                         )
                     }

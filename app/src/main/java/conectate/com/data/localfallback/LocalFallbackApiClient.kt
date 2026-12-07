@@ -3016,6 +3016,7 @@ class LocalFallbackApiClient @Inject constructor(
         val musicOverlayScale: Float = 1f,
         val musicOverlayRotation: Float = 0f,
         val musicLyrics: String? = null,
+        val textBody: String? = null,
     )
 
     @Serializable
@@ -3077,6 +3078,7 @@ class LocalFallbackApiClient @Inject constructor(
         musicOverlayScale: Float = 1f,
         musicOverlayRotation: Float = 0f,
         musicLyrics: String? = null,
+        textBody: String? = null,
     ): Result<Moment> {
         if (!isConfigured) return Result.failure(Exception("Servidor Ubuntu no configurado."))
         return try {
@@ -3127,6 +3129,7 @@ class LocalFallbackApiClient @Inject constructor(
                         musicFadeOutMs = musicFadeOutMs,
                         duckOriginalAudio = duckOriginalAudio,
                         musicEmbedded = musicEmbedded,
+                        textBody = textBody?.takeIf { it.isNotBlank() },
                     )
                 )
             }
@@ -7504,7 +7507,8 @@ class LocalFallbackApiClient @Inject constructor(
             viewCount = intOf(row, "views_count", "viewCount"),
             isViewed = boolOf(row, "viewed_by_me", "isViewed"),
             reactionCount = intOf(row, "reaction_count", "reactionCount"),
-            isLikedByMe = boolOf(row, "reacted_by_me", "isLikedByMe")
+            isLikedByMe = boolOf(row, "reacted_by_me", "isLikedByMe"),
+            textBody = textOf(row, "text_body", "textBody").takeIf { it.isNotBlank() }
         )
 
     private fun mapMomentView(row: JsonObject, fallbackMomentId: String): MomentView =

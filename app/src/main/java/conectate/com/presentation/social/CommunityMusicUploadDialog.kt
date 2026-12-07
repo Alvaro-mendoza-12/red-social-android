@@ -182,7 +182,7 @@ fun CommunityMusicUploadDialog(
             Scaffold(
                 topBar = {
                     TopAppBar(
-                        title = { Text("Publicar en Comunidad") },
+                        title = { Text("Publicar en la comunidad") },
                         navigationIcon = {
                             IconButton(onClick = onDismiss, enabled = !state.isUploading) {
                                 Icon(Icons.Default.Close, "Cerrar")

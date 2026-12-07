@@ -104,7 +104,7 @@ private fun CreateCommunityForm(navController: NavController, viewModel: CreateC
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Nueva Comunidad") },
+                title = { Text("Nueva comunidad") },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
@@ -234,7 +234,7 @@ private fun CreateCommunityForm(navController: NavController, viewModel: CreateC
                 } else {
                     Icon(Icons.Default.Check, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Crear Comunidad")
+                    Text("Crear comunidad")
                 }
             }
         }

@@ -741,6 +741,8 @@ class VideoRepository @Inject constructor(
     ): Result<String> {
         val uploadedObjects = mutableListOf<Pair<String, String>>()
         var metadataPersisted = false
+        var watermarkCheck: kotlinx.coroutines.Deferred<Result<conectate.com.util.VideoWatermarkDetection?>>? = null
+        var thumbnailWork: kotlinx.coroutines.Deferred<ByteArray?>? = null
         val stablePublishId = clientPublishId?.trim()?.lowercase()?.takeIf {
             shouldUseUbuntuBackend() &&
                 Regex("^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$").matches(it)
@@ -788,16 +790,22 @@ class VideoRepository @Inject constructor(
             }
             onUploadProgress(0.03f)
 
-            // Extraer hashtags de la descripción si no se proveyeron tags
-            val watermarkDetection = VideoWatermarkDetector.detect(context, videoUri)
-            if (watermarkDetection != null) {
-                return Result.failure(
-                    Exception(
-                        "Marca de agua detectada: ${watermarkDetection.brand}. Descarga el video sin marca de agua antes de subirlo."
-                    )
-                )
-            }
-            onUploadProgress(0.08f)
+            // The watermark check (OCR of several frames: seconds on a mid-range phone) and the
+            // thumbnail run while the video uploads instead of before it. A detected watermark
+            // still rejects the video, and its uploaded file is removed below.
+            // Children of this call: cancelling the upload cancels them too.
+            val parallelWork = kotlinx.coroutines.CoroutineScope(currentCoroutineContext())
+            val watermark = parallelWork.async(Dispatchers.Default) {
+                try {
+                    Result.success(VideoWatermarkDetector.detect(context, videoUri))
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    Result.failure(error)
+                }
+            }.also { watermarkCheck = it }
+            val thumbnail = parallelWork.async(Dispatchers.IO) { videoThumbnailBytes(thumbnailUri, videoUri) }
+                .also { thumbnailWork = it }
 
             // 1. Upload Video
             val videoFileName = "${userId}/${stablePublishId ?: UUID.randomUUID()}.mp4"
@@ -813,7 +821,7 @@ class VideoRepository @Inject constructor(
                     sizeBytes = uploadMetadata.fileSizeBytes,
                     contentType = "video/mp4",
                     allowOverwrite = false,
-                    onProgress = { progress -> onUploadProgress(0.08f + progress * 0.82f) }
+                    onProgress = { progress -> onUploadProgress(0.03f + progress * 0.87f) }
                 )
                 if (videoUploadResult.isFailure) {
                     return Result.failure(videoUploadResult.exceptionOrNull() ?: Exception("Error subiendo video"))
@@ -822,35 +830,25 @@ class VideoRepository @Inject constructor(
                 uploadedObjects += "videos" to key
                 key
             }
+            val watermarkDetection = watermark.await().getOrThrow()
+            if (watermarkDetection != null) {
+                // Remove the file now, even for a draft: a retry must not reuse the rejected video.
+                storageService.deleteFile("videos", videoRemoteKey).onFailure { error ->
+                    android.util.Log.w("VideoRepository", "No se pudo retirar el video rechazado", error)
+                }
+                uploadedObjects.removeAll { it == "videos" to videoRemoteKey }
+                return Result.failure(
+                    Exception(
+                        "Marca de agua detectada: ${watermarkDetection.brand}. Descarga el video sin marca de agua antes de subirlo."
+                    )
+                )
+            }
             val videoPublicUrl = UbuntuStorageUrl.rewrite(storageService.getPublicUrl("videos", videoRemoteKey)).orEmpty()
             onUploadProgress(0.9f)
 
-            // 2. Upload Thumbnail (Manual or Auto-generated)
+            // 2. Upload Thumbnail (manual or generated from the video, prepared during the upload)
             var thumbPublicUrl = ""
-            
-            // Try manual thumbnail first
-            var thumbBytes: ByteArray? = null
-            if (thumbnailUri != null && thumbnailUri != Uri.EMPTY) {
-                try {
-                    thumbBytes = withContext(Dispatchers.IO) {
-                        context.contentResolver.openInputStream(thumbnailUri)?.use { it.readMediaBytesWithLimit(10L * 1024 * 1024) }
-                    }
-                } catch (e: Exception) {
-                    android.util.Log.e("VideoRepository", "Error reading manual thumbnail", e)
-                }
-            }
-            
-            // If no manual thumbnail, generate one from the video
-            if (thumbBytes == null) {
-                try {
-                    thumbBytes = VideoUtils.generateVideoThumbnail(context, videoUri)
-                    if (thumbBytes != null) {
-                        android.util.Log.d("VideoRepository", "Auto-generated thumbnail successfully")
-                    }
-                } catch (e: Exception) {
-                    android.util.Log.e("VideoRepository", "Error auto-generating thumbnail", e)
-                }
-            }
+            val thumbBytes: ByteArray? = thumbnail.await()
 
             // Upload thumbnail if we have one (manual or auto-generated)
             if (thumbBytes != null) {
@@ -1012,9 +1010,35 @@ class VideoRepository @Inject constructor(
         } catch (e: Exception) {
             Result.failure(e)
         } finally {
+            // Work started alongside the upload never outlives it.
+            watermarkCheck?.cancel()
+            thumbnailWork?.cancel()
             if (!metadataPersisted && stablePublishId == null) {
                 cleanupUploadedObjects(uploadedObjects)
             }
+        }
+    }
+
+    /** The chosen cover when there is one, otherwise a frame of the video; null when neither works. */
+    private suspend fun videoThumbnailBytes(thumbnailUri: Uri?, videoUri: Uri): ByteArray? {
+        if (thumbnailUri != null && thumbnailUri != Uri.EMPTY) {
+            try {
+                context.contentResolver.openInputStream(thumbnailUri)
+                    ?.use { it.readMediaBytesWithLimit(10L * 1024 * 1024) }
+                    ?.let { return it }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (e: Exception) {
+                android.util.Log.e("VideoRepository", "Error reading manual thumbnail", e)
+            }
+        }
+        return try {
+            VideoUtils.generateVideoThumbnail(context, videoUri)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (e: Exception) {
+            android.util.Log.e("VideoRepository", "Error auto-generating thumbnail", e)
+            null
         }
     }
 

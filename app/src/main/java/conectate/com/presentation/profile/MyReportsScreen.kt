@@ -33,7 +33,7 @@ fun MyReportsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Mis Reportes") },
+                title = { Text("Mis reportes") },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, "Atrás")

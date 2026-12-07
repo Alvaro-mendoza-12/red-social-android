@@ -2,7 +2,13 @@ package conectate.com.presentation.auth
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
@@ -343,7 +349,8 @@ fun GuestScreen(navController: NavController, viewModel: GuestModeViewModel = hi
             title = { Text(profile.displayName) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("@${profile.username ?: "usuario"}")
+                    GuestAvatar(profile.avatarUrl?.let(conectate.com.util.UbuntuMedia::resolveUrl), profile.displayName, 72.dp)
+                    profile.username?.takeIf { it.isNotBlank() }?.let { Text("@$it") }
                     profile.bio?.let { Text(it) }
                     OutlinedButton(onClick = {
                         viewModel.rememberProfileForSignup(); viewModel.closeProfile(); restrictedAction = "seguir personas"
@@ -464,6 +471,13 @@ fun GuestScreen(navController: NavController, viewModel: GuestModeViewModel = hi
                                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                             TextButton(onClick = { viewModel.profileSearch.retry(searchResults) }) { Text("Reintentar") }
                         }
+                        if (query.isBlank() && section == "messages") {
+                            GuestWelcomeCard(
+                                onVideos = { section = "videos" },
+                                onSocial = { section = "social" },
+                                onCreateAccount = ::createAccount,
+                            )
+                        }
                         LazyColumn {
                             if (searchResults is GuestProfileSearchState.Results) {
                                 if (searchResults.profiles.isEmpty()) {
@@ -471,9 +485,13 @@ fun GuestScreen(navController: NavController, viewModel: GuestModeViewModel = hi
                                 }
                                 items(searchResults.profiles, key = { it.id }) { profile ->
                                     ListItem(
-                                        headlineContent = { Text("@${profile.username ?: "usuario"}") },
-                                        supportingContent = { Text(profile.displayName) },
-                                        leadingContent = { Icon(Icons.Default.Person, contentDescription = null) },
+                                        headlineContent = { Text(profile.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                        supportingContent = profile.username?.takeIf { it.isNotBlank() }?.let { handle ->
+                                            { Text("@$handle", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                                        },
+                                        leadingContent = {
+                                            GuestAvatar(profile.avatarUrl?.let(conectate.com.util.UbuntuMedia::resolveUrl), profile.displayName, 44.dp)
+                                        },
                                         modifier = Modifier.clickable { viewModel.openProfile(profile.id) },
                                     )
                                 }
@@ -518,8 +536,41 @@ fun GuestScreen(navController: NavController, viewModel: GuestModeViewModel = hi
     }
 }
 
+/** Profile photo, or the first letter of the name on a coloured circle when there is none. */
 @Composable
-@OptIn(ExperimentalLayoutApi::class)
+private fun GuestAvatar(url: String?, name: String, size: androidx.compose.ui.unit.Dp) {
+    val context = LocalContext.current
+    val request = remember(url) {
+        url?.takeIf { it.isNotBlank() }?.let { conectate.com.core.media.MediaImageRequestFactory.avatar(context, it) }
+    }
+    Box(
+        Modifier.size(size).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            name.trim().firstOrNull()?.uppercase() ?: "?",
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            fontWeight = FontWeight.Bold,
+        )
+        if (request != null) AsyncImage(model = request, contentDescription = null, contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize())
+    }
+}
+
+@Composable
+private fun GuestAction(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+    TextButton(onClick = onClick) {
+        Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(label, maxLines = 1)
+    }
+}
+
+/**
+ * Public videos and posts as feed cards: author with photo, the media across the full width (a
+ * play button marks videos), the text, and the actions on one line with icons.
+ */
+@Composable
 private fun GuestContentList(
     contents: List<GuestContent>, emptyMessage: String,
     onOpen: (GuestContent) -> Unit,
@@ -531,36 +582,80 @@ private fun GuestContentList(
         Text(emptyMessage, modifier = Modifier.padding(vertical = 24.dp))
         return
     }
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(vertical = 8.dp)) {
         items(contents, key = { it.id }) { content ->
-            ElevatedCard(onClick = { onOpen(content) }, modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(14.dp)) {
-                    TextButton(onClick = { onProfile(content) }) { Text(content.userName) }
-                    val image = listOf(content.thumbnailUrl, content.coverUrl, content.mediaUrl)
-                        .firstOrNull { !it.isNullOrBlank() }
-                    val mediaIsVideo = image?.substringBefore('?')?.endsWith(".mp4", true) == true
-                    val hasVideo = content.mediaType == "video" || !content.videoUrl.isNullOrBlank()
-                    if (!image.isNullOrBlank() && !mediaIsVideo) {
-                        GuestContentImage(url = conectate.com.util.UbuntuMedia.resolveUrl(image), contentDescription = "Vista previa pública", modifier = Modifier.fillMaxWidth().height(180.dp))
+            ElevatedCard(onClick = { onOpen(content) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().clickable { onProfile(content) }.padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    GuestAvatar(content.userProfileImage?.let(conectate.com.util.UbuntuMedia::resolveUrl), content.userName, 36.dp)
+                    Spacer(Modifier.width(10.dp))
+                    Text(content.userName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                val image = listOf(content.thumbnailUrl, content.coverUrl, content.mediaUrl)
+                    .firstOrNull { !it.isNullOrBlank() }
+                val mediaIsVideo = image?.substringBefore('?')?.endsWith(".mp4", true) == true
+                val hasVideo = content.mediaType == "video" || !content.videoUrl.isNullOrBlank()
+                if (!image.isNullOrBlank() && !mediaIsVideo) {
+                    Box(Modifier.fillMaxWidth().height(320.dp).background(Color.Black)) {
+                        GuestContentImage(url = conectate.com.util.UbuntuMedia.resolveUrl(image), contentDescription = "Vista previa pública",
+                            modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                        if (hasVideo) GuestPlayBadge(Modifier.align(Alignment.Center))
                         val photoCount = guestPhotos(content).size
-                        if (photoCount > 1) {
-                            Text("1 / $photoCount · Toca para ver todas las fotos",
-                                color = MaterialTheme.colorScheme.primary)
-                        }
-                    } else if (mediaIsVideo || hasVideo) {
-                        Icon(Icons.Default.PlayCircle, contentDescription = "Video público",
-                            modifier = Modifier.fillMaxWidth().height(96.dp))
+                        if (photoCount > 1) Text(
+                            "1/$photoCount", color = Color.White, style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.align(Alignment.TopEnd).padding(10.dp)
+                                .background(Color.Black.copy(alpha = .55f), RoundedCornerShape(12.dp))
+                                .padding(horizontal = 8.dp, vertical = 3.dp),
+                        )
                     }
-                    val description = content.content.ifBlank { content.description.ifBlank { content.title } }
-                    if (description.isNotBlank()) Text(description, maxLines = 4)
-                    if (!content.videoUrl.isNullOrBlank()) Text("Toca para ver", color = MaterialTheme.colorScheme.primary)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        TextButton(onClick = { onComments(content) }) { Text("Comentarios") }
-                        TextButton(onClick = { onRestricted("dar Me gusta") }) { Text("Me gusta") }
+                } else if (mediaIsVideo || hasVideo) {
+                    Box(Modifier.fillMaxWidth().height(200.dp).background(Color.Black), contentAlignment = Alignment.Center) {
+                        GuestPlayBadge()
                     }
-                    TextButton(onClick = { onRestricted("compartir contenido") }) { Text("Compartir") }
+                }
+                val description = content.content.ifBlank { content.description.ifBlank { content.title } }
+                if (description.isNotBlank()) Text(description, maxLines = 4, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    GuestAction(Icons.Default.ChatBubbleOutline, "Comentarios") { onComments(content) }
+                    GuestAction(Icons.Default.FavoriteBorder, "Me gusta") { onRestricted("dar Me gusta") }
+                    GuestAction(Icons.Default.Share, "Compartir") { onRestricted("compartir contenido") }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun GuestPlayBadge(modifier: Modifier = Modifier) {
+    Box(modifier.size(64.dp).clip(CircleShape).background(Color.Black.copy(alpha = .5f)), contentAlignment = Alignment.Center) {
+        Icon(Icons.Default.PlayArrow, contentDescription = "Reproducir video", tint = Color.White, modifier = Modifier.size(40.dp))
+    }
+}
+
+/** What a visitor can do before having an account, shown instead of an empty page. */
+@Composable
+private fun GuestWelcomeCard(onVideos: () -> Unit, onSocial: () -> Unit, onCreateAccount: () -> Unit) {
+    ElevatedCard(Modifier.fillMaxWidth().padding(top = 16.dp), shape = RoundedCornerShape(16.dp)) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Mira lo que pasa en Novvin", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("Ve videos y publicaciones públicas o busca a alguien. Con una cuenta podrás chatear, " +
+                "publicar momentos, llamar y unirte a directos.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(onClick = onVideos) {
+                    Icon(Icons.Default.VideoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp)); Text("Videos")
+                }
+                FilledTonalButton(onClick = onSocial) {
+                    Icon(Icons.Default.Public, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp)); Text("Social")
+                }
+            }
+            Button(onClick = onCreateAccount, modifier = Modifier.fillMaxWidth()) { Text("Crear mi cuenta") }
         }
     }
 }
@@ -651,7 +746,12 @@ internal fun GuestVideoPlayer(url: String) {
 }
 
 @Composable
-internal fun GuestContentImage(url: String?, contentDescription: String, modifier: Modifier = Modifier) {
+internal fun GuestContentImage(
+    url: String?,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Fit,
+) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var attempt by remember(url) { mutableStateOf(0) }
     val original = conectate.com.data.localfallback.UbuntuStorageUrl.originalObjectUrl(url) ?: url
@@ -662,7 +762,7 @@ internal fun GuestContentImage(url: String?, contentDescription: String, modifie
             ?.size(1080)?.setParameter("guest_retry", attempt)?.build()
     }
     coil.compose.SubcomposeAsyncImage(model = request, contentDescription = contentDescription,
-        modifier = modifier, contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+        modifier = modifier, contentScale = contentScale,
         onError = { if (attempt == 0 && preview != original) attempt = 1 },
         loading = { Box(Modifier.fillMaxWidth().height(90.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.size(24.dp)) } },
         error = { Box(Modifier.fillMaxWidth().height(90.dp), contentAlignment = Alignment.Center) { TextButton(onClick = { attempt++ }) { Text("Reintentar imagen") } } },

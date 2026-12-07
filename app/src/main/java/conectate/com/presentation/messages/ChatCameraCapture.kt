@@ -67,6 +67,8 @@ internal fun ChatCameraCapture(
     onClose: () -> Unit,
     onGallery: () -> Unit,
     onCaptured: (OutgoingMessageMedia, Long) -> Unit,
+    /** Moments only: opens the written-Moment editor. Chats leave it null and see no "Texto" mode. */
+    onText: (() -> Unit)? = null,
 ) {
     conectate.com.presentation.components.CaptureSystemBars()
     val context = LocalContext.current
@@ -403,6 +405,9 @@ internal fun ChatCameraCapture(
                 }
                 if ("image" in allowedTypes) TextButton(onClick = { error = null; video = false; flash = ImageCapture.FLASH_MODE_OFF }, enabled = !busy) {
                     Text("Foto", color = if (!video) Color.Yellow else Color.White)
+                }
+                if (onText != null) TextButton(onClick = { session.close(); onText() }, enabled = !busy) {
+                    Text("Texto", color = Color.White)
                 }
             }
         }

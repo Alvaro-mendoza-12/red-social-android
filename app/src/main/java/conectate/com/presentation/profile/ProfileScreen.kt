@@ -805,7 +805,7 @@ fun ProfileScreen(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 ) {
-                    Icon(Icons.Default.Add, "Crear Publicación")
+                    Icon(Icons.Default.Add, "Crear publicación")
                 }
             }
         }
@@ -1316,7 +1316,7 @@ fun ProfileScreen(
                                     // Show shared videos first in grid
                                     if (sharedVideos.isNotEmpty()) {
                                         item {
-                                            Text("Videos Compartidos", modifier = Modifier.padding(16.dp), fontWeight = FontWeight.Bold)
+                                            Text("Videos compartidos", modifier = Modifier.padding(16.dp), fontWeight = FontWeight.Bold)
                                         }
                                         val rows = sharedVideos.chunked(3)
                                         items(rows) { rowVideos ->
@@ -1341,7 +1341,7 @@ fun ProfileScreen(
                                     // Show shared posts
                                     if (sharedPosts.isNotEmpty()) {
                                         item {
-                                            Text("Publicaciones Compartidas", modifier = Modifier.padding(16.dp), fontWeight = FontWeight.Bold)
+                                            Text("Publicaciones compartidas", modifier = Modifier.padding(16.dp), fontWeight = FontWeight.Bold)
                                         }
                                         items(sharedPosts) { post ->
                                             conectate.com.presentation.components.PostCard(

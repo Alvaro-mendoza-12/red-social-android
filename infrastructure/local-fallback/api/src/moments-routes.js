@@ -12,6 +12,16 @@ const IMAGE_MOMENT_DISPLAY_DURATION_MS = 6000
 const MIN_IMAGE_MOMENT_DISPLAY_DURATION_MS = 6000
 const MAX_VIDEO_MOMENT_DURATION_MS = 25000
 const MAX_MUSIC_DURATION_MS = 60000
+// A written Moment is published as a rendered image; its text travels alongside it for mentions.
+const MAX_MOMENT_TEXT_BODY_LENGTH = 300
+
+/** The written text of a Moment, with normalised line breaks, or null when absent. */
+function momentTextBody(body) {
+  const raw = body?.textBody ?? body?.text_body
+  if (typeof raw !== 'string') return null
+  const text = raw.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').trim()
+  return text ? Array.from(text).slice(0, MAX_MOMENT_TEXT_BODY_LENGTH).join('') : null
+}
 
 async function removeRenderedMomentMusic(pool, audioUrl) {
   const location = parseStorageObjectUrl(audioUrl)
@@ -584,6 +594,7 @@ async function ensureMomentsTables(pool) {
   await pool.query(`ALTER TABLE fallback_moments ADD COLUMN IF NOT EXISTS music_overlay_scale REAL NOT NULL DEFAULT 1`)
   await pool.query(`ALTER TABLE fallback_moments ADD COLUMN IF NOT EXISTS music_overlay_rotation REAL NOT NULL DEFAULT 0`)
   await pool.query(`ALTER TABLE fallback_moments ADD COLUMN IF NOT EXISTS music_lyrics TEXT`)
+  await pool.query(`ALTER TABLE fallback_moments ADD COLUMN IF NOT EXISTS text_body TEXT`)
   await pool.query(`ALTER TABLE fallback_moments ADD COLUMN IF NOT EXISTS music_source TEXT`)
   await pool.query(`ALTER TABLE fallback_moments ADD COLUMN IF NOT EXISTS music_source_url TEXT`)
   await pool.query(`ALTER TABLE fallback_moments ADD COLUMN IF NOT EXISTS music_license TEXT`)
@@ -803,7 +814,7 @@ async function buildMomentsFeed(pool, identity, ownerIds = []) {
             music_url, music_audio_url, music_id, music_title, music_artist, music_presentation, music_artwork_url, music_overlay_x, music_overlay_y, music_overlay_scale, music_overlay_rotation, music_lyrics, music_source,
             music_source_url, music_license, music_license_url, music_start_ms, music_duration_ms,
             music_end_ms, music_volume, original_audio_volume, music_fade_in_ms, music_fade_out_ms,
-            duck_original_audio, music_embedded, visibility, visibility_type,
+            duck_original_audio, music_embedded, visibility, visibility_type, text_body,
             allow_replies, display_duration_ms, duration_hours, duration_type, excluded_ids, audience_ids, expires_at, created_at, updated_at
      FROM fallback_moments
      ORDER BY created_at DESC
@@ -926,6 +937,7 @@ async function buildMomentsFeed(pool, identity, ownerIds = []) {
       media_type: mediaType,
       display_duration_ms: normalizedMomentDisplayDurationMs(row, mediaType),
       caption: textOf(row, ['caption'], ''),
+      text_body: momentTextBody(row),
       overlay_text: textOf(row, ['overlay_text', 'overlayText'], ''),
       overlay_color: textOf(row, ['overlay_color', 'overlayColor'], '#FFFFFFFF'),
       overlay_font: textOf(row, ['overlay_font', 'overlayFont'], 'sans'),
@@ -1036,6 +1048,46 @@ async function momentNotificationRecipientIds(pool, ownerId, momentRow) {
   )
   const optedIn = new Set(rows.map((row) => normalizeId(row.user_id)))
   return eligible.filter((id) => optedIn.has(id))
+}
+
+/**
+ * Notifies people mentioned with @handle in a Moment's text, caption or overlay. A mention never
+ * widens the audience: only someone who can already see the Moment is told, and blocks apply.
+ * `dependencies` lets tests replace the shared handle resolution used by posts.
+ */
+async function notifyMomentMentions(pool, { moment, user, identity, createLocalNotification, expiresAt }, dependencies = null) {
+  if (typeof createLocalNotification !== 'function' || !moment?.id) return []
+  const {
+    findUniquePublicMention, publicMentionHandles, blockRelationshipForPair,
+    canSeeMoment = visibleMomentForInteraction,
+  } = dependencies || require('./data-routes')
+  const content = [moment.text_body, moment.caption, moment.overlay_text].filter(Boolean).join('\n')
+  if (!content.includes('@')) return []
+  const delivered = []
+  for (const handle of publicMentionHandles(content)) {
+    const profile = await findUniquePublicMention(pool, handle)
+    const recipientId = normalizeId(profile?.id)
+    const recipientIds = new Set([recipientId, normalizeId(profile?.supabase_user_id)].filter(Boolean))
+    if (!recipientId || delivered.includes(recipientId) ||
+        Array.from(recipientIds).some((id) => identity.ids.has(id))) continue
+    if ((await blockRelationshipForPair(pool, identity, recipientId)).isBlocked) continue
+    if (!(await canSeeMoment(pool, { ids: recipientIds }, moment.id))) continue
+    delivered.push(recipientId)
+    const actorName = String(user.display_name || '').trim()
+    await createLocalNotification(pool, {
+      recipientId,
+      actorId: identity.displayUserId,
+      // A display name that looks like an email is never shown to another person.
+      actorName: actorName && !actorName.includes('@') ? actorName : 'Usuario',
+      actorAvatarUrl: user.avatar_url || '',
+      type: 'mention_moment',
+      targetId: moment.id,
+      targetType: 'moment',
+      content: 'Te mencionó en un momento.',
+      extraData: { ...momentNotificationExtraData(moment, expiresAt), mention_handle: handle },
+    })
+  }
+  return delivered
 }
 
 function momentNotificationExtraData(momentRow, fallbackExpiresAt) {
@@ -1191,18 +1243,20 @@ function registerMomentsRoutes(
             music_source_url, music_license, music_license_url, music_start_ms, music_duration_ms,
             music_end_ms, music_volume, original_audio_volume, music_fade_in_ms, music_fade_out_ms,
             duck_original_audio, music_embedded, music_presentation, music_artwork_url,
-            music_overlay_x, music_overlay_y, music_overlay_scale, music_overlay_rotation, music_lyrics
+            music_overlay_x, music_overlay_y, music_overlay_scale, music_overlay_rotation, music_lyrics,
+            text_body
          )
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12::jsonb, $13::jsonb, $14,
                  $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28,
-                 $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45)
+                 $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45,
+                 $46)
          RETURNING id::text, user_id, media_url, media_type, thumbnail_url, caption, visibility, visibility_type,
                    allow_replies, display_duration_ms, duration_hours, duration_type, excluded_ids, audience_ids, expires_at,
                    overlay_text, overlay_color, overlay_font, overlay_scale, overlay_x, overlay_y,
                    music_url, music_audio_url, music_id, music_title, music_artist, music_presentation, music_artwork_url, music_overlay_x, music_overlay_y, music_overlay_scale, music_overlay_rotation, music_lyrics, music_source,
                    music_source_url, music_license, music_license_url, music_start_ms, music_duration_ms,
                    music_end_ms, music_volume, original_audio_volume, music_fade_in_ms, music_fade_out_ms,
-                   duck_original_audio, music_embedded, created_at, updated_at`,
+                   duck_original_audio, music_embedded, text_body, created_at, updated_at`,
         [
           identity.displayUserId,
           mediaUrl,
@@ -1247,6 +1301,8 @@ function registerMomentsRoutes(
           effectiveMusic?.overlayX ?? .5, effectiveMusic?.overlayY ?? .5,
           effectiveMusic?.overlayScale ?? 1, effectiveMusic?.overlayRotation ?? 0,
           effectiveMusic?.lyrics || null,
+          // Only image Moments carry written text: the text is rendered into the image itself.
+          mediaType === 'image' ? momentTextBody(req.body) : null,
         ],
       )
       momentPersisted = true
@@ -1288,7 +1344,10 @@ function registerMomentsRoutes(
             createLocalNotification(pool, {
               recipientId,
               actorId: identity.displayUserId,
-              actorName: user.display_name || user.email || 'Usuario',
+              // Never reveal the author's email to the people notified.
+              actorName: String(user.display_name || '').trim() && !String(user.display_name).includes('@')
+                ? String(user.display_name).trim()
+                : 'Usuario',
               actorAvatarUrl: user.avatar_url || '',
               type: 'new_moment',
               targetId: rows[0]?.id,
@@ -1299,6 +1358,10 @@ function registerMomentsRoutes(
           ),
         )
       }
+
+      // Mentions are best effort: a failed notification never undoes a published Moment.
+      await notifyMomentMentions(pool, { moment: rows[0], user, identity, createLocalNotification, expiresAt })
+        .catch((error) => console.error('[moment-mention] notification failed', error?.code || error?.message))
 
       void publishRealtimeEvent('moments:live', { event: 'moment', action: 'created', momentId: rows[0]?.id })
       res.status(201).json({ moment: rows[0] })
@@ -1665,4 +1728,6 @@ module.exports = {
   verifyOwnedLocalMomentMusic,
   momentNotificationExtraData,
   momentNotificationRecipientIds,
+  momentTextBody,
+  notifyMomentMentions,
 }

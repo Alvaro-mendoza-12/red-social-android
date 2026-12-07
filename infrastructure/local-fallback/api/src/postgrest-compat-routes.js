@@ -1011,6 +1011,47 @@ async function readableHighlightIds(pool, identity) {
   )
 }
 
+/**
+ * Highlight items whose Moment the viewer may still see. A highlight keeps a Moment after its
+ * 24 hours, as highlights are meant to, but never after the Moment is deleted and never for
+ * someone outside the Moment's original audience. Items carry a snapshot of the Moment, so the
+ * app can show it once the Moment itself has expired.
+ */
+async function highlightItemsWithReadableMoments(pool, identity, auth, items, { readRelations = readTableRows } = {}) {
+  const momentIds = [...new Set(items.map((row) => normalizeIdentityValue(row.moment_id)).filter(Boolean))]
+  if (!momentIds.length) return []
+  const [local, deleted] = await Promise.all([
+    pool.query(`SELECT id::text, user_id, visibility, visibility_type, audience_ids, excluded_ids
+                FROM fallback_moments WHERE lower(id::text) = ANY($1::text[])`, [momentIds]),
+    pool.query(`SELECT lower(moment_id) AS moment_id FROM fallback_moment_deletions
+                WHERE lower(moment_id) = ANY($1::text[])`, [momentIds]),
+  ])
+  const deletedIds = new Set(deleted.rows.map((row) => normalizeIdentityValue(row.moment_id)))
+  const moments = new Map(local.rows.map((row) => [normalizeIdentityValue(row.id), row]))
+  if (moments.size < momentIds.length) {
+    for (const row of await readImportedRows(pool, 'moments')) {
+      const id = normalizeIdentityValue(row.id)
+      if (momentIds.includes(id) && !moments.has(id)) moments.set(id, row)
+    }
+  }
+  const audiences = [...moments.values()].map((row) => normalizeIdentityValue(row.visibility))
+  const follows = audiences.some((value) => value === 'followers' || value === 'following')
+    ? await readRelations(pool, 'follows', {}, auth) : []
+  const chats = audiences.includes('chats')
+    ? [
+        ...(await readRelations(pool, 'chats', {}, auth)),
+        ...(await pool.query(`SELECT participants, is_group FROM fallback_chats
+          WHERE participants && $1::text[] AND is_group = FALSE LIMIT $2`, [identity.values, MAX_READ_ROWS])).rows,
+      ]
+    : []
+  return items.filter((row) => {
+    const id = normalizeIdentityValue(row.moment_id)
+    const moment = moments.get(id)
+    return Boolean(moment) && !deletedIds.has(id) &&
+      momentAudienceAllows({ row: moment, identityIds: identity.ids, followRows: follows, chatRows: chats })
+  })
+}
+
 async function pollRows(pool) {
   return importedAndCompatRows(pool, 'message_polls')
 }
@@ -1274,7 +1315,8 @@ async function filterRowsForRead(pool, tableName, rows, auth) {
   }
   if (tableName === 'moment_highlight_items') {
     const highlightIds = await readableHighlightIds(pool, identity)
-    return rows.filter((row) => highlightIds.has(normalizeIdentityValue(row.highlight_id)))
+    const items = rows.filter((row) => highlightIds.has(normalizeIdentityValue(row.highlight_id)))
+    return highlightItemsWithReadableMoments(pool, identity, auth, items)
   }
   if (tableName === 'message_polls') {
     const pollIds = await accessiblePollIds(pool, identity)
@@ -6519,6 +6561,7 @@ module.exports = {
   canReuseCatalogStickerMedia,
   _test: {
     insertAuthorizedCompatRow,
+    highlightItemsWithReadableMoments,
     profilePatchRow,
     votePollOption,
     buildPollState,
