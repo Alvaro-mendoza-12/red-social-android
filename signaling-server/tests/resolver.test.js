@@ -31,6 +31,20 @@ test('cinema links reject client-side SSRF targets and unsafe schemes', () => {
     }
 });
 
+test('cinema links reject DASH and Smooth Streaming manifests on every host', () => {
+    const rejected = [
+        'https://media.example.com/stream/manifest.mpd',
+        'https://media.example.com/stream/MANIFEST.MPD',
+        'https://media.example.com/stream/movie.ism/Manifest',
+        'https://archive.org/download/item/manifest.mpd',
+        'https://archive.org/download/item/movie.isml/manifest'
+    ];
+    for (const value of rejected) {
+        assert.equal(validateExternalCinemaUrl(value).ok, false, value);
+    }
+    assert.equal(validateExternalCinemaUrl('https://media.example.com/stream/master.m3u8').ok, true);
+});
+
 test('cinema links accept constrained Drive and Archive providers', () => {
     assert.equal(validateExternalCinemaUrl('https://drive.google.com/file/d/ABC_123/view').kind, 'drive');
     assert.equal(validateExternalCinemaUrl('https://archive.org/download/item/movie').kind, 'archive');

@@ -28,12 +28,18 @@ object CinemaSourcePolicy {
         }
 
         val path = uri.path.orEmpty().lowercase()
+        // The app bundles Media3 progressive and HLS sources only. DASH and
+        // Smooth Streaming manifests fail when the player is prepared, even
+        // when they come from an otherwise trusted provider.
+        if (UNSUPPORTED_STREAM_PATH.containsMatchIn(path)) {
+            return Validation(error = "Los enlaces DASH no son compatibles. Usa MP4, WebM o HLS.")
+        }
         val supportedProvider = isTrustedHost(host, "drive.google.com") ||
             isTrustedHost(host, "archive.org")
         val directMedia = SUPPORTED_PATH_SUFFIXES.any(path::endsWith)
         if (!supportedProvider && !directMedia) {
             return Validation(
-                error = "Usa un archivo directo MP4, WebM, HLS o DASH, o un enlace de Drive/Archive.org."
+                error = "Usa un archivo directo MP4, WebM o HLS, o un enlace de Drive/Archive.org."
             )
         }
         return Validation(normalizedUrl = uri.normalize().toASCIIString())
@@ -51,7 +57,8 @@ object CinemaSourcePolicy {
     }
 
     private const val MAX_URL_CHARS = 4_096
-    private val SUPPORTED_PATH_SUFFIXES = setOf(".mp4", ".m4v", ".webm", ".m3u8", ".mpd")
+    private val SUPPORTED_PATH_SUFFIXES = setOf(".mp4", ".m4v", ".webm", ".m3u8")
+    private val UNSUPPORTED_STREAM_PATH = Regex("\\.(mpd|ism|isml)(/manifest)?$")
     private val BLOCKED_HOST_SUFFIXES = setOf(".localhost", ".local", ".internal", ".lan", ".home")
     private val IPV4_REGEX = Regex("^\\d{1,3}(?:\\.\\d{1,3}){3}$")
 }

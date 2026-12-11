@@ -118,7 +118,6 @@ Repositorios importantes:
 - `AuthRepository.kt`
 - `UserRepository.kt`
 - `MessageRepository.kt`
-- `ConversationRepository.kt`
 - `GroupRepository.kt`
 - `CommunityRepository.kt`
 - `VoiceRoomRepository.kt`

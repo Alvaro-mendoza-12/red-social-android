@@ -146,6 +146,23 @@ La revisión integral sigue abierta y ninguna prueba aprobada cierra los módulo
 - Los informes 350 y 351 van en la candidata 212 (9.2.19,
   [informe 352](352-candidata-212-2026-12-07.md)).
 
+## Cambios del 11 de diciembre
+
+[Informe 354](354-auditoria-integral-codigo-dependencias-y-competitividad-2026-12-11.md):
+auditoría de tamaño, código muerto, dependencias y competitividad, y tres correcciones:
+
+- **Puerta npm de la API:**
+  - `protobufjs` 7.6.6;
+  - `unzipper` 0.12.5 forzado para `exceljs`.
+- **Cine de las salas:** Android y la señalización rechazan los enlaces DASH y Smooth Streaming,
+  que la app no puede reproducir. El reproductor ya no deja escapar ese error.
+- **Código muerto de Android:** se retiran unas 3.200 líneas netas, entre ellas las pantallas
+  antiguas de directos.
+- **Pruebas:** 3.741 pruebas JVM sin fallos.
+- **Pendiente:**
+  - desplegar la API y la señalización cuando vuelva el servidor;
+  - la siguiente candidata.
+
 ## Reglas de trabajo vigentes
 
 - **Publicación:** las correcciones se publican en `main` y `feature/live-gifts` con árboles

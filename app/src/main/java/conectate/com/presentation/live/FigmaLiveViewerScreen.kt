@@ -22,17 +22,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import conectate.com.presentation.common.AppFeedbackBus
 import conectate.com.presentation.wallet.GooglePlayRechargeDialog
-import java.util.concurrent.atomic.AtomicBoolean
-
-internal class FigmaLiveViewerExitGate {
-    private val started = AtomicBoolean(false)
-
-    fun runOnce(cleanup: () -> Unit): Boolean {
-        if (!started.compareAndSet(false, true)) return false
-        cleanup()
-        return true
-    }
-}
 
 @Composable
 fun LiveViewerScreen(
@@ -96,7 +85,7 @@ fun LiveViewerScreen(
     var manualLeaveRequested by remember(liveId) { mutableStateOf(false) }
     var showModerationDialog by remember(liveId) { mutableStateOf(false) }
     var pendingGuestStart by remember(liveId) { mutableStateOf<Pair<Boolean, Boolean>?>(null) }
-    val exitGate = remember(liveId) { FigmaLiveViewerExitGate() }
+    val exitGate = remember(liveId) { LiveViewerExitGate() }
 
     val mediaPlan = liveViewerMediaPlan(
         liveId = session?.stream?.id?.takeIf {

@@ -80,6 +80,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
 import conectate.com.util.MediaPlaybackDataSources
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import java.net.URI
@@ -211,7 +212,18 @@ fun CinemaPlayer(
 
         exoPlayer.stop()
         exoPlayer.clearMediaItems()
-        exoPlayer.setMediaItem(MediaItem.fromUri(validation.normalizedUrl.orEmpty()))
+        // Media3 throws here when no bundled module supports the stream type.
+        // An uncaught exception in this effect would close the app for every
+        // participant who receives the shared link.
+        try {
+            exoPlayer.setMediaItem(MediaItem.fromUri(validation.normalizedUrl.orEmpty()))
+        } catch (error: IllegalStateException) {
+            if (error is CancellationException) throw error
+            Log.w(TAG, "Cinema media type is not supported by this build", error)
+            playbackError = "Este tipo de enlace no se puede reproducir. Usa MP4, WebM o HLS."
+            isBuffering = false
+            return@LaunchedEffect
+        }
         if (!isCreator && currentPosition > 0L) exoPlayer.seekTo(currentPosition)
         exoPlayer.playWhenReady = if (isCreator) true else isPlaying
         exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters

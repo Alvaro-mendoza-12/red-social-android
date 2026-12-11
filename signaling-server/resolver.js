@@ -1,7 +1,11 @@
 const net = require('net');
 
 const MAX_URL_LENGTH = 4096;
-const SUPPORTED_MEDIA_SUFFIXES = ['.mp4', '.m4v', '.webm', '.m3u8', '.mpd'];
+const SUPPORTED_MEDIA_SUFFIXES = ['.mp4', '.m4v', '.webm', '.m3u8'];
+// Android plays cinema links with Media3 progressive and HLS sources only.
+// DASH and Smooth Streaming manifests fail when the player is prepared, so
+// reject them for every host instead of relaying them to the room.
+const UNSUPPORTED_STREAM_PATH = /\.(mpd|ism|isml)(\/manifest)?$/i;
 const configuredMediaHosts = new Set(
     (process.env.CINEMA_ALLOWED_MEDIA_HOSTS || '')
         .split(',')
@@ -59,6 +63,9 @@ function validateExternalCinemaUrl(rawUrl) {
     }
     if (isBlockedDirectHostname(parsed.hostname)) {
         return { ok: false, error: 'Local, private, and IP-address links are not allowed' };
+    }
+    if (UNSUPPORTED_STREAM_PATH.test(parsed.pathname)) {
+        return { ok: false, error: 'DASH and Smooth Streaming links are not supported; use MP4, WebM or HLS' };
     }
 
     const archiveDownload = isTrustedHostname(parsed.hostname, 'archive.org') &&

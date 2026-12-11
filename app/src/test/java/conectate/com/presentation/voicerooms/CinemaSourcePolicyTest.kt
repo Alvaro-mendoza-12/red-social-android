@@ -30,4 +30,17 @@ class CinemaSourcePolicyTest {
             assertFalse(value, CinemaSourcePolicy.validateManualUrl(value).isValid)
         }
     }
+
+    @Test
+    fun `rejects DASH and Smooth Streaming manifests even from trusted providers`() {
+        listOf(
+            "https://cdn.example.com/stream/manifest.mpd",
+            "https://cdn.example.com/stream/MANIFEST.MPD",
+            "https://archive.org/download/item/manifest.mpd",
+            "https://archive.org/download/item/movie.isml/manifest",
+            "https://drive.google.com/file/d/abc/movie.ism/Manifest",
+        ).forEach { value ->
+            assertFalse(value, CinemaSourcePolicy.validateManualUrl(value).isValid)
+        }
+    }
 }
